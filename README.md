@@ -19,4 +19,12 @@ Research in probability and combinatorial optimization. [ORCID](https://orcid.or
 - **Count the alternatives.** [Thermal geometry](papers/thermal-geometry/) counts all assignments within a small allowance above the minimum.
 - **Respond to a shock.** [Gaussian sensitivity](papers/gaussian-sensitivity/) perturbs every cost. [Repair after failures](papers/assignment-repair/) instead rules out a random sample of winning pairs and asks what it costs to preserve the rest.
 
-Each title opens a guide with the main result, its limits, citation details and instructions for running the checks. The files are preprints, not peer-reviewed articles.
+Each title opens a guide with the main result, its limits, citation details and instructions for running the checks.
+
+## Research methodology
+
+I direct the research and take responsibility for the papers. I use AI systems extensively to develop proofs, search for counterexamples, run computations and draft the manuscripts. I have personally checked parts of each paper, but not every argument. These are preprints and have not undergone peer review.
+
+## Versions and corrections
+
+I will publish substantive corrections and revisions as new versions. Each paper’s guide will summarize the changes and link to earlier versions. Please cite the version you used.
