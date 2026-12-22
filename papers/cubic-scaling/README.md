@@ -43,7 +43,12 @@ The [full guide](reproducibility/README.md) covers checksums, the finer enclosur
 
 ## Build the PDFs
 
-In [main/source](main/source/) run `pdflatex -no-shell-escape -halt-on-error CUBIC_ASSIGNMENT_SCALING.tex`. In [extended/source](extended/source/) run `pdflatex -no-shell-escape -halt-on-error extended.tex`. Repeat in each directory until the references and contents stabilize. Both editions include the compiled bibliography.
+Use pdfLaTeX with the AMS packages, `enumitem`, `microtype` and scalable Computer Modern fonts. On a minimal TeX Live installation, the extended edition may need `cm-super` for the text symbols.
+
+- In [main/source](main/source/): `pdflatex -no-shell-escape -halt-on-error CUBIC_ASSIGNMENT_SCALING.tex`
+- In [extended/source](extended/source/): `pdflatex -no-shell-escape -halt-on-error extended.tex`
+
+Repeat until references and contents stabilize. Both editions include the compiled bibliography.
 
 ## Cite
 
