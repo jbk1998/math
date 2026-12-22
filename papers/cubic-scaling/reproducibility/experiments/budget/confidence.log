@@ -1,0 +1,85 @@
+fixed ranks L, U 713 745
+500 {
+  "forecast_micro": 66.603904425,
+  "budget_micro": 159.84937062,
+  "trials": 768,
+  "uncertifiable_matrices": 0,
+  "passes": 762,
+  "inconclusive": 0,
+  "definite_excess": 6,
+  "exact_binomial_p_at_5pct": 5.4164833943842904e-11,
+  "failure_upper": 0.020263,
+  "coverage_lower": 0.979737,
+  "mean95_micro": [
+    76.0098,
+    83.1852
+  ],
+  "clipped_mean_micro": [
+    76.0098,
+    82.3544
+  ],
+  "upper_tail_micro": 0.8308,
+  "q95_micro": [
+    120.4909,
+    139.3877
+  ],
+  "order_ranks": [
+    713,
+    745
+  ],
+  "sample_mean_micro": [
+    79.1772,
+    79.1773
+  ],
+  "median_bounds_micro": [
+    76.3789,
+    76.4789
+  ],
+  "avg_price_changes": 492.109375,
+  "avg_prices": 13.779947916666666,
+  "cycle_improvements": 245,
+  "misses_low": 191,
+  "misses_high": 430
+}
+1000 {
+  "forecast_micro": 532.8312354,
+  "budget_micro": 799.2468531,
+  "trials": 768,
+  "uncertifiable_matrices": 0,
+  "passes": 757,
+  "inconclusive": 0,
+  "definite_excess": 11,
+  "exact_binomial_p_at_5pct": 1.1663556117563196e-07,
+  "failure_upper": 0.029434,
+  "coverage_lower": 0.970566,
+  "mean95_micro": [
+    554.5485,
+    584.323
+  ],
+  "clipped_mean_micro": [
+    554.5485,
+    577.6503
+  ],
+  "upper_tail_micro": 6.6727,
+  "q95_micro": [
+    721.0021,
+    778.545
+  ],
+  "order_ranks": [
+    713,
+    745
+  ],
+  "sample_mean_micro": [
+    566.6297,
+    566.6298
+  ],
+  "median_bounds_micro": [
+    563.4779,
+    564.2716
+  ],
+  "avg_price_changes": 986.0546875,
+  "avg_prices": 13.779947916666666,
+  "cycle_improvements": 330,
+  "misses_low": 149,
+  "misses_high": 300
+}

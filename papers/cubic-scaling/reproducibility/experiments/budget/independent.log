@@ -1,0 +1,4 @@
+10583 price objectives with no drops
+quota 500 confirmed. CP upper 0.029433421749701327 quantile [np.float64(0.00011545353277469985), np.float64(0.00015007810416427673)] population mean 7.266113858561454e-05 9.091807381400356e-05
+quota 1000 confirmed. CP upper 0.0639226819188827 quantile [np.float64(0.0007164818718301831), np.float64(0.000810766530707042)] population mean 0.0005497085388947326 0.0006228281424317791
+all 3920 small matrix/price/quota comparisons passed

@@ -1,0 +1,68 @@
+\section{A finite numerical test}\label{app:fresh}
+This experiment evaluates the instance-wise bounds of
+Section~\ref{sec:finiteprice}. It supplies no input to the proofs. Following
+exploratory runs, we fixed a separate test with $256$ fresh $1000$-by-$1000$
+matrices. The target was
+\[
+  0.08d^3\le F_{1000}(d)\le10d^3\qquad (0.1\le d\le0.25).
+\]
+Each matrix contributes one result. All $256$ passed the upper test and
+$255$ passed both. A failed lower test alone gives no converse. A subsequent inspection
+of index $236$ (starting at zero), the unique miss, verified an actual
+violation of this experimental lower target. At the original first positive
+integer price $10995116$ the selected assignment changes $102$ rows in
+cycles of lengths $78$ and $24$. Its integer excess is $166311702$.
+Even with the rounding allowance below,
+\[
+ F_{1000}(0.1)\le (166311702+4000)/2^{42}<0.00003782<0.08(0.1)^3.
+\]
+The same witness works throughout $[0.1,0.102]$. We retained the original
+price grid and counted this trial as a failure. One feasible assignment
+suffices to refute the proposed lower target on this matrix, even though
+its cost gives only an upper bound on the constrained minimum. The
+experimental factor $0.08$ exceeds the finite factor $0.001$ in
+Theorem~\ref{thm:finite}, which itself is a probability guarantee.
+The upper test passed on this matrix as well.
+
+\paragraph{Sampling and rounding.}
+With one fresh $32$-byte seed, we used the low $56$ bits of successive
+little-endian $64$-bit words from SHAKE256 applied to the seed followed
+by the four-byte little-endian matrix index. Interpret a value $j$ as
+the bin $[v,v+1/H)$ with $H=2^{56}$ and $v=j/H$. The exponential cost
+is $-\log(1-U)$ for a uniform $U$ in the bin. For $v<1/16$,
+use $q_1=j$, $q_{k+1}=\lfloor jq_k/H\rfloor$ and
+$L=\sum_{k=1}^{12}\lfloor q_k/k\rfloor$. The integer cost in units
+$1/S$, $S=2^{42}$, is $\max(1,\lfloor LS/H\rfloor)$.
+The error is at most two units. Indeed $0\le Hv^k-q_k\le16/15$
+by induction. The bin, floors and Taylor remainder together contribute
+at most
+\[
+  16/15+12(1+16/15)+16H/(15\cdot13\cdot16^{13})<H/S
+\]
+in units $1/H$, before the final rounding. Higher bins cost at least
+$1/16$. They may be kept at their true values in the comparison matrix,
+as the solver only retains entries of integer cost below $\lfloor0.06 S\rfloor$.
+For omitted arcs the same cutoff is a valid lower bound.
+
+\paragraph{Verification.}
+Use per-edge integer penalties starting at the nearest integer to
+$0.1^2 S/(4n)$, multiplying by $3/2$ and rounding up through the first
+value at least $S/n$. Include zero. For each computed assignment we
+check dual feasibility on retained arcs, equality on matched arcs, and
+the omitted arcs by the cutoff minus the largest matched cost plus
+the minimum potential minus the maximum potential. The unpenalized
+optimizer is stable by the acyclicity test at $4n$ units, including
+the omitted-arc bound. We allow $4n$ units for excess errors in either
+direction, checking each integer count from $100$ through $250$ as in
+Section~\ref{sec:finiteprice}. Thus a pass applies to every choice of
+continuous costs within those bins.
+
+\paragraph{Interpretation.}
+Under the idealization of independent uniform words, if the target holds
+with probability at most $0.95$, the probability of at least $255$ passes
+is at most
+$0.95^{256}+256(0.05)0.95^{255}<0.000029$.
+The test level was $0.01$. The archived protocol has no independent
+timestamp. Replaying the sample cannot verify when the targets were chosen. This is statistical evidence at one size,
+subject to the pseudorandom sampling assumption. It supplies neither
+an analytic bound on that probability nor a limiting coefficient.

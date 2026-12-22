@@ -1,0 +1,144 @@
+\subsection{Survival probabilities and moments at all scales}\label{sec:tails}
+The upper bounds so far come from explicit competitors. A second
+argument, using symmetry of the optimizing chamber, controls how much
+rare expensive instances can add to an average. The symmetry matters:
+a sum of log-concave functions need not be log-concave.
+
+\begin{proposition}[Joint survival]\label{prop:survival}
+For arbitrary positive quotas $d_1,\ldots,d_k\le1$, the function
+\[
+ (t_1,\ldots,t_k)\longmapsto
+ \Pr\{F_n(d_i)>t_i,\ 1\le i\le k\}
+\]
+is log-concave. This holds for any absolutely continuous log-concave
+input density invariant under column permutations. The analogous
+statement holds for perfect matchings of an even complete graph under
+vertex-permutation invariance, with at least four vertices.
+For $X=F_n(d)$ and $p=\Pr(X>b)\in(0,1)$, $b>0$, we have
+\begin{equation}\label{eq:tailcredit}
+ \Pr(X>t)\le p^{t/b}\quad(t\ge b),\qquad
+ \frac{b(1-p)}{\log(1/p)}\le\E X,\qquad
+ \E(X-b)_+\le\frac{bp}{\log(1/p)} .
+\end{equation}
+In particular the $95$th percentile is at most
+$(\log 20)/0.95$ times the mean.
+\end{proposition}
+\begin{proof}
+Fix a candidate optimum $\sigma_0$. Impose $E_\pi-E_{\sigma_0}\ge0$
+for every competitor, and $E_\pi-E_{\sigma_0}\ge t_i$ for every
+competitor meeting quota $d_i$ relative to $\sigma_0$. These are
+linear constraints jointly in the input entries and the thresholds.
+Integrate their indicator times the density over the entries.
+Pr\'ekopa's marginalization theorem~\cite[Theorem~6]{Prekopa1973}
+makes this integral log-concave. Null hyperplanes remove ties and
+fixed-threshold equalities. Each choice of $\sigma_0$ gives exactly
+the same integral by transitivity and preservation of disagreement.
+Multiplication by the number of possible optima proves the claim in
+either model, also with a fixed positive cost normalization.
+For the marginal survival $S$ we have $S(0)=1$. The chord from
+$0$ to $b$ of $\log S$ bounds it below on that interval and its
+extension bounds it above beyond $b$. Integrate the two bounds.
+\end{proof}
+
+\begin{proposition}[Uniform tails for the whole curve]\label{prop:integrable-window}
+In exponential square assignment put
+\[
+ U_n=\sup_{0<d\le1}\frac{F_n(d)}{D_n(d)^3},\qquad
+ V_n=\sup_{s\ge 1/n}\ \max_{\pi\ {\rm optimal\ at}\ s}
+                 \frac{d_n(\pi)}{\sqrt s}.
+\]
+There exists $\theta>0$ such that
+$\sup_{n\ge2}\E[\exp(\theta U_n)+\exp(\theta V_n^2)]<\infty$.
+The same Gaussian tail bound as for $V_n$ applies to the suprema
+of $P_n(s)/s^{3/2}$ and $R(\pi)/s^{3/2}$ at these prices.
+\end{proposition}
+\begin{proof}
+Write $Y_n(d)=F_n(d)/D_n(d)^3$. At each deterministic $d$,
+Theorem~\ref{thm:finiteupper} gives $\Pr(Y_n(d)>C)\le0.05$
+for $C=2\cdot10^{12}$. By \eqref{eq:tailcredit} this gives a
+uniform bound $C_0$ on $\E\exp(2\theta_0 Y_n(d))$, for example
+with $\theta_0=(\log 20)/(4C)$. Zero tail at $C$ only helps.
+
+For $n\ge n_0$ use the grid of Section~\ref{sec:finup} up to
+$h\le\sqrt n/100$. At these heights $Y_n(d_h)=F_n(d_h)/d_h^3$.
+Write $B_h$ for failure of the cost inequality in
+Lemma~\ref{lem:sampled}. Then
+\[
+ \sum_h \Pr(B_h)^{1/2}
+ \le\sum_h\{2n^{-3/2}+2\exp(-0.045\sqrt n/h)\}=O(1).
+\]
+Indeed there are $O(\log n)$ terms and the arguments $\sqrt n/h$
+grow at least geometrically in reverse order from at least $100$.
+On success $Y_n(d_h)\le100^3 K$ with $K$ from that lemma.
+Thus the exponential moment of the grid maximum at $\theta_0$ is
+bounded by $\exp(\theta_0 100^3 K)+C_0^{1/2}\sum_h\Pr(B_h)^{1/2}$
+by Cauchy--Schwarz. No independence between heights is used.
+For $D_n(d)<1/6400$ use the next larger grid distance, losing
+at most a factor $(5/4)^3$. Otherwise $U_n$ on this range is bounded
+by $6400^3 F_n(1)$. This latter argument covers all $d$ for $n<n_0$.
+Decrease $\theta_0$ to obtain the assertion for $U_n$.
+
+For $v\ge32$, any witness to $V_n>v$ moves $m>v\sqrt n$ rows and
+has $R\le s(m/n)<v^{-2}(m/n)^3$. Summing \eqref{eq:finitefail}
+from $m>v\sqrt n$ with $a=10^{-3}$ gives $C_1 e^{-c_1v^2}$
+by the same decreasing integral estimate. This event already covers
+the continuum of prices. Finally $0\le P_n(s),R(\pi)\le s d_n(\pi)$
+at an optimizer. Integrating the tail and decreasing $\theta$ again
+proves the claim.
+\end{proof}
+
+\begin{corollary}[A finite gap tail]\label{cor:finite-gaptail}
+For every $n\ge2$, $\Pr(n^{3/2}\Delta_n>t)\le\exp(-a_{0,n}t)$
+for $t\ge0$, with $a_{0,n}$ as in \eqref{eq:intensities}.
+\end{corollary}
+\begin{proof}
+At fixed $n$ each eligible one-jump return has conditional rate one
+in unscaled cost, and an ineligible arc has a strictly positive shift
+almost surely. Conditional on the structure, the probability of two
+distinct qualifying residuals, or a qualifying permutation with two
+or more jumps, is $O_n(t^2)$ at threshold $t n^{-3/2}$ by the
+independent residual law. Divide by $t$ and average using the finite
+number of candidates and the bound $1-e^{-u}\le u$. The right derivative
+of the log survival at zero is $-a_{0,n}$. Its tangent bounds it above
+by Proposition~\ref{prop:survival}, since $\Delta_n=F_n(1/n)$.
+\end{proof}
+
+\subsection{A finite obstruction to precision}\label{sec:strip}
+The common shift in the first-change proof gives a bound on the
+probability of any short cost interval. It does not require
+the limiting coefficient or any simulation.
+
+\begin{proposition}[Cost intervals]\label{prop:strip}
+In exponential assignment fix $0<d\le1$ and $w>0$. Set
+$\delta=\max(2,\lceil nd\rceil)/n$ and $v=w/\delta$. Then
+\begin{align*}
+ \sup_{z\in\R}\Pr\{z\le F_n(d)\le z+w\}
+ &\le 1-e^{-v}\Pr(T_n^*>v)\\
+ &\le 1-\exp\{-(n+1)v/2-nv^2/8\}.
+\end{align*}
+For every one-sided budget $b>0$ we also have
+$\Pr(F_n(d)>b)\ge\exp\{-(n-1)b/(2\delta)-n(b/\delta)^2/8\}$.
+\end{proposition}
+\begin{proof}
+Partition by the optimizing permutation and its least selected entry,
+ignoring null ties. In a cell set $t=n\min_iY_{i,\sigma(i)}$.
+Hold fixed all unselected costs and all selected costs minus $t/n$.
+The coordinate change has constant Jacobian. Positive coordinates
+and optimality restrict $t$ to $[0,T)$ up to endpoints, since each
+competing excess is an affine function with slope $-d_n(\pi)$.
+The conditional density on this segment is proportional to $e^{-t}$.
+As $t$ increases the minimum defining $F_n(d)$ decreases by at least
+$\delta$ per unit, even at switches of its attaining competitor.
+An interval of width $w$ therefore has preimage of length at most $v$.
+Its conditional mass is at most that of the initial segment $t\le v$.
+Average and apply the translation identity in the proof of
+Theorem~\ref{thm:first}. Finally $F_n(d)\ge\delta T_n^*$.
+\end{proof}
+
+For $n=10{,}000$ and at least $500$ changes take
+$z_0=\kappa(0.05)^3$. The interval $[0.9z_0,1.1z_0]$ has
+$v<0.000266416$, so its probability is less than $0.737$.
+Any symmetric interval about $z_0$ containing $95\%$ of costs must
+have relative half-width exceeding $22.4\%$. Any one-sided budget
+with $95\%$ coverage must exceed $0.00002995$. These are necessary
+conditions. None gives a sufficient budget of that size.

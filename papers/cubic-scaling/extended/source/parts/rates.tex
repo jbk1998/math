@@ -1,0 +1,199 @@
+\section{A simultaneous interval for the coefficient}\label{sec:rates}
+This section concerns the exponential square model. The estimates use the repair
+cost of Section~\ref{sec:profile} and the finite lower bound. No quantitative
+tree endogeny estimate is assumed.
+
+\begin{theorem}\label{thm:rate}
+For every $0<\alpha<1/3$ put $b=(\log n)^{-\alpha}$. Then
+\[
+ \E\|F_n-\mathcal F\|_\infty+\|G_n-\mathcal F\|_\infty=o(b).
+\]
+For every $b\le c_n\to0$,
+\[
+ \E\sup_{b\le d\le c_n}\left|F_n(d)/d^3-\kappa\right|
+ +\sup_{b\le d\le c_n}\left|G_n(d)/d^3-\kappa\right|\longrightarrow0.
+\]
+\end{theorem}
+The second part requires a price-dependent error. Dividing the first bound by
+$b^3$ would not suffice. The logarithmic window is very slow and gives no
+useful finite starting size.
+
+\subsection{A local fractional calculation}
+On a bipartite graph of maximum degree $D\ge1$ with $m$ vertices per side
+and benefits in $[0,R]$, a deterministic local rule of radius $O(T+1)$ produces
+a fractional partial matching within $3RD/T$ per row of maximum benefit.
+Here and below zero-benefit edges can be deleted. We include the argument to
+track the radius. It uses Euclidean extragradient, cf.~\cite{Nemirovski2004}.
+
+Write $A$ for the unsigned vertex-edge incidence matrix and $c$ for benefits
+divided by $R$. Maximize in $x\in[0,1]^E$ and minimize in
+$y\in[0,\sqrt D]^{2m}$ the function
+\[
+ L(x,y)=c^\top x-y^\top(Ax-\mathbf1)/\sqrt D.
+\]
+Minimization subtracts total overload $\sum_i((Ax)_i-1)_+$.
+Divide each $x_{ij}$ by $\max(1,(Ax)_i,(Ax)_j)$. Charging each loss
+to an endpoint realizing the maximum loses at most that overload in total.
+The trimmed point is feasible. Thus the value is the fractional optimum,
+equal by bipartite integrality to the matching optimum.
+
+For $z=(x,y)$ put $H=(-\nabla_x L,\nabla_y L)$. This map is
+$\sqrt2$-Lipschitz since $\|A\|^2\le 2D$ by Cauchy--Schwarz. Start at zero.
+With $\lambda=1/2$ and box projection $\Pi$, compute
+$u=\Pi(z-\lambda H(z))$, $z^+=\Pi(z-\lambda H(u))$. For any box point $v$,
+\[
+ 2\lambda\langle H(u),u-v\rangle
+ \le \|z-v\|^2-\|z^+-v\|^2 .
+\]
+Indeed the projection defining $z^+$, tested against $v$, leaves
+$-\|z-z^+\|^2+2\lambda\langle H(u),u-z^+\rangle$ in addition to
+the displayed right side. Expand the square and use
+$\langle z-u-\lambda H(z),z^+-u\rangle\le0$ from the first projection.
+The remainder is at most
+\[
+ -\|z-u\|^2-\|u-z^+\|^2+
+ 2\lambda\langle H(u)-H(z),u-z^+\rangle\le0,
+\]
+since $\lambda\sqrt2<1$.
+Average over $T$ steps. The average pairing equals
+$L(v_x,\bar u_y)-L(\bar u_x,v_y)$ by bilinearity. Test an optimal
+feasible $v_x$ and a minimizing $v_y$ for $\bar u_x$, and trim $\bar u_x$.
+The squared distance of $v$ from zero is at most $3mD$. This proves the
+claim since each projection and multiplication takes constant local radius.
+
+\subsection{Charging for the missing mass}
+Write $\omega$ for Lemma~\ref{lem:patch}'s repair modulus. For $r/(1+s)$
+large we have
+\begin{equation}\label{eq:credit}
+ \sup_{0\le u\le1}\{(1+s)\omega(u)-r u\}
+ \le C'(1+s)\exp\{-c\sqrt{r/(1+s)}\}
+\end{equation}
+for absolute positive $c,C'$. Indeed the supremum is the integral of
+the positive part of $(1+s)C\log^2(e/u)-r$. Its support ends at
+$e\exp(-\sqrt{r/(C(1+s))})$ and integrating the square gives the bound
+after lowering $c$.
+
+Use the parameters of size $n$ at any size $m\ge n$. Put
+\[
+ l=\log(1/b),\quad S=l^4,\quad R=l^8,\quad D=\lceil3R\rceil,\quad
+ T=\lceil(\log n)^\gamma\rceil,\qquad 3\alpha<\gamma<1.
+\]
+Work at large $n$ throughout. Normalize by $m$ and use lengths $mY_{ij}$.
+With arbitrary marks in $[0,1]$ and $0\le s\le S$ charge $R$ per missing
+pair as in Proposition~\ref{prop:priceexist}. On the repair event an integral
+partial matching of deficit fraction $u$ can be completed at cost at most
+its charged objective plus $(1+s)\omega(u)-Ru$. This holds on average
+for any decomposition of a fractional partial matching into integral ones.
+The charged optimum therefore differs from the full optimum by at most
+\eqref{eq:credit} with $r=R$, smaller than every fixed power of $b$.
+It is important here to subtract the charge on completing a partial matching.
+
+Isolate vertices of degree above $D$ at cutoff $R$. The expected deleted
+benefit per row is $O(R e^{-c'R})$ by a binomial tail, uniformly in the marks,
+since each deleted matched edge has a high-degree endpoint. By Markov, except
+with probability $o(b^j)$ for every fixed $j$, the loss is at most $b^4$
+simultaneously for all marks and prices (use the same vertex count).
+The repair event fails with probability $O(m^{-c''})$ by the sum in
+Lemma~\ref{lem:patch}. Thus the local rule for benefits
+$(R-mY_{ij}-s\,\mathrm{mark}_{ij})_+$ has charged value within
+$O(\epsilon_n)$ of the full optimum, where
+\[
+ \epsilon_n=3RD/T+b^4=o(b^3).
+\]
+
+First run it at zero price, and use the fractional output itself as local
+marks. We bound its mean row error conditionally on the matrix. Decompose
+the output into integral partial matchings for analysis only. If $u$ is the
+random deficit fraction, applying \eqref{eq:credit} with $r=R/2$ and using
+optimality of the full matching gives
+\[
+ 0\le \E_{\rm mix}[\text{repaired excess}]
+ \le O(\epsilon_n)-(R/2)\E_{\rm mix}u .
+\]
+Here the expectation is over the decomposition only. The mean changed
+fraction in repair is at most $\omega(\E_{\rm mix}u)=O(\epsilon_n)$ by
+concavity, the bound $\E_{\rm mix}u=O(\epsilon_n/R)$, and
+$\log(R/\epsilon_n)=O(l)$.
+By \eqref{eq:finitefail} starting at $m b^2$ moved rows, except with
+probability $o(b^j)$ for every fixed $j$, every permutation at distance
+$z\ge b^2$ costs excess at least $10^{-3}z^3$ (the sum is bounded by a
+polynomial in $m$ times $\exp(-c m b^4)$).
+Thus Jensen bounds the mean disagreement after repair by
+$b^2+O(\epsilon_n^{1/3})$. The mean row error of the fractional marks,
+one minus the mass on the old edge averaged over rows, is bounded by this
+plus the mean fraction edited. Write $\delta_n=O(b^2+\epsilon_n^{1/3})$ for
+a deterministic upper bound. We have $\delta_n=o(b)$ and even
+$S\delta_n=o(b)$ by the strict choice of $\gamma$.
+The cost change for any full assignment when replacing its marks is at
+most $s\delta_n$, by the row load constraint.
+
+\subsection{Comparing sizes}
+Use a second local run on these marks. Its charged row output is $R$
+minus the row benefit, in $[0,R]$. Its radius is $r=O(T+1)$ on the
+cutoff-$R$ graph, including degree tests. At each fixed mesh price it has
+a common tree expectation for all $m\ge n$ with these parameters.
+We spell out the error for growing neighborhoods. For one or two uniform
+row roots, exploration to depth $r+2$ has expected size at most
+$2(2+2R)^{r+3}=n^{o(1)}$ on either graph or the Poisson trees, by counting
+simple paths. Stop at $n^{1/8}$ vertices. The size exception costs
+$n^{-1/8+o(1)}$. At each exposed vertex, realize fresh neighbors by
+independent Poisson counts of mean $R/m$ per potential label, using the
+nonempty indicators. The conditional length is the first point in the
+occupied interval of a rate $1/m$ process. Multiple points cost
+$O(n^{1/8}R^2/m)$ in total. Already seen labels, extra internal edges and
+intersections of the two balls cost $O((n^{1/4}R+1)/m)$, including the root
+coincidence. Previously exposed edges are not redrawn. On the complement,
+the unlabelled explorations coincide with one or two independent cutoff
+trees with identical lengths. The extra layers allow all boundary tests.
+It follows from the first and second moments that the row average is
+within $b^4$ of its tree expectation except with probability $O(n^{-c_1})$
+for some $c_1>0$, uniformly in $m\ge n$. Indeed the mean square error
+is $O(R^2 n^{-1/8+o(1)})$.
+
+The comparison is in expectation separately at each $m\ge n$.
+It does not use one event over infinitely many sizes. In particular
+we need $\epsilon_n=o(b^3)$ for the unmarked cost and
+$S\delta_n=o(b)$ for the marks. On $d\ge b$ the relative calculation
+will use prices only up to a fixed multiple of $d^2$.
+
+Take a mesh of width at most $b^4$ on $[0,S]$ with $O(1+S/b^4)$ points.
+The polynomial error permits this union bound. Compare the true $W_m$ to
+the deterministic local expectations at the mesh points. The error is
+$O(\epsilon_n+s\delta_n)$ on the common good event above. The complementary
+contribution to mean error is smaller than every power of $b$ by
+$W_m(s)\le W_m(0)+S$, the radial second moment and the bound $R$ on the
+local output. Send $m\to\infty$ at fixed $n$ and fixed mesh. By
+Proposition~\ref{prop:priceexist} the same error thus separates the tree
+expectations from $W(s)$. Now take $m=n$ and use Lipschitz continuity
+of the true price functions between mesh points. For a deterministic
+$\rho_n\to0$, except with probability $o(b^j)$ for every fixed $j$,
+\begin{equation}\label{eq:weighted-price}
+ |P_n(s)-p(s)|\le \rho_n(b^3+sb)\qquad(0\le s\le S).
+\end{equation}
+The preceding bounds also give uniform error $o(b)$ on this interval
+and the same weighted bound for $|\E P_n(s)-p(s)|$, increasing $\rho_n$
+if needed.
+
+\subsection{From prices to quotas}
+In the cap argument of Section~\ref{sec:profile}, deleting the fraction $u$
+of agreements of the optimizer at $S$ saves the surcharge $Su$. Therefore
+the loss from truncating the conjugate at $S$ is at most
+$\sup_u(\omega(u)-Su)$, smaller than every power of $b$ by \eqref{eq:credit}.
+The bound also holds for the limit by comparing fixed caps first.
+The uniform rounding error $F_n-J_n$ there is $O(n^{-1/8}\log^2 n)$ on the
+same repair and cost event, whose cost exception is exponentially small by
+the radial and derangement bounds. Hence the uniform error is $o(b)$ in
+mean by the bounded second moment of $F_n(1)$, and the Jensen argument of
+Section~\ref{sec:profile} applies to $G_n$.
+
+For $b\le d\le c_n$, take a fixed $K$ such that $(2B/3)\sqrt K>2$.
+At $s=Kd^2$, both $p(s)$ and, on the good event, $P_n(s)$ exceed $sd$
+uniformly for large $n$, by Theorem~\ref{thm:coeffmain} and
+\eqref{eq:weighted-price}. This holds for $\E P_n$ too. By convexity
+and vanishing at zero, all three conjugates can be restricted to
+$[0,Kd^2]$. On it the error is at most $(1+K)\rho_n d^3$.
+Use $G_n(d)=\sup_{s\ge0}(sd-\E P_n(s))$ and the rounding bound for $F_n$.
+The expected supremum on the exceptional event is negligible even after
+division by $b^3$, by Cauchy--Schwarz. The deterministic equivalent of
+Theorem~\ref{thm:coeffmain} now proves Theorem~\ref{thm:rate}.
+

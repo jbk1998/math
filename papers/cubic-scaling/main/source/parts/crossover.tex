@@ -1,0 +1,600 @@
+\section{A limiting random optimization at the birthday scale}\label{sec:crt-new}
+
+At the scale $d=x/\sqrt n$ the cost remains random after rescaling.
+For a numerical precedent for the square-root size of a low-energy
+loop in a different matching model, see Houdayer and
+Martin~\cite{HoudayerMartin1998} and Section~\ref{sec:literature}.
+Put $q=4/3$ and $r=2/3$ in this section. The tree below is a rescaled
+Brownian continuum random tree, in the reduced-tree convention of
+Aldous~\cite{AldousCRT1993}. For related Poisson constructions of
+surplus edges in random graph limits see
+\cite{ABGcritical,GSdirected}. Here the cost order, the directions of
+the shortcuts and the disjoint path constraint are part of the optimization.
+We derive the reduced trees and their marks directly from the chart.
+
+Start at the root. Take the successive points $S_j$ of a Poisson process
+of intensity $q t\,dt$ on $(0,\infty)$, with $S_0=0$. Grow the first
+segment from the root, then attach the segment of length $S_j-S_{j-1}$
+to a uniform point of length on the preceding tree, independently at
+each step given the lengths. Label the new tips. Arrows on the tree
+lead towards the root. On each new segment independently put proposals
+of intensity
+\[
+ r\,d\ell\,dz,\qquad 0<z<\infty ,
+\]
+where $\ell$ is arc length and $z$ is cost. A proposal leads from its
+position to a fresh sampled leaf. Here is a precise meaning not requiring
+a continuum of independent labels. Use a countable exchangeable system
+of sampled tips with the above finite reduced trees. Reserve one sequence
+for growing the base tree; reserve disjoint further labels for the
+proposals on each new segment in increasing cost order. Use independent
+Poisson processes on length and cost, restricting them to the base
+segments. Only the increasing union of base segments carries source
+processes; extending a finite observation to include a destination
+does not generate further proposals on its new pendant edge. Its
+intersections with later base segments are covered at their base
+discovery times. Paths involving reserved labels are read in the
+joint reduced tree. Conditional on a finite base tree, any fixed number of fresh
+labels extend it by the same line-breaking rule. This follows from
+consistency and exchangeability as proved below. More explicitly, prescribe one infinite sequence of base
+labels and one disjoint sequence for each positive integer segment
+index, all before sampling. Use the projective law on finite subsets
+of this countable set. For each index restrict an independent Poisson
+measure on the positive quadrant to its base length, measuring position
+from attachment towards the new tip. Assign the $j$th point in order
+of cost to the $j$th reserved label of that index. Restrictions to
+fewer base segments and a smaller cost cutoff then agree exactly.
+No proposal label is reused.
+
+A configuration uses finitely many distinct proposals, joined in
+directed cycles by tree paths from their destinations to the next
+sources. Require these upward paths to exist and to be vertex-disjoint,
+including between cycles. Its pair $(X,Z)$ is the total length of the
+tree paths and the sum of the proposal costs. Include $(0,0)$ for
+prices. With the nonempty configurations define
+\[
+ D_*=\min Z,\qquad
+ C(x)=\min_{X\ge x} Z\quad (x>0),\qquad
+ Q(y)=\max_{(X,Z)}(yX-Z)\quad(y\ge0).
+\]
+The last maximum includes the empty configuration.
+Here $Q(y)$ is a saving, distinct from the transition matrix $Q$
+used in the proof below.
+
+\begin{theorem}\label{thm:crossover-new}
+In exponential assignment, jointly at any finite list of fixed $x>0$,
+and locally uniformly in $y\ge0$ for the price process,
+\[
+ (n^{3/2}\Delta_n,\ n^{3/2}F_n(x/\sqrt n),\
+ n^{3/2}P_n(y/n))\ \Longrightarrow\ (D_*,C(x),Q(y)).
+\]
+The corresponding means converge, and
+\[
+ n^{3/2}G_n(x/\sqrt n)\longrightarrow
+ g(x)=\sup_{y\ge0}\{xy-\E Q(y)\}.
+\]
+In particular $n^{3/2}\E\Delta_n\to c_*=\int_0^\infty\Pr(D_*>z)\,dz$
+with $1.2578<c_*<\sqrt{6/\pi}$, and
+\[
+ \Pr(D_*\le t)=\sqrt{\pi/6}\,t-\tfrac14t^2+O(t^3)
+ \qquad(t\downarrow0).
+\]
+Thus the gap law is not exponential. The assertions about $D_*$,
+$C(x)$ and $Q(y)$ do not require the small-price tree recursion or
+Theorem~\ref{thm:all-window}.
+\end{theorem}
+
+\subsection{Reduced paths in the chart}
+
+For $k$ independent uniform labels sampled with replacement, span them
+and the root by paths of the chart tree $T$. Give each edge length
+$1/\sqrt n$, suppress degree-two vertices, and retain the root, labels
+and branching points. We show convergence to the first $k$ segments
+above, jointly with the following marks. The sampled ranks divided by
+$n$ converge to independent uniforms independent of the limiting reduced
+tree. On each macroscopic edge, prefix fractions of its vertices,
+with counting measure divided by $\sqrt n$, converge in position and
+mark to length times the law of density $2z$ on $[0,1]$.
+All these statements hold jointly when further independent labels
+are sampled.
+
+Work conditionally on typical $U$ as in Section~\ref{sec:collision-comparison},
+also taking $\max_i np_i\le b=1+4\log n$. Here $p$ is a column
+vector of the row maxima, and $\pi$ is the stationary probability column.
+To spell out the normalization used below, by the first subsection of
+Section~\ref{sec:collision-comparison}, $\pi_j=w_j/(n\mu)$ and
+$w_j=1-j/n+o(1)$ uniformly. Thus $\mu\to1/2$ and
+$\pi^\top g=n\pi^\top Q\pi=n\sum_j\pi_j^2\to(1/3)/(1/2)^2=q$
+for $g=nQ\pi$.
+Write $A=I-Q+p\mathbf1^\top$. It is unit upper triangular. If a prescribed
+subtree with $m=O(\sqrt n)$ vertices $S$ is directed to its specified
+root $o\in S$, its probability is
+\begin{equation}\label{eq:crtminor}
+ n p_o\prod_{i\in S\setminus\{o\}}Q(i,\parent(i))\
+       \det(I-Q_{S^c,S^c}).
+\end{equation}
+Indeed all outside rows must eventually enter $S$; apply the cycle
+expansion of Section~\ref{sec:finite}. Conditional on the transitions in
+the product, the prefixes at those sources are independent with the
+row laws biased by their respective transition. This follows by
+integrating the product $n\prod k_i^{-1}$ with the edge restrictions;
+the determinant involves only outside rows.
+
+We claim, uniformly for such $S$,
+\[
+ \det(I-Q_{S^c,S^c})=(1+o(1))\,\pi(S)/(n\pi^\top p).
+\]
+In fact $A^{-1}=I+O(b^2/n)$ entrywise. For $v=A^{-1}e_j$,
+$\mathbf1^\top v=\pi_j/(\pi^\top p)=O(1)$, and
+$(I-Q)(v-e_j)=Qe_j-p\mathbf1^\top v$ is centered with sup norm
+$O(b/n)$. Sum its iterates by contraction and adjust the constant
+to give the required sum. With $B=(A^{-1})_{S,S}$ we have
+$\det A_{S^c,S^c}=\det B=1$ by triangularity. The row sums of
+absolute entries of $B-I$ are $O(mb^2/n)=o(1)$, whence
+$\|B^{-1}\mathbf1-\mathbf1\|_\infty=o(1)$.
+For clarity, the rank-one determinant factor is exactly
+\[
+ 1-\mathbf1_{S^c}^\top A_{S^c,S^c}^{-1}p_{S^c}
+ =(\mathbf1^\top A^{-1})_S B^{-1}(A^{-1}p)_S
+ =\frac{\pi_S^\top B^{-1}\mathbf1_S}{n\pi^\top p}.
+\]
+The first equality is block inversion using
+$\mathbf1^\top A^{-1}p=1$, the second uses $A^{-1}p=\mathbf1/n$.
+This proves the claim.
+
+Fix a labelled binary shape with a stem at the root and its $2k-1$
+positive integer edge lengths, divided by $\sqrt n$ tending to
+strictly positive numbers of sum $z$. The first sampled tip gives a
+path to the root; the $j$th subsequent tip attaches to a specified
+point of the tree of earlier tips, by the fixed final shape and lengths.
+These attachment points are distinct internal points, separated from
+one another and all tips and root by macroscopic distances.
+Generate the new labels in this order, with independent uniform initial
+draws and $Q$ transitions, excluding all previous labels and renormalizing.
+On later paths omit the final transition to the previously specified
+attachment. There are $k-1$ such missing transitions. The product
+of the excluded-mass normalizers, denoted $J_n$, satisfies
+\[
+ J_n\ \longrightarrow\ \exp(-qz^2/2),\qquad
+ \sqrt n\,\pi(S)\ \longrightarrow\ qz
+\]
+in probability. Here $m=1+\text{sum of the integer lengths}$.
+To verify the first assertion write $Y_i$ for the new labels in order,
+$g(i)=n\sum_jQ(i,j)\pi_j\le3$. At each step the transition
+differs from $Q$ by at most $mb/n$ in total variation, except at
+the fixed number of starts. Solving the bounded Poisson equation as
+above and applying the bounded-increment tail bound simultaneously
+to the $n$ initial rank intervals and $g$ gives maximal prefix
+discrepancies from the stationary sums of order
+$O_{\Pr}(\sqrt{m\log n}+m^2b/n+1)=o_{\Pr}(m/b)$.
+This uses at most $nm+m$ tests and bounded Poisson solutions.
+Partial summation against the decreasing row $Q(Y_i,\cdot)$ therefore
+gives excluded probability $i g(Y_i)/n+o_{\Pr}(m/n)$ uniformly
+at regular steps. Summing by parts once more and using $\pi^\top g=q_n$
+gives total hazard tending to $qz^2/2$; maximum hazard tends to zero.
+The uniform starts cost $O(km/n)$. The second assertion follows by
+the same argument with $n\pi_i$. Generate each prefix jointly with
+the new label it sends to, conditioning the pair on avoidance.
+The same martingale argument for finitely many interval tests on
+prefix fractions, with the same $O(mb/n)$ one-step error, gives
+the asserted empirical position and prefix limit, first on subintervals
+and then by approximation. Omitted transition sources, root and
+branch points cost only $O(k/\sqrt n)$ in this statement.
+
+The unweighted endpoint samples in this construction have a joint
+product approximation in total variation: independent uniforms at
+the starts, and independent $\pi$ labels at the root, the attachment
+points and the last sources of the omitted transitions. Indeed all
+these specified observation positions other than fresh starts have
+a preceding stretch of $\lceil\log^2 n\rceil$ regular draws disjoint
+from the others, for all large $n$. Couple each such stretch to $Q$
+at cost $O(mb\log^2 n/n)$ and use contraction. Fresh starts incur
+only $O(km/n)$. This estimate is $o((\log n)^{-a})$ for any fixed $a$.
+
+By \eqref{eq:crtminor}, the probability of the shape with these
+integer lengths equals the expectation in this sampling scheme of
+\[
+ (1+o(1)) J_n \,\pi(S)\,
+ \frac{n p_o}{n\pi^\top p}
+ \prod_{l=1}^{k-1}Q(i_l,j_l),
+\]
+where the omitted transitions are $i_l\to j_l$. There is no ordering
+factor: the tip order is fixed and each ordered set of distinct labels
+constructs just one spanned subtree. The product of the root ratio and
+the $k-1$ factors $nQ(i_l,j_l)$ is uniformly integrable. Indeed it
+is bounded by $b^k$, and the product approximation gives bounded
+second moments since $n\sum p_j^2=O(1)$, $\max\pi_j\le3/n$,
+$Q(i,j)\le p_j$ and $n\pi^\top p\ge1$. Its expectation under the
+product approximation is $q_n^{k-1}$, by stationarity, even when
+multiplied by an independent test of the starting labels (with the
+corresponding test mean as a factor). Since $\sqrt n\,\pi(S)$ is
+bounded on bounded length ranges, the probability multiplied by
+$n^{(2k-1)/2}$ tends to
+\[
+ q^k z\exp(-qz^2/2).
+\]
+The same holds jointly with the indicated uniform tip and empirical
+prefix limits. The calculation is uniform on compact interior
+length boxes by the sequential criterion.
+
+This density for each nonplane shape is exactly that of the stated
+line-breaking rule: $qS_1 e^{-qS_1^2/2}$ for the first tip, then
+$q S_j e^{-q(S_j^2-S_{j-1}^2)/2}/S_{j-1}$ for each increment and
+attachment position. The length splitting has unit Jacobian, and
+removing the last tip recovers the previous shape. Hence the densities
+sum and integrate to one. Riemann sums on compact interior boxes
+and exhaustion leave no mass for degenerate shapes, long tails,
+coincident samples or other configurations. This also proves
+exchangeability and consistency, either by restriction of the
+finite sampled trees or directly by the densities. Thus the countable
+label construction used above exists.
+
+
+\subsection{From reduced trees to the optimization}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossover-new}]
+First restrict the jump sources to the subtree spanned by $a$ independent
+uniform base tips and the root, and restrict the total scaled cost to
+$T<\infty$. Use independent residual proposals as before, now with point
+cost $n^{3/2}\xi$. On this subtree there are conditionally Poisson
+$T|S|/\sqrt n$ proposals in mean, with independent uniform source in
+$S$, destination in $[n]$ and cost in $[0,T]$. These counts are tight
+at fixed $a,T$ by reduced-tree convergence. Ignore loops, tree pairs
+and repeated pairs; the chance any occurs tends to zero, since
+destinations are independent uniforms and the conditional count can
+first be bounded. The chance of any ineligible proposal of true cost
+at most $T$ tends to zero by the uniform interval bound on $U$ with
+width $T/\sqrt n$. The limiting source positions are uniform in
+length, the independent prefix fractions have density $2z$, and
+destination ranks are independent uniforms. Indeed, first sample
+any fixed number of extra independent destination tips; the joint
+reduced-tree convergence applies also to the base segments subdivided
+by the extra tips. Then sample the source positions independently
+on the base subtree and use the empirical marked measures there.
+Conditionally on this marked finite tree and the extra destination
+labels, uniform sources are sampled with replacement. Hence their
+conditional joint law is a product of normalized empirical measures.
+The convergence of these measures on each subdivided segment to
+length times the same deterministic prefix law proves independence
+of the limiting prefix tests from positions and destination ranks;
+there is no independence assumption on marks at nearby fixed vertices.
+Biasing by the probability of a specified Poisson count uses only
+a bounded continuous function of the base length. This order of
+argument avoids conditioning a destination to be eligible before
+growing its path. The resulting independent thinning probability is
+$\int_0^1 2z^2\,dz=r$.
+
+For fixed cuts $a,T$ the list of all nonempty configurations and their
+pairs (moved vertices divided by $\sqrt n$, excess times $n^{3/2}$)
+therefore converges in law to the corresponding finite list in the
+construction. Indeed every selected link has one path from its head to
+the next tail, with the combinatorial tests made on the enlarged finite
+tree. Distinct positions of sampled sources avoid branch points and
+edge endpoints almost surely. Ancestor relations and intersections
+are constant under sufficiently small changes of these positions and
+positive segment lengths. Counting path vertices rather than edges
+changes the normalized length by at most the proposal count divided
+by $\sqrt n$. No nonempty configuration has a specified fixed length
+or cost with positive probability: condition on the shape and allocation
+of positions to edges, and vary one continuous tail position, or one
+continuous cost. The length test uses each source exactly once.
+The same null assertions apply to the countable union.
+
+Here and in passing to the full list it is enough to count configurations
+as permutations of the selected jumps, not ordered cycles with an
+extra choice of origins. A given finite permutation determines the
+next source for every destination by following the tree steps.
+Conversely, disjoint upward paths and intervening jumps give exactly
+that permutation. The same uniqueness holds for a fixed valid set
+of continuum proposals: on each upward path the first encountered
+selected tail has to be used. In particular no multiplicity is needed
+in taking minima.
+
+We next justify removal of both truncations. At fixed cost cap $T$,
+the expected number of finite configurations of $m$ vertices with
+$k$ jumps is bounded by
+\[
+ C e^{-2z^2/9}\frac{k}{m}\frac{(Tz)^k}{(k!)^2},
+ \qquad z=m/\sqrt n ,
+\]
+by \eqref{eq:finitecode} and \eqref{eq:disjoint}, enlarging $C$
+for $m=2$. Thus the count is tight, and uniformly little probability
+is lost by restricting $k\le k_0$, $m\le M\sqrt n$ with sufficiently
+large fixed $k_0,M$. Indeed the sum in $k$ after division by $z$
+is bounded by $T\exp(2\sqrt{Tz})$ by removing one factor of each
+factorial, and the resulting Gaussian envelope is summable on these
+meshes with mesh weight $1/\sqrt n$. In particular summing the
+envelope for $m\le\delta\sqrt n$, $0<\delta\le1$, costs at most
+$C_T\delta$ in expectation. No nonempty runner-up witness of bounded
+cost escapes in a zero-length limit. On compact $z$ intervals use
+the uniformly convergent series.
+
+Given the tree and the base sample, the number of possible lengths
+of a climb from a start $v$ whose top lies outside the base subtree
+is at most the number $d_a(v)$ of vertices on its path before first
+hitting that subtree. For fixed $k,M$, count ordered starts and
+lengths as above, choosing one exceptional climb. The probability
+of any missed witness is bounded, for this $k$, by
+\[
+ k\, k!\, n^k(M\sqrt n)^{k-1}
+       (T n^{-3/2})^k\ \E d_a(V_0)
+ = O_{k,M,T}\big(\E d_a(V_0)/\sqrt n\big),
+\]
+where $V_0$ is an extra uniform tip. This loose upper bound even
+drops both factorial savings. The normalized expectation tends to
+$\E(S_{a+1}-S_a)$ by the joint tree limit and uniform integrability:
+the height to root of a uniform tip has Gaussian upper tails in
+these units by \eqref{eq:disjoint} for one prescribed climb.
+Now $\E(S_{a+1}-S_a)\to0$ by the Poisson construction, since
+$S_{a+1}^2-S_a^2$ has mean $2/q$ independently of $S_a\to\infty$.
+This bound is essential: it deals with solutions selected
+\emph{after} seeing the residuals.
+
+On the limiting side the lists increase with the number of base
+segments. Their counts under a fixed $T$ have bounded expectations
+by the finite count bound, first truncating the counts in the
+finite-list convergence and then using monotone convergence.
+Therefore the full list under each fixed cost is finite almost surely,
+and the base restriction eventually misses none. The two approximation
+arguments give joint convergence of the finite-cost lists, in the
+sense of bounded tests continuous on each space of finite unordered
+lists. One may equivalently order by cost. Conditional on the tree,
+counts and cost-ordered source positions for finitely many base
+segments below a fixed cost cutoff,
+the proposal costs have a joint density on a product of ordered
+simplices. They need not be independent in this order. Distinct
+configurations differ in at least one proposal by uniqueness of the
+wiring, so equality of their sums is a null hyperplane. Take a
+countable exhaustion in the number of segments and the cost cutoff.
+
+For a bounded price interval $[0,Y]$ all maximizing nonempty
+configurations have $Z\le Y X$. In the finite counting estimate one
+may replace $T$ by $Yz$ for each $m$; the resulting bound still has
+an integrable Gaussian envelope, this time with the extra factor at
+most $\exp(2\sqrt Y z)$. Thus arbitrarily large $X$ can be excluded
+uniformly in probability, in both models by finite-list convergence
+and monotone exhaustion. This proves existence of the limiting
+maximum and convergence in the compact uniform topology by the
+continuous maximum of finitely many affine functions. At a fixed cap $Y$ its
+supremum is at most $Y\sqrt{\max(1,Y)}\,V_n$ in the finite model:
+for $y<1$ use monotonicity up to price $1/n$ if $Y\ge1$,
+and if $Y<1$ use convexity and the zero value at the origin.
+For hard costs,
+\[
+ n^{3/2}\Delta_n\le n^{3/2} F_n(x/\sqrt n)
+ \le \max(1,x)^3 U_n
+\]
+for all sufficiently large $n$. Hence all these variables have
+uniformly bounded moments of every fixed order by
+Proposition~\ref{prop:integrable-window}.
+Passing first to the bounded-cost
+list, then increasing its cap, gives finite attained minima a.s.,
+the distributional limits, and convergence of means. Countably many
+integer $x$ suffice for simultaneous finiteness by monotonicity.
+The finite mean-quota conjugacy gives the stated formula for $g$:
+at fixed $x$, the hard witness with threshold $2x/\sqrt n$
+gives $\E n^{3/2}P_n(y/n)\ge 2xy-O_x(1)$ for all large $n$.
+This restricts the supremum to a common compact interval. The
+mean price curves converge uniformly there by the compact process
+convergence and uniform integrability (or by monotonicity and
+continuity of the mean limit).
+
+Section~\ref{sec:runner} gives a lower bound without any continuum
+calculation. We now use the configuration geometry to sharpen it and
+to distinguish the distribution from an exponential law.
+
+\paragraph{Two terms at the lower end.}
+For distinct proposals a useful factorial integration rule is to
+sample the same number of fresh destination tips and integrate their
+source positions against $r$ times length and their costs against
+Lebesgue measure. For a finite base this is the ordinary Poisson
+factorial formula with fresh labels: conditional on the base,
+the labels assigned to any fixed number of points are exchangeable
+in the extension, independently of the Poisson locations.
+When sources are restricted to the ancestral paths of those tips,
+letting the base increase gives integration on the entire paths.
+Indeed each missing terminal length has expectation
+$\E(S_{a+1}-S_a)\to0$, and products are uniformly integrable
+by the Rayleigh marginal for a tip and H\"older. The rule also holds
+for a finite union of such paths by the same argument.
+
+Let $N$ count single-proposal cycles of cost at most $t$. Let $U,V$
+be the two pendant lengths and $W$ the common stem of a two-tip sample.
+The factorial formula gives
+\[
+ \E N=rt\,\E S_1,\qquad
+ \E\binom N2=\tfrac12 r^2 t^2\E[(U+W)(V+W)] .
+\]
+A two-proposal cycle of total cost at most $t$ with neither proposal
+usable alone must have each source on the other tip's exclusive
+branch. Conversely this suffices, up to null endpoints. Its expected
+count is $r^2 t^2\E[UV]/4$, including the unordered-pair and cost
+simplex factors. No inclusion correction beyond these terms is
+needed at second order. The third factorial moment of $N$, the
+overlap of one single with such a pair, and two distinct such pairs
+all cost $O(t^3)$, since they involve three or four distinct points,
+each source in the union of the ancestral paths of those tips,
+with all the required length moments finite. Configurations with
+at least three jumps cost $O(t^3)$ in probability by the preceding
+finite count estimate for $T=t\le1$ and passage to the limit.
+Thus adding the pair term to $\E N-\E\binom N2$ gives the expansion
+up to $O(t^3)$. Now $\E S_1=\sqrt{\pi/(2q)}$, and given $S_2$
+the lengths $(U,V,W)$ are uniform on the simplex of that sum,
+with $\E S_2^2=4/q=3$. Hence $\E UV=1/4$ and
+$\E[(U+W)(V+W)]=5/4$. Substitution gives the asserted coefficients;
+an exponential with that initial slope would have quadratic
+coefficient $-\pi/12$ rather than $-1/4$.
+
+\paragraph{The gap mean.}
+By Proposition~\ref{prop:survival}, the survival function of
+$n^{3/2}\Delta_n$ is log-concave. The limiting law is atomless
+because the minimum is attained and the countable list has no
+fixed cost atoms. Thus log-concavity passes to the limit pointwise.
+The right slope of the log survival at zero is $-\sqrt{\pi/6}$.
+Writing $a=\sqrt{\pi/6}$ gives
+\[
+ \Pr(D_*>t)\le e^{-at},\qquad
+ \Pr(D_*>t)-e^{-at}=(1/4-\pi/12)t^2+O(t^3).
+\]
+The comparison is strict on a right neighborhood of zero. Integrating
+proves $c_*<1/a$. This bound uses no marked first-change result.
+
+\paragraph{Survival from cycles without shortcuts.}
+Fix a finite base and keep proposals of cost at most $t$. Draw an
+arrow $i\to j$ between proposals if the destination of $i$ can climb
+to the source of $j$, allowing loops. In the vertex set of any
+nonempty feasible configuration take a directed cycle with the fewest
+vertices. Its cost is no larger. There can be no extra arrow between
+its vertices, since following such an arrow and returning along the
+cycle would use fewer vertices. Conversely, on a cycle without extra
+arrows each successor source lies on the part of its predecessor's
+path exclusive to that tip among the selected tips. Otherwise a
+second tip could reach the source. These exclusive parts are the
+pendant edges of their reduced tree (the entire path for one tip),
+up to null endpoints. The climbs are disjoint, so the cycle is
+feasible. Only arrows internal to the selected set matter.
+
+For $k$ tips let $U_1,\ldots,U_k$ denote these pendant lengths. The
+expected number of such cycles of total cost at most $t$ on the finite
+base is bounded by $b_k t^k$, where
+\[
+ b_k=\frac{r^k}{k\,k!}\E\prod_{i=1}^k U_i
+     =\frac{6^{-k/2}\Gamma(k-1/2)}
+             {k\,k!\,\Gamma((3k-1)/2)} .
+\]
+Indeed in the factorial rule the $(k-1)!$ cyclic orders on $k$
+labels give a factor $1/k$ after removing labels. The cost simplex
+gives $t^k/k!$. Dropping the base restriction bounds the volume for
+the sources by the product of the full pendant lengths. The marginal
+tree on the tips is unchanged. Conditional on $S_k$ and shape, its
+$2k-1$ lengths are uniform on the simplex, giving conditional mean
+product $S_k^k\Gamma(2k-1)/\Gamma(3k-1)$. Now $qS_k^2/2$ has the
+shape-$k$, rate-one gamma law. Substitution and duplication of the
+gamma function give the formula.
+
+Put $\mu(t)=\sum_{k\ge1}b_kt^k$. We claim
+\[
+             \Pr(D_*>t)\ge \exp(-\mu(t)).
+\]
+Multiply the finite-base intensity by an integer $m\ge2$, assign
+destination tips, then retain each point independently with probability
+$1/m$. Given the base, exchangeability of the reserved tips restores
+the original joint law on retention. Given the enlarged list and its
+tree, each qualifying cycle $J$ without extra arrows is broken with
+probability $1-m^{-|J|}$. The breaking events are decreasing in the
+independent bits, hence positively associated (condition on the last
+bit and apply induction, using nonnegative covariance of two decreasing
+functions of one bit). The property of having no extra internal arrow
+is unchanged when outside vertices are deleted. Thus the conditional
+probability of no feasible competitor through $t$ is at least
+\[
+ \prod_J(1-m^{-|J|})
+ \ \ge\ \exp\left\{-\frac{\sum_J m^{-|J|}}{1-1/m}\right\}.
+\]
+The expected weighted count is at most $\mu(t)$, since the order-$k$
+factorial intensity acquired the factor $m^k$. Apply Jensen, let
+$m\to\infty$, then increase the base. Absence events decrease and
+every finite configuration eventually appears. This proves the claim
+without assuming independence of overlapping cycles.
+
+\paragraph{Numerical lower bound.}
+Here $b_1=\sqrt{\pi/6}$, $b_2=1/36$ and
+\[
+ \frac{b_{k+2}}{b_k}
+ =\frac{k(4k^2-1)}{3(3k-1)(3k+1)(3k+3)(k+1)(k+2)^2}
+ <\frac{1}{3k^3}\quad(k\ge1).
+\]
+For $0\le t\le12$ the term ratio is below $1/400$ for $k\ge27$.
+Let $P$ retain terms through 28 with the last two multiplied by
+$400/399$. A decreasing integrand gives
+\[
+ c_*\ge\int_0^{12}e^{-\mu(t)}\,dt
+ \ge\frac{1}{4000}\sum_{j=1}^{48000}e^{-P(j/4000)}>1.2578 .
+\]
+The last inequality is integer arithmetic in
+\texttt{paper/checks/critical.py}. Bound $\pi$ by alternating sums
+in $16\arctan(1/5)-4\arctan(1/239)$, round the coefficients and
+Horner evaluation upward in units $10^{-54}$, and for the resulting
+$u$ use $(1-u/2^{32})^{2^{32}}\le e^{-u}$. The base is positive
+on the grid. Round down initially and after every squaring. The
+certified lower sum exceeds $1.25782538$.
+\end{proof}
+
+The single-tip calculation also gives the limit of the finite
+intensities in \eqref{eq:intensities}. Sample a uniform destination
+$v$ and follow its path to the root. Sum over strict ancestors
+whose prefix contains $v$. Each such return is a possible jump.
+The sampled normalized rank is uniform and independent of the limiting
+path and its empirical prefix distribution. The boundary of the
+eligibility test has zero mass. Using the one-path moment bounds
+of Section~\ref{sec:intensity} to remove length truncation gives
+\begin{equation}\label{eq:tipmom}
+ a_{j,n}\longrightarrow
+ r\,\E\int_0^{S_1} t^j\,dt
+ =r\int_0^\infty t^j e^{-qt^2/2}\,dt,\qquad j=0,1,2 .
+\end{equation}
+Indeed the expectation of the sum on this path with weight $x_e^j$,
+divided by $\sqrt n$, is exactly $a_{j,n}$. Replacing path vertex
+counts by edge counts changes each normalized length by $1/\sqrt n$.
+For $j=0,1,2$ the limits are $\sqrt{\pi/6},1/2,\sqrt{3\pi/2}/4$.
+This gives a second route to the tangent bound via
+Corollary~\ref{cor:finite-gaptail}.
+
+An explicit finite-integral specification of the mean is as follows.
+For base size $a$ and cutoff $z$, draw the base by line breaking.
+Given its length $S_a$, sum over $j\ge0$ with weights
+$e^{-rzS_a}(rzS_a)^j/j!$. For each $j$ extend by $j$ fresh tips,
+choose $j$ independent uniform base positions and costs uniform
+on $[0,z]$, and integrate the indicator that no directed cycle
+with disjoint ascents has total cost at most $z$. Call the result
+$H_a(z)$. Then
+\[
+ c_*=\lim_{T\to\infty}\lim_{a\to\infty}\int_0^T H_a(z)\,dz .
+\]
+The inner limit is bounded convergence, the outer one monotone.
+Reversing them is not justified by this formula. It is not a
+numerical enclosure of $c_*$.
+
+\begin{corollary}[Joining the two scales]\label{cor:cross-large}
+With Theorem~\ref{thm:all-window},
+as $a\to\infty$,
+\[
+ \E\sup_{x\ge a}|C(x)/x^3-\kappa|
+ +\sup_{x\ge a}|g(x)/x^3-\kappa|
+ +\E\sup_{y\ge a}|Q(y)/y^{3/2}-A_*|\longrightarrow0 .
+\]
+Each random tail supremum tends to zero in every finite $L^p$,
+and the random ratios converge almost surely.
+\end{corollary}
+\begin{proof}
+For each integer $a$ use the countable set of rationals above $a$
+together with $a$. This gives the full suprema by continuity for
+$Q$ and $g$ (finite convex functions in the interior), and by
+left continuity for $C$. Indeed on a bounded interval there are only
+finitely many feasible alternatives up to the cost of attaining its
+right endpoint. Monotonicity also suffices, by squeezing values at a
+jump between the two limits. If the assertion fails along a sequence
+of integers, monotone convergence gives finite deterministic subsets
+at each such integer on which at least a fixed positive error remains.
+For each subset choose $n$ so large that its largest argument divided
+by $\sqrt n$ (respectively $n$ for prices) tends to zero and its
+finite-set errors differ from the corresponding scaled finite problem
+by at most $1/a$. This is possible by joint convergence and uniform
+integrability at each of finitely many arguments. Apply
+Theorem~\ref{thm:all-window} along these sizes: the lower endpoints
+$a/\sqrt n$ and $a/n$ have diverging birthday parameters. This is a
+contradiction. Monotonicity extends the result to real $a$ and the
+decreasing random tail suprema have almost sure limit zero.
+For some $\theta>0$ Proposition~\ref{prop:integrable-window} gives
+\[
+ \E\exp\left(\theta\sup_{x>0}\frac{C(x)}{(1\vee x)^3}\right)
+ +\E\exp\left(\theta\sup_{y\ge1}\frac{Q(y)^2}{y^3}\right)<\infty .
+\]
+Indeed, first use a finite set of arguments and pass the truncated
+exponentials to the limit by Theorem~\ref{thm:crossover-new}.
+The finite suprema before taking limits are bounded by $U_n$ and
+$V_n^2$, respectively. Increase the truncation and the finite sets
+through the rationals, using the continuity conventions above. This
+gives domination for every finite power. The argument is one-way; a large-argument
+asymptotic of the limiting process alone would not give that theorem.
+\end{proof}

@@ -1,0 +1,243 @@
+\section{Budgets for two quotas at ten thousand rows}\label{app:budget}
+This finite experiment uses only the survival inequality of
+Proposition~\ref{prop:survival} and the arguments below. Costs are
+independent rate-one exponentials, $n=10{,}000$ and $d=m/n$. The
+optimizer chooses \emph{which} rows to change, subject to changing
+\emph{at least} $m$. All entries in the next table are in millionths
+of one unscaled total-cost unit.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Minimum changes & 500 (5\%) & 1,000 (10\%)\\
+\midrule
+Limiting cubic prediction $\kappa d^3$ & 66.60 & 532.83\\
+Sample average over 768 fresh matrices & 79.18 & 566.63\\
+Confidence interval for the population mean & $[76.00,83.19]$ & $[554.54,584.33]$\\
+Confidence interval for the 95th percentile & $[120.49,139.39]$ & $[721.00,778.55]$\\
+\textbf{Budget rounded up from that upper limit} & \textbf{140} & \textbf{779}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent With simultaneous statistical confidence at least $95\%$ under
+the sampling model, each rounded budget covers at least $95\%$ of
+matrices at its own quota. This does not guarantee joint coverage on
+the same future matrix or feasibility on a specified instance.
+The experiment measures the error of the bare cubic benchmark here,
+without determining how much comes from the finite size and how
+much from the shape of $\mathcal F$ at nonzero distance.
+
+\begin{center}
+\includegraphics[width=0.94\linewidth]{parts/distribution.pdf}\\
+\small At least 500 changes. Extra cost in millionths, 768 matrices.
+\end{center}
+
+\subsection{Simultaneous confidence bounds}
+The sampling model uses $N=768$ independent matrices, each evaluated
+at both quotas. Thus we have 768 pairs, not 1,536 independent observations.
+For a given quota obtain any bounds $L_i\le F_i\le U_i$ on matrix $i$,
+allowing $0$ and $+\infty$. Write $L_{(j)},U_{(j)}$ for ranks in
+increasing order starting at one. The design uses $\alpha=1/200$
+per one-sided claim.
+
+\paragraph{Quantile and coverage}
+Let $Q$ be the population 95th percentile. With failure probability at most $\alpha$ for each endpoint,
+\[
+ L_{(713)}\le Q\le U_{(745)}.
+\]
+Indeed the count $J$ at or below $Q$ is binomial with parameters $(768,0.95)$. The two errors require $J<713$ or $J\ge745$, respectively. Exact binomial sums bound each tail by $\alpha$. The same inequalities hold for any improved brackets on the original matrices. In particular one may round $U_{(745)}$ upward to get a budget covering at least 95\% of the population.
+
+For a separate threshold $b$ chosen before sampling, count $k=\#\{i:U_i>b\}$. This overcounts or equals the actual number of failures. For $k<N$, solve
+\[
+ \sum_{j=0}^k \binom{N}{j}p_*^j(1-p_*)^{N-j}=\alpha,
+\]
+rounding $p_*$ upward. Use 1 for $k=N$. Then $\Pr(F_n(d)>b)\le p_*$ except with probability at most $\alpha$. The binomial lower tail decreases in its probability parameter and increases in $k$. Thus a false upper limit requires an actual failure count in a lower tail of probability at most $\alpha$.
+
+\paragraph{Expected cost}
+Let $Z_i=\min(F_i/b,1)$ and $\mu=\E Z_i$. Write $l_i,u_i$ for the identically clipped and scaled endpoints. For fixed $f>0$, $0<g<1$, define
+\[
+ A=\left(\alpha\prod_i(1+f l_i)\right)^{1/N},\qquad
+ H=\left(\alpha\prod_i(1-g u_i)\right)^{1/N}.
+\]
+With failure probability at most $\alpha$ for each side, $\mu\ge(A-1)/f$ and $\mu\le(1-H)/g$. To see this, the products with $Z_i$ in place of $l_i,u_i$ have expectations $(1+f\mu)^N$ and $(1-g\mu)^N$. Each observed product is at most the corresponding true product. Markov's inequality proves the result. By \eqref{eq:tailcredit}, on the common event,
+\[
+ b\max(0,(A-1)/f)\le\E F_n(d)\le b\min(1,(1-H)/g)+\frac{bp_*}{\log(1/p_*)}.
+\]
+Use $+\infty$ if $p_*=1$. Five one-sided assertions per quota and two quotas cost at most $10\alpha=0.05$ by a union bound. The bounds on true observations hold before any choice of search method. Tightening the certificates without changing the observations, test design or sample size preserves this coverage.
+
+\textbf{Separate prediction interpretation.} Under exchangeability, the probability that an additional draw falls at or below $U_{(745)}$, averaging over calibration and the new draw, is at least $745/769$. Its rank among the $769$ true values is uniform if ties are broken by i.i.d.\ uniform marks independent of the values. Rank at most $745$ implies the stated weak inequality. This marginal statement does not condition on the observed calibration set.
+
+
+\subsection{Finding the minimum under the hard quota}
+\noindent A priced assignment, its dual prices and a finite search of disjoint cycles can certify the exact optimum at a hard quota, including when no priced optimum changes exactly the required number of rows.
+
+Work in integer cost units. Let $c$ be the comparison matrix, $\sigma$ its optimum and $R(\tau)$ the excess over $\sigma$. A price $u\ge0$ adds $u$ to each original match. Let $\pi$ be a minimum for the modified costs $a_{ij}=c_{ij}+u\one_{j=\sigma(i)}$. Write $h(\tau,\sigma)=\#\{i:\tau(i)\ne\sigma(i)\}$ for the number of changed rows, without normalization. Put $x=h(\pi,\sigma)$ and $r=R(\pi)$. Choose column prices $p_j$ with
+\[
+ w_{ij}=a_{ij}+p_j-a_{i,\pi(i)}-p_{\pi(i)}\ge0.
+\]
+These inequalities certify priced optimality by summation. For any permutation $\tau$ with $h=h(\tau,\sigma)$, the column prices cancel, giving the identity
+\begin{equation}
+{R(\tau)=\underbrace{r+u(m-x)}_{L}+u(h-m)+\sum_i w_{i,\tau(i)}.} \label{eq:budget-search}
+\end{equation}
+Every feasible permutation has $h\ge m$, so $L$ is a lower bound. If $T$ is a candidate total excess, any feasible competitor with $R(\tau)\le T$ can use only edges with $w_{ij}\le T-L$.
+
+\paragraph{Exact search inside the remaining budget}
+Represent the edge $(i,\pi(k))$ by the directed arc $i\to k$ of weight $w_{i,\pi(k)}$. Its contribution to the change in disagreement count is
+\[
+ \one_{\pi(k)\ne\sigma(i)}-\one_{\pi(i)\ne\sigma(i)}.
+\]
+Any alternate permutation corresponds to a collection of vertex-disjoint simple directed cycles in these row labels. Fixed points leave their rows unchanged from $\pi$. Conversely, every such collection gives a permutation. The arc weights and count changes add. By \eqref{eq:budget-search} enumerating all collections of weight at most $T-L$ cannot miss a feasible permutation costing at most $T$. Testing the actual quota and cost finishes the proof. 
+
+\paragraph{What the second search checked}
+The first implementation searched forward inside strongly connected components, retaining a bound if a resource cap was hit. Five pairs required a larger search. The second search started from each proposed exact value, repeated the assignment and dual checks, removed vertices with no surviving incoming or outgoing arc, and traversed arcs backwards. Each enumerated cycle appeared once, rooted at its largest label. It checked every compatible collection within the bound, reconstructed a feasible permutation and verified its cost. No cap was used in that check.
+
+Both searches used the same matrix generation and auction code. Their cycle enumeration and packing routines are separate. No claim about worst-case efficiency follows from these runs.
+
+
+
+\subsection{How the sample represents continuous costs}
+\noindent For $n=10{,}000$, in the ideal model of independent uniform words, the sparse simulation can be coupled to a full matrix of independent exponential costs. Every certified rounded minimum in this run encloses its continuous counterpart to within $2/2^{37}$ in original total-cost units.
+
+\paragraph{Sampling only entries that could win}
+Generate each cost as $Y=-\log(1-V)$ for $V$ uniform on $[0,1)$. Keep cells with $V<1/256$. Their indicators are independent Bernoulli variables with success probability $1/256$. In each row, the number $G$ of skipped cells before a retained cell satisfies $\PP(G\ge k)=(255/256)^k$. Draw gaps successively until the row ends. Conditional on the pattern, draw retained marks independently and uniformly on $[0,1/256)$. Unsampled entries have $Y\ge1/256$.
+
+Let $H=2^{64}$. Compare a fresh uniform word to each relevant $\lfloor H(255/256)^k\rfloor$ by binary search. A word coinciding with a decision boundary is treated as unresolved. Every other comparison holds throughout its bin of width $1/H$. The retained mark uses a separate uniform integer $j<2^{56}$ with $V\in[j/H,(j+1)/H)$. This equals sampling the high-level pattern first and filling each cell conditionally.
+
+\paragraph{Integer bounds on the costs}
+Let $S=2^{37}$, $D=nS$, $q_1=j$, $q_{k+1}=\lfloor jq_k/H\rfloor$ and $A=\sum_{k=1}^8\lfloor q_k/k\rfloor$. Store $c=\lfloor DA/H\rfloor$ on retained entries and use the lower bound $\lfloor D/256\rfloor$ for all others. With $v=j/H$, induction gives $0\le Hv^k-q_k\le256/255$. The derivative of $-\log(1-v)$ is at most $256/255$ on this range. The bin, floors and series tail therefore give, on retained entries,
+\[
+ 0\le DY-c\le1+D\left(\frac{256/255+8(1+256/255)}{H}
+ +\frac{256^{-9}}{9(1-1/256)}\right)<1.002<2.
+\]
+
+The baseline uses retained entries and remains optimal after adding two integer units to each of its matches. Any alternative moving $h$ rows therefore costs at least $2h$ more on the integer matrix. On passing to the continuous matrix its increase in scaled cost over the baseline falls by strictly less than $2h$, as the common entries cancel. This proves stability of the optimum.
+
+For a certified integer minimum $T$, any true alternative meeting the quota costs at least $(T-2n)/D$ extra. The recovered witness uses only retained edges and costs at most $(T+2n)/D$ extra. For omitted edges we check that even the smallest possible reduced cost exceeds the search allowance in \eqref{eq:budget-search}. Thus no upper witness or excluded cheap alternative depends on guessed values of omitted costs.
+
+
+
+\subsection{The test design and observed results}
+The earlier exploratory 128 matrices were excluded. Before generating
+the 768 fresh cases we recorded the sample size, quotas, thresholds,
+confidence allocation and mean tests in
+\texttt{experiments/budget/DESIGN.md}. This is an internal record
+without an independent timestamp. One fresh seed and distinct matrix
+indices generated the random words with SHAKE256. Statistical coverage
+assumes ideal independent uniform words. Reproducibility of a
+deterministic seed is a separate matter.
+
+\paragraph{Fixed thresholds and results}
+Using $d=m/n$, $z=d\sqrt n$, we tested the pilot rule
+\[
+ b=0.5328312354\,d^3(1+3/z+20/z^2).
+\]
+The multipliers were $2.4$ and $1.5$. The rule was fixed for these two tests. There is no proof it extrapolates to different sizes or quotas. All costs in the table are in millionths.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quota & 500 & 1,000\\
+\midrule
+Preset $b$ & 159.84937062 & 799.24685310\\
+Clipped-mean parameters $(f,g)$ & $(1,0.5)$ & $(1.8,0.6)$\\
+First pass under $b$ / uncertain / over $b$ & $757/8/3$ & $736/22/10$\\
+Final count under $b$ / uncertain / over $b$ & $762/0/6$ & $757/0/11$\\
+Lower confidence limit for coverage at $b$ & $97.9737\%$ & $97.0566\%$\\
+Upper limit on $\E(F_n(d)-b)_+$ & 0.8308 & 6.6727\\
+Empirical 95th percentile (rank 730) & 128.98 & 759.49\\
+Optima attaining the quota exactly & $182/768$ & $425/768$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{The smaller recommended budgets above} come from the separately planned order-statistic method. The stronger coverage figures in this table apply only at the preset $b$. Many constrained optima exceed the minimum number of changes. Requiring exactly the stated count is a different problem.
+
+\paragraph{Why the counts survive rounding.}
+The cost brackets alone would not settle the last row. The program
+\texttt{checks/rounding.py} regenerates the matrices and repeats the
+reverse search with allowance $T+2n-L$ in~\eqref{eq:budget-search}.
+It checks the baseline test at price two, nonnegative reduced costs
+and, for each row, that the omitted-cell lower bound plus the least
+column price exceeds the priced row potential by more than the
+enlarged allowance. It counts feasible packs within the cost threshold,
+including the empty pack if feasible, without stopping at the first
+minimizer.
+
+In each of the $1{,}536$ cases exactly one feasible permutation had
+integer total at most $C_0+T+2n$, where $C_0$ is the integer baseline
+total. Its integer total was $C_0+T$ and all its entries were retained.
+Its scaled continuous total is therefore strictly below $C_0+T+2n$.
+Every other feasible total is at least its integer lower bound, and
+baseline stability fixes the feasible set. Thus the constrained
+winner, including its change count, is unique throughout the allowed
+bins. This is a deterministic statement about the recorded inputs;
+it does not require independence of the sampled words.
+
+\paragraph{Reproducibility and audit}
+The search was strengthened after the first pass, using the same matrices. A single exchange cycle per case resolved 26 of the initially uncertain cases. The exhaustive check then certified minima for all 1,536 quota problems. No matrices were dropped. The second implementation agreed on all minima. SciPy separately checked 42 priced objectives on three matrices and the original optima behind the 26 repair witnesses. Small exhaustive tests covered 3,920 matrix, price and quota combinations.
+
+The companion code evaluates the binomial comparisons and clipped-mean products with exact integers and rationals. For $p_*<1$ it bounds $\log(1/p_*)$ from below by truncating the positive series for $2\operatorname{arctanh}((1-p_*)/(1+p_*))$ after 80 terms. Separate floating-point calculations checked the reported intervals. The limiting coefficient enters the design and benchmark only. The coverage proofs do not require the proposed coefficient theorem.
+
+\subsection{An upper confidence bound for any scalar forecast}
+This additional analysis uses the same matrices. It was developed after
+the observations. We give a simultaneous band over \emph{all} centers and
+relative tolerances, so neither has to be selected in advance. The
+two quotas and sample size remain the ones fixed by the design.
+Assume the same independent model draws as above.
+
+\begin{proposition}[A bound from interval counts]\label{prop:scan}
+For independent copies of a positive atomless cost $X$, take any
+valid observation brackets $[L_i,U_i]$. Let $K(u)$ be the largest
+number of brackets intersected by one interval $[(1-u)z,(1+u)z]$.
+Fix $0<\eta<1$ and, for $0\le k<N$, define $p_k$ by
+$\Pr\{\operatorname{Bin}(N,p_k)\le k\}=\eta/N$, with $p_N=1$.
+With probability at least $1-\eta$, simultaneously in $0<u<1$,
+\[
+ J(X,u)\le p_{K(u)} .
+\]
+\end{proposition}
+\begin{proof}
+Work on the log scale, where the allowed interval length is
+$\log((1+u)/(1-u))$. For each $k<N$ choose a deterministic shortest
+interval carrying probability $p_k$ under the law of $\log X$.
+Such an interval exists. The maximum mass of an interval of a given
+positive length is attained by continuity and vanishing tail masses.
+As a function of length this maximum is continuous by uniform
+continuity of the distribution function, starts at zero and tends to
+one. If the displayed bound fails at any $u$ with $K(u)=k$, the
+chosen interval is no longer than the allowed length. It can therefore
+contain at most $k$ true observations, since it fits into an allowed
+interval. The count in this fixed interval has a binomial law with parameters $N,p_k$.
+Sum the $N$ tail probabilities. The argument permits observation
+brackets to be refined after inspecting the data. The simultaneous
+guarantee covers the specified family of intervals, not selection
+among different statistical procedures after seeing the outcomes.
+\end{proof}
+
+Use $\eta=1/500$ at each quota. Write $B(j,p)=\Pr\{\operatorname{Bin}(768,p)\le j\}$.
+Including the earlier bounds, the combined failure probability is at most
+\[
+ 2\{B(712,.95)+1-B(744,.95)+3/200+1/500\}
+ <0.049963 .
+\]
+Here the two rank tails use their actual bounds, without rounding
+either up to $1/200$. No independence between quotas is assumed.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Minimum changes&500&1,000\\\midrule
+Observed hits within $10\%$ of $\kappa d^3$ &147/768&319/768\\
+Most brackets hit by any $10\%$ interval &188/768&355/768\\
+Upper confidence bound for $J(F_n(d),0.1)$&$32.1\%$&$54.5\%$\\
+Necessary half-width for $95\%$ coverage &$>54.7\%$&$>28.8\%$\\
+\bottomrule\end{tabular}
+\end{center}
+The first line is unchanged throughout the coefficient enclosure.
+All cost brackets have the same width. In increasing order a block
+$i,\ldots,j$ can be hit if and only if
+$(1-u)L_j\le(1+u)U_i$. Thus scanning consecutive blocks suffices.
+The two upper limits follow from $B(188,.321)$ and $B(355,.545)$
+both being below $1/(500\cdot768)$. Also $B(698,.95)$ falls below
+that level, so $95\%$ coverage requires hitting at least 699 brackets.
+Minimizing $(L_{i+698}-U_i)/(L_{i+698}+U_i)$ gives the last line.
+These conclusions concern predictions made without observing the
+new matrix. They place no restriction on instance-specific certificates.

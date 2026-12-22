@@ -1,0 +1,286 @@
+\begin{abstract}
+How much does it cost to change at least $k$ matches of an optimal
+assignment? For an $n$ by $n$ matrix of independent rate-one exponential
+costs, we prove that the least extra total cost is asymptotic to
+$\kappa(k/n)^3$ throughout $\sqrt n\ll k\ll n$, where
+$0.532831235<\kappa<0.532831236$. On every such deterministic window
+the supremum of the relative error tends to zero in $L^r$ for each
+fixed $1\le r<\infty$, with no further rate condition.
+D'Ambrosio obtains cubic-order bounds above the square-root scale and
+the same coefficient when the matrix limit is taken first. To control relative
+error we compare finite problems of different sizes at the same scale
+of path collisions. When $k/\sqrt n$ tends to a positive constant,
+the excess multiplied by $n^{3/2}$ converges in law to a nondegenerate
+optimization value on a continuum tree. Below this scale the limit
+is the nonexponential law of the rescaled gap to the second assignment.
+The transition determines when a prediction made before seeing the
+matrix can have vanishing relative error in probability.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\ifdefined\WithSupplement
+\begingroup\small\tableofcontents\endgroup
+\else
+\tableofcontents
+\fi
+
+\section{How much does it cost to change an assignment?}\label{sec:intro}
+
+How isolated is the cheapest assignment? A small gap to the runner-up
+need not mean that the two assignments look alike: one alternating
+cycle can change many partners. To measure this separation, require
+at least $k$ matches to change, leaving the choice of matches free.
+When does doubling the quota multiply the extra cost by eight, and
+when can both quotas be met by the very same competitor?
+
+\subsection{The model and the observable}
+Let $Y=(Y_{ij})_{i,j\in[n]}$ have independent $\Exp(1)$ entries, $[n]=\{1,\dots,n\}$. For a permutation $\pi$ of
+$[n]$ write
+\[
+  E(\pi)=\sum_{i=1}^n Y_{i,\pi(i)} .
+\]
+Costs are \emph{unscaled sums}; with this normalization the expectation $\E\min_\pi E(\pi)$ converges to
+$\zeta(2)$ by \cite[Theorem~1]{Aldous2001}. We use its value for comparison and in the extended edition.
+Because the entries have a joint density,
+distinct permutations have distinct costs almost surely, so there is an almost surely unique minimizer $\sigma$; on the null event of ties we let $\sigma$ be the least
+minimizer in a fixed enumeration of the permutations, so that $\sigma$ is a measurable function of $Y$.
+Put
+\[
+  d_n(\pi)=\frac1n\#\{i:\pi(i)\neq\sigma(i)\},\qquad R(\pi)=E(\pi)-E(\sigma)\ge0,
+\]
+\[
+  F_n(d)=\min\{R(\pi):d_n(\pi)\ge d\}\qquad(0<d\le1).
+\]
+Throughout $n\ge2$. Composing $\sigma$ with an $n$-cycle changes
+every match, so $F_n$ is finite, nondecreasing and almost surely
+positive at every positive distance.
+
+\paragraph{Two ways of requiring a change.}
+In $F_n(d)$ the distance requirement must hold on each matrix. We also
+consider a constraint imposed only on average, allowing larger changes
+when alternatives are cheap.
+A \emph{random permutation} is a random variable with values in the
+permutations of $[n]$, defined on a probability space carrying $Y$; it may depend on $Y$ and on independent auxiliary
+randomness. For $0<d\le1$ put
+\[
+  G_n(d)=\inf\bigl\{\E R(\pi):\ \pi\text{ a random permutation with }\E\,d_n(\pi)\ge d\bigr\},
+\]
+the minimal expected excess under an expected-disagreement constraint.
+
+
+
+\subsection{The cubic law and its boundary}
+Set $F_n(0)=G_n(0)=0$. For a total penalty $s\ge0$ let
+\[
+ P_n(s)=\max_\pi\{s d_n(\pi)-R(\pi)\}.
+\]
+This is the saving relative to keeping the optimum after adding
+$s/n$ to each original match. Write $B=(3\kappa)^{-1/2}$ and
+$A_*=2B/3$, where the constant $\kappa$ is specified in
+Theorem~\ref{thm:coeffmain} below.
+\begin{theorem}[Cubic cost above the square-root scale]\label{thm:all-window}
+In exponential square assignment, for every fixed $1\le r<\infty$
+and deterministic $0<b_n\le c_n\to0$ with $n b_n^2\to\infty$,
+\[
+ \E\sup_{b_n\le d\le c_n}|F_n(d)/d^3-\kappa|^r\longrightarrow0,\qquad
+ \sup_{b_n\le d\le c_n}|G_n(d)/d^3-\kappa|\longrightarrow0.
+\]
+For $b_n^2\le s\le c_n^2$, with the supremum error tending to zero in $L^r$,
+$P_n(s)/s^{3/2}\to A_*$. At these prices every optimizer has
+$d_n(\pi)/\sqrt s\to B$ and $R(\pi)/s^{3/2}\to B/3$
+in the same sense, including the supremum over optimizers.
+\end{theorem}
+These suprema are measurable: $F_n$ is a finite step function,
+and each permutation's affine price function attains the maximum
+on a closed interval, possibly empty or a single point. On each
+nonempty interval use its endpoints and a countable dense set
+in its interior.
+
+For an integer quota $k$, put $d=k/n$ and $x=k/\sqrt n$. The
+transition is governed by $x^2=nd^2$. At fixed positive $d$ the whole
+limiting curve matters, not just its behavior near zero.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Number of required changes & Least extra cost in the square model\\ \midrule
+$1\le k\ll\sqrt n$ & $n^{3/2}F_n(k/n)\Rightarrow D_*$, the runner-up law\\
+$k/\sqrt n\to x\in(0,\infty)$ & $n^{3/2}F_n(k/n)\Rightarrow C(x)$, a nondegenerate law\\
+$\sqrt n\ll k\ll n$ & $F_n(k/n)/(\kappa(k/n)^3)\to1$ in every finite $L^r$\\
+$k/n\to d>0$ & $F_n(k/n)\to\mathcal F(d)$ in mean\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Throughout, $a\ll b$ means $a/b\to0$.
+Section~\ref{sec:crt-new} defines $D_*$ and $C(x)$ on the same tree.
+The first row concerns the least \emph{total} excess, not the
+first switch under a penalty: the latter minimizes excess per unit
+of disagreement.
+Theorem~\ref{thm:composite} joins these regimes for means and
+quantiles. Corollary~\ref{cor:predict} shows why changing the
+coefficient cannot repair the approximation at the boundary.
+For any fixed relative tolerance strictly between zero and one,
+a prediction using only $n$ and $k$ can be correct with probability
+tending to one exactly when $k/\sqrt n\to\infty$.
+
+\subsection{The limiting profile and the constant}
+Write $\|\,\cdot\,\|_\infty$ for the supremum over $[0,1]$.
+\begin{theorem}[Uniform profile]\label{thm:uniform}
+There is a deterministic continuous strictly increasing convex $\mathcal F$ on $[0,1]$ with
+\[
+ \E\|F_n-\mathcal F\|_\infty+\|G_n-\mathcal F\|_\infty\to0.
+\]
+For a deterministic convex $p$, $P_n\to p$ in expected supremum norm on compact price intervals and
+$\mathcal F(d)=\sup_{s\ge0}\{sd-p(s)\}$.
+\end{theorem}
+\begin{theorem}[Iterated cubic coefficient]\label{thm:coeffmain}
+There is a unique continuous survival function $H$ with
+$H(t)+1-H(-t)=O(t^{-3})$ as $t\to+\infty$ solving, for $z\in\R$,
+\begin{equation}\label{ode}
+ M(z)=\int_z^\infty H(t)\,dt,\qquad
+ H'(z)=\tfrac23\{(1-H(z))M(z)-H(z)M(-z)\}.
+\end{equation}
+With $B=\int_0^\infty H(z)H(-z)\,dz$ we have
+\[
+ p(s)\sim \tfrac23 B s^{3/2},\quad
+ \mathcal F(d)\sim\kappa d^3,\qquad
+ \kappa=\frac1{3B^2},\qquad 0.532831235<\kappa<0.532831236
+\]
+as $s,d\downarrow0$. The decimal enclosure uses the integer computation described
+in Section~\ref{sec:enclose}. The formula for $\kappa$ is analytic.
+\end{theorem}
+In particular $\lim_{d\downarrow0}d^{-3}\lim_{n\to\infty}\E F_n(d)$ and its counterpart
+for $G_n$ both equal $\kappa$. Uniform absolute convergence does not imply
+relative convergence on a moving scale. At $d\ll n^{-1/2}$ even the orders of the two expectations differ.
+
+
+\subsection{Why two limits require a comparison}
+D'Ambrosio~\cite[Theorems A, B, 1 and 2]{DAmbrosio2026} also obtains
+the uniform limiting curve and its iterated cubic coefficient for
+exponential assignment and complete-graph matching. In square
+assignment his simultaneous bounds already give cubic \emph{order}
+above the square-root scale. For example, at
+$k=\lceil\sqrt n\log\log n\rceil$ these bounds put the ratio to
+$(k/n)^3$ between positive constants. Neither this nor uniform
+\emph{absolute} convergence identifies its limit there.
+Theorem~\ref{thm:all-window} gives the relative equivalent even on
+windows starting arbitrarily slowly above $\sqrt n$;
+Theorem~\ref{thm:crossover-new} gives the random law at the boundary.
+
+Aldous and Percus~\cite{AldousPercus2003} predicted cubic scaling
+for mean-field matching. Pagnani, Parisi and Ratiéville~\cite{PagnaniParisiRatieville2003}
+studied a coupled recursion numerically for complete-graph matching.
+For uniform or exponential costs the extended edition also obtains
+$\kappa$ on the complete graph in mean root units, taking the even
+vertex count to infinity before sending the changed fraction to zero.
+The unrestricted shrinking result here concerns square assignment.
+Section~\ref{sec:literature}
+describes the models and cost units.
+
+\paragraph{Why the square root?}
+Relative to the optimum, a competitor consists of disjoint cycles.
+The chart of Section~\ref{sec:chart} makes tree steps free and
+expresses other costs using independent exponential residuals.
+Following fresh steps for $\ell$ rows creates order $\ell^2/n$
+opportunities in expectation to hit the path already traced. At
+$\ell$ of order $\sqrt n$, a single return can therefore close a
+cycle of the same order. Another way to see the cost scale is to
+count potential returns from ancestors to descendants: with $n$
+vertices and paths of order $\sqrt n$, one expects order $n^{3/2}$
+such pairs, suggesting a smallest residual of order $n^{-3/2}$.
+This heuristic omits eligibility and cycles with several jumps.
+Counting routes and constructing competitors give simultaneous
+bounds at every positive distance (Sections~\ref{sec:lower}
+and~\ref{sec:wiring}). They explain the scale
+$\max(d,n^{-1/2})^3$ independently of the exact coefficient.
+Sections~\ref{sec:responses} and~\ref{sec:runner} distinguish
+the first penalty that changes the solution from the least total
+cost of any change.
+
+\paragraph{The coefficient.}
+Sections~\ref{sec:profile}--\ref{sec:enclose} first keep the
+price fixed. On the Poisson tree, two projections give upper and
+lower values. In fact Theorem~\ref{thm:whole} identifies
+$\mathcal F(d)$ as the exact minimum excess over spatially invariant
+perfect matchings on that tree with root disagreement at least $d$.
+A repair of finite matchings recovers the quota
+even when the finite cost curve is not convex. The small-price
+behavior $p(s)\sim(2B/3)s^{3/2}$ makes the price for distance $d$
+approximately $d^2/B^2$. Subtracting the saving from $sd$ gives
+$d^3/(3B^2)$. This argument alone controls an iterated limit.
+
+\paragraph{From the iterated limit to shrinking quotas.}
+At price $s$, paths of order $s^{-1/2}$ and a sample of order
+$n\sqrt s$ rows give order $L=ns$ repeat contacts. Section~\ref{sec:collision-comparison}
+replaces the sampled problem by one depending on $L$ alone up to
+controlled errors. The same $L$ can then be used at a different
+matrix size where the fixed-price approximation is accurate.
+Lemma~\ref{lem:band-window} controls the open ends in
+Proposition~\ref{prop:open-window}. The key step is then
+Lemma~\ref{lem:erase-window}. A rejected restart
+can shift all later links if one pairs them by position. Instead we
+match restarts by the cuts that created them, then randomize the
+allocation. To recover independent tests with success probability
+$2/3$ we integrate out the actual trajectory and then the ideal
+restart marks. The critical
+law in Theorem~\ref{thm:crossover-new} has a separate proof. It is
+the large-argument conclusion of Corollary~\ref{cor:cross-large}
+that uses the full comparison, not the converse.
+
+\paragraph{Further results in the extended edition.}
+The supplement proves uniqueness and endogeny of the charged
+recursion at each fixed price. In particular $\mathcal F$ is strictly
+convex and $C^1$ in the interior. Near-minimizers at the same hard
+quota agree on all but a vanishing fraction of vertices, uniformly
+in the quota (an absolute, not a relative, stability statement).
+Complete-graph matching has the same limiting profile in mean root
+units for continuous laws with linear behavior at zero. Under a
+power remainder at zero the supplement also gives a logarithmic
+shrinking window there, not the full range of
+Theorem~\ref{thm:all-window}. In square exponential assignment the
+first tie price and the number of rows changed at that tie, rescaled
+by $n$ and $1/\sqrt n$ respectively, are asymptotically independent.
+Appendix M goes further. After subtracting the first supporting line
+from all limiting critical competitors, the entire remaining list is
+independent of the first tie price. The first competitor selected by
+price differs from the runner-up with limiting probability above $12.3\%$.
+
+Appendix P distinguishes two kinds of freedom. For an excess budget
+$t\to0$ with $L=nt^{2/3}\to\infty$, exponentially many alternatives
+in $L$ can be separated on the scale $t^{1/3}$, each using a single cycle.
+Yet only order $L/\log L$ disjoint cycles can be switched on and off
+within budget. The word \emph{at least} also matters. When
+$1\ll k^2/n\ll\log k$, requiring exactly $k$ changes raises the
+minimum excess by a factor diverging in probability.
+
+\paragraph{Finite interpretation.}
+For $n=10{,}000$ and $k=500$, $x=5$. The leading term is about
+$0.00006660$ in total cost units. It carries no finite error guarantee.
+Proposition~\ref{prop:strip} bounds the chance of landing within
+$10\%$ of that number by $0.737$ without using simulations. Appendix O in
+the extended edition gives a separate statistical study of budgets.
+
+\paragraph{Notation and conditioning.}
+The main quantities are the sample lower-quota cost $F_n$, the mean-quota cost
+$G_n$, the saving $P_n$, the first tie price $T_n^*$ and the disagreement $X_n(s)$.
+$A_n(t)$ denotes the radius at excess $t$. The transition matrix $Q$ of a fresh
+step given the potentials is distinct from the prefix kernel given the entire chart.
+The infinite-tree argument uses fresh local variables in each section.
+\begin{convention}\label{conv}
+We write $x_+=\max(x,0)$ and use natural logarithms. Conditional probabilities
+are regular conditional probabilities.
+In the exponential model we distinguish the following four sources of randomness, in addition to independent sampling used in constructions
+(Propositions~\ref{prop:chart}, \ref{prop:forest} and~\ref{prop:spacings}). The \emph{chart} $(U,D)$: given $U$, the
+scaled diagonal costs $D_v$ are independent with explicit row laws. The \emph{tree data}: given $(U,D)$, the
+\emph{pair} $(o,T)$ is uniform over eligible pairs (the parent choices are not independent in general), and the mark
+$a$ is uniform and independent of the input costs and root.
+The \emph{auxiliary prefix map} $f$ is the inverse image of $(o,T,a)$
+under the concatenation in Lemma~\ref{lem:ferrers} and Remark~\ref{rem:NPS}.
+Given the chart its rows are independent uniforms on their prefixes.
+Equivalently one can generate these rows first, recover the pair and mark,
+then reveal the residuals. An unrelated map would not give routes in the
+observed tree. The
+\emph{residuals}: given $(o,T,d,q)$, the $\xi_e$ of the off-diagonal arcs off $T$ are independent unit exponentials,
+and $R_e=(-a_e)_++\xi_e$.
+
+\end{convention}

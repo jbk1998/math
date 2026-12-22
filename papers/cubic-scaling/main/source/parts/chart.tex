@@ -1,0 +1,440 @@
+%======================================================================
+\section{The rooted shortest-path chart}\label{sec:chart}
+%======================================================================
+
+\subsection{Alignment}
+Let $\Omega_{\mathrm{id}}\subset(0,\infty)^{n\times n}$ be the set of matrices for which the identity is the unique
+minimizer of $\pi\mapsto\sum_iy_{i,\pi(i)}$. Two distinct permutations have equal cost only on a proper
+hyperplane, so $\sigma$ is almost surely unique. Put $X_{ij}=Y_{i,\sigma(j)}$. The map $Y\mapsto(\sigma,X)$ is a
+bijection from a full-measure set onto $S_n\times\Omega_{\mathrm{id}}$ (up to null sets), and each fibre
+$\{\sigma\}\times\Omega_{\mathrm{id}}$ is the image of a column permutation, which preserves the density
+$\eu^{-\sum y}$. Hence $\sigma$ is uniform, $X$ is independent of $\sigma$, and $X$ has density
+$n!\,\eu^{-\sum_{ij}x_{ij}}\one_{\Omega_{\mathrm{id}}}(x)$. For a permutation $\pi$, the permutation
+$\pi'=\sigma^{-1}\circ\pi$ satisfies $\sum_iY_{i,\pi(i)}=\sum_iX_{i,\pi'(i)}$ and $\pi(i)\ne\sigma(i)$ iff
+$\pi'(i)\ne i$. Hence $F_n$ is the same functional of $X$ with the optimum replaced by the identity.
+
+\begin{convention}
+In rooted-chart calculations we write $Y$ for the aligned matrix, so that $Y$ has density $n!\,\eu^{-\sum
+y}\one_{\Omega_{\mathrm{id}}}$, the optimum is the identity, $E(\pi)-E(\mathrm{id})=R(\pi)$ and
+$d_n(\pi)=n^{-1}\#\{i:\pi(i)\ne i\}$. We also take a root $o$ uniform on $[n]$ and independent of $Y$.
+For unconditioned graph events, individual-entry exposures, input-law comparisons
+and local limits, $Y$ denotes the original independent array. Relabeling follows
+those arguments and is used only for invariant events or a specified conditional
+calculation. The aligned entries are not independent.
+\end{convention}
+
+\subsection{Shortest paths, potentials and reduced costs}
+Let $\vec K_n$ be the complete digraph on $[n]$ without loops; arcs are ordered pairs $(i,j)$, $i\ne j$. Put
+$d_i=Y_{ii}$ and give the arc $(i,j)$ the weight $\Delta_{ij}=Y_{ij}-d_i$.
+
+\begin{lemma}\label{lem:cycles}
+For $Y\in\Omega_{\mathrm{id}}$ every directed cycle of $\vec K_n$ has positive $\Delta$-weight.
+\end{lemma}
+
+\begin{proof}
+A directed cycle $i_1\to i_2\to\dots\to i_k\to i_1$ with distinct $i_t$ defines the permutation $\pi$ that maps
+$i_t\mapsto i_{t+1}$ (indices mod $k$) and fixes all other points; $E(\pi)-E(\mathrm{id})$ is the cycle weight,
+which is positive by unique optimality of the identity.
+\end{proof}
+
+Hence the $\Delta$-distance $\operatorname{dist}(i,o)$ from $i$ to $o$, the infimum of the $\Delta$-weights of directed
+walks from $i$ to $o$, is attained by simple paths: deleting a directed cycle from a walk does not increase its weight,
+and there are finitely many simple paths. In particular $\operatorname{dist}(o,o)=0$. Let
+$\Omega^\ast_o\subset\Omega_{\mathrm{id}}$ be the set where in addition (a) for every $i$ the shortest simple path
+from $i$ to $o$ is unique, and (b) every arc not on these shortest paths satisfies the shortest-path inequality
+strictly (defined below). Two distinct simple paths with the same endpoints have different sets of off-diagonal
+entries, so (a) fails only on finitely many proper hyperplanes. For (b), suppose that (a) holds, let $(i,j)$ be an arc
+not on these shortest paths, and let $P_i,P_j$ be the shortest simple paths from $i$ and $j$ to $o$. Equality in the
+shortest-path inequality for $(i,j)$ reads $\Delta_{ij}+w(P_j)=w(P_i)$, with $w$ the $\Delta$-weight, a linear equation in
+the entries of $Y$. It is not an identity: $Y_{ij}$ has coefficient $1$ on the left, since the simple path $P_j$ starts
+at $j$ and so does not use the arc $(i,j)$, while on the right it has a nonzero coefficient only if $P_i$ begins with
+$(i,j)$, which would put $(i,j)$ on a shortest path. Ranging over the finitely many choices of $(i,j)$, $P_i$ and $P_j$,
+(b) fails only on a finite union of proper hyperplanes. Hence
+$\Pr(Y\in\Omega^\ast_o)=1$ for each $o$. On $\Omega^\ast_o$ the first arcs of the shortest paths form a spanning
+in-arborescence $T$ rooted at $o$ (every $i\ne o$ has exactly one outgoing arc, to its \emph{parent}
+$\parent(i)$, and all paths lead to $o$), by uniqueness and optimal substructure.
+
+Define potentials $q_o=0$, $q_i=-\operatorname{dist}(i,o)$, and for all $i,j\in[n]$
+\begin{equation}\label{eq:aR}
+  a_{ij}=d_i+q_j-q_i,\qquad R_{ij}=Y_{ij}-a_{ij}.
+\end{equation}
+Then $R_{ii}=0$, and for $i\ne j$, $R_{ij}=\Delta_{ij}+\operatorname{dist}(j,o)-\operatorname{dist}(i,o)\ge0$ by
+the triangle inequality, with equality exactly on the arcs of $T$ (strict inequality off $T$ is condition (b)).
+For every permutation $\pi$ the potentials telescope:
+\begin{equation}\label{eq:Rpi}
+  R(\pi)=\sum_i\bigl(Y_{i,\pi(i)}-d_i\bigr)=\sum_iR_{i,\pi(i)}+\sum_i\bigl(q_{\pi(i)}-q_i\bigr)=\sum_iR_{i,\pi(i)} .
+\end{equation}
+On tree arcs $a_e=Y_e>0$. Off the tree $Y_e=a_e+R_e>0$ and $R_e>0$, so $R_e>(-a_e)_+$.
+
+\subsection{The inverse map and the Jacobian}
+Fix a root $o$ and a spanning in-arborescence $T$ rooted at $o$. Consider parameters $d\in\R^n$,
+$q=(q_i)_{i\ne o}\in\R^{n-1}$ (with $q_o=0$), and $R=(R_e)_{e\in\vec K_n\setminus T}$, define $a$ by \eqref{eq:aR},
+and let
+\[
+  \Theta(o,T)=\Bigl\{(d,q,R):d_i>0\ \forall i,\ a_e>0\ \forall e\in T,\ R_e>(-a_e)_+\ \forall e\notin T\Bigr\}.
+\]
+Define $\Psi_{o,T}(d,q,R)=Y$ by $Y_{ii}=d_i$, $Y_e=a_e$ for $e\in T$ and $Y_e=a_e+R_e$ for $e\notin T$.
+
+\begin{lemma}\label{lem:inverse}
+For $(d,q,R)\in\Theta(o,T)$ the matrix $Y=\Psi_{o,T}(d,q,R)$ lies in $\Omega^\ast_o$, its shortest-path tree to
+$o$ is $T$, and its potentials and reduced costs are $q$ and $R$ (with $R=0$ on $T$ and the diagonal). Conversely,
+for $Y\in\Omega^\ast_o$ with tree $T$, the potentials and reduced costs of $Y$ lie in $\Theta(o,T)$ and
+$\Psi_{o,T}$ maps them back to $Y$.
+\end{lemma}
+
+\begin{proof}
+All entries of $Y$ are positive: $d_i>0$, $a_e>0$ on $T$, and $a_e+R_e>a_e+(-a_e)_+\ge0$ off $T$. Extend $R$ by
+zero on $T$. For every arc, $\Delta_{ij}=Y_{ij}-d_i=q_j-q_i+R_{ij}$. Along a directed cycle the potentials cancel,
+so its weight is $\sum R_e$ over its arcs. An in-arborescence contains no directed cycle, so every cycle contains an
+arc off $T$, where $R_e>0$; thus every cycle has positive weight, and every permutation $\pi\ne\mathrm{id}$, being a
+product of disjoint cycles, has $E(\pi)>E(\mathrm{id})$. A simple path from $i$ to $o$ has weight
+$q_o-q_i+\sum R_e=-q_i+\sum R_e\ge-q_i$, with equality if and only if all its arcs lie in $T$, i.e. it is the
+tree path. Hence the tree path is the unique shortest path, $\operatorname{dist}(i,o)=-q_i$, and the reduced costs
+are $R$; off-tree arcs satisfy the shortest-path inequality strictly. The converse was shown in the previous
+subsection, and $\Psi_{o,T}$ reproduces $Y$ by construction.
+\end{proof}
+
+\begin{lemma}\label{lem:jacobian}
+For fixed $(o,T)$, $\Psi_{o,T}$ is an affine bijection of $\R^n\times\R^{n-1}\times\R^{n(n-1)-(n-1)}$ onto
+$\R^{n\times n}$ whose Jacobian determinant has absolute value one.
+\end{lemma}
+
+\begin{proof}
+Order the output coordinates as (diagonal; arcs of $T$; other arcs) and the inputs as $(d;q;R)$. The diagonal
+outputs equal $d$. The tree outputs are $d_i+q_{\parent(i)}-q_i$, $i\ne o$. The remaining outputs are $R_e$ plus a
+function of $(d,q)$. The matrix is block lower triangular. The diagonal blocks are the identity, the matrix
+$B=(\partial(q_{\parent(i)}-q_i)/\partial q_j)_{i,j\ne o}$, and the identity. Ordering $[n]\setminus\{o\}$ by
+increasing tree depth, the row of $i$ has $-1$ in column $i$ and possibly $+1$ in column $\parent(i)$, which comes
+earlier; so $B$ is triangular with diagonal $-1$ and $|\det B|=1$.
+\end{proof}
+
+\subsection{Residuals and the chart law}
+
+\begin{proposition}[Chart law]\label{prop:chart}
+On $\Theta(o,T)$ write $\xi_e=R_e-(-a_e)_+>0$ for $e\notin T$. Then the random vector $(o,T,d,q,\xi)$ has, with
+respect to counting measure on $(o,T)$ and Lebesgue measure on $(d,q,\xi)$, the density
+\begin{equation}\label{eq:chartdensity}
+  \frac{n!}{n}\,\eu^{-\Lambda(d,q)}\prod_{e\in T}\one\{a_e>0\}\prod_{i}\one\{d_i>0\}
+  \prod_{e\notin T}\eu^{-\xi_e}\one\{\xi_e>0\},\qquad
+  \Lambda(d,q)=\sum_id_i+\sum_{i\ne j}(a_{ij})_+ .
+\end{equation}
+In particular, conditionally on $(o,T,d,q)$ the residuals $(\xi_e)_{e\in\vec K_n\setminus T}$ are independent
+$\Exp(1)$, and $R_e=(-a_e)_++\xi_e$ for every $e\notin T$.
+\end{proposition}
+
+\begin{proof}
+The pair $(o,Y)$ has density $\frac1n\cdot n!\,\eu^{-\sum y}$ on $[n]\times\Omega_{\mathrm{id}}$, and
+$\Omega^\ast_o$ has full measure. By Lemmas~\ref{lem:inverse} and~\ref{lem:jacobian}, for each of the finitely many
+pairs $(o,T)$, the change of variables $Y=\Psi_{o,T}(d,q,R)$ maps $\Theta(o,T)$ bijectively onto the part of
+$\Omega^\ast_o$ with tree $T$, with unit Jacobian. The further shift $R_e=\xi_e+(-a_e)_+$, $e\notin T$, is affine with unit Jacobian
+(triangular in $(d,q,\xi)$) on each of the finitely many regions where the signs of the $a_e$, $e\notin T$, are
+fixed; the boundaries $\{a_e=0\}$ are null sets, so its Jacobian equals one almost everywhere. Finally $\sum_{ij}Y_{ij}=\sum_id_i+\sum_{e\in T}a_e+\sum_{e\notin T}(a_e+R_e)$, and
+$a_e=(a_e)_+$ on $T$ while $a_e+R_e=(a_e)_++\xi_e$ off $T$; so $\sum Y=\Lambda+\sum_{e\notin T}\xi_e$. Boundary
+cases of the strict inequalities are null sets.
+\end{proof}
+
+\begin{remark}[Which variables are independent, and given what]\label{rem:residuals}
+The independence in Proposition~\ref{prop:chart} is exact, but two points about it should be kept in view.
+
+\emph{Residuals versus reduced costs.} The independent unit exponentials are the residuals $\xi_e$ of the
+off-diagonal arcs off $T$, not the reduced costs themselves. On such an arc with $a_e>0$ (an \emph{eligible} arc, as defined in the next subsection) the two agree, $R_e=\xi_e$; on an arc with $a_e<0$ the reduced cost is shifted,
+$R_e=-a_e+\xi_e$, and has conditional support $(-a_e,\infty)$. For instance, for the aligned $2\times2$ matrix with
+rows $(1,1)$ and $(3,1)$ and root $o=1$, the identity is optimal, $T=\{2\to1\}$, $q_2=-2$, $a_{12}=-1$, $R_{12}=2$ and
+$\xi_{12}=1$; the shift persists on an open set of matrices.
+
+\emph{Fixed candidates versus selected optimizers.} The product law applies to the residuals of a \emph{fixed} set
+of arcs, chosen as a function of the structural data $(o,T,d,q)$ alone. It does not say that the residuals used by
+a permutation selected after seeing the costs are independent unit exponentials. For example, if $n=3$, $o=1$ and
+$T=\{2\to1,3\to1\}$, the transpositions of $\{1,2\}$ and of $\{1,3\}$ each use one off-tree arc, $(1,2)$ and $(1,3)$; on
+the event, of positive probability, that both arcs are eligible, the lesser of the two excess costs is
+$\min(\xi_{12},\xi_{13})$, which is $\Exp(2)$ given the structure.
+Thus Section~\ref{sec:lower} applies the product law before taking a
+union over jump sets, and Section~\ref{sec:wiring} forms blocks before
+minimizing over them. In the adaptive exploration of
+Section~\ref{sec:collision-comparison} we instead specify which
+coordinates are still unobserved at each step.
+\end{remark}
+
+\subsection{Scaled coordinates, ranks and prefixes}
+Put $\bar q=n^{-1}\sum_iq_i$ and
+\[
+  D_i=n\,d_i,\qquad U_i=n(q_i-\bar q)\qquad(i\in[n]).
+\]
+$U$ lies in the hyperplane $\{\sum_iU_i=0\}$, on which we use the measure $\lambda_{\mathrm H}$ defined as the image of
+Lebesgue measure on $(U_1,\dots,U_{n-1})$. Dropping any other coordinate instead gives the same measure, because the
+change between two such coordinate systems on the hyperplane is linear with determinant $\pm1$. The quantity
+$\Lambda$ depends on $q$ only through differences, and
+\[
+  a_{ij}=\frac{D_i+U_j-U_i}{n}.
+\]
+
+Almost surely the $U_i$ are distinct, since $(d,q)$ has a density by Proposition~\ref{prop:chart} and each set
+$\{U_i=U_j\}$, $i\ne j$, is a proper hyperplane. We \emph{rank} the vertices by decreasing $U$ and from now on identify each
+vertex with its rank, so that $U_1>U_2>\dots>U_n$ (row and aligned column labels are moved together, which is
+harmless since $F_n$, $T$ and the reduced costs are equivariant under simultaneous relabelling of rows and
+columns). Precisely, on each of the $n!$ chambers $\{U_{\tau(1)}>\dots>U_{\tau(n)}\}$, $\tau\in S_n$, ranking is the
+fixed relabelling by $\tau$, a permutation of coordinates with Jacobian one; it maps roots, trees and off-tree arcs
+bijectively to their relabelled versions, commutes with the definitions below and leaves \eqref{eq:chartdensity}
+invariant. So the density in ranked labels is $n!$ times the density \eqref{eq:chartdensity} restricted to the chamber
+$U_1>\dots>U_n$; this is the step ``the $n!$ chambers contribute equally'' in the proof of
+Proposition~\ref{prop:spacings}. For a vertex $v$ define
+\[
+  k_v=\#\{j:U_j>U_v-D_v\}\qquad\text{(including } j=v\text{)} .
+\]
+Since $D_v>0$, the set $\{j:a_{vj}>0\}\cup\{v\}=\{j:U_j>U_v-D_v\}$ is exactly the \emph{prefix} $[k_v]$ of ranks,
+and $k_v\ge v$. An arc $(v,w)$ with $w\ne v$ is \emph{eligible} if $w\le k_v$, i.e. $a_{vw}>0$. A pair $(o,T)$ is
+\emph{eligible} if all arcs of $T$ are eligible; by \eqref{eq:chartdensity}, only eligible pairs occur.
+
+\begin{definition}[Heights]\label{def:height}
+For a spanning in-arborescence $T$ with parent map $\parent$, the \emph{height} $\height_T(v)$ is the largest
+$h\ge0$ such that $v=\parent^h(u)$ for some vertex $u$ (the length of the longest tree path ending at $v$). We set
+$V_{\ge h}(T)=\{v:\height_T(v)\ge h\}$. Heights increase strictly along any tree path toward the root. For a map $f:[n]\to[n]$
+and $h\ge0$, $f^h([n])$ is the image of the $h$-th iterate.
+\end{definition}
+
+\subsection{Counting eligible trees: the Ferrers identity}
+
+Fix the prefix lengths $(k_v)$ with $v\le k_v\le n$. A map $f:[n]\to[n]$ is \emph{eligible} if $f(v)\le k_v$ for every
+$v$; there are $\prod_vk_v$ of them. For a map $f$ let $\cyc(f)$ be its set of cyclic points and
+$\phi_f=f|_{[n]\setminus\cyc(f)}$ its \emph{hanging forest}. For an eligible pair $(o,T)$ and a vertex $a$ (the
+\emph{mark}) let $\Sp(T,a)$ be the vertex set of the tree path from $a$ to $o$ (the \emph{spine}) and
+$\phi_{T,a}=\parent|_{[n]\setminus\Sp}$.
+
+For a nonempty $S\subseteq[n]$ define
+\[
+  \mathrm{Perm}(S)=\#\{\text{bijections }\pi:S\to S:\ \pi(v)\le k_v\ \forall v\in S\},
+\]
+\[
+  \mathrm{Ham}(S)=\#\{(v_1,\dots,v_m)\text{ ordering of }S:\ v_{t+1}\le k_{v_t}\ \forall t<m\}.
+\]
+
+\begin{lemma}\label{lem:ferrers}
+$\mathrm{Perm}(S)=\mathrm{Ham}(S)$ for every nonempty $S\subseteq[n]$.
+\end{lemma}
+
+\begin{proof}
+Write each cycle starting with its minimum, order the cycles by decreasing
+minima and concatenate. Each join goes to a smaller label and is permitted.
+Conversely cut the path before each successive record low. Closing each block
+to its minimum gives a permitted step since $k_v\ge v$. These operations
+are inverse, including on singleton blocks. See Remark~\ref{rem:NPS} for
+the antecedents of the construction.
+\end{proof}
+
+\begin{proposition}[Tree count and forest law]\label{prop:forest}
+(a) The number of eligible pairs $(o,T)$ is $n^{-1}\prod_vk_v$.
+
+(b) Let $f$ be a uniformly random eligible map, i.e. $f(v)$ independent and uniform on $[k_v]$, and let $(o,T)$ be
+a uniformly random eligible pair with an independent uniform mark $a\in[n]$. Then
+$(\cyc(f),\phi_f)\overset{d}{=}(\Sp(T,a),\phi_{T,a})$.
+
+(c) Consequently, for every $h\ge0$, writing $Z_h(f)=|f^h([n])\setminus\cyc(f)|$,
+\[
+  \bigl(|\Sp(T,a)|,\ |V_{\ge h}(T)\setminus\Sp(T,a)|\bigr)_{h\ge0}\overset d=\bigl(|\cyc(f)|,\ Z_h(f)\bigr)_{h\ge0},
+\]
+jointly in $h$, and $|V_{\ge h}(T)|\le|\Sp(T,a)|+|V_{\ge h}(T)\setminus\Sp(T,a)|$.
+\end{proposition}
+
+\begin{proof}
+Fix $S$ and a map $\phi:[n]\setminus S\to[n]$ with $\phi(v)\le k_v$ such that every orbit of $\phi$ enters $S$
+(i.e. $\phi$ has no cycle). The eligible maps with $\cyc(f)=S$ and $\phi_f=\phi$ are exactly the maps equal to
+$\phi$ off $S$ and to an eligible bijection of $S$ on $S$: $S$ is then invariant and $f|_S$ bijective, so $S$
+consists of cyclic points, and points off $S$ are not cyclic since $\phi$ has no cycle. There are
+$\mathrm{Perm}(S)$ of them. The triples $(o,T,a)$ with spine $S$ and forest $\phi$ are exactly $\phi$ together
+with an admissible ordering $(v_1,\dots,v_m)$ of $S$ used as the tree path $a=v_1\to\dots\to v_m=o$; the union is
+an eligible spanning in-arborescence rooted at $o$, and every such triple arises once. There are $\mathrm{Ham}(S)$
+of them. By Lemma~\ref{lem:ferrers} the two counts agree for every $(S,\phi)$. Summing over all $(S,\phi)$ gives
+$\prod_vk_v=n\cdot\#\{(o,T)\text{ eligible}\}$, which is (a), and the equality of counts for each $(S,\phi)$ is (b).
+
+For (c), we use the convention that, for a map $\phi$ defined on a subset of $[n]$, $\phi^h(u)=v$ means that
+$u,\phi(u),\dots,\phi^{h-1}(u)$ lie in the domain of $\phi$ and the $h$-th iterate equals $v$ (with $\phi^0(u)=u$). Let
+$v\notin\Sp(T,a)$. No spine vertex has its parent off the spine (the parent of a spine vertex is the
+next spine vertex), so all tree-descendants of $v$ are off the spine and are descendants of $v$ under
+$\phi_{T,a}$; thus $\height_T(v)\ge h$ iff some $u$ has $\phi_{T,a}^h(u)=v$. Similarly, for a noncyclic point $v$
+of $f$, all $f$-preimages of $v$ are noncyclic, and $v\in f^h([n])$ iff some $u$ has $\phi_f^h(u)=v$. Both are the
+same functional of the pair (set, forest), so (b) gives the joint identity in law. The inequality is trivial.
+\end{proof}
+
+Note that no order of the spine is transferred by Proposition~\ref{prop:forest}; only the set and the forest.
+Since $\cyc(f)\subseteq f^h([n])$, we define
+\begin{equation}\label{eq:Wh}
+  W_h=|f^h([n])|=|\cyc(f)|+Z_h(f),
+\end{equation}
+so that $|V_{\ge h}(T)|$ is stochastically dominated by $W_h$ given the prefixes, jointly in $h$. Explicitly, given
+$f$, choose $(o,T,a)$ uniformly among the $\mathrm{Ham}(\cyc(f))$ triples with spine set $\cyc(f)$ and forest $\phi_f$.
+By the proof of Proposition~\ref{prop:forest}(b), for each pair $(S,\phi)$ the numbers of eligible maps and of triples
+with that pair are equal, so $(o,T,a)$ is uniform over eligible pairs and marks; and by part~(c),
+$|V_{\ge h}(T)|\le|\cyc(f)|+Z_h(f)=W_h$ pointwise, for every $h$.
+
+\subsection{The law of the chart}
+
+\begin{proposition}[Potentials and prefixes]\label{prop:spacings}
+(a) Conditionally on $(U,D)$, the pair $(o,T)$ is uniform over eligible pairs, and conditionally on $(o,T,U,D)$ the variables $\xi_e$, $e\notin T$,
+are independent $\Exp(1)$, with $R_e=(-a_e)_++\xi_e$, as in Proposition~\ref{prop:chart}.
+
+(b) The marginal law of $U$ (on ranked labels) is: the spacings $S_r=U_r-U_{r+1}$, $1\le r\le n-1$, are
+independent with $S_r\sim\Exp(r(n-r)/n)$.
+
+(c) Conditionally on $U$, the $D_v$ are independent, and with
+$\rh_v(t)=n^{-1}\sum_{j}[(t+U_j-U_v)_+-(U_j-U_v)_+]$ (the sum includes $j=v$), $\Pr(D_v>t\mid U)=\eu^{-\rh_v(t)}$ for every $t\ge0$. (The formula is not asserted
+for $t<0$: for $v>1$ and small negative $t$ one has $\rh_v(t)<0$. Since $D_v>0$, $\Pr(D_v>t\mid U)=1$ for $t<0$.)
+
+(d) For ranks $v\le s<n$, with $A_v(s)=\sum_{r=v}^{s}rS_r/n$,
+\[
+  \Pr(k_v>s\mid U)=\eu^{-A_v(s)} ,
+\]
+and $\Pr(k_v>s\mid U)=1$ for $s<v$.
+\end{proposition}
+
+\begin{proof}
+Change variables from $(d,q_{-o})$ to $(D,U_{-o})$; the determinant is $n^n$ for $d\mapsto D$ and, for $q_{-o}\mapsto
+U_{-o}$, the determinant of $nI-J$ in dimension $n-1$ ($J$ the all-ones matrix), which is $n^{n-2}$. The inverse
+volume factor $n^{-(2n-2)}$ does not depend on the root, and by the remark on $\lambda_{\mathrm H}$ the measure
+does not either. Summing \eqref{eq:chartdensity} over eligible $(o,T)$ (which only affects the indicator product)
+and integrating out $\xi$, Proposition~\ref{prop:forest}(a) gives the density of $(U,D)$ with respect to
+$\lambda_{\mathrm H}\otimes\mathrm{Leb}$, before ranking,
+\[
+  \frac{n!}{n^{2n-1}}\cdot\frac{\prod_vk_v}{n}\,\eu^{-\Lambda}
+  =\frac{(n-1)!}{n^{n-1}}\,\eu^{-\sum_{i<j}|U_i-U_j|/n}\prod_v\frac{k_v}n\eu^{-\rh_v(D_v)} ,
+\]
+using $\Lambda=n^{-1}\sum_{i<j}|U_i-U_j|+\sum_v\rh_v(D_v)$, obtained by adding and subtracting
+$n^{-1}\sum_{j\ne v}(U_j-U_v)_+$ in row $v$ (the term $j=v$ of $\rh_v$ contributes $D_v/n$). This proves (a), since
+the density is constant over eligible pairs. On $[0,\infty)$ the function $\rh_v$ is continuous and piecewise linear, with
+$\rh_v(0)=0$ and $\rh_v(\infty)=\infty$; at every $t>0$ other than its finitely many breakpoints
+$t\in\{U_v-U_j\}$ it has derivative $k_v(t)/n$, where $k_v(t)=\#\{j:U_j>U_v-t\}\ge1$ for $t>0$ (the index $j=v$
+is counted; at $t=0$ the strict inequality gives $k_v(0)=v-1$, which is $0$ for $v=1$). Hence each factor
+$(k_v/n)\eu^{-\rh_v(D_v)}=\rh_v'(D_v)\eu^{-\rh_v(D_v)}$, defined for almost every $D_v>0$, is a probability
+density on $(0,\infty)$, which proves (c) and
+shows that $U$ has density $\frac{(n-1)!}{n^{n-1}}\eu^{-\sum_{i<j}|U_i-U_j|/n}$. On the chamber
+$U_1>\dots>U_n$, map the spacings $(S_1,\dots,S_{n-1})$ to $(U_1,\dots,U_{n-1})$ via
+$U_r=\sum_{s\ge r}S_s-n^{-1}\sum_ssS_s$. Its matrix is $L-n^{-1}\mathbf 1v^{\top}$ with $L$ upper triangular of
+ones and $v=(1,\dots,n-1)$; since $L^{-1}\mathbf 1=e_{n-1}$, its determinant is $1-(n-1)/n=1/n$. Each spacing
+$S_r$ is crossed by $r(n-r)$ pairs, so $\sum_{i<j}|U_i-U_j|=\sum_rr(n-r)S_r$. The $n!$ chambers contribute equally,
+and the spacing density is $n!\cdot\frac{(n-1)!}{n^{n-1}}\cdot\frac1n\prod_r\eu^{-r(n-r)S_r/n}=\prod_r\frac{r(n-r)}n
+\eu^{-r(n-r)S_r/n}$, since $\prod_{r<n}r(n-r)=((n-1)!)^2$. This is (b). For (d), $k_v>s$ iff
+$D_v>U_v-U_{s+1}=\sum_{r=v}^sS_r$, and on the interval where $U_v-t$ lies between $U_{r+1}$ and $U_r$ ($r\ge v$) the
+slope of $\rh_v$ is $r/n$; hence $\rh_v(U_v-U_{s+1})=A_v(s)$.
+\end{proof}
+
+\begin{remark}
+The root $o$ is not in general conditionally uniform given $(U,D)$ (it is when all $k_v=n$, since every spanning
+in-arborescence is then eligible); only the pair $(o,T)$ is uniform among eligible pairs.
+Nothing below uses the conditional law of $o$ alone. The spacings and prefixes
+are computed from the chart $(U,D)$. They do not determine it, since the continuous
+coordinate $D_v$ can vary without changing $k_v$. From an eligible pair and the
+uniform mark $a$ we can recover the auxiliary map $f$ by the explicit bijection of Remark~\ref{rem:NPS},
+realizing Proposition~\ref{prop:forest}. Equivalently, sample $f$ first and use the
+explicit concatenation to obtain ordered routes before exposing residuals.
+The forest identity alone gives the spine set and hanging forest, without its order.
+We write $\Pr_U$ and $\E_U$ for conditional probability
+and expectation given $U$, and $\Pr_k$, $\E_k$ for the law of the auxiliary map $f$ given the prefixes.
+\end{remark}
+
+\begin{remark}[Antecedents of this section]\label{rem:NPS}
+\emph{Rooted charts.} Lemmas~\ref{lem:inverse} and~\ref{lem:jacobian} are the exponential-cost counterparts of Mordant's rooted charts
+for uniform costs~\cite[Lemma~2.1]{Mordant2026}, which likewise parametrize the costs by a root, a tree, dual
+potentials and reduced costs with unit Jacobian.
+
+\emph{Exponential costs.} For exponential costs, Atashbar~\cite[Section~18]{Atashbar2026}, following Mordant's change
+of variables, fixes the root at a vertex, uses the shortest-path out-tree (on the transposed array) and obtains
+the density of the diagonal and potentials after integrating out the off-tree entries; this is the fixed-root form of
+\eqref{eq:chartdensity}, upon transposition. Reversing an out-path from $o$ to $i$ changes its length by $d_o-d_i$, so for the out-distances $u_i$ the in-potentials are $q_i=d_i-u_i-d_o$. The factorization before integration gives the shifted residual law of
+Proposition~\ref{prop:chart}. The public notes~\cite{Tharunekam2026} treat rectangular matchings with a grounded
+determinant of Ferrers type, independent gaps of the potentials and conditionally independent censored endpoint laws,
+and in the square case average over a uniform root; this overlaps with Proposition~\ref{prop:forest}(a) and
+Proposition~\ref{prop:spacings}(b),(c). The proofs given here are self-contained, and we claim no priority for the
+statements they share.
+
+\emph{Tree count and forest correspondence.} The count in Proposition~\ref{prop:forest}(a) is known in determinantal form: through the directed matrix-tree
+theorem it is equivalent to a determinant identity for the Ferrers zero-one matrix $F_{ij}=\one\{j\le k_i\}$; in the proof
+of~\cite[Lemma~5.2]{Mordant2026}, for prefixes with $k_i\ge i$, the matrix $\mathrm{diag}(k)-F+\mathbf 1\mathbf
+1^{\top}$ is upper triangular with determinant $\prod_ik_i$. The identity of Lemma~\ref{lem:ferrers} is the zero-drop case of the
+drop--descent equidistribution of Buhler and Graham~\cite[Section~2,
+Fact, pp.~322--323]{BuhlerGraham1994}. On $S$ put $w\prec v$ if
+$w>k_v$. This is a strict partial order since $k_v\ge v$ and
+$u>k_w\ge w>k_v$ implies $u>k_v$. Forbidden images are drops,
+and forbidden consecutive steps are descents. With reverse numerical
+order as the linear extension, their cycle ordering is the one below.
+A direct bijection that respects the prefixes is the Rényi--Joyal
+construction~\cite[Section~2.2]{Heilman2022} used in Lemma~\ref{lem:ferrers}.
+Its concatenated path starts at the mark $a$ and ends at the root $o$.
+The hanging forest is untouched, so this realizes Proposition~\ref{prop:forest}(b) bijectively. The correspondence is
+a prefix-restricted form of the classical correspondence between maps $[n]\to[n]$ and doubly rooted trees on $[n]$
+going back to Joyal~\cite{Joyal1981}. What the rest of the paper uses is the restriction to eligible maps and eligible trees
+and its use in constructing disjoint paths; we do not claim the unrestricted principle.
+
+\emph{Spacings.} Proposition~\ref{prop:spacings}(b) is a known result in other coordinates. The rest of the paper uses
+part (b) itself, for instance in the first-price calculation, together with parts
+(a), (c) and (d) and the joint statement. Delete row $o$ and, for each aligned column $i$, let $T_i$ be the minimal cost of a matching of
+the remaining $n-1$ rows into the columns other than $i$. For $i=o$ the restriction of the identity is optimal,
+since any competitor extended by $o\mapsto o$ is a permutation of $[n]$. For $i\ne o$, relative to that
+restriction a feasible matching decomposes into a simple path from $i$ to $o$ in $\vec K_n$, fixed points and
+disjoint directed cycles, and its cost minus $T_o$ equals the total $\Delta$-weight of the path and the cycles.
+Cycles have positive weight (Lemma~\ref{lem:cycles}) and every simple path from $i$ to $o$ arises, so
+$T_i-T_o=\operatorname{dist}(i,o)=-q_i$. The multiset $\{T_i\}$ does not change under the alignment
+permutation $\sigma$, and since $o$ is independent of the costs, deleting row $o$ of the unaligned matrix leaves an
+$(n-1)\times n$ matrix of independent $\Exp(1)$ entries. For such a matrix Nair, Prabhakar and
+Sharma~\cite[Theorem~2.4]{NairPrabhakarSharma2005}, in the case $m=n-1$ (see also~\cite[Theorem~2]{Wastlund2006}),
+prove that the increments of the increasingly sorted column-deletion costs are independent exponentials, the $j$-th
+with rate $j(n-j)$. Sorting the $T_i$ increasingly sorts the $U_i=n(q_i-\bar q)$ decreasingly, and multiplying the
+increments by $n$ gives independent $S_r\sim\Exp(r(n-r)/n)$, which is Proposition~\ref{prop:spacings}(b). A computation of the same kind, with the
+same Jacobian factor $1/n$, appears in~\cite[Lemma~3.3]{Mordant2026}, for uniform costs and under a product
+reference law that differs from the exact law treated here.
+\end{remark}
+
+\subsection{The first change and small penalties}\label{sec:firstintro}
+
+For $s\ge0$ let $\pi_s$ minimize $R(\pi)-s d_n(\pi)$, breaking ties
+by a fixed order. Equivalently add $s/n$ to each entry of the optimum
+and solve the assignment problem again. Let $A_n(t)$ be the largest
+disagreement of an assignment with excess at most $t$, and let the
+diameter be the largest normalized Hamming distance between two such
+assignments. Define the smallest total penalty at which another assignment ties the original optimum by
+\[
+ T_n^*=\min_{\pi\ne\sigma} R(\pi)/d_n(\pi).
+\]
+The per-edge penalty
+is $T_n^*/n$. Write $X_n(s)=d_n(\pi_s)$ for the disagreement at penalty $s$.
+
+\begin{theorem}[First change]\label{thm:first}
+For every $n\ge2$ and $s\ge0$,
+\[
+ \Pr(T_n^*>s)=\eu^{-(n-1)s/2}\,
+ \E\exp\left\{-\frac1n\sum_{i<j}(s-|U_i-U_j|)_+\right\}.
+\]
+Here $U_1>\cdots>U_n$ are the ranked potentials of Section~\ref{sec:chart}, whose gaps have rates $j(n-j)/n$. The expectation factor lies between $\exp(-ns^2/8)$ and $1$.
+In particular $nT_n^*$ converges in distribution to $\Exp(1/2)$
+(rate parameter). For $x>0$, with probability at least
+$\exp(-(n-1)x/(2n)-x^2/(8n))$,
+$F_n(d)\ge xd/n$ simultaneously for all $0<d\le1$.
+\end{theorem}
+
+\label{sec:firstproof}
+\begin{proof}[Proof of Theorem~\ref{thm:first}]
+Fix a permutation $\tau$. On the event that $\tau$ wins and remains
+optimal on raising each of its costs by $s/n$, translate exactly these $n$
+coordinates up by $s/n$. The image is precisely the set of matrices on
+which $\tau$ wins and its selected entries all exceed $s/n$, up to null
+sets. Indeed, lowering those entries back can only improve $\tau$ relative
+to its competitors. The Jacobian is one and the product density is multiplied
+by $\eu^{-s}$. For each fixed $s$, ties in either test have probability
+zero by a finite union of affine hyperplanes. Summing over $\tau$ gives
+\[
+ \Pr(T_n^*>s)=\eu^s\Pr(\min_i D_i>s)
+ =\eu^s\E\exp\left(-\sum_i\rh_i(s)\right)
+\]
+by Proposition~\ref{prop:spacings}(c). The diagonal contributes $s$ to
+the sum. Each unordered pair contributes $(s+(s-|U_i-U_j|)_+)/n$.
+This proves the identity.
+
+For $j=i+k$, the gap $U_i-U_j$ is a sum of $k$ independent exponentials
+of rates at most $n/4$. Therefore the expected number of ranks below $i$
+within distance $v$ is at most $nv/4$. Indeed we can couple the gaps from
+$i$ to dominate the successive arrival times of a rate-$n/4$ Poisson process
+by using the same unit exponentials. Equivalently one can sum the Erlang
+densities over all $k\ge1$, obtaining $n/4$. Integrating over $0\le v\le s$
+and summing over $i$ bounds the expected correction in the exponent by
+$ns^2/8$. Jensen gives the lower bound. Taking $s=x/n$ proves the limit
+and the simultaneous lower estimate, since $F_n(d)\ge dT_n^*$.
+\end{proof}
+

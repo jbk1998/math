@@ -1,0 +1,7 @@
+quota 500 CP upper 0.020262274374556695 mean 7.917723542049942e-05 std 2.7096094145763365e-05 sample percentiles [5,50,95], inverted CDF [ 37.32071107  76.37900445 128.97586307]
+observed inside 10pct 147 Q endpoints 0.00012049092277229647 0.00013938760520977667 fixed band 95 upper order r 745 target reached exactly 182
+all checks passed for this quota
+quota 1000 CP upper 0.029433421749701327 mean 0.0005666297819208599 std 9.831978484507975e-05 sample percentiles [5,50,95], inverted CDF [416.42652726 563.47798535 759.48813685]
+observed inside 10pct 319 Q endpoints 0.000721002156753093 0.0007785449570495985 fixed band 95 upper order r 745 target reached exactly 425
+all checks passed for this quota
+Max reverse cycles 366 max pack 4

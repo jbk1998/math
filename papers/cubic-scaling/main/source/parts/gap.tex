@@ -1,0 +1,155 @@
+\section{The second assignment}\label{sec:runner}
+Taking $d=1/n$ allows every assignment other than the optimum. Thus $\Delta_n=F_n(1/n)$.
+This is not the first supporting price $T_n^*$, which minimizes excess \emph{per unit} of disagreement.
+
+\begin{corollary}[Gap to the runner-up]\label{cor:runner}
+For uniform $[0,1]$ or rate-one exponential entries, the difference $\Delta_n$
+of the two smallest permutation totals satisfies $\E\Delta_n=\Theta(n^{-3/2})$.
+In fact $\liminf_n n^{3/2}\E\Delta_n>0.962$.
+\end{corollary}
+The order follows by taking $d=1/n$ in Theorems~\ref{thm:twoforms}
+and~\ref{thm:transfer}. Section~\ref{sec:runner} first proves a direct lower bound above $0.23$,
+then improves it by translating the selected entries. Already the order conflicts with the upper bound on this same
+gap stated by Frieze and Sorkin~\cite{FriezeSorkin2007}.
+D'Ambrosio~\cite[Section~6.1]{DAmbrosio2026} also obtains this
+expected gap order for both laws and identifies the problem with
+the reduced-cost argument discussed below.
+Section~\ref{sec:crt-new} further gives a limiting mean
+$1.2578<\lim_n n^{3/2}\E\Delta_n<\sqrt{6/\pi}$ in both cases.
+
+\paragraph{Comparison with an earlier bound.}
+The published abstract of Frieze and Sorkin~\cite{FriezeSorkin2007}
+states an upper bound $O((\log n)/n^2)$ on the expected gap between the two
+least assignment totals. This is incompatible with Corollary~\ref{cor:runner}.
+For the independent uniform model and the proof we refer specifically to the
+\href{https://www.math.cmu.edu/~af1p/Texfiles/atsp.pdf\#page=19}{authors' manuscript}
+of 16 November 2006, not to the journal text. Their Remark~10 gives
+the conditional truncation argument for a fixed basis. The proof of
+Theorem~3 (p.~19, footnote~8) additionally identifies the gap with
+the least nonbasic reduced cost.
+Adding an edge to a basis tree gives an undirected cycle, which need not alternate
+with the optimum. After contracting the optimum the gap is the minimum
+\emph{directed cycle sum} of reduced costs. Indeed, any single nontrivial cycle is feasible,
+and the excess of a competitor is the sum over its cycles, each nonnegative.
+
+For example take, in hundredths,
+\[
+ 100Y=\begin{pmatrix}14&60&31\\55&38&83\\81&47&8\end{pmatrix}.
+\]
+The six totals in lexicographic order are $60,144,123,224,133,150$.
+The gap is 63. The three transposition excesses are $84,63,90$, each less than twice the gap.
+Any optimal spanning tree basis contains the three edges carrying flow and only two other
+edges. One opposite pair therefore consists of two nonbasic edges. Their reduced costs
+sum to the corresponding transposition excess, so the least nonbasic reduced cost
+is at most 45. The strict separations persist on a neighborhood. This example
+concerns a proof step. We next give an asymptotic contradiction separately, without
+using distributional transfer or either cubic bound. The comparison
+does not contradict their lower estimate or address their results on
+the assignment--tour gap.
+
+\begin{proposition}\label{prop:gapdirect}
+For either law in Corollary~\ref{cor:runner} and fixed $a>0$,
+$\limsup_n\Pr(n^{3/2}\Delta_n\le a)\le a+\eu^a-1$.
+\end{proposition}
+\begin{proof}
+Put $m=\lfloor\sqrt n\rfloor$ and $t=an^{-3/2}$.
+For each fixed edge $e$ let $A_e$ be the cheapest total requiring $e$ after setting its cost to zero
+and $B_e$ the cheapest total avoiding it. Both are independent of $Y_e$.
+If a competitor within $t$ uses $e$ outside the optimum, then
+$0<Y_e+A_e-B_e\le t$. The density of $Y_e$ is at most one.
+The expected number of edges passing this test is at most $n^2t$.
+A competitor moving more than $m$ rows needs at least $m+1$ such edges,
+an event of probability at most $n^2t/(m+1)\le a$.
+
+Align the optimum with the diagonal and expose the in-tree to a fixed root, the
+diagonal and the tree costs. As in Section~\ref{sec:chart}, the potentials
+$q_i$ are minus the shortest distances and $a_{ij}=Y_{ii}+q_j-q_i$.
+For these fixed data the remaining off-diagonal entries are restricted precisely
+by $Y_{ij}>a_{ij}$ up to null sets. Indeed, tight tree paths certify the distances
+and every cycle contains a strict jump. This also proves the assertion for uniform
+input. The conditional densities factorize. For exponentials all reduced-cost densities
+on jumps are bounded by one.
+
+For uniforms let $u=n^{-1/3}$ and $b=\lfloor nu/2\rfloor$. Except with probability at most
+$2n\exp(-nu/8)+\binom nb^2\exp(-ub^2)=o(1)$, every row and column has at least $b$ entries
+at most $u$ and every $b$ by $b$ submatrix contains one, by a binomial lower tail and a union bound.
+These conditions are invariant under column relabeling. They give directed paths of length at most
+three in cheap entries between every pair of vertices, by joining an out-neighborhood to an
+in-neighborhood. Hence $\max q-\min q\le3u$ by dual feasibility, and using one cheap entry per row
+gives $\max a_{ij}\le4u$. Restrict only the exposed data by this last inequality.
+Conditioning further on the cheap-edge event itself could destroy independence.
+The remaining jump densities are at most $B=(1-4u)^{-1}$ for large $n$. Use $B=1$ for exponentials.
+
+For a short competitor with $k$ jumps, the climbs of Lemma~\ref{lem:climbs}
+admit at most $\binom nk\binom mk k!$ codes, by choosing the starts,
+the positive vertex counts of sum at most $m$ in start order, and the wiring.
+The conditional probability for a fixed valid code is bounded by $(Bt)^k/k!$
+by simplex volume. The short contribution is thus at most
+$\sum_{k\ge1}(nmBt)^k/(k!)^2\le \eu^{Ba}-1$. Adding the exceptional probability
+and using $B\to1$ proves the proposition.
+\end{proof}
+Fatou's lemma for survival probabilities gives
+\[
+ \liminf_n n^{3/2}\E\Delta_n\ge
+ \int_0^{.45}(2-a-\eu^a)\,da=.90-.45^2/2-(\eu^{.45}-1)>.23.
+\]
+Thus already for uniform entries the mean divided by
+$(\log n)/n^2$ diverges, since $\sqrt n/\log n\to\infty$.
+
+\subsection{A stronger survival comparison}
+One can retain the independent contradiction above while improving the
+mean constant using the first price. Put $J_*(z)=\sum_{k\ge1} z^k/(k(2k)!)$.
+For either of the two input laws and any fixed $a,c>0$,
+\begin{equation}\label{eq:gapsurvival}
+ \liminf_n\Pr(n^{3/2}\Delta_n>a)\ \ge\
+ \exp\{-a/(2c)-J_*(ac)\}.
+\end{equation}
+
+\begin{proof}
+First take exponential input. On matrices whose selected entries exceed
+$a/(cn^2)$, lower them all by that amount. This map is injective on
+each optimum chamber and their images are disjoint, since the winner
+is preserved. The probability mass is multiplied by $\exp(a/(cn))$.
+The initial event has probability tending to $\exp(-a/(2c))$ by the
+translation identity in Section~\ref{sec:firstproof} with $s=a/(cn)$
+and Theorem~\ref{thm:first}. A competitor moving $m$ rows gains
+$ma/(cn^2)$ in excess. It thus suffices before translation to exclude
+single cycles moving $m<c\sqrt n$ rows with excess at most
+$t_m=a n^{-3/2}(1-m/(c\sqrt n))$. Longer cycles are safe, since every
+nontrivial cycle has strictly positive excess.
+
+Condition on the chart and tree, including the diagonal test. For $k$
+jumps there are at most $\binom nk\binom{m-1}{k-1}(k-1)!$ valid codes:
+the wiring must be one cycle on the climbs. Each hit probability is at
+most $t_m^k/k!$. The no-hit events are increasing in independent residuals.
+Their intersection has conditional probability at least the product
+of the individual probabilities by positive association. For completeness
+the one-coordinate covariance of two increasing functions is nonnegative
+by the independent-copy difference formula. Conditioning on one coordinate
+and inducting proves the product-measure assertion, then iterate over
+the events. The largest hit probability is $o(1)$ uniformly. Thus the
+product is at least $\exp(-(1+o(1))\sum p_i)$ for hit probabilities $p_i$.
+For fixed $k$ the sum over $m$ has limsup at most
+\[
+ \frac{(ac)^k}{(k!)^2}\int_0^1 z^{k-1}(1-z)^k\,dz
+ =\frac{(ac)^k}{k(2k)!}
+\]
+by a Riemann sum. Dropping the discount and summing the binomials gives
+the summable majorant $(ac)^k/(k(k!)^2)$. This proves
+\eqref{eq:gapsurvival} for exponentials. Total variation in
+Theorem~\ref{thm:transfer} gives the uniform case.
+\end{proof}
+
+A short rational bound suffices for the integral. Take $c=14/15$,
+$\lambda=(c+1/c)/2$, $q=c^2/48$ and $v=J_*(ac)-ac/2-qa^2\ge0$.
+Use $e^{-qa^2-v}\ge 1-qa^2+(qa^2)^2/2-(qa^2)^3/6-v$.
+In the integral of $e^{-\lambda a}v$ the first term is
+$c^3/(360\lambda^4)$ and subsequent ratios are
+$ck/(\lambda(2k+2)(2k+1))\le3/56$ for $k\ge3$.
+Fatou and integration of the polynomial therefore give
+\[
+ \liminf_n n^{3/2}\E\Delta_n
+ \ge\sum_{j=0}^3\frac{(-q)^j(2j)!}{j!\lambda^{2j+1}}
+ -\frac{56}{53}\,\frac{c^3}{360\lambda^4}>0.962 .
+\]
+This completes Corollary~\ref{cor:runner} without identifying a limit law.

@@ -1,0 +1,304 @@
+%======================================================================
+\section{Relation to the literature and limitations}\label{sec:literature}
+%======================================================================
+
+\paragraph{Exponential matching and assignment.}
+The overlapping results presented here were obtained independently
+of D'Ambrosio~\cite{DAmbrosio2026}. We became aware of his preprint
+during the final preparation of this manuscript.
+
+The normalizations agree: on $K_{n,n}$ divide the sum of mean-$n$ lengths by $n$,
+and count the fraction of changed rows. His $D_n^{\rm bip}$ and
+$E_n^{\rm bip}$ are $F_n$ and $G_n$. Theorems A and~2 give uniform
+absolute convergence to a common profile for both exponential graph
+families in mean root units, with almost sure convergence as well
+for the hard profile. His Theorem~B takes the size limit first.
+The differential systems are equivalent and give the same leading
+coefficient $\kappa$; Section~\ref{sec:unique} gives the change of
+variables. His Theorem~1 gives simultaneous
+high-probability order bounds for $\lceil w_n\sqrt n\rceil\le k\le n$
+in square assignment for every $w_n\to\infty$, and shows why the
+lower bound cannot extend to a fixed multiple of $\sqrt n$ with
+probability tending to one. Proposition~7 bounds the corresponding
+expectations. Section~6.1 treats the expected runner-up gap.
+We additionally identify the uniform relative equivalent for the
+hard quota throughout $\sqrt n\ll k\ll n$, with the supremum error
+tending to zero in every fixed $L^r$, $1\le r<\infty$
+(Theorem~\ref{thm:all-window}), and the random limit at the
+square-root scale (Theorem~\ref{thm:crossover-new}).
+
+\subsection{The Aldous--Percus scaling exponent}
+Aldous and Percus~\cite{AldousPercus2003} considered random combinatorial optimization problems on $n$ points, with
+edge lengths given either by Euclidean distances between random points or, in the mean-field (random-link) model, by
+independent continuous random variables. For a feasible solution $\mathbf x$ with optimum $\mathbf x^\ast$ they set
+$\delta_n(\mathbf x)=n^{-1}\#\{\text{edges in }\mathbf x\text{ but not in }\mathbf x^\ast\}$ and
+$\varepsilon_n(\mathbf x)=(\text{cost of }\mathbf x-\text{cost of }\mathbf x^\ast)/s(n)$, where $s(n)$ is the
+deterministic rate at which the optimal cost grows; in their mean-field and Euclidean models $s(n)=n$. In the
+mean-field model of pseudo-dimension $\mathsf d$ the pair lengths are independent and distributed as $n^{1/\mathsf
+d}\ell$ with $\ell$ of density $\sim\ell^{\mathsf d-1}$ at $0$, so that nearest-neighbour distances are of order one.
+They studied $\varepsilon_n(\delta)=\min\{\varepsilon_n(\mathbf x):\delta_n(\mathbf x)\ge\delta\}$ and its limit
+$\varepsilon(\delta)$, proposed that $\varepsilon(\delta)\sim\delta^{\alpha}$ as $\delta\to0$ with a problem-dependent
+exponent, argued for $\alpha=2$ for the minimum spanning tree, and gave numerical evidence, from Monte Carlo solution
+of recursive distributional equations, for $\alpha=3$ for mean-field minimum matching on the complete graph and for
+the mean-field travelling salesman problem; they presented the universality of these exponents as a conjecture, not
+a theorem. The excess is normalized by $s(n)$, not by the optimal cost. Their $\varepsilon_n(\delta)$ is defined
+instance by instance, with no expectation, and they anticipate that for typical instances it converges, as
+$n\to\infty$, to a deterministic function $\varepsilon(\delta)$; the mode of convergence is not specified.
+
+The survey of Aldous and Bandyopadhyay~\cite[Section~7.6.1]{AldousBandyopadhyay2005} uses an explicitly averaged
+formulation instead. For a near-optimal matching $M^{(n)}$ it sets $\delta_n(M^{(n)})=n^{-1}\E[\#\text{edges of
+}M^{(n)}\setminus M^{(n)}_{\mathrm{opt}}]$ and $\varepsilon_n(M^{(n)})=n^{-1}\E[\mathrm{cost}(M^{(n)})-
+\mathrm{cost}(M^{(n)}_{\mathrm{opt}})]$, defines $\varepsilon_n^\ast(\delta)=\min\{\varepsilon_n(M^{(n)}):\delta_n(M^{(n)})\ge
+\delta\}$, and anticipates a limit $\varepsilon(\delta)=\lim_n\varepsilon_n^\ast(\delta)$. In the transcription below,
+$F_n(d)$ is the bipartite analogue of the Aldous--Percus $\varepsilon_n(\delta)$, and $G_n(d)$ of
+Section~\ref{sec:intro} is the bipartite analogue of the Aldous--Bandyopadhyay $\varepsilon_n^\ast(\delta)$. The infimum defining $G_n$ can equivalently be taken over functions
+of $Y$ alone, by the penalty argument in Section~\ref{sec:responses}.
+Theorem~\ref{thm:finiteupper} concerns a single random matrix simultaneously
+at all distances. Theorem~\ref{thm:twoforms} compares the two expectations.
+
+In the square bipartite assignment problem a permutation $\pi$ shares with $\sigma$ exactly the edges $(i,\sigma(i))$
+with $\pi(i)=\sigma(i)$, so $\delta_n(\pi)=d_n(\pi)$ when $n$ is taken to be the number of vertices on each side
+(normalizing by the total number $2n$ of vertices would halve the distance). Transcribing the pseudo-dimension-one mean-field normalization to
+the bipartite model gives edge lengths $nY_{ij}$ with $Y_{ij}\sim\Exp(1)$, and then
+$\varepsilon_n(\pi)=nR(\pi)/s(n)=R(\pi)$ with $s(n)=n$. Thus $F_n(d)$ is \emph{exactly} the finite-$n$ Aldous--Percus
+function $\varepsilon_n(d)$ transcribed to the square exponential assignment model (a transcription of the
+definition, not an identity of the underlying random models), and it is an absolute excess in the
+normalization in which $\E\min_\pi E(\pi)\to\zeta(2)$. (The bipartite model is not the one simulated
+in~\cite{AldousPercus2003}, whose mean-field matching is on the complete graph.) 
+In complete-graph matching both coordinates double on passing from new
+edges and total excess divided by the vertex count to changed vertices and
+mean root excess. Thus the coefficient $\kappa$ in root units corresponds to
+$4\kappa$ with a common vertex divisor. This conversion applies to the definitions. The rate-one
+insertion integrals later in~\cite{AldousPercus2003} instead count
+incidence at a root, counting each edge at both ends.
+A check independent of the exponent is available. If each retained
+edge costs an extra $\lambda$, comparison with the original matching
+bounds the excess by $\lambda$ times the number of replaced edges.
+Thus $\varepsilon\le\lambda\delta$ in either common convention, also
+after averaging. The matching row at $\lambda=0.20$ in Table~1
+reports $\delta=0.340$ and $\varepsilon=0.089$, whereas
+$0.20\cdot0.340=0.068$. Display rounding cannot account for the
+difference. We cannot infer the implementation from these figures.
+We use the fit $2.3\delta^3$ as historical evidence for the exponent
+only. D'Ambrosio~\cite[Section~14.2]{DAmbrosio2026} gives a more
+detailed comparison, bounding the possible fit using the reported
+prices and disagreements.
+\subsection{Rigorous exponent results for other problems}
+Aldous, Bordenave and Lelarge~\cite{AldousBordenaveLelarge2008} proved the exponent $2$ for near-minimal spanning
+trees in certain lattice and Euclidean models, in expectation form (bounds of order $\delta^2$ on the limsup and
+liminf of the normalized expected excess). The same authors~\cite{AldousBordenaveLelarge2009} proved the exponent $2$
+for a specific dynamic-programming model. In the list of previous evidence in that paper (item~(i)), the exponent
+$3$ is attributed, for the travelling salesman problem and the minimum matching problem in the random link
+(mean-field) model, to a non-rigorous cavity analysis, citing~\cite{AldousPercus2003}; the square bipartite assignment
+problem is not identified there. The survey of Aldous and Bandyopadhyay~\cite[Section~7.6.1, pp.~1101--1102]{AldousBandyopadhyay2005}, under the
+heading of nonrigorous work on scaling exponents, treats near-optimal solutions of mean-field minimum matching on the
+complete graph: it defines the limit function $\varepsilon(\delta)$ through a three-component extension of the
+matching recursive distributional equation with a Lagrange multiplier (its equation (96)), states that numerical
+study of that equation indicates the scaling exponent $3$ for both minimal matching and the travelling salesman
+problem (the numerical study cited there, its reference [10], is~\cite{AldousPercus2003}), and states that the main requirement for a rigorous treatment would be proofs of uniqueness and endogeny for
+the recursive distributional equations that arise. That discussion does not prove the coupled limit or exponent.
+
+Pagnani, Parisi and Ratiéville~\cite{PagnaniParisiRatieville2003} generalized the cavity method to a system
+coupled to its own ground state. In their model, matching on the complete graph with independent lengths uniform on
+$[0,N]$ (the mean-field law of pseudo-dimension one), they add a penalty $\varepsilon$ to every edge of the optimal
+matching, re-solve, and record the distance $d$ of the new optimum from the old one and its excess cost $\Delta L$
+measured with the original lengths. They derived coupled zero-temperature cavity equations for the pair (original
+optimum, penalized optimum), assuming a single pure state (replica symmetry), and solved them numerically by a
+population algorithm, checking the output against exact optima of instances with $N=400$. This gives a numerical
+cavity prediction for the parametric mean excess--distance response to an overlap penalty, with $d$ of order
+$\varepsilon^{1/2}$ and
+$\Delta L/N$ of order $d^3$; they report a one-parameter fit of the form $\mathrm{const}\times d^3$ for $\Delta L/N$
+against $d$ and, in the inset of their Figure~2, a one-parameter fit of the form $\mathrm{const}\times\sqrt\varepsilon$
+for $d$ against $\varepsilon$ (that is, $d\sim\varepsilon^{\beta}$ with $\beta=1/2$, hence $\alpha=(\beta+1)/\beta=3$), in
+agreement on the exponent with~\cite{AldousPercus2003}.
+In their equations (13)--(15) $d$ counts changed vertices as a
+fraction of $N$, whereas $\Delta L/N$ counts each edge only once.
+Thus the coefficient in these plot units is $\kappa/2$, compared
+with $\kappa$ in root units and $4\kappa$ with both edge counts
+and costs divided by $N$. They state that a completely analytic
+study of their coupled equations might be done but that they did not undertake it, and they note that their approach
+describes only the limit $N\to\infty$, with no access to finite-size effects. Uniqueness and endogeny of the coupled
+fixed point, which~\cite[Section~7.6.1]{AldousBandyopadhyay2005} identify as the requirement for a rigorous
+treatment, are not addressed in that numerical analysis. Also a penalty proportional to the overlap reaches only supporting points of the lower
+convex envelope of the excess curve, not necessarily every constrained distance.
+
+
+At the end of their Section~II, Pagnani, Parisi and Ratiéville
+also report numerical evidence for low-lying states with both $d$
+and $\Delta L$ on the scale $N^{-1/2}$, outside their calculation.
+Houdayer and Martin~\cite[preprint pp.~2--4, (4)]{HoudayerMartin1998}
+studied undirected matching with independent link lengths drawn
+from the distance law of a three-dimensional Euclidean model.
+They observed numerically a first excited loop of size of order
+$\sqrt N$ and low excitation energies of order $N^{-1/2}$ in
+their extensive total-length units. Neither the link law nor the
+normalization is that of the square assignment gap here.
+
+In our bipartite model
+the recursion is used through primal and dual projections. Only the original optimum
+must be recoverable from the unmarked tree. The projection argument does not use endogeny of the
+perturbed process. We treat that separate question in
+the extended edition (branch insertion). The repair argument is needed precisely because
+the finite lower-quota function need not be convex.
+The earlier work of Parisi and Ratiéville on random matching~\cite{ParisiRatieville2000,ParisiRatieville2002}
+concerns, respectively, the probability that a point is matched to its $k$-th nearest neighbour and the finite-size
+corrections to the mean optimal cost; neither treats solutions at positive distance from the optimum. Aldous and Percus~\cite{AldousPercus2003}, in the paragraph introducing Table~1 and in their discussion of $\varepsilon$-coupling, credit independent numerical work on matching to Ratiéville's Paris--Rome doctoral thesis (reference~11 in the published article, dated 2002 there; the French bibliographic record~\cite{Ratieville2003} gives 2003). We report this attribution secondhand; we have not read the thesis.
+
+\subsection{Essential uniqueness}
+Aldous~\cite[Theorem~4]{Aldous2001} proved asymptotic essential uniqueness for the exponential assignment problem: for
+every $0<\delta<1$ there is $\varepsilon(\delta)>0$ such that any sequence of permutations $\mu_n$ (allowed to depend on
+the costs) whose \emph{expected} fraction of rows differing from the optimum is at least $\delta$ has
+$\liminf_n$ expected normalized cost at least $\zeta(2)+\varepsilon(\delta)$. This statement is in expectation and
+gives no rate: its proof is by contradiction and yields only $\varepsilon(\delta)>0$. In Section~4.4 of the arXiv
+version~\cite[pp.~34--35]{Aldous2001}, Aldous expressly seeks an explicit lower bound on $\varepsilon(\delta)$ and
+identifies the obstacle in his infinite-tree formulation: a spatially invariant competing matching may depend on the
+whole tree. Theorem~\ref{thm:finite} gives the explicit excess margin
+$\delta^3/34^2$ in expectation at every finite size. Adding the expected optimum and taking
+a lower limit gives the same margin above $\zeta(2)$. For spatially invariant perfect matchings on the infinite tree,
+Theorem~\ref{thm:whole} gives the exact minimum margin $\mathcal F(\delta)$.
+\subsection{The rooted chart and its antecedents}\label{sec:chart-antecedents}
+Mordant~\cite{Mordant2026} proved a central limit theorem for the optimal cost of the assignment problem with
+uniform costs, using shortest-path dual potentials relative to a uniformly random root and the associated
+in-arborescence. The overlap with Section~\ref{sec:chart} includes his rooted charts with unit
+Jacobian~\cite[Lemma~2.1]{Mordant2026} (our Lemmas~\ref{lem:inverse} and~\ref{lem:jacobian}), his independent gaps of
+the ordered potentials~\cite[Lemma~3.3]{Mordant2026} (our Proposition~\ref{prop:spacings}(b)) and his triangular
+Ferrers determinant~\cite[Lemma~5.2]{Mordant2026} (our Proposition~\ref{prop:forest}(a)). His gap law is stated for
+uniform costs under a product reference law; it should not be confused with the exact exponential model treated
+here. Section~\ref{sec:chart} develops the chart for exponential costs, together with the exact conditional
+independence of the residuals and the prefix-map description of the tree, and proves everything needed here from
+first principles. Mordant's paper does not study near-optimal solutions, tree heights or scaling exponents.
+
+For exponentials, Atashbar~\cite[Section~18, Proposition~18]{Atashbar2026}
+gives the fixed-root change of variables and the radial Gamma mixture.
+The product law of the residuals follows before marginalization.
+The public notes~\cite{Tharunekam2026} cited there give a grounded
+Ferrers determinant, independent spacings and censored endpoint laws.
+Remark~\ref{rem:NPS} details the overlap and the conversion between
+out-trees and in-trees. We claim no priority for these shared results.
+On Gaussian limits, which this paper neither uses nor proves:
+Wästlund's seminar abstract of April 2026~\cite{WastlundSeminar2026} describes a Gaussian limit for the optimal cost
+when a positive proportion of the vertices remains unmatched and calls the perfect-matching case open at that time.
+A workshop announcement of Lund University~\cite{WastlundWorkshop2026} lists a talk by Wästlund on 24 September 2026,
+``The random assignment problem: sampling and a central limit theorem''. We cite it only as the announcement of that
+talk, and infer from it neither a published proof nor any result concerning near-optimal solutions or cubic scaling.
+
+The marginal spacing law of Proposition~\ref{prop:spacings}(b) is the case $m=n-1$ of
+\cite[Theorem~2.4]{NairPrabhakarSharma2005}, also stated as~\cite[Theorem~2]{Wastlund2006}; Remark~\ref{rem:NPS}
+gives the identification $T_i-T_o=\operatorname{dist}(i,o)=-q_i$. The correspondence of
+Proposition~\ref{prop:forest}(b) belongs to the tradition of Joyal's correspondence between maps and doubly rooted
+trees~\cite{Joyal1981}; the Rényi--Joyal form of that correspondence~\cite[Section~2.2]{Heilman2022} respects the
+prefixes directly (Remark~\ref{rem:NPS}). Neither the marginal spacing law nor the unrestricted
+mapping principle is claimed as new here, and neither are the chart density, the residual law, the Ferrers count or the
+Gamma-mixture bound. We use these identities to count disjoint climbs and sample viable routes.
+\emph{Conditional truncation and tree laws in the asymmetric travelling salesman problem.} Conditional laws of
+reduced costs given an optimal dual solution, and shortest-path arguments for the dual variables, have a longer history
+in the random asymmetric travelling salesman problem. For uniform costs, Frieze and Sorkin~\cite{FriezeSorkin2007}
+give a conditional truncation argument. For a fixed candidate basis with its basic costs
+fixed, dual feasibility restricts the remaining entries separately to intervals
+truncated by the dual variables, and they bound the dual variables by shortest-path arguments. For exponential costs,
+Bell and Frieze~\cite{BellFrieze2026} used memorylessness to describe the conditional law of the nonbasic
+reduced costs (their Proposition~5), asserted that an optimal basis tree is a uniformly random member of
+a class of spanning trees containing the optimal matching (equation~(15) following their Lemma~7), and bounded the
+probability of competing structures by counting paths in the tree linked by nonbasic edges, with a simplex
+factorial (their (24)--(26)). The arXiv version of this work was withdrawn on 14 December 2026; the withdrawal
+notice states that equation~(15) is incorrect and that the authors had not found a replacement
+argument~\cite{BellFriezeArXiv}. That notice concerns the arXiv record, and we make no statement about the status of
+the journal article. We cite the work only as historical context and as a precedent for the path-counting idea of
+Section~\ref{sec:lower}; our proofs do not rely on it, and we have not checked its counting argument. Two differences from our setting should be noted. First, a bound on the number of
+nonbasic arcs (our jumps) alone cannot bound the Hamming distance, since a single jump can close a long climb along
+the tree. We control lengths through the counting and collision estimates of
+Section~\ref{sec:lower}. Second, the tree law asserted in~\cite[equation~(15)]{BellFrieze2026} is a
+different statement from Proposition~\ref{prop:spacings}(a). A unique optimal assignment does not determine a unique
+optimal basis tree: for $n=2$ with the identity optimal, dual feasibility with tight diagonal requires only
+$d_2-Y_{21}\le q_2-q_1\le Y_{12}-d_1$, an interval of positive length whose two endpoints give different tight trees,
+so a law on optimal bases needs a selection rule. Moreover, not every spanning tree of the bipartite graph that
+contains the optimal matching becomes an in-arborescence after contracting the matching: for $n=3$, the matching
+together with the arcs $1\to2$ and $1\to3$ is a bipartite spanning tree, but after contraction vertex $1$ has two
+outgoing arcs. In Section~\ref{sec:chart} the root is chosen first, independently of the costs; for that root the
+shortest-path in-tree is unique off a null set, so the rooted trees partition the aligned cost space into disjoint
+charts, and the chart density and the Ferrers count give equal weight exactly to the eligible rooted pairs. No rule for
+choosing among optimal bases is assumed.
+
+\subsection{Other related work}
+Two other observables distinguish related questions from the distance constraint.
+\begin{itemize}[leftmargin=*]
+\item Mordant and Segers~\cite{MordantSegers2020} study the maxima and near-maxima of the random assignment field with
+Gaussian weights, proving superconcentration of the maximum and a structural result on the set of
+near-maximal assignments. Their near-maximal set is defined by the relative threshold $(1-\varepsilon)\E\max$ on the
+value of the field, not by a prescribed Hamming distance from the sample optimizer; the weights are Gaussian, and
+no distance-versus-excess exponent is proved.
+\item Shkrob~\cite{Shkrob2026} determines the limiting free energy of the bipartite random assignment problem for all
+pseudodimensions at positive temperature, and deduces the exponential growth rate of the number of assignments whose
+normalized cost is at most the limiting ground-state constant plus a fixed $\varepsilon>0$. That threshold is not
+literally the random optimum at finite $n$, and the statement concerns counting below a fixed threshold, not the
+minimal excess at a given distance or the distance of the counted assignments from the optimum; it does not imply or
+use a cubic law. The author lists the geometry of the solution space as a direction for future work.
+\end{itemize}
+
+\emph{Stability and near-optimal sets.} Chatterjee and Ray~\cite{ChatterjeeRay2024} study the stability of solutions of
+random optimization problems under small perturbations of the input. Besides the Euclidean travelling salesman
+problem and several spin-glass and random-matrix models, they treat the random assignment problem with the
+normalized Hamming distance in their Section~3.5 (pp.~48--50 of the cited version), with unscaled costs as here, and
+they attribute asymptotic essential uniqueness for this problem to Aldous~\cite{Aldous2001}. For i.i.d.\ costs with a
+density on $[0,\infty)$ of finite mean satisfying their regularity assumption, their Proposition~3.5.2 proves that
+for every $\varepsilon>0$ the $\varepsilon$-packing numbers, in the normalized Hamming distance, of the sets of
+assignments whose cost exceeds the minimum by at most $\theta_n$ form a tight sequence when $\theta_n=O(1/n)$. Their
+Remark~3.5.3 recalls Aldous's essential uniqueness theorem for exponential costs and states that it suggests, though
+it does not directly imply, the stronger assertion that these packing numbers converge weakly to $1$ whenever
+$\theta_n=o(1)$; their Theorem~3.5.4 proves stability of the optimal assignment when single cost entries are
+resampled. This is close conceptual prior work on the geometry of near-optimal assignments. Tightness of a packing
+number at a fixed separation does not exclude a single competitor at macroscopic distance with small excess, and it
+gives neither a cubic margin nor a matching construction.
+For exponential costs, the qualitative assertion of their Remark~3.5.3 already follows
+from~\cite[Theorems~1 and~4]{Aldous2001} by a short argument. Let $\theta_n\ge0$ be deterministic with $\theta_n\to0$,
+and suppose that for some $\delta>0$ the probability that some assignment of excess at most $\theta_n$ is at
+normalized Hamming distance at least $\delta$ from the optimum stays at least $\eta>0$ along a subsequence. Along
+that subsequence let $\mu_n$ be the first such assignment in a fixed enumeration of the permutations, and the optimum
+when there is none (a measurable selection, since there are finitely many permutations); off the subsequence let
+$\mu_n=c\circ\sigma$ for an $n$-cycle $c$. Then the expected fraction of rows where $\mu_n$ differs from the optimum is
+at least $\eta\delta$ for every $n$, while along the subsequence $\E E(\mu_n)\le\E E(\sigma)+\theta_n\to\zeta(2)$, which
+contradicts~\cite[Theorem~4]{Aldous2001} applied with $\delta'=\min\{\eta\delta,1/2\}\in(0,1)$ in place of $\delta$. Hence that probability tends to zero for every $\delta>0$, and taking
+$\delta=\varepsilon/2$ the $\varepsilon$-packing numbers equal $1$ with probability tending to one. (Here an
+$\varepsilon$-packing is a set of assignments at pairwise normalized Hamming distance greater than $\varepsilon$; if
+``at least $\varepsilon$'' is used instead, the statements of this paragraph hold with $\varepsilon/2$ replaced by
+$\varepsilon/3$.)
+
+In fact, choose $b_n\sqrt n\to\infty$ with $b_n\downarrow0$ and any $a<1/81$ positive.
+Theorem~\ref{thm:finite} puts every nonnegative excess sublevel $\theta$ on one common
+high-probability event in a ball of radius $\max(b_n,(\theta/a)^{1/3})$ about the optimum.
+This gives packing number one whenever twice this radius is at most the specified separation.
+\paragraph{Deletion prices.}
+The least increase from forbidding a single original edge, minimized over
+original edges, is exactly $\Delta_n$, since every different matching omits
+such an edge. For the related Vickrey payments and their sum see
+Chebolu, Frieze, Melsted and Sorkin~\cite{CheboluEtAl}. A sum of deletion
+prices does not determine their minimum or the response to a common surcharge.
+
+\paragraph{Stability radius.}
+The distance in entrywise maximum norm to a tie for the optimum is
+$T_n^*/(2n)$. Indeed, for a competitor moving $m$ rows a perturbation of
+size $z$ closes the gap by at most $2mz$, attained by raising the old and
+lowering the new entries on those rows. The same translation of
+optimality regions occurs in exact regularization. For the Birkhoff
+polytope, adding $\lambda\|X\|_F^2/2$ preserves the optimizing
+permutation matrix precisely up to $\lambda=T_n^*/n$: the gradient
+there adds $\lambda$ to each selected entry, so the first-order
+condition tests all competing permutations at that surcharge.
+See Friedlander, Kubal, Plan and Scott~\cite[Section~2.1.1]{FKPS2025}
+for Gaussian costs and Friedlander~\cite[Lemma~2.4]{Friedlander2026}
+for the translated cones. Friedlander~\cite[Corollary~4.1]{Friedlander2026}
+derives an exponential limit for the scaled stability radius under Gaussian
+perturbations at a neutral base cost, including the assignment problem.
+Theorem~\ref{thm:first} treats independent exponential costs and uses
+translation of the selected entries together with the law of the spacings.
+
+
+\subsection{Scope}
+The fixed-price identification and
+iterated coefficient are independent of Section~\ref{sec:collision-comparison}.
+Neither the comparison nor the critical law gives an effective error in
+Theorem~\ref{thm:composite}. For undirected matching the supplement
+gives a logarithmic window and a necessary scale condition under
+their respective regularity assumptions. Full shrinking-window
+sufficiency in that model remains open here. We make
+no assertion for Euclidean costs or the travelling salesman problem.

@@ -1,0 +1,1922 @@
+\clearpage\appendix
+\section{Supplement: the conditional height approach}\label{sec:supp}
+The following independent route is retained for its conditional tree estimates.
+Its scaling conclusions have weaker windows and constants. None is required
+by the preceding theorems. The supplementary parameter $\rho$ is fixed until
+the final probability limit. Constants in the height theorem do not depend on it.
+\subsection{Constants for the height argument}\label{sec:constants}
+The constants in this subsection are absolute. Put
+\begin{equation}\label{eq:H}
+  H=H_n=n^{1/12}.
+\end{equation}
+\emph{Lower-bound constants:}
+\begin{equation}\label{eq:lowconst}
+  C_0=16000,\qquad \Ch=4C_0=64000,\qquad C_1=4\Ch=256000,\qquad \clo=\bigl(2048\,\eu^2\Ch^2\bigr)^{-1}.
+\end{equation}
+\emph{Upper-bound constants:}
+\begin{equation}\label{eq:upconst}
+\begin{aligned}
+  &C_V=409,\quad M=512\,C_0C_V=3\,350\,528\,000,\quad c_V'=\frac1{64C_0},\quad c_a=\frac1{65\,C_V},\\
+  &K_0=\frac{10C_0}{c_a}=4\,253\,600\,000,\quad c_3=\frac{c_V'}{K_0},\quad \csup=\frac{c_a}{4M},\quad
+   c_2=\frac{0.15}{8},\quad h_{\min}=2000,\\
+  &d_0=\frac{\csup}{16(h_{\min}+1)},\quad C_1'=\frac{M\csup}{8}=\frac{c_a}{32},\quad
+\Cupc=\frac{8\cdot 3\cdot 32^3}{c_2\,c_3\,\csup^3}.
+\end{aligned}
+\end{equation}
+Numerically $\clo\approx1.61\times10^{-14}$, $d_0\approx8.77\times10^{-20}$, $C_1'\approx1.18\times10^{-6}$ and
+$\Cupc\approx8.3\times10^{66}$. No attempt has been made to optimize them. Note $C_1'<C_1$.
+
+\subsection{Consequences of the height estimate}
+
+\begin{theorem}[Two-sided cubic scaling]\label{thm:main}
+With the constants \eqref{eq:lowconst}--\eqref{eq:upconst},
+\[
+  \lim_{n\to\infty}\Pr\Bigl(\clo\,d^3\le F_n(d)\le \Cupc\,d^3\ \text{ for every real } d\in[C_1n^{-1/12},d_0]\Bigr)=1 .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} records the window from the height argument. Its interval is empty
+unless $n\ge (C_1/d_0)^{12}\approx10^{293.6}$ (Section~\ref{sec:cutoffs}).
+Theorems~\ref{thm:finiteupper} and~\ref{thm:twoforms} in Section~\ref{sec:wiring} give
+the stronger finite-size results by a separate route. The theorem
+is a statement about the same random matrix at all distances in the window; it is not obtained by a union over a
+continuum of fixed distances. Theorem~\ref{thm:main} follows from the following two results, each of which holds on a wider domain
+than the two-sided window (Section~\ref{sec:assembly}, \S\ref{ssec:assemblymain}).
+
+\begin{theorem}[Lower bound]\label{thm:lower}
+With probability tending to one, every permutation $\pi$ with $d_n(\pi)\ge C_1n^{-1/12}$ satisfies
+$R(\pi)\ge\clo\,d_n(\pi)^3$.
+\end{theorem}
+
+\begin{theorem}[Upper bound]\label{thm:upper}
+With probability tending to one, for every real $d\in[C_1'n^{-1/12},d_0]$ there is a permutation $\pi$ with
+$d_n(\pi)\ge d$ and $R(\pi)\le\Cupc d^3$.
+\end{theorem}
+
+Theorem~\ref{thm:lower} gives the lower half of Theorem~\ref{thm:main} because $F_n(d)\ge\clo\min_{d_n(\pi)\ge
+d}d_n(\pi)^3\ge\clo d^3$ for $d\ge C_1n^{-1/12}$, and Theorem~\ref{thm:upper} gives the upper half on the smaller
+interval because $C_1>C_1'$.
+
+\begin{corollary}[Quantitative essential uniqueness]\label{cor:uniq}
+With probability tending to one, every permutation $\pi$ satisfies
+\[
+  d_n(\pi)\le\max\Bigl\{\bigl(R(\pi)/\clo\bigr)^{1/3},\;C_1n^{-1/12}\Bigr\}.
+\]
+In particular, on this event, simultaneously for all $\varepsilon\ge0$, every $\pi$ with $R(\pi)\le\varepsilon$
+disagrees with $\sigma$ on at most $n\max\{(\varepsilon/\clo)^{1/3},C_1n^{-1/12}\}$ rows.
+\end{corollary}
+
+\begin{corollary}[Scaling exponent]\label{cor:exponent}
+Let $(d_n')$ be deterministic with $C_1n^{-1/12}\le d_n'\le d_0$ for all large $n$ and $d_n'\to0$. Then
+$\log F_n(d_n')/\log d_n'\to3$ in probability. More precisely, on the event of Theorem~\ref{thm:main},
+\[
+  \Bigl|\frac{\log F_n(d)}{\log d}-3\Bigr|\le\frac{\max\{|\log\clo|,|\log\Cupc|\}}{|\log d|}
+  \qquad\text{for every } d\in[C_1n^{-1/12},d_0].
+\]
+\end{corollary}
+
+The next two corollaries pass to expectations. Let $\mathcal L_n$ and $\mathcal U_n$ denote
+the events of \mbox{Theorems}~\ref{thm:lower} and~\ref{thm:upper}.
+
+\begin{corollary}[Expected disagreement: lower bound]\label{cor:explower}
+For every $n\ge2$ and every random permutation $\pi$,
+\begin{align}
+  \E R(\pi)\ &\ge\ \clo\Bigl(\bigl(\E\,d_n(\pi)\bigr)^3-C_1^3n^{-1/4}-\Pr(\mathcal L_n^c)\Bigr),\label{eq:explowA}\\
+  \E R(\pi)\ &\ge\ \clo\Bigl(\E\,d_n(\pi)-C_1n^{-1/12}-\Pr(\mathcal L_n^c)\Bigr)_+^3.\label{eq:explowB}
+\end{align}
+Consequently, for every $n\ge2$ and $0<d\le1$, $G_n(d)$ is at least $\clo$ times the larger of
+$d^3-C_1^3n^{-1/4}-\Pr(\mathcal L_n^c)$ and $(d-C_1n^{-1/12}-\Pr(\mathcal L_n^c))_+^3$. In particular
+$\liminf_{n}G_n(d)\ge\clo d^3$ for every $0<d\le1$; and if $\pi_n$ are random permutations with $\E\,d_n(\pi_n)\ge d$ for
+all large $n$, then $\liminf_n\E R(\pi_n)\ge\clo d^3$.
+\end{corollary}
+
+\begin{corollary}[Fixed distance in expectation]\label{cor:expfixed}
+For every fixed $d\in(0,1/4]$,
+\[
+  \clo d^3\le\liminf_{n\to\infty}G_n(d)\le\liminf_{n\to\infty}\E F_n(d)\le\limsup_{n\to\infty}\E F_n(d)\le\Cupc d^3,
+\]
+and also $\limsup_nG_n(d)\le\Cupc d^3$. For $d\in[d_0,1/4]$ the upper bounds hold for every $n\ge2$, by an elementary
+cycle construction; for $d<d_0$ they use the broom construction of Theorem~\ref{thm:upper}.
+\end{corollary}
+
+\begin{corollary}[Uniform expected lower bound for $F_n$]\label{cor:expuniform}
+For every $n\ge2$, simultaneously for all $d\in[C_1n^{-1/12},1]$,
+\[
+  \E F_n(d)\ \ge\ \clo\,d^3\,\Pr(\mathcal L_n).
+\]
+Hence $\inf\{\E F_n(d)/(\clo d^3):\ C_1n^{-1/12}\le d\le1\}\ge\Pr(\mathcal L_n)\to1$ (the infimum over an empty
+interval being $+\infty$); in particular $\liminf_n\E F_n(d_n')/(d_n')^3\ge\clo$ for every deterministic sequence with
+$C_1n^{-1/12}\le d_n'\le1$ for all large $n$, including $d_n'\to0$.
+\end{corollary}
+
+Corollaries~\ref{cor:uniq}--\ref{cor:expuniform} are proved in Section~\ref{sec:assembly}. Two expected quantities
+appear and are different objects: $\E F_n(d)$ is the expectation of the instance-wise minimal excess under the
+pointwise constraint $d_n(\pi)\ge d$, while $G_n(d)$ is the minimal expected excess under a constraint imposed only in
+expectation; always $G_n(d)\le\E F_n(d)$ (Section~\ref{sec:assembly}). For \emph{lower} bounds, Corollary~\ref{cor:expuniform}
+holds uniformly over $d\in[C_1n^{-1/12},1]$, including $d=d_n\to0$, and needs no rate for $\Pr(\mathcal L_n^c)$, because
+the failure probability enters only as the factor $\Pr(\mathcal L_n)$. The lower bounds for $G_n$ in
+Corollary~\ref{cor:explower} carry the additive error $\Pr(\mathcal L_n^c)$; by \eqref{eq:explowB} they give
+$G_n(d_n)\ge\clo d_n^3(1-o(1))$ for $d_n\to0$ if $C_1n^{-1/12}+\Pr(\mathcal L_n^c)=o(d_n)$, a restriction removed by Theorem~\ref{thm:finite}. For
+\emph{upper} bounds, the argument of Corollary~\ref{cor:expfixed} uses only fixed distances.
+Theorem~\ref{thm:finiteupper} uses several scales to cover shrinking distances. The height and broom arguments alone give neither the common profile
+nor its coefficient. Theorems~\ref{thm:uniform} and~\ref{thm:coeffmain}
+prove these by other arguments.
+
+\subsection{Further consequences}\label{sec:further}
+Corollaries~\ref{cor:quarter}--\ref{cor:penalty} are short deductions
+from \mbox{Theorems}~\ref{thm:lower} and~\ref{thm:upper}, with an elementary
+full-disagreement bound (Lemma~\ref{lem:fallback}) used for the large-distance extension.
+Proposition~\ref{prop:exact} is an elementary finite-$n$ identity.
+The proofs are given in Section~\ref{ssec:further-proofs}.
+The nontrivial inputs to the scaling bounds are the lower bound and
+the small-distance broom construction of Sections~\ref{sec:supply}
+and~\ref{sec:broom-wiring}. The extension to distances above $d_0$ is
+elementary and very weak. None of these statements improves a constant
+or identifies a limiting profile or sharp coefficient.
+
+\begin{corollary}[Distances up to $1/4$]\label{cor:quarter}
+With probability tending to one, simultaneously for every real $d\in[C_1n^{-1/12},1/4]$,
+$\clo d^3\le F_n(d)\le\Cupc d^3$, and for every real $d\in[C_1'n^{-1/12},1/4]$ there is a permutation $\pi$ with
+$d_n(\pi)\ge d$ and $R(\pi)\le\Cupc d^3$. Both even and odd $n$ are covered. For $d\ge d_0$ the upper bound is supplied,
+on the same high-probability event, by a permutation of excess at most $7$, while $\Cupc d_0^3>5\times10^9$, so on $[d_0,1/4]$ it is a very weak bound. The
+interval $[C_1n^{-1/12},1/4]$ is nonempty only for $n\ge(4C_1)^{12}$, a number between $10^{72.12}$ and $10^{72.13}$.
+\end{corollary}
+
+\begin{corollary}[Radius and diameter of near-optimal sets]\label{cor:radius}
+For $t\ge0$ let $A_n(t)=\max\{d_n(\pi):R(\pi)\le t\}$, and let $\mathrm{diam}_n(t)$ be the largest normalized Hamming
+distance $n^{-1}\#\{i:\pi(i)\ne\pi'(i)\}$ between two permutations $\pi,\pi'$ of excess at most $t$. On
+$\mathcal L_n\cap\mathcal U_n$, hence with probability tending to one, simultaneously for every real $t$ with
+\[
+  \Cupc\bigl(C_1n^{-1/12}\bigr)^3\le t\le\Cupc d_0^3,
+\]
+we have
+\[
+  \Bigl(\frac t{\Cupc}\Bigr)^{1/3}\le A_n(t)\le\Bigl(\frac t{\clo}\Bigr)^{1/3}\qquad\text{and}\qquad
+  A_n(t)\le\mathrm{diam}_n(t)\le2A_n(t).
+\]
+The window of $t$ is nonempty only for $n\ge(C_1/d_0)^{12}$.
+\end{corollary}
+
+\begin{corollary}[Penalized response]\label{cor:penalty}
+For $\lambda>0$ call $\pi_\lambda$ a \emph{penalized optimum} if it minimizes $R(\pi)-\lambda d_n(\pi)$ over all
+permutations. Put $b=C_1n^{-1/12}$. On $\mathcal L_n\cap\mathcal U_n$, hence with probability tending to one,
+simultaneously for every real $\lambda$ with
+\[
+  16\,\Cupc b^2\le\lambda\le4\,\Cupc d_0^2
+\]
+and every penalized optimum $\pi_\lambda$,
+\[
+  \frac38\Bigl(\frac\lambda{\Cupc}\Bigr)^{1/2}\le d_n(\pi_\lambda)\le\Bigl(\frac\lambda{\clo}\Bigr)^{1/2},
+  \qquad
+  \frac{27}{512}\,\clo\Bigl(\frac\lambda{\Cupc}\Bigr)^{3/2}\le R(\pi_\lambda)\le\frac{\lambda^{3/2}}{\clo^{1/2}} .
+\]
+The window of $\lambda$ is nonempty if and only if $n\ge(2C_1/d_0)^{12}$, a number between $10^{297.19}$ and
+$10^{297.20}$.
+\end{corollary}
+
+\begin{proposition}[Exact expected disagreement]\label{prop:exact}
+For $0<d\le1$ let $G^{=}_n(d)$ be defined as $G_n(d)$ but with the constraint $\E\,d_n(\pi)=d$ in place of
+$\E\,d_n(\pi)\ge d$. Then $G^{=}_n(d)=G_n(d)$ for every $n\ge2$ and $0<d\le1$.
+\end{proposition}
+
+Proposition~\ref{prop:exact} uses the auxiliary randomness allowed in the definition of a random permutation. It
+does not concern the pointwise constraint $d_n(\pi)=d$, and it does not imply $G_n(d)=\E F_n(d)$.
+Corollary~\ref{cor:penalty} describes penalized optima only; minimizing $R-\lambda d_n$ reaches supporting points of
+the lower convex envelope of the excess--distance relation, not necessarily every distance, and the corollary gives
+no coefficient for the response.
+
+%======================================================================
+\section{Estimates for the prefix map}\label{sec:prefix}
+%======================================================================
+
+For map estimates we hold the chart fixed, specifying separately any averaging over the chart. We study the auxiliary eligible map $f$ of
+Proposition~\ref{prop:forest}. We write
+\[
+  P(x,y)=\frac{\one\{y\le k_x\}}{k_x}\qquad(x,y\in[n])
+\]
+for its one-step kernel, so that $f(x)\sim P(x,\cdot)$ independently over $x$. A \emph{fresh walk}
+$X_0,X_1,\dots$ from $y$ is the Markov chain with kernel $P$ started at $X_0=y$; it uses a new independent transition
+at every step, even after revisits. The orbit $y,f(y),f^2(y),\dots$ of the map coincides in law with a fresh walk up
+to and including the first time it revisits a point. We fix two truncation levels
+\begin{equation}\label{eq:s}
+  s=\lfloor\delta\sqrt n\rfloor\quad\bigl(\delta=\sqrt\rho,\ 0<\rho<1\text{ fixed}\bigr),\qquad
+  s_0=\lfloor\sqrt n/\log n\rfloor,
+\end{equation}
+and write $k_{\min}=\min_vk_v$. Eventually $s_0<s$. The parameter $\rho$ only controls failure probabilities; no
+constant of the main theorems depends on it. Several statements below hold \emph{eventually}, that is, for $n\ge
+n_1(\rho)$, where $n_1(\rho)$ is chosen so that $2\le s_0<s<M_0\le n/2$ (with $M_0$ defined below) and the other explicit
+size conditions used in the proofs hold.
+
+\subsection{Small prefixes and the spacing event}
+
+\begin{lemma}\label{lem:smallprefix}
+For integers $1\le b<n$, $\E\#\{v:k_v\le b\}\le b(b+1)/(2(n-b))$. Hence, for every integer $t$ with $2\le t<n$,
+\[
+  \Pr(k_{\min}<t)\le\frac{(t-1)t}{2(n-t+1)}\le\frac{t^2}{2(n-t)},
+\]
+and $\Pr(k_{\min}<1)=0$. (The bound is not claimed for nonintegral $t$: by Proposition~\ref{prop:spacings}(d),
+$\Pr(k_{\min}=1)=\Pr(k_1=1)=1-\E\eu^{-S_1/n}=1/n$, which exceeds $t^2/(2(n-t))$ at $n=10$, $t=11/10$.)
+\end{lemma}
+
+\begin{proof}
+Only $v\le b$ can have $k_v\le b$, and $\Pr(k_v\le b\mid U)=1-\eu^{-A_v(b)}\le A_v(b)$ by
+Proposition~\ref{prop:spacings}(d). Since $\E[rS_r/n]=1/(n-r)$,
+$\E\#\{v:k_v\le b\}\le\sum_{v\le b}\sum_{r=v}^b\frac1{n-r}=\sum_{r\le b}\frac r{n-r}\le\frac{b(b+1)}{2(n-b)}$. For
+the second claim, $t$ is an integer, so $\{k_{\min}<t\}=\{k_{\min}\le t-1\}$; take $b=t-1\in[1,n)$ and use Markov's
+inequality. The last inequality is $(t-1)(n-t)\le t(n-t+1)$. For $t=1$ the event is empty since $k_v\ge v\ge1$.
+\end{proof}
+
+\begin{definition}\label{def:EU}
+For an integer $t\ge2$, let $E_U(t)$ be the event, measurable with respect to $U$, that
+\begin{enumerate}[label=(\roman*)]
+\item $A_1(b)\le4b/n$ for every $b$ in the grid $\mathcal B_t=\{2^i:i\ge0,\ t\le2^i\le n/2\}\cup\{\lfloor n/2\rfloor\}$; and
+\item for $\alpha\in\{0.1,0.5\}$ and $b_\alpha=\lceil\alpha n\rceil-1$, $A_1(b_\alpha)\le-\log(1-\alpha)+0.05$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:EU}
+$\Pr(E_U(t)^c)\le3/t+O(1/n)$. On $E_U(t)$, for every vertex $v$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Pr_U(k_v\le b)\le8b/n$ for every integer $b$ with $t\le b\le n/2$;
+\item $\Pr_U(k_v<\alpha n)\le\alpha+0.05$ for $\alpha\in\{0.1,0.5\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $b\le n/2$, $A_1(b)=\sum_{r\le b}rS_r/n$ has mean $\sum_{r\le b}1/(n-r)\le2b/n$ and variance
+$\sum_{r\le b}(n-r)^{-2}\le4b/n^2$, so Chebyshev gives $\Pr(A_1(b)>4b/n)\le1/b$. The dyadic grid contributes at most $2/t$. Its extra endpoint contributes
+at most $1/\lfloor n/2\rfloor=O(1/n)$. For (ii), the mean of $A_1(b_\alpha)$ is $-\log(1-\alpha)+O(1/n)$ by integral comparison
+and its variance is $O(1/n)$, so (ii) fails with probability $O(1/n)$.
+
+For (a): if $v>b$ then $\Pr_U(k_v\le b)=0$ since $k_v\ge v$; if $v\le b$ then, by
+Proposition~\ref{prop:spacings}(d), $\Pr_U(k_v\le b)=1-\eu^{-A_v(b)}\le A_v(b)\le A_1(b)$, and $A_1$ is nondecreasing. For $t\le b\le n/2$ the smallest grid
+point $b'\ge b$ satisfies $b'\le2b$ (the first power of two $\ge t$ is $<2t\le2b$; beyond it, consecutive grid
+points at most double, and $\lfloor n/2\rfloor\ge b$ closes the grid). Hence $A_1(b)\le A_1(b')\le4b'/n\le8b/n$. For (b): $k_v<\alpha n$ iff
+$k_v\le b_\alpha$, and $\Pr_U(k_v\le b_\alpha)\le1-\eu^{-A_1(b_\alpha)}\le1-(1-\alpha)\eu^{-0.05}\le\alpha+0.05$.
+\end{proof}
+
+
+
+For integers $1\le K\le n$ and $\alpha\in\{0.1,0.5\}$ let $\varphi_\alpha(K)=K^{-1}\#\{v\le K:k_v<\alpha n\}$, and let
+\[
+  \Gset=\{v:k_v\ge n/2\}.
+\]
+
+\begin{lemma}[Prefix proportions]\label{lem:proportions}
+Let $t\ge2$ be an integer. On $E_U(t)$, with conditional probability given $U$ at least $1-102\,\eu^{-0.02t}$,
+\begin{equation}\label{eq:phi}
+  \varphi_{0.1}(K)\le0.25\quad\text{and}\quad\varphi_{0.5}(K)\le0.65\qquad\text{for every integer }t\le K\le n.
+\end{equation}
+Call this event $E_\varphi(t)$. On $E_\varphi(t)\cap\{k_{\min}\ge t\}$, every vertex $x$ satisfies
+$P(x,\{y:k_y<0.1n\})\le0.25$ and $P(x,\Gset)\ge0.35$.
+\end{lemma}
+
+\begin{proof}
+Given $U$ the $k_v$ are independent (Proposition~\ref{prop:spacings}(c)), and by Lemma~\ref{lem:EU}(b) each
+indicator $\one\{k_v<\alpha n\}$ has conditional mean at most $\alpha+0.05$. For a deterministic $K$, Hoeffding's
+inequality bounds the probability that $\varphi_\alpha(K)>\alpha+0.15$ by $\eu^{-2(0.1)^2K}=\eu^{-0.02K}$. Summing
+over both values of $\alpha$ and all integers $t\le K\le n$ gives at most $2\eu^{-0.02t}/(1-\eu^{-0.02})\le102\,\eu^{-0.02t}$.
+The second statement substitutes $K=k_x\ge k_{\min}\ge t$ after the event has been fixed: $P(x,\{y:k_y<\alpha n\})=
+\varphi_\alpha(k_x)$, and $P(x,\Gset^c)=\varphi_{0.5}(k_x)\le0.65$.
+\end{proof}
+
+\subsection{Prefix averages}
+Define, for integers $1\le K\le n$,
+\[
+  \Phi_1(K)=\frac nK\sum_{v\le K}\frac1{k_v},\qquad\Phi_2(K)=\frac1K\sum_{u\le K}\Phi_1(k_u).
+\]
+Note that $\sum_yP(x,y)/k_y=\Phi_1(k_x)/n$ and $\sum_{y,z}P(x,y)P(y,z)/k_z=\Phi_2(k_x)/n$. Put
+$M_0=\lceil s\log^2n\rceil$ and $B_n=66(\log^2n+1)(1+\log n)$.
+
+\begin{lemma}[Envelope for $\Phi_1$]\label{lem:Phi1}
+On $E_U(s)$, with conditional probability given $U$ at least $1-(\log_2n+2)\exp(-3\delta^2\log^2n/16)$ (for $n$
+large depending on $\delta$), the event $\{k_{\min}\ge s\}$ implies
+\begin{equation}\label{eq:Phi1}
+  \Phi_1(K)\le66\bigl(1+\log(n/K)\bigr)\quad(M_0\le K\le n),\qquad\Phi_1(K)\le B_n\quad(s\le K<M_0).
+\end{equation}
+Call this event $E_{\Phi_1}$.
+\end{lemma}
+
+\begin{proof}
+Let $Z_v=1/\max(k_v,s)$ and $w=\max(v,s)$; note $\max(k_v,s)\ge w$. Then
+$\E_UZ_v=\int_w^\infty\Pr_U(\max(k_v,s)<z)z^{-2}\,dz$. For $w<z\le n/8$, $\max(k_v,s)<z$ forces
+$k_v\le\lceil z\rceil-1$ with $\lceil z\rceil-1\ge s$, which has probability at most $8z/n$ by
+Lemma~\ref{lem:EU}(a); above $n/8$ bound the probability by one. Hence
+$\E_UZ_v\le\frac8n\log\frac n{8w}+\frac8n\le\frac8n(1+\log\frac nw)$ when $w\le n/8$, and $\E_UZ_v\le1/w<8/n$
+otherwise. Let $\tilde\Phi_1(K)=\frac nK\sum_{v\le K}Z_v$. Using $\sum_{v\le K}\log v\ge K\log K-K$,
+\[
+  \E_U\tilde\Phi_1(K)\le\frac8K\sum_{v\le K}\Bigl(1+\log\frac nv\Bigr)\le8\Bigl(2+\log\frac nK\Bigr)=:\bar\mu_K .
+\]
+The summands $\frac nKZ_v$ are independent given $U$, take values in $[0,\bar b_K]$ with $\bar b_K=n/(Ks)$, and
+have variance sum at most $\bar b_K\bar\mu_K$. Bernstein's inequality at deviation $t=\bar\mu_K+1$ gives failure
+probability at most $\exp(-t^2/(2(\bar b_K\bar\mu_K+\bar b_Kt/3)))\le\exp(-3t/(8\bar b_K))\le\exp(-3/(8\bar b_K))$.
+For $K\ge M_0$, $\bar b_K\le n/(s^2\log^2n)$ and $s^2\ge\delta^2n/2$ eventually, so the failure is at most
+$\exp(-3\delta^2\log^2n/16)$. Apply this on the grid $K\in\{2^iM_0\}\cap[M_0,n]\cup\{n\}$, which has at most
+$\log_2n+2$ points. On success, $\tilde\Phi_1(K)\le2\bar\mu_K+1\le33(1+\log(n/K))$ at grid points. On
+$\{k_{\min}\ge s\}$, $\Phi_1=\tilde\Phi_1$. For $M_0\le K\le n$ pick the smallest grid point $K'\ge K$, so
+$K'\le2K$, and use monotonicity of the numerator: $\Phi_1(K)\le(K'/K)\Phi_1(K')\le66(1+\log(n/K))$. For
+$s\le K<M_0$, $\Phi_1(K)\le(M_0/K)\Phi_1(M_0)\le(\log^2n+1)\cdot66(1+\log n)=B_n$.
+\end{proof}
+
+\begin{lemma}[Envelope for $\Phi_2$]\label{lem:Phi2}
+On $E_U(s)$, with conditional probability given $U$ at least $1-o(1)$ uniformly, the event $E_{\Phi_1}\cap\{k_{\min}\ge
+s\}$ implies
+\[
+  \Phi_2(K)\le272\qquad\text{for every integer }s\le K\le n .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $g(K)=66(1+\log(n/K))$ for $K\ge M_0$ and $g(K)=B_n$ for $K<M_0$, and put $Y'_u=g(\max(k_u,s))$. The $Y'_u$ are
+independent given $U$ and lie in $[0,B_n]$. Pointwise $Y'_u\le66(1+\log(n/\max(k_u,s)))+B_n\one\{k_u<M_0\}$: if
+$\max(k_u,s)\ge M_0$ the first term equals $Y'_u$, and otherwise $k_u<M_0$ (as $s<M_0$) and the second term equals
+$Y'_u$; both terms are nonnegative. Their conditional means satisfy
+\[
+  \E_UY'_u\le66\Bigl(1+\E_U\log\frac n{\max(k_u,s)}\Bigr)+B_n\Pr_U(k_u<M_0)
+  \le66(1+1+\log8)+8B_nM_0/n<270
+\]
+eventually, since
+\[
+  \E_U\log\frac n{\max(k_u,s)}=\int_0^\infty\Pr_U\bigl(\max(k_u,s)<n\eu^{-x}\bigr)\,dx\le\int_0^\infty
+  \min(1,8\eu^{-x})\,dx=1+\log8
+\]
+by Lemma~\ref{lem:EU}(a): the integrand vanishes when $n\eu^{-x}\le s$; when $s<n\eu^{-x}\le n/8$ the event is
+$\{k_u\le b\}$ with $b=\lceil n\eu^{-x}\rceil-1\in[s,n/2]$, of probability at most $8b/n<8\eu^{-x}$; otherwise we use the
+bound $1$. Also $\Pr_U(k_u<M_0)\le8M_0/n$ by Lemma~\ref{lem:EU}(a) with $b=M_0-1$; and
+$66(2+\log8)<269.3$ (Appendix~\ref{app:numerics}, item~\ref{num:log8}) while $B_nM_0/n\to0$. By Hoeffding's
+inequality, for each integer $s\le K\le n$ the average $K^{-1}\sum_{u\le K}Y_u'$ exceeds $272$ with probability at most
+$\eu^{-8K/B_n^2}\le\eu^{-8s/B_n^2}$, and a union over $K\le n$ costs at most $n\eu^{-8s/B_n^2}=o(1)$. On
+$E_{\Phi_1}\cap\{k_{\min}\ge s\}$ we have $\Phi_1(k_u)\le Y_u'$ term by term, hence $\Phi_2(K)\le K^{-1}\sum_{u\le
+K}Y'_u\le272$. Note that $\Phi_2(K)$ is defined, and bounded, also for $s\le K<k_{\min}$. No independence of the
+actual variables $\Phi_1(k_u)$ is used.
+\end{proof}
+
+\subsection{Repeat times}
+
+\begin{lemma}[Adapted repeat time]\label{lem:repeat}
+Let $n\ge20$ and suppose $E_\varphi(t)\cap\{k_{\min}\ge t\}$ holds for some integer $t\ge2$. For the fresh walk $X$ from any
+$y$, let $T_c=\min\{j\ge1:X_j\in\{X_0,\dots,X_{j-1}\}\}$ be its first repeat time and $\alpha=0.1$. Then for integers $m\ge6$
+\[
+  \Pr_y(T_c>m)\le\eu^{-\alpha m^2/(96n)}+\eu^{-\alpha m/48}+\eu^{-m/32},
+\qquad
+  \E_yT_c\le\sqrt{24\pi n/\alpha}+48/\alpha+41\le28\sqrt n+521 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal F_j=\sigma(X_0,\dots,X_j)$ and $K_j=k_{X_j}$. For $j\ge1$,
+\[
+  \Pr(X_j\le\alpha n\mid\mathcal F_{j-1})=\frac{\min(\lfloor\alpha n\rfloor,K_{j-1})}{K_{j-1}}\ge\frac{\lfloor\alpha
+  n\rfloor}n\ge\frac\alpha2\qquad(n\ge20),
+\]
+and
+$\Pr(K_j\ge\alpha n\mid\mathcal F_{j-1})=1-\varphi_{0.1}(K_{j-1})\ge3/4\ge1/2$ by Lemma~\ref{lem:proportions}. On
+$\{T_c>t\}$ let $p_t=|\{X_0,\dots,X_t\}\cap[K_t]|/K_t$ be the conditional probability that $X_{t+1}$ repeats. Since
+$(1-p)\eu^p\le1$, the process $M_m=\one\{T_c>m\}\exp(\sum_{t<m}p_t)$ is a supermartingale, so
+$\E M_m\le1$ and $\Pr(T_c>m,\ \sum_{t<m}p_t\ge\lambda)\le\eu^{-\lambda}$.
+
+Let $b=\lfloor m/2\rfloor\ge3$. By Lemma~\ref{lem:bernoulli}, except with probability $\eu^{-\alpha b/16}$ at least
+$\alpha b/4$ of the times $1,\dots,b$ have $X_j\le\alpha n$, and except with probability $\eu^{-(m-b)/16}$ at least
+$(m-b)/4$ of the times $b,\dots,m-1$ have $K_t\ge\alpha n$. On $\{T_c>m\}$ the low visits are distinct points of
+$[\alpha n]$, and at each time $t\in[b,m-1]$ with $K_t\ge\alpha n$ they all lie in $\{X_0,\dots,X_t\}\cap[K_t]$, so
+$p_t\ge\alpha b/(4n)$. Hence $\sum_{t<m}p_t\ge\alpha b(m-b)/(16n)\ge\alpha m^2/(96n)$, because
+$b(m-b)\ge(m^2-1)/4\ge m^2/6$. Since $b\ge(m-1)/2\ge5m/12$ and $m-b\ge m/2$, the two exceptional probabilities are at
+most $\eu^{-\alpha m/48}$ and $\eu^{-m/32}$. For the mean, $\E_yT_c=\sum_{m\ge0}\Pr_y(T_c>m)\le6+\bigl(1+\int_0^\infty
+\eu^{-\alpha x^2/(96n)}dx\bigr)+\bigl(1+48/\alpha\bigr)+33$, and the Gaussian integral equals $\sqrt{24\pi n/\alpha}$;
+finally $\sqrt{240\pi}<28$.
+\end{proof}
+
+\subsection{Cyclic points}
+For a vertex $y$ let $\Sigma(y)=\E_y\sum_{0\le j<T_c}1/K_j$ for the fresh walk from $y$.
+
+\begin{lemma}\label{lem:Sigma}
+Suppose $k_{\min}\ge s$, $E_\varphi(s)$ holds, and $\Phi_2(K)\le272$ for all integers $s\le K\le n$. Then for every $y$,
+\[
+  \Sigma(y)\le\frac2s+\frac{272\,\E_yT_c}{n}\le\frac{C_\rho}{\sqrt n},\qquad C_\rho=\frac3\delta+7700,
+\]
+for $n$ large depending on $\delta$, and $\E_k|\cyc(f)|\le2n\max_y\Sigma(y)\le2C_\rho\sqrt n$.
+\end{lemma}
+
+\begin{proof}
+The terms $j=0,1$ contribute at most $2/k_{\min}\le2/s$. For $j\ge2$, $\{T_c>j\}\subseteq\{T_c>j-2\}\in
+\mathcal F_{j-2}$, and $\E[1/K_j\mid\mathcal F_{j-2}]=\Phi_2(K_{j-2})/n\le272/n$; hence $\sum_{j\ge2}\E_y[\one\{T_c>j\}
+/K_j]\le(272/n)\sum_{i\ge0}\Pr_y(T_c>i)=272\,\E_yT_c/n$. By Lemma~\ref{lem:repeat} this is at most
+$272(28\sqrt n+521)/n$, and $272\cdot28=7616$.
+
+A vertex $v$ is cyclic iff $f(v)=v$ or $f(v)=y\ne v$ and the orbit of $y$ reaches $v$. The first case has probability
+$1/k_v\le\Sigma(v)$. In the second case let $m-1\ge1$ be the first time the orbit $y=f(v),f^2(v),\dots$ hits $v$;
+before that time the orbit consists of distinct points other than $v$ and uses only values of $f$ at points other
+than $v$, which are independent of $f(v)$ and agree with a fresh walk from $y$. Thus the probability is at most
+$P(v,y)\sum_{m\ge2}\E_y[\one\{T_c>m-2\}P(X_{m-2},v)]\le P(v,y)\Sigma(y)$, using $P(x,v)\le1/k_x$. Summing,
+$\E_k|\cyc(f)|\le\sum_v\Sigma(v)+\sum_{v,y}P(v,y)\Sigma(y)\le2n\max_y\Sigma(y)$.
+\end{proof}
+
+\subsection{The event $E_B(\rho)$}
+
+\begin{definition}\label{def:EB}
+Let $E_B(\rho)$ be the chart event $E_U(s)\cap E_\varphi(s)\cap\{k_{\min}\ge s\}\cap E_{\Phi_1}\cap\{\Phi_2(K)\le272\
+\forall K\in[s,n]\}$, with $s$ as in \eqref{eq:s}.
+\end{definition}
+
+\begin{lemma}\label{lem:EB}
+$\Pr(E_B(\rho)^c)\le\rho$ eventually. On $E_B(\rho)$, $\E_k|\cyc(f)|\le2C_\rho\sqrt n$.
+\end{lemma}
+
+\begin{proof}
+Eventually $s$ in \eqref{eq:s} is an integer with $2\le s<n$, so Lemma~\ref{lem:smallprefix} applies at $t=s$.
+Write
+\[
+\begin{aligned}
+  E_B(\rho)^c\subseteq{}&E_U(s)^c\cup\{k_{\min}<s\}\\
+  &\cup\Bigl(E_U(s)\cap\{k_{\min}\ge s\}\cap\bigl(E_\varphi(s)^c\cup
+  E_{\Phi_1}^c\cup\{\Phi_2(K)>272\text{ for some }K\in[s,n]\}\bigr)\Bigr).
+\end{aligned}
+\]
+The first two events are bounded unconditionally by Lemmas~\ref{lem:EU} and~\ref{lem:smallprefix}. For the third,
+Lemmas~\ref{lem:proportions}, \ref{lem:Phi1} and~\ref{lem:Phi2} bound its conditional probability given $U$ on
+$E_U(s)$, uniformly in $U$ (the $o(1)$ terms there do not depend on $U$); integrating over $U\in E_U(s)$ bounds its
+probability by the same quantity. Hence the failure probability is at most $s^2/(2(n-s))+O(1/s)+102\eu^{-0.02s}+o(1)=\rho/2+o(1)$, since $s^2/n\to\delta^2=\rho$. The
+second claim is Lemma~\ref{lem:Sigma}.
+\end{proof}
+%======================================================================
+\section{A common chart event}\label{sec:common}
+%======================================================================
+
+This section constructs a single chart event, of probability at least $1-4/\log^2n$, on which a killed kernel has a
+near-eigenfunction simultaneously for every height scale $1200\le h\le H$. Recall $H=n^{1/12}$.
+
+\subsection{Parameters}
+For an integer $h$ with $1200\le h\le H$ put
+\begin{equation}\label{eq:hparams}
+\begin{gathered}
+  \eta=\eta_h=\frac1{20h},\quad K=K_h=\Bigl\lfloor\Bigl(1-\frac\eta2\Bigr)n\Bigr\rfloor,\quad
+  \omega=1-\frac Kn,\quad I=[K],\\
+  r_v=2\Bigl(1-\frac vn\Bigr),\quad r^\ast=r\one_I,\quad L_h=\log(40h),
+\end{gathered}
+\end{equation}
+so $\eta/2\le\omega<\eta/2+1/n$ and $r_v\ge2\omega\ge\eta$ on $I$. Let
+\[
+  s_\ast=n-\lceil\sqrt n\log^4n\rceil,\qquad b_\ast=n-s_\ast,\qquad\Delta_\ast=3n^{-1/4}/\log n .
+\]
+Eventually $s_0<K<s_\ast$, uniformly in $h$, because $n-K\ge n^{11/12}/40$ and $b_\ast=o(n^{11/12})$. Define the
+operators, acting on functions on $I$,
+\[
+  \A f(v)=\sum_{w\in I}P(w,v)f(w)\qquad(v\in I),
+\]
+and, for $g:[n]\to[0,\infty)$, the column sums $Q_g(v)=\sum_wg_wP(w,v)$, so that $\A r^\ast=Q_{r^\ast}$ and
+$\A\one=Q_{\one_I}$ on $I$.
+
+\subsection{Spacing controls}
+Write $\mathcal E_s=s(n-s)S_s/n$, $1\le s\le n-1$; these are independent $\Exp(1)$ by
+Proposition~\ref{prop:spacings}(b).
+
+\begin{lemma}\label{lem:spacingcontrol}
+Let $E_{\mathrm{sp}}$ be the event that
+\begin{enumerate}[label=(\roman*)]
+\item $|A_w(s)-\log\frac{n-w+1}{n-s}|\le\Delta_\ast$ for all $1\le w\le s\le s_\ast$;
+\item $\mathcal E_s\le4\log n$ for all $s<n$;
+\item $\sum_{s_\ast<s<n}S_s\le4\log n$.
+\end{enumerate}
+Then $\Pr(E_{\mathrm{sp}}^c)\le2/\log^2n+n^{-1}+n^{-3}$ eventually.
+\end{lemma}
+
+\begin{proof}
+(i) Let $M_s=\sum_{r\le s}(rS_r/n-1/(n-r))$, a sum of independent centered terms with variance
+$\sum_{r\le s_\ast}(n-r)^{-2}\le\sum_{j\ge b_\ast}j^{-2}\le2/b_\ast$ up to $s_\ast$. By Kolmogorov's maximal inequality,
+$\max_{s\le s_\ast}|M_s|\le n^{-1/4}/\log n$ except with probability at most $2\sqrt n\log^2n/b_\ast\le2/\log^2n$. On
+this event $|A_w(s)-\sum_{r=w}^s(n-r)^{-1}|=|M_s-M_{w-1}|\le2n^{-1/4}/\log n$. Since $x\mapsto1/(n-x)$ is
+increasing, $\log\frac{n-w+1}{n-s}\le\sum_{r=w}^s\frac1{n-r}\le\log\frac{n-w}{n-s-1}$, and the two logarithms differ
+by at most $2/(n-s-1)\le3/b_\ast=o(n^{-1/4}/\log n)$. (ii) $\Pr(\mathcal E_s>4\log n)=n^{-4}$; union over $s$.
+(iii) The rates of $S_{n-j}$, $1\le j<b_\ast$, are $j(n-j)/n\ge j/2$, so the sum is stochastically dominated by
+$2\sum_{j<b_\ast}\epsilon_j/j$ with independent unit exponentials $\epsilon_j$. By R\'enyi's representation (removing
+successive minima of independent exponentials and using memorylessness), $\sum_{j<b_\ast}\epsilon_j/j$ has the law of
+the maximum of $b_\ast-1$ independent unit exponentials, which exceeds $2\log n$ with probability at most
+$b_\ast n^{-2}\le n^{-1}$.
+\end{proof}
+
+\subsection{An exact formula for conditional column sums}
+
+\begin{lemma}\label{lem:exactcolumn}
+Let $\psi(x)=(1-\eu^{-x})/x$, $\psi(0)=1$. For each nonnegative vector $g$ fixed given $U$ and every vertex $v$,
+\[
+  \E_UQ_g(v)=\beta_g+\sum_{s=v}^{n-1}S_s\gamma_s,\qquad
+  \beta_g=\frac1n\sum_wg_w\eu^{-A_w(n-1)},\qquad
+  \gamma_s=\frac1n\sum_{w\le s}g_w\eu^{-A_w(s-1)}\psi\Bigl(\frac{sS_s}n\Bigr),
+\]
+with the empty-sum convention $A_w(s)=0$ for $s<w$ (so $A_w(w-1)=0$, and $A_n(n-1)=0$). The coefficients $\gamma_s$ do not depend on $v$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:spacings}(d), for $w\le s<n$, $\Pr_U(k_w=s)=\eu^{-A_w(s-1)}(1-\eu^{-sS_s/n})$, and
+$\Pr_U(k_w=n)=\eu^{-A_w(n-1)}$. Hence $\E_U[\one\{v\le k_w\}/k_w]=\sum_{s=\max(v,w)}^{n-1}\eu^{-A_w(s-1)}
+(1-\eu^{-sS_s/n})/s+\eu^{-A_w(n-1)}/n$, and $(1-\eu^{-sS_s/n})/s=(S_s/n)\psi(sS_s/n)$. Multiply by $g_w$, sum over $w$
+and interchange the sums.
+\end{proof}
+
+\subsection{Deterministic coefficients}
+For $s\le s_\ast$ let $\gamma^0_s$ be obtained from $\gamma_s$ by replacing $\eu^{-A_w(s-1)}$ with
+$(n-s+\frac12)/(n-w+\frac12)$ and $\psi$ with one, and put $c_s=n\gamma_s^0/(s(n-s))$, so that
+$S_s\gamma_s^0=c_s\mathcal E_s$. Write $m_s=\min(s,K)$ and
+\[
+  \mu_\omega(y)=2\bigl[(1-\omega)(1-\log(1-\omega))-y\bigr].
+\]
+
+\begin{lemma}[Coefficients]\label{lem:coeff}
+Uniformly in $1200\le h\le H$ and $v\in I$, eventually:
+\begin{enumerate}[label=(\alph*)]
+\item (weighted, $g=r^\ast$) $0\le c_s\le3/n$, $\bigl|\sum_{s=v}^{s_\ast}c_s-\mu_\omega(v/n)\bigr|\le3\log^4n/\sqrt
+n$, and $(1-0.26\eta)r_v\le\mu_\omega(v/n)\le r_v$;
+\item (unweighted, $g=\one_I$) the coefficients $c'_s$ satisfy $0\le c_s'\le1.1L_h/n$, hence
+$\sum_{s=v}^{s_\ast}c'_s\le0.55L_hr_v$.
+\end{enumerate}
+\end{lemma}
+
+The proof is a direct computation, given in Appendix~\ref{app:coeff}.
+
+\begin{lemma}[Distortion and tail]\label{lem:distortion}
+On $E_{\mathrm{sp}}$, uniformly in $h$ and $v\in I$, eventually:
+\[
+  \Bigl|\E_UQ_{r^\ast}(v)-\sum_{s=v}^{s_\ast}c_s\mathcal E_s\Bigr|\le2\Delta_\ast\sum_{s=v}^{s_\ast}c_s\mathcal E_s
+  +\frac{10\log^5n}{\sqrt n},
+\]
+\[
+  \E_UQ_{\one_I}(v)\le(1+2\Delta_\ast)\sum_{s=v}^{s_\ast}c_s'\mathcal E_s+\frac{10L_h\log^5n}{\sqrt n}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $w\le s\le s_\ast$, Lemma~\ref{lem:spacingcontrol}(i) at $s-1$ and an elementary comparison of
+$(n-s+1)/(n-w+1)$ with $(n-s+\frac12)/(n-w+\frac12)$ show that $\eu^{-A_w(s-1)}$ equals the replacement ratio up to a
+factor $\eu^{\theta}$ with $|\theta|\le\Delta_\ast+1/(n-s)$. Moreover $1-x/2\le\psi(x)\le1$ and
+$sS_s/n=\mathcal E_s/(n-s)\le4\log n/b_\ast$. Since $1/b_\ast$ and $\log n/b_\ast$ are $o(\Delta_\ast)$, every
+$\gamma_s$ with $s\le s_\ast$ is within relative error $2\Delta_\ast$ of $\gamma^0_s$, and all terms are nonnegative.
+For $s>s_\ast$ and in $\beta_g$, $\eu^{-A_w(s-1)}\le\eu^{-A_w(s_\ast)}\le\eu^{\Delta_\ast}b_\ast/(n-w+1)$ for $w\le
+s_\ast$ (and the factor is at most $1\le b_\ast/(n-w+1)$ for $w>s_\ast$). For $g=r^\ast$, $g_w/(n-w+1)\le2/n$, so
+$\gamma_s,\beta_g\le2.1b_\ast/n$, and by Lemma~\ref{lem:spacingcontrol}(iii) the omitted part is at most
+$2.1(b_\ast/n)(4\log n+1)\le10\log^5n/\sqrt n$. For $g=\one_I$, $\sum_{w\le K}1/(n-w+1)\le\log(1/\omega)\le L_h$ and the
+same argument gives $10L_h\log^5n/\sqrt n$.
+\end{proof}
+
+\subsection{Fluctuations}
+
+\begin{lemma}[Spacing fluctuation]\label{lem:spacingfluct}
+Eventually, uniformly in $1200\le h\le H$ and $v\in I$,
+\[
+  \Pr\Bigl(\Bigl|\sum_{s=v}^{s_\ast}c_s(\mathcal E_s-1)\Bigr|>\frac{\eta r_v}4\Bigr)\le2\exp\Bigl(-\frac{n^{3/4}}
+  {2304000}\Bigr),
+\]
+\[
+  \Pr\Bigl(\sum_{s=v}^{s_\ast}c_s'(\mathcal E_s-1)>0.2L_hr_v\Bigr)\le\eu^{-0.033(n-v)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:wexp} with the coefficient bounds of Lemma~\ref{lem:coeff}, in its one-sided form for the
+unweighted tail. In the weighted case $\sum c_s^2\le9(n-v)/n^2$, $\max c_s\le3/n$ and $t=\eta
+r_v/4=\eta(n-v)/(2n)$, so the exponent is at least $\min(\eta^2(n-v)/144,\eta(n-v)/24)=\eta^2(n-v)/144$. Since $n-v\ge
+n-K\ge\eta n/2$ and $\eta\ge1/(20n^{1/12})$, this is at least $\eta^3n/288\ge n^{3/4}/2304000$. In the unweighted case
+$\sum c_s'^2\le1.21L_h^2(n-v)/n^2$, $\max c'_s\le1.1L_h/n$ and $t=0.4L_h(n-v)/n$; the exponent is at least
+$\min(0.16/4.84,\ 0.4/4.4)(n-v)\ge0.033(n-v)$.
+\end{proof}
+
+\begin{lemma}[Row deviation]\label{lem:rowdev}
+Put
+\[
+ M_v=\max(v,s_0),\qquad
+ \tilde Q_g(v)=\sum_w g_w\one\{v\le k_w\}/\max(k_w,s_0).
+\]
+Suppose $\E_U\tilde Q_{r^\ast}(v)\le
+2r_v$ and $\E_U\tilde Q_{\one_I}(v)\le2L_hr_v$. Then, conditionally on $U$,
+\[
+  \Pr_U\Bigl(|\tilde Q_{r^\ast}(v)-\E_U\tilde Q_{r^\ast}(v)|>\frac{\eta r_v}4\Bigr)\le2\eu^{-\eta^2r_vM_v/140},
+\]
+\[
+  \Pr_U\bigl(\tilde Q_{\one_I}(v)-\E_U\tilde Q_{\one_I}(v)>0.2L_hr_v\bigr)\le\eu^{-0.0096L_hr_vM_v}.
+\]
+For $v\in I$ and $1200\le h\le H$ both exponents are at least $n^{1/3}/(30000\log n)$ eventually.
+\end{lemma}
+
+\begin{proof}
+Given $U$ the summands are independent (Proposition~\ref{prop:spacings}(c)). A summand is nonzero only if $k_w\ge v$,
+so it is at most $g_w/M_v$, i.e. at most $2/M_v$ or $1/M_v$; the variance sum is at most the summand bound times the
+mean, i.e. at most $4r_v/M_v$ or $2L_hr_v/M_v$. Bernstein's inequality (applied to $\pm$ the centered sum in the
+weighted case) gives exponents
+$\frac{(\eta r_v/4)^2}{2(4r_v/M_v+2\eta r_v/(12M_v))}\ge\frac{\eta^2r_vM_v}{140}$ and
+$\frac{(0.2L_hr_v)^2}{2(2L_hr_v/M_v+0.2L_hr_v/(3M_v))}=\frac{0.04}{2(2+1/15)}L_hr_vM_v\ge0.0096L_hr_vM_v$.
+For the last claim, $r_vM_v\ge1.9s_0$: for $v\le s_0$, $r_vM_v=2(1-v/n)s_0$; on $[s_0,K]$ the function $2v(n-v)/n$ is
+concave, equal to at least $1.9s_0$ at $v=s_0$ and to $2K\omega\ge\eta n/2\gg s_0$ at $v=K$. Hence the first exponent
+is at least $1.9s_0/(400h^2\cdot140)\ge1.9\sqrt n(1-o(1))/(56000\,n^{1/6}\log n)\ge n^{1/3}/(30000\log n)$, and the second
+is larger.
+\end{proof}
+
+\subsection{The event}
+
+\begin{proposition}[Common chart event]\label{prop:common}
+There is a chart event $\mathfrak E$ with $\Pr(\mathfrak E^c)\le4/\log^2n$ eventually, on which $k_{\min}\ge s_0$,
+\eqref{eq:phi} holds with $t=s_0$, and, \emph{simultaneously for every integer $1200\le h\le H$} and every $v\in I_h$,
+\begin{equation}\label{eq:eigen}
+  (1-\eta)r_v\le\A r^\ast(v)\le(1+\eta)r_v,\qquad\A\one(v)\le2L_hr_v .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\mathfrak E_U$ be the $U$-measurable event $E_{\mathrm{sp}}\cap E_U(s_0)$ intersected with the spacing-fluctuation
+events of Lemma~\ref{lem:spacingfluct} for all $h\in[1200,H]$ and $v\in I_h$. Let $\mathfrak E$ be $\mathfrak E_U$
+intersected with $E_\varphi(s_0)$, $\{k_{\min}\ge s_0\}$ and the row-deviation events of Lemma~\ref{lem:rowdev} for all
+$h,v$.
+
+\emph{Probability.} First, $\Pr(\mathfrak E_U^c)\le2/\log^2n+n^{-1}+n^{-3}+3/s_0+O(1/n)+3n^{13/12}\exp(-n^{3/4}/2304000)$
+by Lemmas~\ref{lem:spacingcontrol}, \ref{lem:EU} and~\ref{lem:spacingfluct}, the unweighted exponent $0.033(n-v)$ being
+larger. On $\mathfrak E_U$ we show below that the hypotheses of Lemma~\ref{lem:rowdev} hold; then, conditionally on $U$,
+the row deviations fail with probability at most $3n^{13/12}\exp(-n^{1/3}/(30000\log n))$ and $E_\varphi(s_0)$ fails with
+probability at most $102\eu^{-0.02s_0}$ (Lemma~\ref{lem:proportions}); we integrate these conditional bounds over
+$\mathfrak E_U$. Finally $\{k_{\min}<s_0\}$ is charged unconditionally by Lemma~\ref{lem:smallprefix}, applied at the integer
+$t=s_0$, which satisfies $2\le s_0<n$ eventually by \eqref{eq:s}; this costs at most
+$s_0^2/(2(n-s_0))\le(1+o(1))/(2\log^2n)$. The total is at most $(2.5+o(1))/\log^2n\le4/\log^2n$.
+
+\emph{Means.} On $\mathfrak E_U$, by Lemmas~\ref{lem:distortion}, \ref{lem:coeff}(a) and~\ref{lem:spacingfluct},
+\[
+  \E_UQ_{r^\ast}(v)=\Bigl(\mu_\omega(v/n)+\theta_1\frac{\eta r_v}4+\theta_4\frac{3\log^4n}{\sqrt n}\Bigr)
+  (1+\theta_2 2\Delta_\ast)+\theta_3\frac{10\log^5n}{\sqrt n},\qquad|\theta_i|\le1,
+\]
+where the deterministic coefficient error $3\log^4n/\sqrt n$ of Lemma~\ref{lem:coeff}(a) sits inside the
+distortion factor, because Lemma~\ref{lem:distortion} multiplies all of $\sum_sc_s\mathcal E_s$;
+and $(1-0.26\eta)r_v\le\mu_\omega(v/n)\le r_v$. Since $r_v\ge\eta$, $\eta\ge1/(20n^{1/12})$ and $\Delta_\ast=o(1)$,
+the errors $(1+2\Delta_\ast)\,3\log^4n/\sqrt n$ and $10\log^5n/\sqrt n$ are both $o(\eta r_v)$, and
+$\Delta_\ast r_v=o(\eta r_v)$. Hence $(1-0.26\eta-0.25\eta-o(\eta))r_v\le\E_UQ_{r^\ast}(v)\le
+(1+0.25\eta+o(\eta))r_v$; in particular $\E_UQ_{r^\ast}(v)\le2r_v$. Similarly, by Lemma~\ref{lem:coeff}(b),
+$\E_UQ_{\one_I}(v)\le(0.55+0.2+o(1))L_hr_v\le2L_hr_v$. Since truncation only decreases the summands,
+$\E_U\tilde Q\le\E_UQ$, so the hypotheses of Lemma~\ref{lem:rowdev} hold.
+
+\emph{Truncation.} $Q_g(v)-\tilde Q_g(v)\ge0$ vanishes unless some $w$ with $k_w<s_0$ contributes, which needs
+$w\le k_w<s_0$. Hence for $g\le2$,
+\begin{align*}
+  \E_U\bigl(Q_g(v)-\tilde Q_g(v)\bigr)&\le2\sum_{w<s_0}\frac{\Pr_U(k_w<s_0)}w\le2\sum_{w<s_0}\frac{A_w(s_0-1)}w\\
+  &\le2(1+\log s_0)\Bigl(\frac{2s_0}n+\Delta_\ast\Bigr)=O(n^{-1/4}),
+\end{align*}
+using $k_w\ge w$, $1-\eu^{-x}\le x$ and Lemma~\ref{lem:spacingcontrol}(i). This is $o(\eta r_v)$ uniformly. On
+$\{k_{\min}\ge s_0\}$ we have $\tilde Q=Q$.
+
+\emph{Conclusion.} On $\mathfrak E$, for every $h$ and $v\in I_h$,
+$|Q_{r^\ast}(v)-r_v|\le(0.26+0.25+0.25+o(1))\eta r_v<\eta r_v$ and $Q_{\one_I}(v)\le(0.55+0.2+0.2+o(1))L_hr_v<2L_hr_v$,
+which is \eqref{eq:eigen}. No union of $H$ copies of a logarithmic failure probability occurs: the only events
+indexed by $(h,v)$ have stretched-exponentially small failure probabilities.
+\end{proof}
+
+\begin{remark}\label{rem:commonfix}
+Two points of this construction matter. First, all conditional probabilities are integrated only over the
+$U$-measurable event $\mathfrak E_U$; the row bounds are never used as unconditional bounds on raw deviations outside
+good spacings, and the small-prefix event is charged unconditionally rather than through a bound that presupposes it.
+Second, in the unweighted case the bound $c'_s\le1.1L_h/n$ uses the exact value of $n-K$; it is not valid to replace
+$n/K$ by $1+1/K$.
+\end{remark}
+%======================================================================
+\section{The image estimate}\label{sec:A2E}
+%======================================================================
+
+The aim of this section is the following bound, valid on the common chart event of
+Proposition~\ref{prop:common}. Recall $Z_h=|f^h([n])\setminus\cyc(f)|$ for the auxiliary map $f$.
+
+\begin{proposition}[Image estimate]\label{prop:A2E}
+Eventually, on $\mathfrak E$, for every integer $1\le h\le H$,
+\[
+  \E_k Z_h\le C_0\,\frac nh,\qquad C_0=16000 .
+\]
+\end{proposition}
+
+For $h<1200$ the bound is trivial since $Z_h\le n\le C_0n/h$. Throughout the rest of the section we fix $1200\le
+h\le H$, work on $\mathfrak E$, and write $\eta,K,I,r^\ast,L=L_h$ as in \eqref{eq:hparams}.
+
+\subsection{A path identity}
+For a sequence $\gamma=(x_0,\dots,x_h)$ of distinct vertices let $F_\gamma=\{f(x_i)=x_{i+1},\ 0\le i<h\}$. Let
+$B_\gamma$ be the event that the orbit $y_0=x_h$, $y_{t+1}=f(y_t)$ satisfies $y_t\notin\gamma$ for all $t\ge1$. Let
+$X_\gamma$ be the number of vertices $u\notin\gamma$ such that, for some $1\le j\le h$, $f^i(u)\notin\gamma$ for
+$0\le i<j$ and $f^j(u)=x_j$.
+
+\begin{lemma}\label{lem:pathidentity}
+(a) $B_\gamma$ is measurable with respect to $f(x_h)$ and $(f(y))_{y\notin\gamma}$; $X_\gamma$ is measurable with
+respect to $(f(y))_{y\notin\gamma}$. Hence the pair $(B_\gamma,X_\gamma)$ is jointly independent of $F_\gamma$.
+
+(b) On $F_\gamma$, $B_\gamma$ holds if and only if $x_h$ is not cyclic.
+
+(c) On $F_\gamma\cap B_\gamma$, the number $N(x_h)=\#\{u:f^h(u)=x_h\}$ equals $1+X_\gamma$.
+
+(d) Consequently
+\begin{equation}\label{eq:pathidentity}
+  \E_kZ_h=\sum_\gamma\Pr_k(F_\gamma)\,\E_k\frac{\one_{B_\gamma}}{1+X_\gamma}\le\sum_\gamma\Pr_k(F_\gamma)\,
+  \E_k\frac1{1+X_\gamma},
+\end{equation}
+the sums running over sequences of $h+1$ distinct vertices.
+\end{lemma}
+
+\begin{proof}
+(a) To decide $B_\gamma$, reveal $y_1=f(x_h)$; if $y_1\in\gamma$ the event fails; otherwise reveal $f(y_1)$, and so on.
+The procedure stops at the first hit of $\gamma$ (failure) or at the first repetition of a vertex outside $\gamma$
+(success, since the orbit is then trapped in a cycle outside $\gamma$), and it only queries $f(x_h)$ and values of $f$
+at vertices outside $\gamma$. The definition of $X_\gamma$ queries $f$ only at $f^i(u)$, $i<j$, which lie outside
+$\gamma$. The event $F_\gamma$ depends only on $f(x_0),\dots,f(x_{h-1})$, and the coordinates of $f$ are independent.
+
+(b) If $x_h$ is cyclic its orbit returns to $x_h\in\gamma$ at a positive time. Conversely if $y_t=x_j$ for some
+$t\ge1$, then on $F_\gamma$, $f^{t+h-j}(x_h)=f^{h-j}(x_j)=x_h$ with $t+h-j\ge1$, so $x_h$ is cyclic.
+
+(c) On $F_\gamma$, $f^h(x_0)=x_h$. For $1\le i\le h$, $f^h(x_i)=f^i(x_h)\ne x_h$ on $B_\gamma$, because the orbit of
+$x_h$ never returns to $\gamma$. Let $u\notin\gamma$ with $f^h(u)=x_h$, and let $t\le h$ be the first time its orbit
+enters $\gamma$, at $x_j$ say. If $t<j$ then $h-t>h-j$ (only overshooting can occur), so on $F_\gamma$,
+$f^h(u)=f^{h-t}(x_j)=f^{j-t}(f^{h-j}(x_j))=f^{j-t}(x_h)$ is a point of the orbit of $x_h$ at the positive time
+$j-t$, which on $B_\gamma$ is not in $\gamma$ and in particular is not $x_h$. If $t>j$, then $h-t<h-j$ and $f^h(u)=x_{j+h-t}\ne x_h$. Hence $t=j$, and $u$ is counted by $X_\gamma$.
+Conversely each $u$ counted by $X_\gamma$ satisfies $f^h(u)=f^{h-j}(x_j)=x_h$.
+
+(d) If $x_h=f^h(u)$ is not cyclic, then $u,f(u),\dots,f^h(u)$ are distinct (a repetition would make $f^h(u)$
+cyclic). Hence
+\[
+  Z_h=\sum_u\frac{\one\{f^h(u)\notin\cyc(f)\}}{N(f^h(u))}
+  =\sum_\gamma\one_{F_\gamma}\frac{\one\{x_h\notin\cyc(f)\}}{N(x_h)\vee1},
+\]
+where each $u$ contributes through the unique $\gamma$ starting at $u$ with $F_\gamma$. (Off $F_\gamma$ the summand
+is zero; the maximum with $1$ only avoids writing $0/0$ there, e.g.\ for the constant map to rank $1$ and
+$x_h\ne1$. On $F_\gamma$ one has $N(x_h)\ge1$ since $f^h(x_0)=x_h$, so the maximum changes nothing.) By (b) and (c) the summand
+equals $\one_{F_\gamma}\one_{B_\gamma}/(1+X_\gamma)$, and by (a) its expectation factorizes.
+\end{proof}
+
+\begin{remark}[The independence of noncyclicity fails]\label{rem:counterexample}
+It is \emph{not} true that the event $\{x_h\notin\cyc(f)\}$ is independent of $F_\gamma$, and an identity with
+unconditional noncyclicity in place of $B_\gamma$ is false. Take $n=2$, $k_1=k_2=2$ (a chart of positive
+probability), $h=1$ and $\gamma=(1,2)$. Given $f(1)=2$, vertex $2$ is always cyclic; unconditionally, vertex $2$ is
+noncyclic exactly when $f(1)=f(2)=1$, which has probability $1/4$. Here $Z_1\equiv0$ while $X_\gamma=0$, so the
+expression $\sum_\gamma\Pr(F_\gamma)\Pr(x_h\notin\cyc)\E[1/(1+X_\gamma)]$ is positive. The event $B_\gamma$ repairs
+this: it is defined without reference to the prescribed coordinates.
+\end{remark}
+
+\subsection{Backward branching processes}
+The \emph{lower} branching process on types $I$ is the multitype Galton--Watson process in which an individual of type
+$v\in I$ has, independently, one child of type $w$ with probability $P(w,v)$, for each $w\in I$. For $\epsilon>0$ the
+\emph{inflated} process uses probabilities $(1+\epsilon)P(w,v)$ (below one on $\mathfrak E$ for the values of $\epsilon$ used below: there $P(w,v)\le1/k_w\le1/s_0$ and $\epsilon\le1$,
+so $(1+\epsilon)P(w,v)\le2/s_0<1$ eventually). A process started from a
+type outside $I$ is empty. Write $Z_t$ for generation $t$ and, for $\theta>0$,
+\[
+  \phi_t(v;\theta)=1-\E_v\eu^{-\theta|Z_t|}\qquad\text{(lower process)},
+\]
+so $\phi_t(v;\theta)=0$ for $v\notin I$.
+
+\begin{lemma}[Killed Laplace lower bound]\label{lem:laplace}
+On $\mathfrak E$, for integers $0\le t\le h$ and $v\in[n]$,
+\[
+  \phi_t(v;\theta)\ge\frac{0.879\,r^\ast_v}{t+2.052/\theta}\quad(0<\theta\le0.05),\qquad
+  \phi_t(v;\theta)\ge\frac{0.879\,r^\ast_v}{t+41.04}\quad(\theta>0.05).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $0<\theta\le0.05$ and $a_0=(1-\eu^{-\theta})/2$. Since $r^\ast\le2$, $\phi_0=(1-\eu^{-\theta})\one_I\ge a_0r^\ast$.
+For $v\notin I$ the process is empty and both sides of the desired
+bound vanish. Fix $v\in I$ throughout the recursion. By
+independence of the children,
+\[
+  \phi_{t+1}(v)=1-\prod_{w\in I}\bigl(1-P(w,v)\phi_t(w)\bigr)\ge1-\exp\bigl(-\A\phi_t(v)\bigr).
+\]
+Here $r_v=r_v^\ast$.
+Define $a_{t+1}=(1-\eta)a_t-a_t^2$. If $\phi_t\ge a_tr^\ast$ then $\A\phi_t\ge a_t\A r^\ast\ge(1-\eta)a_tr^\ast$ by
+\eqref{eq:eigen}, and since $z\mapsto1-\eu^{-z}$ is increasing and $1-\eu^{-z}\ge z-z^2/2$, at $z=(1-\eta)a_tr_v$ we
+get $\phi_{t+1}(v)\ge(1-\eta)a_tr_v-a_t^2r_v^2/2\ge a_{t+1}r_v$, using $r_v\le2$. Thus $\phi_t\ge a_tr^\ast$ for all $t$.
+Now $0<a_t\le a_0\le\theta/2\le0.025$. For $b_t=a_t(1-\eta)^{-t}$,
+\[
+  \frac1{b_{t+1}}-\frac1{b_t}=\frac{(1-\eta)^t}{1-\eta-a_t}\le\frac1{1-\eta-a_0},
+\]
+so $a_t\ge(1-\eta)^t(1-\eta-a_0)/(t+1/a_0)$. For $t\le h$, $(1-\eta)^t\ge1-h\eta=0.95$; also $1-\eta-a_0\ge0.974$, and
+$a_0\ge(\theta-\theta^2/2)/2\ge0.4875\theta$, so $1/a_0<2.052/\theta$. Since $0.95\cdot0.974>0.879$, the first bound
+follows. For $\theta>0.05$ use monotonicity of $\phi_t$ in $\theta$ and the bound at $\theta=0.05$.
+\end{proof}
+
+\begin{lemma}[Inflated moments]\label{lem:inflated}
+Let $\epsilon=2h^3L^2/s_0$; eventually $\epsilon h\le0.09$ uniformly in $h\le H$. On $\mathfrak E$, for the inflated
+process, $u_t(v)=\E_v|Z_t|$ and $\varsigma_t(v)=\E_v|Z_t|^2$ satisfy, for $1\le t\le h$,
+\[
+  u_t\le2.4Lr^\ast,\qquad\varsigma_t\le30L^2t\,r^\ast .
+\]
+Consequently, if $V_j=\sum_{t=1}^j|Z_t|$ for a process started at a fixed type, then $\E V_j\le4.8Lj$ and
+$\E V_j^2\le60L^2j^3$ for $j\le h$.
+\end{lemma}
+
+\begin{proof}
+$\epsilon h=O(n^{-1/6}\log^3n)$. Let $\B=(1+\epsilon)\A$. Then $u_t=\B^t\one$, $u_1=(1+\epsilon)\A\one\le
+2(1+\epsilon)Lr^\ast$, and $\B r^\ast\le(1+\epsilon)(1+\eta)r^\ast$ by \eqref{eq:eigen}. Hence
+$u_t\le2L(1+\epsilon)^t(1+\eta)^{t-1}r^\ast\le2L\eu^{0.14}r^\ast\le2.4Lr^\ast$, using $\epsilon h+\eta h\le0.14$ and
+$\eu^{0.14}<1.2$. For the second moment, writing $|Z_t|$ as the sum over the children present of independent
+subtree counts, and bounding the cross terms by the square of the mean,
+$\varsigma_t\le\B\varsigma_{t-1}+u_t^2$, with $\varsigma_0=\one_I$. Since $u_i^2\le5.76L^2(r^\ast)^2\le11.52L^2r^\ast$ and
+$\B^ir^\ast\le\eu^{0.14}r^\ast$ for $i\le h$,
+\[
+  \varsigma_t\le\B^t\one+\sum_{i=1}^t\B^{t-i}u_i^2\le2.4Lr^\ast+11.52\,\eu^{0.14}L^2t\,r^\ast\le30L^2t\,r^\ast,
+\]
+since $L\ge\log48000>10$. Finally $\E V_j\le\sum_{t\le j}\sup u_t\le4.8Lj$ and, by Cauchy--Schwarz,
+$\E V_j^2\le j\sum_{t\le j}\sup\varsigma_t\le j\sum_{t\le j}60L^2t\le60L^2j^3$.
+\end{proof}
+
+\begin{remark}
+The inflated operator $\B$, not $\A$, must be used in \emph{both} moment recursions: the comparison in
+Lemma~\ref{lem:coupling} dominates the real exploration by the inflated process.
+\end{remark}
+
+\subsection{A genealogical coupling}
+
+\begin{lemma}[Word-indexed coupling]\label{lem:coupling}
+On $\mathfrak E$, for every sequence $\gamma$ of $h+1$ distinct vertices,
+\[
+  \E_k\frac1{1+X_\gamma}\le\E\frac1{1+\sum_{j=1}^h|Z^{(j)}_j|}+\frac{60L^2h^4\log n}{\sqrt n}+\frac6{Lh},
+\]
+where $Z^{(1)},\dots,Z^{(h)}$ are independent lower branching processes, $Z^{(j)}$ started from one individual of type
+$x_j$ (empty if $x_j\notin I$).
+\end{lemma}
+
+\begin{proof}
+\emph{Words.} For each $j\in[h]$ with $x_j\in I$ consider the set of words $(j;w_1,\dots,w_i)$, $0\le i\le j$, with
+$w_\ell\in I$; the word $(j;w_1,\dots,w_i)$ has \emph{type} $w_i$ (type $x_j$ if $i=0$) and \emph{depth} $i$. Words with
+the same last type are different words. Attach to each pair (word $W$ of depth $<j$, potential child type $w\in I$) an
+independent uniform variable $\mathsf U_{W,w}$ on $[0,1]$. The \emph{lower forest} consists of the
+roots and, recursively, the child $(W,w)$ of a present word $W$ of type $v$ whenever $\mathsf U_{W,w}\le P(w,v)$; the
+\emph{inflated forest} uses the threshold $(1+\epsilon)P(w,v)$. Each forest has the law of $h$ independent truncated
+branching processes (lower, resp. inflated), and the lower forest is pointwise contained in the inflated one. Let $V'$
+be the number of nonroot words in the inflated forest.
+
+\emph{Real exploration.} No conditioning on $F_\gamma$ is used, so it does not matter whether
+$\Pr_k(F_\gamma)>0$ (a sequence $\gamma$ with $\Pr_k(F_\gamma)=0$ contributes nothing to \eqref{eq:pathidentity}
+anyway). By Lemma~\ref{lem:pathidentity}(a), $X_\gamma$ is a function of the off-path coordinates
+$(f(y))_{y\notin\gamma}$ alone, and under $\Pr_k$ these are independent with $f(y)$ uniform on $[k_y]$; the
+expectation $\E_k[1/(1+X_\gamma)]$ in \eqref{eq:pathidentity} is the unconditional one. Since it depends only on the
+law of $(f(y))_{y\notin\gamma}$, we may evaluate it on any coupled copy of these coordinates with the correct
+marginal law. We do \emph{not} use a map $f$ sampled beforehand: the exploration below \emph{constructs} such a copy
+$(\tilde f(y))_{y\notin\gamma}$ from the uniforms $\mathsf U_{W,w}$ together with further independent randomness, and we
+then write $X_\gamma$ for the value computed from $\tilde f$. In increasing order of the indices $j\in[h]$ with
+$x_j\in I$, explore breadth first the inverse tree of $x_j$ to depth $j$, using only sources in $I\setminus\gamma$;
+for $j$ with $x_j\notin I$ the real tree is taken empty, matching the empty process $Z^{(j)}$ (no uniforms are
+defined for such $j$, and none are used). Here and below the \emph{history} is the record of the real queries made
+so far, namely which sources were tested against which targets and with what outcome, and nothing else. Maintain the set $\mathcal P_0$ of processed targets and the set of
+recruited sources. To process a real word of type $v$ and depth less than $j$: for each source $w\in I\setminus\gamma$
+not yet recruited, \emph{recruit} $w$ as a child (a real word $(W,w)$) iff $\mathsf U_{W,w}\le\hat q_{wv}$, where
+\[
+  \hat q_{wv}=\frac{P(w,v)}{1-\sum_{u\in\mathcal P_0}P(w,u)} ;
+\]
+then add $v$ to $\mathcal P_0$. Processed targets are distinct: the roots $x_j$ are distinct vertices of $\gamma$, and
+the type of a nonroot real word is a recruited source, which lies outside $\gamma$ and is recruited at most once; hence
+$v\notin\mathcal P_0$ when it is processed. For a source $w$ not yet recruited the denominator equals $|[k_w]\setminus
+\mathcal P_0|/k_w$, and it stays positive: $[k_w]\setminus\mathcal P_0$ never becomes empty, because when its last element
+$v$ is processed $\hat q_{wv}=1$ and $w$ is recruited (as $\mathsf U_{W,w}\le1$). Also $\hat q_{wv}\le1$, since
+$v\notin\mathcal P_0$. Each uniform $\mathsf U_{W,w}$ is read only when $W$ is processed, and which word is processed next
+is determined by the history, so the uniform read is independent of the history. An available source has so far only been tested negatively against the targets in
+$\mathcal P_0$, so its conditional law given the history is uniform on $[k_w]\setminus\mathcal P_0$, and
+$\Pr(f(w)=v\mid\text{history})=\hat q_{wv}$. A recruited source $w$ of a word of type $v$ is assigned $\tilde f(w)=v$. When the
+exploration ends, each source in $I\setminus\gamma$ never recruited is assigned $\tilde f(w)$ uniform on its remaining
+set $[k_w]\setminus\mathcal P_0$, and each coordinate $y\notin\gamma$ outside $I$ is assigned $\tilde f(y)$ uniform on
+$[k_y]$, using randomness independent of everything else. By the conditional probabilities just computed, and by
+induction over the steps of the exploration, $(\tilde f(y))_{y\notin\gamma}$ is independent with $\tilde f(y)$ uniform on
+$[k_y]$, which is the law of $(f(y))_{y\notin\gamma}$ under $\Pr_k$, and the recruited sets are the inverse trees of
+$\tilde f$ restricted to $I\setminus\gamma$. The fresh uniforms $\mathsf U_{W,w}$ are not exposed by the history. Recruited vertices are
+distinct, and each depth-$j$ recruit of the tree of $x_j$ first hits $\gamma$ at $x_j$ after exactly $j$ steps of
+$\tilde f$, so it is counted by $X_\gamma$; vertices that reach $\gamma$ through targets outside $I$, or through roots
+$x_j\notin I$, are not explored, and ignoring them can only lower the count. Hence
+$\sum_j\#\{\text{real words of depth }j\text{ in tree }j\}\le X_\gamma$.
+
+\emph{Embedding.} Let $\mathcal X$ (bad) be the event that some inflated nonroot word has its type in $\gamma$, or two
+inflated nonroot words have the same type, or $h+1+V'>h^3L^2$. We claim that off $\mathcal X$ every lower word is a
+real word and every real word is an inflated word. Suppose this holds for all words processed so far. Real words are
+then inflated, so $|\mathcal P_0|\le h+V'\le h^3L^2$ and $\sum_{u\in\mathcal P_0}P(w,u)\le h^3L^2/s_0=\epsilon/2\le1/2$
+(on $\mathfrak E$, $k_w\ge s_0$), whence $P(w,v)\le\hat q_{wv}\le(1+\epsilon)P(w,v)$. Thus every real recruit is an
+inflated child. A lower child $(W,w)$ of a real word $W$ has $\mathsf U_{W,w}\le P(w,v)\le\hat q_{wv}$; its type $w$ is
+the type of an inflated nonroot, so off $\mathcal X$ it is not in $\gamma$, and it has not been recruited before
+(otherwise two inflated nonroots would share the type $w$). Hence it is recruited. This proves the claim, which is a
+pointwise comparison and not an independence statement conditional on $\mathcal X^c$.
+
+Off $\mathcal X$ we get $X_\gamma\ge\sum_j|Z^{(j)}_j|$ for the lower forest, so
+$\E_k[1/(1+X_\gamma)]\le\E[1/(1+\sum_j|Z^{(j)}_j|)]+\Pr(\mathcal X)$.
+
+\emph{Bad event.} By Lemma~\ref{lem:inflated} and independence of the trees, $\E V'\le\sum_{j\le h}4.8Lj=2.4Lh(h+1)$ and
+$\E V'^2\le60L^2\sum_{j\le h}j^3+(\E V')^2\le21L^2h^4$ (using $\sum_jj^3=h^2(h+1)^2/4$ and $h\ge1200$). By Markov,
+$\Pr(h+1+V'>h^3L^2)\le2.4Lh(h+1)/(h^3L^2-h-1)\le6/(Lh)$. For the collisions, generate the inflated forest word by word
+in a fixed order. When a present word is processed, each potential child type $w$ is born with probability at most
+$(1+\epsilon)/k_w\le(1+\epsilon)/s_0$, and distinct children of one word have distinct types; so the conditional
+expected number of children whose type lies in $\gamma$ or among the types born before is at most
+$(1+\epsilon)(h+1+\#\{\text{earlier births}\})/s_0$. Summing these predictable bounds over the (finitely many) words,
+and only then bounding pathwise,
+\[
+  \Pr(\text{collision})\le\frac{1+\epsilon}{s_0}\E\bigl[(h+V')(h+1+V')\bigr]\le
+  \frac{1.1\cdot21.1\,L^2h^4}{s_0}\le\frac{60L^2h^4\log n}{\sqrt n},
+\]
+since the number of present parent words, roots included, is at most $h+V'$, and $s_0\ge\sqrt n/(1.0001\log n)$
+eventually.
+\end{proof}
+
+\subsection{The forward walk}
+Let $\nu=r^\ast/\sum_vr^\ast_v$, a probability on $[n]$ supported by $I$.
+
+\begin{lemma}[Doeblin]\label{lem:doeblin}
+On $\mathfrak E$ and for $n\ge175$, $P^2(x,\cdot)\ge0.174\,\Unif[\lfloor n/2\rfloor]$ for every $x$. Hence $P$ has a
+unique stationary law $\nu_\infty$; for every signed measure $\mu$ with $\mu([n])=0$, $\|\mu P^t\|_1\le
+0.826^{\lfloor t/2\rfloor}\|\mu\|_1$; and $\mathrm{osc}(P^tf)\le0.826^{\lfloor t/2\rfloor}\mathrm{osc}(f)$.
+\end{lemma}
+
+\begin{proof}
+For $y\le\lfloor n/2\rfloor$ and $w\in\Gset$, $P(w,y)=1/k_w\ge1/n$, so $P^2(x,y)\ge P(x,\Gset)/n\ge0.35/n$ by
+Lemma~\ref{lem:proportions}; and $0.35\lfloor n/2\rfloor/n\ge0.175(1-1/n)\ge0.174$ for $n\ge175$. Write
+$P^2=0.174\,\Pi+0.826\,R$ with $\Pi$ the constant uniform kernel and $R$ stochastic. For $\mu([n])=0$, $\mu\Pi=0$, so
+$\|\mu P^2\|_1\le0.826\|\mu\|_1$; and $\|\mu P\|_1\le\|\mu\|_1$. The oscillation bound is dual. Existence of a stationary
+law holds for any finite stochastic matrix (Ces\`aro limits), and uniqueness follows from the contraction.
+\end{proof}
+
+\begin{lemma}\label{lem:nuinf}
+On $\mathfrak E$, $\|\nu-\nu_\infty\|_1\le4\eta/0.174<0.000959$ and $\nu_\infty(r^\ast)\ge1.3183$,
+eventually.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:eigen}, $(\nu P)(v)=\A r^\ast(v)/\sum r^\ast\ge(1-\eta)\nu(v)$ for $v\in I$, and trivially off $I$. Hence the
+negative part of $\nu P-\nu$ has mass at most $\eta$ and $\|\nu P-\nu\|_1\le2\eta$. By Lemma~\ref{lem:doeblin}, telescoping gives an absolutely convergent series,
+\[
+ \nu_\infty-\nu=\sum_{j\ge0}(\nu P-\nu)P^j,\qquad
+ \|\nu_\infty-\nu\|_1\le2\eta\sum_{j\ge0}0.826^{\lfloor j/2\rfloor}
+ =4\eta/0.174.
+\]
+Use $\eta\le1/24000$. Next,
+$\sum_{v\le n}r_v^2/\sum_{v\le n}r_v=4/3-2/(3n)$, and removing the vertices $v>K$, which carry the smallest values of
+$r$, cannot decrease this $r$-weighted mean of $r$; so $\nu(r^\ast)\ge4/3-2/(3n)$. Since $r^\ast-1$ takes values in
+$[-1,1]$, $|\nu_\infty(r^\ast)-\nu(r^\ast)|=|(\nu_\infty-\nu)(r^\ast-1)|\le\|\nu-\nu_\infty\|_1$. Hence
+$\nu_\infty(r^\ast)\ge4/3-0.000959-o(1)\ge1.3183$.
+\end{proof}
+
+\begin{lemma}[Forward-walk transform]\label{lem:transform}
+On $\mathfrak E$, for every start $x$, every real $t_0\ge41$ and every $0\le\theta\le0.879$,
+\[
+  \E_x\exp\Bigl(-\theta\sum_{j=1}^h\frac{r^\ast(X_j)}{j+t_0}\Bigr)\le\eu^6\Bigl(1+\frac h{t_0+1}\Bigr)^{-\theta\nu_\infty(r^\ast)},
+\]
+where $X$ is the fresh walk with kernel $P$ started at $x$.
+\end{lemma}
+
+\begin{proof}
+Let $f_0=r^\ast-\nu_\infty(r^\ast)$ and $g=\sum_{t\ge0}P^tf_0$. Since $\nu_\infty f_0=0$,
+$P^tf_0(x)=(\delta_x-\nu_\infty)P^tf_0$ for each start $x$, so pointwise
+\[
+  |P^tf_0(x)|\le\tfrac12\|(\delta_x-\nu_\infty)P^t\|_1\,\mathrm{osc}(f_0)\le2(0.826)^{\lfloor t/2\rfloor},
+\]
+using $\|\delta_x-\nu_\infty\|_1\le2$, $\mathrm{osc}(f_0)\le2$ and the contraction of Lemma~\ref{lem:doeblin}, which
+is uniform in $x$. Taking the supremum over $x$ only after this uniform bound gives
+$\|P^tf_0\|_\infty\le2(0.826)^{\lfloor t/2\rfloor}$. For every $x,y$, the same contraction gives
+\[
+  |P^tf_0(x)-P^tf_0(y)|
+  \le \frac12\|(\delta_x-\delta_y)P^t\|_1
+  \,\mathrm{osc}(f_0)
+  \le 2(0.826)^{\lfloor t/2\rfloor}.
+\]
+Taking the supremum over $x,y$ yields
+$\mathrm{osc}(P^tf_0)\le 2(0.826)^{\lfloor t/2\rfloor}$. Summing these bounds over $t$
+(the bound on $\mathrm{osc}(g)$ comes from the oscillation bounds, not from $\|g\|_\infty$), $\|g\|_\infty<23$, $\|Pg\|_\infty<23$ and $\mathrm{osc}(g)<23$, because
+$4\sum_k0.826^k=4/0.174<23$. As $g-Pg=f_0$,
+\[
+  f_0(X_j)=\underbrace{g(X_j)-Pg(X_{j-1})}_{=:D_j}+\bigl(Pg(X_{j-1})-Pg(X_j)\bigr),
+\]
+where $D_j$ is a martingale difference with conditional range at most $\mathrm{osc}(g)<23$. With $w_j=1/(j+t_0)$,
+summation by parts gives $|\sum_{j=1}^hw_j(Pg(X_{j-1})-Pg(X_j))|\le2w_1\|Pg\|_\infty\le46/42$. Iterating Hoeffding's
+lemma conditionally, $\E_x\exp(-\theta\sum_jw_jD_j)\le\exp(\theta^2\cdot23^2\sum_jw_j^2/8)$ and $\sum_jw_j^2\le1/t_0\le
+1/41$. Hence $\E_x\exp(-\theta\sum_jw_jf_0(X_j))\le\exp(0.879\cdot46/42+0.879^2\cdot529/328)\le\eu^{2.21}\le\eu^6$.
+Finally $\sum_jw_jr^\ast(X_j)=\sum_jw_jf_0(X_j)+\nu_\infty(r^\ast)\sum_jw_j$, $\sum_{j=1}^hw_j\ge\log(1+h/(t_0+1))$ by
+integral comparison, and $\theta\nu_\infty(r^\ast)\ge0$.
+\end{proof}
+
+\begin{remark}[The restriction $\theta\ge0$ is necessary]
+The last step uses $\theta\ge0$, and the bound is false for $\theta<0$ in general: rank $1$ has $k_1\ge1$ and the
+walk stays at rank $1$ for $h$ steps with positive probability; on that event the weighted sum equals
+$r^\ast_1\sum_jw_j$, which exceeds $\nu_\infty(r^\ast)\log(1+h/(t_0+1))$ because $r^\ast_1$ is the maximal value of $r^\ast$
+and the harmonic sum strictly exceeds the integral. Letting $\theta\to-\infty$ contradicts any bound of the stated
+form. Only $\theta=0.879$ is used below.
+\end{remark}
+
+\subsection{Proof of Proposition~\ref{prop:A2E}}
+Divide \eqref{eq:pathidentity} by $n$. The weights $\Pr_k(F_\gamma)/n$ are the probabilities that the fresh walk
+from a uniform start follows the distinct path $\gamma$; their total mass is at most one. By
+Lemma~\ref{lem:coupling},
+\[
+  \frac{\E_kZ_h}n\le\frac1n\sum_\gamma\Pr_k(F_\gamma)\,\E\frac1{1+\sum_j|Z^{(j)}_j|}+\frac{60L^2h^4\log n}{\sqrt n}+\frac6{Lh}.
+\]
+The function $\gamma\mapsto\E[1/(1+\sum_j|Z^{(j)}_j|)]$ (independent lower processes rooted at $x_1,\dots,x_h$) is
+nonnegative and is defined for \emph{every} sequence of types, repeated or not, using independent copies at repeated
+types. Extending the sum to all walk paths only increases it. Using $1/(1+x)=\int_0^\infty\eu^{-\lambda(1+x)}d\lambda$,
+independence, $1-z\le\eu^{-z}$ and Lemma~\ref{lem:laplace} with $t_0(\lambda)=2.052/\min(\lambda,0.05)\ge41.04$,
+\[
+  \frac1n\sum_\gamma\Pr_k(F_\gamma)\E\frac1{1+\sum_j|Z^{(j)}_j|}\le\sup_x\int_0^\infty\eu^{-\lambda}\,
+  \E_x\exp\Bigl(-0.879\sum_{j=1}^h\frac{r^\ast(X_j)}{j+t_0(\lambda)}\Bigr)d\lambda .
+\]
+By Lemma~\ref{lem:transform} with $\theta=0.879$ and Lemma~\ref{lem:nuinf}, the integrand is at most
+$\eu^{-\lambda}\eu^6(1+h/(t_0(\lambda)+1))^{-p}$ with $p=0.879\,\nu_\infty(r^\ast)>1.154$ (item~\ref{num:power}). That $p>1$
+is essential. For $\lambda\le0.05$, $t_0+1\le2.102/\lambda$; dropping $\eu^{-\lambda}$ and integrating over
+$(0,\infty)$, this part contributes at most $\eu^6\int_0^\infty(1+h\lambda/2.102)^{-p}d\lambda=\eu^6\cdot2.102/((p-1)h)
+\le\eu^6\cdot2.102/(0.154\,h)$. For $\lambda>0.05$, $t_0+1=42.04$ and, since $42.04/h<1$ and $p-1\ge0.154$, this part is
+at most $\eu^6(h/42.04)^{-p}\le\eu^6(42.04/h)(42.04/h)^{0.154}$. Multiplying by $h$, for $h\ge1200$,
+\[
+  \frac{h\,\E_kZ_h}n\le\eu^6\Bigl(\frac{2.102}{0.154}+42.04\Bigl(\frac{42.04}h\Bigr)^{0.154}\Bigr)+
+  \frac{60L^2h^5\log n}{\sqrt n}+\frac6L .
+\]
+Now $\eu^6<404$, $42.04/h<1/28$ and $28^{-0.154}<28^{-3/20}<61/100$ (items~\ref{num:e6} and~\ref{num:28}), so the first
+term is at most $404(13.65+25.65)<15880$. The second term is $O(n^{5/12-1/2}\log^3n)=o(1)$ uniformly in $h\le H$, and
+$6/L<1$. Hence $h\E_kZ_h/n<16000$ eventually. \qed
+
+\begin{remark}\label{rem:C0}
+The value $C_0=16000$ uses only upper bounds on upper bounds; no inequality is rounded in the unfavourable direction.
+\end{remark}
+
+\begin{corollary}\label{cor:Wmean}
+Eventually, on $E_B(\rho)\cap\mathfrak E$, $\E_kW_r\le2C_0n/r$ for every integer $1\le r\le H$, and $\E_kW_0=n$.
+\end{corollary}
+
+\begin{proof}
+$W_r=|\cyc(f)|+Z_r$; use Lemma~\ref{lem:EB}, Proposition~\ref{prop:A2E} and $2C_\rho\sqrt n\le C_0n/H$ eventually.
+\end{proof}
+%======================================================================
+\section{The simultaneous height profile}\label{sec:heights}
+%======================================================================
+
+Let $\mathcal D$ be the set of powers of two $h=2^i$ with $1\le h\le H$.
+
+\begin{proposition}[Height profile]\label{prop:heights}
+Let $E_{\mathrm{prof}}$ be the event that $|V_{\ge h}(T)|\le\Ch n/h$ for every $h\in\mathcal D$. Eventually, on the
+chart event $E_B(\rho)\cap\mathfrak E$,
+\[
+  \Pr\bigl(E_{\mathrm{prof}}^c\mid U,D\bigr)\le\frac{8}{7C_0n^{3/4}} .
+\]
+Consequently $\limsup_n\Pr(E_{\mathrm{prof}}^c)\le\rho$, and since $\rho$ is arbitrary, $\Pr(E_{\mathrm{prof}})\to1$.
+\end{proposition}
+
+The proof has two steps: a variance bound for $W_h=|f^h([n])|$ under the law $\Pr_k$ of the auxiliary map, and the
+transfer of Proposition~\ref{prop:forest}.
+
+\begin{lemma}[Efron--Stein bound]\label{lem:ES}
+For every prefix vector $k$ and every $h\ge1$,
+\[
+  \Var_k(W_h)\le\frac12\sum_{r=0}^{h-1}(2r+1)\,\E_kW_r .
+\]
+\end{lemma}
+
+\begin{proof}
+Under $\Pr_k$ the coordinates $f(w)$, $w\in[n]$, are independent. Fix $w$ and let $f'$ agree with $f$ except that
+$f'(w)$ is an independent copy of $f(w)$. For $i\ge0$ let $A_i(w)$ be the event that some $u$ satisfies
+$f^i(u)=w$ and $f^j(u)\ne w$ for $0\le j<i$ (a walk of length $i$ ending at its first visit to $w$; $A_0$ always
+holds). The walk $u,f(u),\dots,f^{i-1}(u)$ avoids $w$, so $A_i(w)$ depends only on $(f(y))_{y\ne w}$ and is the
+same for $f$ and $f'$. If $A_i(w)$ holds then so does $A_{i-1}(w)$ (drop the first step), so $A_i(w)$ decreases in
+$i$. Let $\varrho_w=\max\{i\le h:A_i(w)\}$.
+
+Let $y\in f^h([n])\setminus f'^h([n])$ and $f^h(u)=y$. The orbit $u,\dots,f^{h-1}(u)$ must visit $w$, since otherwise
+$f'^h(u)=y$. If $i\le h-1$ is the first visit, then $A_i(w)$ holds, so $i\le\varrho_w$, and $y=f^{h-i}(w)$. Hence
+$f^h([n])\setminus f'^h([n])\subseteq\{f^{h-i}(w):0\le i\le\min(\varrho_w,h-1)\}$, a set of at most
+$\min(\varrho_w+1,h)$ points, and symmetrically for $f'^h([n])\setminus f^h([n])$. Therefore
+$|W_h(f)-W_h(f')|\le\min(\varrho_w+1,h)$. By the Efron--Stein inequality and the identity
+$\min(m+1,h)^2=\sum_{r=0}^{h-1}(2r+1)\one\{m\ge r\}$,
+\[
+  \Var_k(W_h)\le\frac12\sum_w\E_k\min(\varrho_w+1,h)^2=\frac12\sum_{r=0}^{h-1}(2r+1)\,\E_k\#\{w:\varrho_w\ge r\}.
+\]
+Finally $\varrho_w\ge r$ implies $A_r(w)$, hence $w\in f^r([n])$; so $\#\{w:\varrho_w\ge r\}\le W_r$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:heights}]
+Work on $E_B(\rho)\cap\mathfrak E$. By Corollary~\ref{cor:Wmean}, $\E_kW_0=n$ and $\E_kW_r\le2C_0n/r$ for
+$1\le r\le H$. For $h\in\mathcal D$, Lemma~\ref{lem:ES} and $2r+1\le3r$ give
+\[
+  \Var_k(W_h)\le\frac12\Bigl(n+\sum_{r=1}^{h-1}3r\cdot\frac{2C_0n}r\Bigr)\le\frac n2+3C_0nh\le4C_0nh .
+\]
+Since $\E_kW_h\le2C_0n/h$, Chebyshev's inequality gives
+\[
+  \Pr_k\Bigl(W_h>\frac{\Ch n}h\Bigr)\le\Pr_k\Bigl(W_h-\E_kW_h>\frac{2C_0n}h\Bigr)\le\frac{4C_0nh\cdot h^2}{4C_0^2n^2}
+  =\frac{h^3}{C_0n}.
+\]
+Summing over $h\in\mathcal D$, $\sum_{h\in\mathcal D}h^3\le\frac87H^3$, so $\Pr_k(\exists h\in\mathcal D:W_h>\Ch
+n/h)\le8H^3/(7C_0n)=8/(7C_0n^{3/4})$.
+
+\emph{Transfer.} Given $(U,D)$, the pair $(o,T)$ is uniform over eligible pairs (Proposition~\ref{prop:spacings}(a)),
+and we add an independent uniform mark $a$. By Proposition~\ref{prop:forest}(c), the vector
+$(|\Sp(T,a)|+|V_{\ge h}(T)\setminus\Sp(T,a)|)_{h\in\mathcal D}$ has the same conditional law as $(W_h)_{h\in\mathcal
+D}$ under $\Pr_k$, and it dominates $(|V_{\ge h}(T)|)_{h\in\mathcal D}$ pointwise. Hence
+$\Pr(E_{\mathrm{prof}}^c\mid U,D)\le\Pr_k(\exists h\in\mathcal D:W_h>\Ch n/h)$. The event $E_{\mathrm{prof}}$ depends
+only on $T$, so the mark plays no further role.
+
+Finally $\Pr(E_{\mathrm{prof}}^c)\le\Pr(E_B(\rho)^c)+\Pr(\mathfrak E^c)+8/(7C_0n^{3/4})\le\rho+o(1)$ by
+Lemma~\ref{lem:EB} and Proposition~\ref{prop:common}.
+\end{proof}
+
+\begin{remark}
+Only the \emph{set} of spine vertices and the hanging forest are transferred, never the order of the spine. Every
+scale in $\mathcal D$ is handled on the same chart event, and the scales are combined by a union bound whose total is
+$O(n^{-3/4})$.
+\end{remark}
+\subsection{Proof of Theorem~\ref{thm:lower}}
+Put $\mathsf B_j=2^j\cdot4\Ch n/H$ for integers $j\ge0$ with $\mathsf B_j\le n$, and let $h_j$ be the smallest power of
+two with $h_j\ge2\Ch n/\mathsf B_j$. Since $2\Ch n/\mathsf B_j=H/2^{j+1}\le H/2$ and $2\Ch n/\mathsf B_j\ge2\Ch$, we
+have $2\le h_j<4\Ch n/\mathsf B_j\le H$, so $h_j\in\mathcal D$. Note $\mathsf B_0=4\Ch n^{11/12}=C_1n^{11/12}$; hence the
+blocks $[\mathsf B_j,2\mathsf B_j)$ cover every possible value of $|M(\pi)|$ with $d_n(\pi)\ge C_1n^{-1/12}$.
+
+Condition on the chart and on $(o,T)$, and suppose $E_{\mathrm{prof}}$ holds; this event is a function of $T$, so the
+residuals remain independent $\Exp(1)$ (Proposition~\ref{prop:chart}). Let $\pi$ have $\mathsf B_j\le|M(\pi)|<2\mathsf
+B_j$. On $E_{\mathrm{prof}}$, $|V_{\ge h_j}(T)|\le\Ch n/h_j\le\mathsf B_j/2$, so Lemma~\ref{lem:climbs}(c) gives
+$kh_j\ge\mathsf B_j/2$ and
+\[
+  k\ge\frac{\mathsf B_j}{2h_j}>\frac{\mathsf B_j^2}{8\Ch n}=2\Ch4^jn^{5/6}=:\kappa_j .
+\]
+If $R(\pi)<\clo d_n(\pi)^3$ then $R(\pi)<t_j:=8\clo\mathsf B_j^3/n^3$. For a fixed jump set of size $k$,
+Lemma~\ref{lem:climbs}(a) and Lemma~\ref{lem:simplex} give probability at most $t_j^k/k!$. By Lemma~\ref{lem:count} and
+$k!\ge(k/\eu)^k$, the conditional probability that some $\pi$ in block $j$ with exactly $k$ jumps violates the bound is
+at most
+\[
+  \frac{(16\clo\mathsf B_j^4/n^2)^k}{(k!)^2}\le\Bigl(\frac{16\eu^2\clo\mathsf B_j^4}{n^2k^2}\Bigr)^k
+  <\bigl(1024\,\eu^2\clo\Ch^2\bigr)^k=2^{-k},
+\]
+using $k^2>\mathsf B_j^4/(64\Ch^2n^2)$ and the definition of $\clo$. No independence between different candidates is
+used. Summing over $k>\kappa_j$ and over $j\ge0$, the conditional failure probability is at most
+$2\sum_{j\ge0}2^{-\kappa_j}\le2\sum_{j\ge0}2^{-2\Ch(1+3j)n^{5/6}}=o(1)$, uniformly in the chart and $T$.
+
+Hence the probability that Theorem~\ref{thm:lower} fails is at most $\Pr(E_{\mathrm{prof}}^c)+o(1)$, whose limsup is
+at most $\rho$ by Proposition~\ref{prop:heights}. Since $\rho>0$ is arbitrary and no constant depends on $\rho$, the
+probability tends to zero. \qed
+
+\begin{remark}
+The argument requires no lower bound on the gap between the best and second-best assignments and no conditioning
+on such a gap. The only conditioning is on the chart and on the tree, under which the residuals of each fixed set
+of off-tree arcs are exactly independent unit exponentials (Remark~\ref{rem:residuals}); the union bound is taken
+over such fixed jump sets, never over the jumps of a permutation selected after the costs are seen.
+\end{remark}
+%======================================================================
+\section{Supply of brooms}\label{sec:supply}
+%======================================================================
+
+The upper bound uses the image estimate (Corollary~\ref{cor:Wmean} and Proposition~\ref{prop:A2E}) but neither
+the lower bound nor the concentration of $W_h$. Throughout this section we work on the chart event
+$E_B(\rho)\cap\mathfrak E$, under the law $\Pr_k$ of the auxiliary map, and fix an integer $h$ with
+\[
+  h_{\min}\le h\le\frac H{2M}.
+\]
+In particular $Mh+1\le H$ once $H\ge2$. Statements marked \emph{eventually} hold for $n$ larger than a threshold that
+depends only on $\rho$ and the absolute constants, uniformly in $h$ in this range. Put
+\[
+  N=\lfloor n/2\rfloor,\quad J_h=\bigl[\lceil h/2\rceil,h\bigr]\cap\mathbb Z,\quad\ell=\lfloor h/4\rfloor,\quad
+  h'=\lceil h/2\rceil-\ell\ge h/4 .
+\]
+Vertices (ranks) in $[N]$ are called \emph{low}. Let $\rf(u)$ be the event that $u,f(u),\dots,f^h(u)$ are distinct,
+and for $w\in[n]$ let
+\[
+  \Upsilon(w)=\#\bigl\{(u,t):u\in[N],\ \rf(u),\ t\in J_h,\ f^t(u)=w\bigr\}.
+\]
+
+\subsection{First and second moments}
+
+\begin{lemma}[Mass]\label{lem:mass}
+$\E_k\sum_w\Upsilon(w)\ge\frac{nh}4\bigl(1-\frac{h^2}{s_0}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Reveal $f(u),f^2(u),\dots$ in turn. Before the first repeat, the next value is $f$ at a vertex not yet queried, which
+is uniform on a prefix of length at least $k_{\min}\ge s_0$; it hits one of the $t$ vertices visited so far with
+probability at most $t/s_0$. Hence $\Pr_k(\neg\rf(u))\le\sum_{t=1}^ht/s_0\le h^2/s_0$. Each $u$ with $\rf(u)$ supplies
+$|J_h|=\lfloor h/2\rfloor+1\ge(h+1)/2$ pairs, so $\E_k\sum_w\Upsilon(w)\ge N|J_h|(1-h^2/s_0)$. If $h^2/s_0>1$ the claim is trivial, its right side being
+negative. Otherwise use $N|J_h|\ge(n-1)(h+1)/4\ge nh/4$, valid as $n\ge h+1$ eventually ($h\le H=n^{1/12}$).
+\end{proof}
+
+\begin{lemma}[Second moment]\label{lem:secondmoment}
+Eventually, $\E_k\sum_w\Upsilon(w)^2\le C_V\,nh^3$ with $C_V=409$.
+\end{lemma}
+
+\begin{proof}
+Expanding the square, $\sum_w\Upsilon(w)^2$ counts pairs $((u_1,t_1),(u_2,t_2))$ of counted pairs with
+$f^{t_1}(u_1)=f^{t_2}(u_2)$. If $u_1=u_2$, then $\rf(u_1)$ forces $t_1=t_2$; these contribute at most $N|J_h|$. If
+$u_1\ne u_2$, then on $\rf(u_2)$ each $t_1$ has at most one matching $t_2$, so the pair $(u_1,u_2)$ contributes at most
+$|J_h|$ times the indicator of
+\[
+  \mathcal M(u_1,u_2)=\rf(u_1)\cap\rf(u_2)\cap\bigl\{\{f^i(u_1)\}_{i\le h}\cap\{f^i(u_2)\}_{i\le h}\ne\emptyset\bigr\}.
+\]
+On $\mathcal M(u_1,u_2)$ let $r_1$ be the first $i$ with $f^i(u_1)\in\{f^j(u_2)\}_{j\le h}$ and $r_2$ the unique $j$
+with $f^{r_2}(u_2)=f^{r_1}(u_1)$; since $u_1\ne u_2$, $(r_1,r_2)\ne(0,0)$. Fix $(r_1,r_2)$ and sequences
+$x=(x_0=u_1,\dots,x_{r_1})$, $y=(y_0=u_2,\dots,y_{r_2})$ with $x_{r_1}=y_{r_2}$, and consider the event that
+$f^i(u_1)=x_i$ ($i\le r_1$), $f^j(u_2)=y_j$ ($j\le r_2$), together with $\mathcal M(u_1,u_2)$ and the given first
+merger. On it, $x_0,\dots,x_{r_1-1}$ are distinct (by $\rf(u_1)$), $y_0,\dots,y_{r_2-1}$ are distinct (by
+$\rf(u_2)$), and no $x_i$ with $i<r_1$ equals any $y_j$ with $j\le h$ (by minimality of $r_1$). So the event is
+contained in the \emph{edge-prescription event} $\{f(x_i)=x_{i+1},\,i<r_1\}\cap\{f(y_j)=y_{j+1},\,j<r_2\}$, which
+prescribes $r_1+r_2$ distinct coordinates and has probability $\prod_iP(x_i,x_{i+1})\prod_jP(y_j,y_{j+1})$. This is an
+inclusion, not an equality, and no independence is asserted after the merger. Summing these upper bounds over the
+sequences, and only then enlarging the sum to all walk paths (the summands are nonnegative),
+\[
+  \Pr_k\bigl(\mathcal M(u_1,u_2),\ \text{first merger at }(r_1,r_2)\bigr)\le\sum_yP^{r_1}(u_1,y)P^{r_2}(u_2,y),
+\]
+with $P^0=I$. Let $a_r(y)=\sum_{u\le N}P^r(u,y)$, a vector of total mass $N$. On $E_B(\rho)$, for every $y$:
+\begin{itemize}
+\item $a_1(y)\le\sum_{u\le N}1/k_u=\frac Nn\Phi_1(N)\le33\bigl(1+\log\frac nN\bigr)<56$ eventually, by
+\eqref{eq:Phi1} with $N\ge M_0$;
+\item $a_2(y)\le\sum_{u\le N}\sum_xP(u,x)/k_x=\frac1n\sum_{u\le N}\Phi_1(k_u)=\frac Nn\Phi_2(N)\le136$;
+\item for $r\ge3$ and every $x$, $P^3(x,y)\le\sum_{a,b}P(x,a)P(a,b)/k_b=\Phi_2(k_x)/n\le272/n$, and left
+multiplication by the stochastic matrix $P^{r-3}$ preserves this bound, so $a_r(y)\le272N/n\le136$.
+\end{itemize}
+Here $\Phi_2\le272$ is used at $K=N$ and at $K=k_x$, both in $[s,n]$, which is exactly the range of
+Lemma~\ref{lem:Phi2}. For $(r_1,r_2)\ne(0,0)$, bounding the factor with positive exponent by its supremum and the other
+by its mass, $\sum_{u_1,u_2\le N}\sum_yP^{r_1}(u_1,y)P^{r_2}(u_2,y)=\sum_ya_{r_1}(y)a_{r_2}(y)\le136N\le68n$. There are
+at most $(h+1)^2\le4h^2$ pairs $(r_1,r_2)$, and $|J_h|\le3h/2$, so
+\[
+  \E_k\sum_w\Upsilon(w)^2\le N|J_h|+|J_h|\cdot4h^2\cdot68n\le nh^3+408\,nh^3=409\,nh^3 .\qedhere
+\]
+\end{proof}
+
+\subsection{Retained mass and big roots}
+Let $A=[n]\setminus f^{Mh+1}([n])$; it consists of noncyclic vertices of forest height at most $Mh$. Let
+$\Nbig=\#\{w\in A:\Upsilon(w)\ge c_V'h^2\}$.
+
+\begin{lemma}\label{lem:Nbig}
+Eventually $\E_k\Nbig\ge c_an/h$, with $c_a=1/(65C_V)$.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:Wmean}, $\E_k|A^c|=\E_kW_{Mh+1}\le2C_0n/(Mh)$. By Cauchy--Schwarz, first over vertices and then
+over the probability space,
+\[
+  \E_k\sum_{w\notin A}\Upsilon(w)\le\E_k\bigl(|A^c|^{1/2}(\textstyle\sum_w\Upsilon^2)^{1/2}\bigr)\le
+  \bigl(\E_k|A^c|\cdot C_Vnh^3\bigr)^{1/2}\le nh\Bigl(\frac{2C_0C_V}{M}\Bigr)^{1/2}=\frac{nh}{16},
+\]
+by the choice $M=512C_0C_V$. Since the images $f^t([n])$ are nested, $\Upsilon$ is supported in
+$f^{\lceil h/2\rceil}([n])$, whose expected size is at most $2C_0n/\lceil h/2\rceil\le4C_0n/h$; so vertices with
+$\Upsilon<c_V'h^2$ carry expected mass at most $c_V'h^2\cdot4C_0n/h=nh/16$. With Lemma~\ref{lem:mass},
+\[
+  \bigl(\E_k\Nbig\cdot C_Vnh^3\bigr)^{1/2}\ge\E_k\sum_{w\in A,\ \Upsilon(w)\ge c_V'h^2}\Upsilon(w)\ge
+  nh\Bigl(\frac18-\frac{h^2}{4s_0}\Bigr),
+\]
+again by Cauchy--Schwarz. Eventually $h^2/(4s_0)\le0.0009$ uniformly in $h\le H$, and
+$65(0.125-0.0009)^2>1$, so $\E_k\Nbig\ge n/(65C_Vh)$.
+\end{proof}
+
+\subsection{A common handle}
+For $w\in A$ let $S_w=\{z:f^\ell(z)=w,\ z\in f^{h'}([n])\}$; its elements are noncyclic because $w$ is. For a
+vertex $z$ let
+\[
+  L^\ast(z)=\bigl\{u\in[N]:f^i(u)=z\text{ for some }i\in[h',h-\ell]\bigr\}.
+\]
+
+\begin{lemma}\label{lem:Sw}
+(a) For $w\in A$, $\Upsilon(w)\le\sum_{z\in S_w}|L^\ast(z)|$.
+
+(b) The sets $S_w$, $w\in A$, are disjoint, and $\E_k\#\{w\in A:|S_w|>K_0\}\le c_an/(2h)$, where $K_0=10C_0/c_a$.
+\end{lemma}
+
+\begin{proof}
+(a) Map a counted pair $(u,t)$ of $w$ to $(z,u)$ with $z=f^{t-\ell}(u)$. Then $f^\ell(z)=w$, $z\in f^{t-\ell}([n])
+\subseteq f^{h'}([n])$, so $z\in S_w$, and $u\in L^\ast(z)$ since $t-\ell\in[h',h-\ell]$. The map is injective: if
+$(u,t)$ and $(u,t')$ gave the same $z$, the noncyclic vertex $z$ would be visited twice by the orbit of $u$.
+
+(b) $f^\ell(z)$ determines $w$, so the $S_w$ are disjoint, and their union lies in $f^{h'}([n])\setminus\cyc(f)$,
+whose expected size is $\E_kZ_{h'}\le C_0n/h'\le4C_0n/h$ by Proposition~\ref{prop:A2E}. By Markov's inequality the
+expected number of $w$ with $|S_w|>K_0$ is at most $4C_0n/(K_0h)<c_an/(2h)$.
+\end{proof}
+
+Let $Q=\{w\in A:\Upsilon(w)\ge c_V'h^2,\ |S_w|\le K_0\}$. By Lemmas~\ref{lem:Nbig} and~\ref{lem:Sw},
+$\E_k|Q|\ge c_an/(2h)$, and each $w\in Q$ has some $z\in S_w$ with $|L^\ast(z)|\ge c_V'h^2/K_0=c_3h^2$.
+
+For every vertex $z$ (cyclic or not) put $U^\ast(z)=\{f^i(z):0\le i\le\ell\}\cap\Gset$, and let $\mathrm{Bad}(z)$ be
+the event that $z,f(z),\dots,f^\ell(z)$ are distinct and $\#\{1\le i\le\ell:f^i(z)\in\Gset\}<0.15\,\ell$.
+
+\begin{lemma}[Bad handles]\label{lem:bad}
+For every $z$, $\Pr_k(\mathrm{Bad}(z))\le\eu^{-0.04375\,\ell}$, and $\E_k\#\{z:\mathrm{Bad}(z)\}\le c_an/(4h)$ for
+every $h\ge1744$.
+\end{lemma}
+
+\begin{proof}
+Couple the orbit of the deterministic vertex $z$ with the fresh walk $X$ from $z$, using the value of $f$ at a new
+vertex for the next step of $X$; the two agree up to and including the first repeat. On the event that
+$z,\dots,f^\ell(z)$ are distinct, the indicators $\one\{f^i(z)\in\Gset\}$, $1\le i\le\ell$, are the walk indicators
+$\one\{X_i\in\Gset\}$, whose conditional success probabilities given the past are $P(X_{i-1},\Gset)\ge0.35$
+(Lemma~\ref{lem:proportions}). By Lemma~\ref{lem:bernoulli}, the probability that fewer than
+$0.175\ell$ of them succeed is at most $\eu^{-0.35\ell/8}$, and $0.15<0.175$. No property of the orbit after a repeat
+is used, and no favourably selected $z$ is conditioned upon.
+
+Hence $\E_k\#\mathrm{Bad}\le n\eu^{-0.04375\ell}$, and it remains to show $h\eu^{-7\ell/160}\le c_a/4=1/106340$. Write
+$h=4q+r$, $0\le r\le3$, so $\ell=q$ and $h\eu^{-7q/160}\le(4q+3)\eu^{-7q/160}$. The ratio of consecutive values of the right side is $(1+4/(4q+3))\eu^{-7/160}$, which is less than one when
+$4/(4q+3)<7/160$, since $\log(1+x)\le x$; this holds for $q\ge23$, so the right side decreases in $q$ from $q=23$ on. At $q=436$ it equals $1747\,\eu^{-19.075}$, and
+$\eu^{19.075}>1747\cdot106340$ (Appendix~\ref{app:numerics}, item~\ref{num:e19}). So the bound holds for $q\ge436$,
+i.e. $h\ge1744$.
+\end{proof}
+
+\begin{definition}[Good roots]\label{def:good}
+A noncyclic vertex $w$ of $f$ is \emph{good} if there is $z$ with $f^\ell(z)=w$, $z\in f^{h'}([n])$, $|L^\ast(z)|\ge
+c_3h^2$ and $|U^\ast(z)|\ge0.15\,\ell$. For $j\ge0$ let $\mathcal N_j$ be the number of good noncyclic vertices of
+forest height exactly $j$ (the largest $i$ with $w\in f^i([n])$).
+\end{definition}
+
+\begin{lemma}\label{lem:goodmean}
+Eventually, $\E_k\sum_{j=\lceil h/2\rceil}^{Mh}\mathcal N_j\ge c_an/(4h)$. Consequently, if $j_\ast=j_\ast(h)$ is the least
+$j\in[\lceil h/2\rceil,Mh]$ maximizing $\E_k\mathcal N_j$, then $\E_k\mathcal N_{j_\ast}\ge\csup n/h^2$.
+\end{lemma}
+
+\begin{proof}
+For $w\in Q$ choose $z_w\in S_w$ with $|L^\ast(z_w)|\ge c_3h^2$. The path $z_w,\dots,f^\ell(z_w)=w$ consists of
+noncyclic, hence distinct, vertices; so if $|U^\ast(z_w)|<0.15\ell$ then $\mathrm{Bad}(z_w)$ holds. The $z_w$ are
+distinct for distinct $w$ because the $S_w$ are disjoint. Hence the number of $w\in Q$ that are not good is at most
+$\#\mathrm{Bad}$. Every $w\in Q$ lies in $A$ (forest height at most $Mh$) and in the support of $\Upsilon$ (height at
+least $\lceil h/2\rceil$). By Lemma~\ref{lem:bad} (note $h\ge h_{\min}=2000$),
+$\E_k\sum_j\mathcal N_j\ge\E_k|Q|-\E_k\#\mathrm{Bad}\ge c_an/(4h)$. There are at most $Mh$ values of $j$, so the
+maximizer has mean at least $c_an/(4Mh^2)=\csup n/h^2$. The index $j_\ast$ is a function of the chart only.
+\end{proof}
+
+\subsection{Concentration and transfer}
+
+\begin{lemma}[Bounded differences]\label{lem:bdd}
+If $f$ and $f'$ differ only at one vertex $x$, then $|\mathcal N_{j}(f)-\mathcal N_{j}(f')|\le2(Mh+2)\le4Mh$ for
+every $j\le Mh$.
+\end{lemma}
+
+\begin{proof}
+Let $\In_f(w)=\{u:f^i(u)=w\text{ for some }i\ge0\}$. This set is closed under $f$-preimages, the orbits of its
+points stay in it until they reach $w$, and the pair $(\In_f(w),f|_{\In_f(w)})$ determines whether $w$ is cyclic
+($f(w)\in\In_f(w)$) and, if not, its height, its candidates $z$, the sets $L^\ast(z)$ and $U^\ast(z)$, and hence
+whether $w$ is good and of height $j$. (The prefix lengths, hence $\Gset$, are fixed.)
+
+Suppose $w$ is good of height $j$ under $f$ but not under $f'$. If $x\notin\In_f(w)$, every $f$-path into $w$ avoids
+$x$, so $\In_f(w)\subseteq\In_{f'}(w)$ with the same restricted map; a new point of $\In_{f'}(w)$ must enter
+$\In_f(w)$ through the changed arc, so $f'(x)\in\In_f(w)$ and then $w=f'^{\,i}(x)$ for some $i\le j+1$, because the depth
+of $f'(x)$ below $w$ is at most the height $j$. If $x\in\In_f(w)$, then $w=f^i(x)$ with $i\le j$. Interchanging the
+roles of $f$ and $f'$ treats vertices that become good. Hence every vertex whose status changes lies in
+$\{f^i(x):0\le i\le Mh+1\}\cup\{f'^{\,i}(x):0\le i\le Mh+1\}$, a set of at most $2(Mh+2)$ vertices. This covers the
+creation and destruction of cycles.
+\end{proof}
+
+\begin{proposition}[Supply]\label{prop:supply}
+Eventually, on $E_B(\rho)\cap\mathfrak E$, for every integer $h\in[h_{\min},H/(2M)]$,
+\[
+  \Pr_k\Bigl(\mathcal N_{j_\ast(h)}<\frac{\csup n}{2h^2}\Bigr)\le\exp\bigl(-2\csup^2M^4\sqrt n\bigr).
+\]
+Consequently, if $\mathcal N^T_{j}$ denotes the number of vertices $w$ of $T$ off the spine $\Sp(T,a)$ that have
+tree height exactly $j$ and admit $z$ with $\parent^\ell(z)=w$, $\height_T(z)\ge h'$,
+$|\{u\in[N]:\parent^i(u)=z\text{ for some }i\in[h',h-\ell]\}|\ge c_3h^2$ and
+$|\{\parent^i(z):0\le i\le\ell\}\cap\Gset|\ge0.15\,\ell$, then
+\[
+  \Pr\Bigl(\mathcal N^T_{j_\ast(h)}<\frac{\csup n}{2h^2}\Bigm|U,D\Bigr)\le\exp\bigl(-2\csup^2M^4\sqrt n\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+McDiarmid's inequality with the $n$ independent coordinates $f(x)$ and differences $4Mh$ (Lemma~\ref{lem:bdd}), at
+deviation $t=\csup n/(2h^2)$ below the mean $\E_k\mathcal N_{j_\ast}\ge\csup n/h^2$, gives the exponent
+$2t^2/(16M^2h^2n)=\csup^2n/(32M^2h^6)\ge2\csup^2M^4\sqrt n$, using $h^6\le H^6/(2M)^6=\sqrt n/(64M^6)$.
+
+For the transfer, note that goodness and height of a noncyclic vertex $w$ are determined by its forest subtree. For a
+vertex $w$ off the spine, all tree descendants are off the spine, tree heights equal forest heights, and the conditions
+defining $\mathcal N^T_j$ are the same functional of $(\Sp(T,a),\phi_{T,a})$ as the conditions defining $\mathcal N_j$
+are of $(\cyc(f),\phi_f)$. By Propositions~\ref{prop:spacings}(a) and~\ref{prop:forest}(b), $\mathcal N^T_{j_\ast}$ given
+$(U,D)$ has the law of $\mathcal N_{j_\ast}$ under $\Pr_k$. No ordered path along a cycle is transferred to the spine.
+\end{proof}
+\section{Broom construction}\label{sec:broom-wiring}
+\subsection{Brooms and blocks}
+Fix a scale $h\in[h_{\min},H/(2M)]$ and an integer $m\ge1$, and suppose $\mathcal N^T_{j_\ast(h)}\ge m$; this is an
+event in $\sigma(U,D,o,T,a)$, since the spine $\Sp(T,a)$ in the definition of $\mathcal N^T$ depends on the mark $a$. Using only
+$(U,D,o,T,a)$ and a deterministic rule (for example, least labels first), select $m$ distinct vertices $w_1,\dots,w_m$
+counted by $\mathcal N^T_{j_\ast}$ and, for each $b$, a witness $z_b$ as in Proposition~\ref{prop:supply}. Define the
+\emph{handle} and \emph{bush}
+\[
+  \Hd_b=\{\parent^i(z_b):0\le i\le\ell\}\cap\Gset,\qquad
+  \Bu_b=\{u\in[N]:\parent^i(u)=z_b\text{ for some }i\in[h',h-\ell]\},
+\]
+so $|\Hd_b|\ge0.15\,\ell\ge0.15h/8$ (as $\ell=\lfloor h/4\rfloor\ge h/8$) and $|\Bu_b|\ge c_3h^2$. Every vertex of
+$\Hd_b$ is a tree ancestor of every vertex of $\Bu_b$, and $\parent^\ell(z_b)=w_b$.
+
+\begin{lemma}[Blocks]\label{lem:blocks}
+(a) The subtrees of $w_1,\dots,w_m$ are disjoint, and $\Hd_b\cup\Bu_b$ lies in the subtree of $w_b$.
+
+(b) For all $b,b'$ and $x\in\Hd_b$, $v\in\Bu_{b'}$: $x\ne v$, the arc $(x,v)$ is not an arc of $T$, and $a_{xv}>0$.
+Hence $R_{xv}=\xi_{xv}$.
+
+(c) The sets $\Hd_b\times\Bu_{b'}$, $b,b'\in[m]$, are pairwise disjoint sets of arcs. Almost surely on the event
+$\{\mathcal N^T_{j_\ast}\ge m\}\in\sigma(U,D,o,T,a)$, under the conditional law given $(U,D,o,T,a)$, the block minima $W_{bb'}=\min\{\xi_{xv}:(x,v)\in\Hd_b\times\Bu_{b'}\}$ are
+independent, $W_{bb'}\sim\Exp(N_{bb'})$ with $N_{bb'}=|\Hd_b||\Bu_{b'}|\ge c_2c_3h^3$.
+\end{lemma}
+
+\begin{proof}
+(a) The $w_b$ all have tree height exactly $j_\ast$; if one were a strict ancestor of another, its height would be
+larger. Hence none is an ancestor of another and their subtrees are disjoint. The handle runs from $z_b$ up to $w_b$
+and the bush lies below $z_b$.
+
+(b) $x\in\Gset$ means $k_x\ge n/2$, so $k_x\ge N\ge v$ and $a_{xv}>0$ (eligibility, Section~\ref{sec:chart}), whence
+$(-a_{xv})_+=0$. If $b=b'$, then $v$ is a strict descendant of $z_b$ while $x$ and $\parent(x)$ are $z_b$ or ancestors
+of it; so $v\ne x$ and $v\ne\parent(x)$. If $b\ne b'$, then $x\ne v$ by (a). If moreover $x\ne w_b$, then $\parent(x)$
+lies in the subtree of $w_b$, which does not contain $v$. If $x=w_b$, then $w_b\ne o$ because $w_b$ is off the spine,
+so $\parent(w_b)$ exists and has height at least $j_\ast+1$, while $v$ is a strict descendant of $w_{b'}$ and has
+height at most $j_\ast-1$. In all cases $(x,v)$ is not a tree arc, and $R_{xv}=(-a_{xv})_++\xi_{xv}=\xi_{xv}$ by
+Proposition~\ref{prop:chart}.
+
+(c) Disjointness follows from (a). The selection is a function of $(U,D,o,T,a)$, and by
+Proposition~\ref{prop:chart} the residuals on the off-tree arcs are independent $\Exp(1)$ given $(U,D,o,T)$ (the independent mark adds
+no information about residuals given these data, and selection precedes
+all residual observations). A minimum of $N$ independent unit exponentials is $\Exp(N)$, and
+$N_{bb'}\ge0.15(h/8)c_3h^2=c_2c_3h^3$. Many blocks share a row or a column, but no two share an arc, which is all that
+independence requires.
+\end{proof}
+
+\begin{proposition}[One scale]\label{prop:onescale}
+In the situation above, almost surely on the event $\{\mathcal N^T_{j_\ast}\ge m\}\in\sigma(U,D,o,T,a)$, the
+conditional probability given $(U,D,o,T,a)$ of the following is at least $1-\eu^{-0.18m}$: there is a permutation $\pi$
+with
+\[
+  n\,d_n(\pi)\ge\frac{mh}4\qquad\text{and}\qquad R(\pi)\le\frac3{c_2c_3h^3}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\lambda=c_2c_3h^3$ and $E_{bb'}=N_{bb'}W_{bb'}$; by Lemma~\ref{lem:blocks}(c) these are independent $\Exp(1)$ given
+the selection. Let $\tau$ minimize $\sum_bW_{b,\tau(b)}$ and $\tau_E$ minimize $\sum_bE_{b,\tau_E(b)}$. Pointwise,
+\[
+  \sum_bW_{b,\tau(b)}\le\sum_bW_{b,\tau_E(b)}=\sum_b\frac{E_{b,\tau_E(b)}}{N_{b\tau_E(b)}}\le\frac{\mathsf C_m(E)}\lambda,
+\]
+and by Proposition~\ref{prop:radial}, $\mathsf C_m(E)\le3$ except with probability at most $\eu^{-0.18m}$.
+
+For each $b$ choose an arc $(x_b,v_{\tau(b)})\in\Hd_b\times\Bu_{\tau(b)}$ attaining $W_{b,\tau(b)}$. As $\tau$ is a
+bijection, each broom has exactly one chosen outgoing arc, from $x_b\in\Hd_b$, and exactly one chosen incoming arc, into
+$v_b\in\Bu_b$. Since $x_b$ is an ancestor of $v_b$, the tree path $P_b$ from $v_b$ up to $x_b$ is defined, and
+$|P_b|\ge h'+1\ge h/4$. The paths $P_b$ are disjoint by Lemma~\ref{lem:blocks}(a). Define
+\[
+  \pi(y)=\begin{cases}\parent(y),&y\in P_b\setminus\{x_b\},\\ v_{\tau(b)},&y=x_b,\\ y,&y\notin\bigcup_bP_b.\end{cases}
+\]
+The map $\parent$ sends $P_b\setminus\{x_b\}$ bijectively onto $P_b\setminus\{v_b\}$, and the jumps send
+$\{x_b\}_b$ bijectively onto $\{v_b\}_b$, so $\pi$ is a permutation (also when $\tau(b)=b$, where $P_b$ closes into a
+cycle). Every vertex of $\bigcup_bP_b$ is moved, so $nd_n(\pi)=\sum_b|P_b|\ge mh/4$. By \eqref{eq:Rpi}, tree arcs
+and fixed points contribute zero reduced cost, so by Lemma~\ref{lem:blocks}(b)
+$R(\pi)=\sum_b\xi_{x_bv_{\tau(b)}}=\sum_bW_{b,\tau(b)}\le3/\lambda$. Undoing the ranking and the alignment of
+Section~\ref{sec:chart} turns $\pi$ into a permutation of the original matrix with the same $d_n$ and $R$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+The interval $[C_1'n^{-1/12},d_0]$ is nonempty exactly when $H\ge C_1'/d_0=2M(h_{\min}+1)$; assume this. For
+$j=0,1,\dots,J$ with $J=\lfloor\log_2(d_0H/C_1')\rfloor$ put
+\[
+  d_j=d_02^{-j},\qquad h_j=\Bigl\lfloor\frac{\csup}{16d_j}\Bigr\rfloor,\qquad m_j=\Bigl\lceil\frac{4d_jn}{h_j}\Bigr\rceil .
+\]
+\emph{Admissible scales.} $d_j\le d_0=\csup/(16(h_{\min}+1))$ gives $h_j\ge h_{\min}+1$, and $d_j\ge d_J\ge C_1'/H$
+with $C_1'=M\csup/8$ gives $h_j\le\csup H/(16C_1')=H/(2M)$. Since $h_j\le\csup/(16d_j)<h_j+1\le2h_j$,
+\[
+  \frac{64(C_1')^2n^{5/6}}{\csup}\le\frac{64d_j^2n}{\csup}\le m_j\le\frac{\csup n}{4h_j^2}+1\le\frac{\csup n}{2h_j^2}
+\]
+eventually, the last step because $\csup n/(4h_j^2)\ge\csup n^{5/6}/4\ge1$. Also $m_jh_j/4\ge d_jn$, and
+$h_j>\csup/(32d_j)$, so $3/(c_2c_3h_j^3)<3\cdot32^3d_j^3/(c_2c_3\csup^3)=(\Cupc/8)\,d_j^3$.
+
+\emph{Probability.} Condition on the chart. On $E_B(\rho)\cap\mathfrak E$, Proposition~\ref{prop:supply} gives
+$\mathcal N^T_{j_\ast(h_j)}\ge\csup n/(2h_j^2)\ge m_j$ except with conditional probability
+$\exp(-2\csup^2M^4\sqrt n)$. This supply event depends only on $(U,D,o,T,a)$: the index $j_\ast(h_j)$ is a function of
+the chart, and $\mathcal N^T_{j}$ counts vertices off the spine $\Sp(T,a)$, which depends on the auxiliary mark $a$ as
+well as on $(o,T)$. In particular it is measurable with respect to the conditioning $\sigma$-field
+$\sigma(U,D,o,T,a)$ of Proposition~\ref{prop:onescale}, and it is independent of the residuals $\xi$ given $(U,D,o,T)$. Conditionally on $(U,D,o,T,a)$ on that event,
+Proposition~\ref{prop:onescale} with $m=m_j$ fails with probability at most
+$\eu^{-0.18m_j}\le\exp(-11.52(C_1')^2n^{5/6}/\csup)$. The scales are treated separately; no independence between
+scales is used. A union bound over the $J+1=O(\log n)$ scales gives, eventually,
+\[
+  \Pr(\text{some scale fails})\le\rho+\frac4{\log^2n}+(J+1)\Bigl(\eu^{-2\csup^2M^4\sqrt n}+
+  \eu^{-11.52(C_1')^2n^{5/6}/\csup}\Bigr),
+\]
+whose limsup is at most $\rho$; as $\rho$ is arbitrary it tends to zero.
+
+\emph{Every real $d$.} On the event that no scale fails, let $d\in[C_1'n^{-1/12},d_0]$ and $j=\lfloor\log_2(d_0/d)\rfloor$.
+Then $0\le j\le J$ and $d\le d_j<2d$. The permutation of scale $j$ has $d_n(\pi)\ge d_j\ge d$ and
+$R(\pi)\le(\Cupc/8)d_j^3<\Cupc d^3$. Both endpoints are included, and no union over a continuum of distances
+occurs. \qed
+
+\begin{remark}
+The wiring is not conditioned on the lower-bound event, and the root $o$ and mark $a$ are auxiliary: the event of
+Theorem~\ref{thm:upper} is an event about $Y$ alone, and its failure forces the failure of the auxiliary
+construction, so bounding the latter bounds the former.
+\end{remark}
+%======================================================================
+\section{Assembly, corollaries and finite-size cutoffs}\label{sec:assembly}
+%======================================================================
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{ssec:assemblymain}
+Let $\mathcal L_n$ be the event of Theorem~\ref{thm:lower} and $\mathcal U_n$ the event of Theorem~\ref{thm:upper}.
+Both are events about $Y$ alone (for $\mathcal U_n$ see the remark at the end of Section~\ref{sec:broom-wiring}). Both are
+measurable: since $d_n(\pi)$ takes values in $\{0,1/n,\dots,1\}$, splitting the range of $d$ at the points $k/n$ and
+using that there are finitely many permutations reduces each to finitely many measurable conditions on the variables
+$R(\pi)$ and $d_n(\pi)$. Moreover
+$\Pr(\mathcal L_n\cap\mathcal U_n)\to1$. Fix an outcome in $\mathcal L_n\cap\mathcal U_n$ and a real
+$d\in[C_1n^{-1/12},d_0]$. Since $d\ge C_1n^{-1/12}>C_1'n^{-1/12}$, the event $\mathcal U_n$ provides a permutation $\pi$
+with $d_n(\pi)\ge d$ and $R(\pi)\le\Cupc d^3$, so $F_n(d)\le\Cupc d^3$. The minimum defining $F_n(d)$ is over a finite
+set, nonempty since $n\ge2$ (Section~\ref{sec:intro}), and is attained by some $\pi^\ast$ with $d_n(\pi^\ast)\ge d\ge C_1n^{-1/12}$; on $\mathcal L_n$,
+$F_n(d)=R(\pi^\ast)\ge\clo d_n(\pi^\ast)^3\ge\clo d^3$. Both bounds hold for every $d$ in the interval on the same
+outcome. \qed
+
+\subsection{Proof of Corollary~\ref{cor:uniq}}
+On $\mathcal L_n$, let $\pi$ be any permutation. If $d_n(\pi)<C_1n^{-1/12}$ there is nothing to prove. Otherwise
+$R(\pi)\ge\clo d_n(\pi)^3$, that is, $d_n(\pi)\le(R(\pi)/\clo)^{1/3}$. For the second statement, if $R(\pi)\le\varepsilon$
+then $(R(\pi)/\clo)^{1/3}\le(\varepsilon/\clo)^{1/3}$; the event $\mathcal L_n$ does not depend on $\varepsilon$. \qed
+
+\begin{remark}
+Corollary~\ref{cor:uniq} uses only the lower bound and holds whenever $\mathcal L_n$ holds, including for $n$ so small
+that the interval of Theorem~\ref{thm:main} is empty (for $n<C_1^{12}$ the bound is trivial because
+$C_1n^{-1/12}>1$).
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:exponent}}
+On $\mathcal L_n\cap\mathcal U_n$ and for $d\in[C_1n^{-1/12},d_0]$ we have $0<\clo d^3\le F_n(d)\le\Cupc d^3$ and $\log
+d<0$ (because $d_0<1$). Taking logarithms and dividing by $\log d$, which reverses the inequalities,
+\[
+  3+\frac{\log\Cupc}{\log d}\le\frac{\log F_n(d)}{\log d}\le3+\frac{\log\clo}{\log d},
+\]
+which is the displayed bound. If $(d'_n)$ is deterministic with $d'_n$ in the window for large $n$ and $d'_n\to0$, then
+$|\log d'_n|\to\infty$, so for every $\varepsilon>0$ the deviation exceeds $\varepsilon$ only off $\mathcal
+L_n\cap\mathcal U_n$ once $n$ is large, an event of probability $o(1)$. \qed
+
+\begin{remark}
+Because Theorem~\ref{thm:main} holds simultaneously over the window, Corollary~\ref{cor:exponent} also holds for
+random sequences $d_n$ with $0<d_n<1$ almost surely that lie in the window with probability tending to one and satisfy
+$d_n\to0$ in probability. (The condition $0<d_n<1$ keeps the ratio $\log F_n(d_n)/\log d_n$ defined off the window;
+alternatively, the ratio may be given an arbitrary value there.)
+We state only the deterministic version.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:explower}}
+Write $\varepsilon_n=C_1n^{-1/12}$ and let $\pi$ be a random permutation. We first claim the pointwise inequality
+\begin{equation}\label{eq:pointlow}
+  R(\pi)\ \ge\ \clo\bigl(d_n(\pi)^3-\varepsilon_n^3\bigr)\one_{\mathcal L_n}.
+\end{equation}
+Off $\mathcal L_n$ the right side is $0\le R(\pi)$. On $\mathcal L_n$, if $d_n(\pi)\ge\varepsilon_n$ then
+$R(\pi)\ge\clo d_n(\pi)^3$ by the definition of $\mathcal L_n$ (which applies to \emph{every} permutation, so also to
+the value of $\pi$ at this outcome, however $\pi$ was chosen); if $d_n(\pi)<\varepsilon_n$ the right side is negative.
+Since $R(\pi)\ge0$, $\E R(\pi)\in[0,\infty]$ is defined, and taking expectations in \eqref{eq:pointlow}, using
+$0\le d_n(\pi)\le1$,
+\[
+  \E R(\pi)\ge\clo\bigl(\E[d_n(\pi)^3]-\E[d_n(\pi)^3\one_{\mathcal L_n^c}]-\varepsilon_n^3\bigr)
+  \ge\clo\bigl(\E[d_n(\pi)^3]-\Pr(\mathcal L_n^c)-\varepsilon_n^3\bigr).
+\]
+By Jensen's inequality for the convex function $x\mapsto x^3$ on $[0,1]$, $\E[d_n(\pi)^3]\ge(\E\,d_n(\pi))^3$, and
+$\varepsilon_n^3=C_1^3n^{-1/4}$. This is \eqref{eq:explowA}.
+
+For \eqref{eq:explowB} we use the same event in a different way. On $\mathcal L_n$, if $d_n(\pi)\ge\varepsilon_n$
+then $R(\pi)\ge\clo d_n(\pi)^3\ge\clo(d_n(\pi)-\varepsilon_n)^3$; if $d_n(\pi)<\varepsilon_n$ then
+$(d_n(\pi)-\varepsilon_n)_+=0\le R(\pi)$. Off $\mathcal L_n$, $R(\pi)\ge0$. Hence, pointwise,
+\[
+  R(\pi)\ge\clo X^3,\qquad X=\bigl(d_n(\pi)-\varepsilon_n\bigr)_+\one_{\mathcal L_n}\in[0,1].
+\]
+Since $X\ge(d_n(\pi)-\varepsilon_n)\one_{\mathcal L_n}$ and $0\le d_n(\pi)\le1$,
+\[
+  \E X\ \ge\ \E[d_n(\pi)\one_{\mathcal L_n}]-\varepsilon_n\Pr(\mathcal L_n)\ \ge\ \E\,d_n(\pi)-\Pr(\mathcal L_n^c)-\varepsilon_n .
+\]
+By Jensen's inequality for the convex function $x\mapsto x^3$ on $[0,1]$ and $X\ge0$,
+$\E R(\pi)\ge\clo\E X^3\ge\clo(\E X)^3\ge\clo(\E\,d_n(\pi)-\varepsilon_n-\Pr(\mathcal L_n^c))_+^3$, which is
+\eqref{eq:explowB}.
+
+If $\E\,d_n(\pi)\ge d$, the right sides of \eqref{eq:explowA} and \eqref{eq:explowB} are at least the same expressions
+with $\E\,d_n(\pi)$ replaced by $d$ (both are nondecreasing in $\E\,d_n(\pi)$), bounds that do not depend on $\pi$; taking
+the infimum over $\pi$ gives the stated lower bound for $G_n(d)$, and the limit statements follow from $\Pr(\mathcal
+L_n^c)\to0$ (Theorem~\ref{thm:lower}). \qed
+
+\begin{remark}[Relation to Aldous's theorem]
+In the normalization of~\cite{Aldous2001} the costs are $c(i,j)=nY_{ij}$, with exponential law of mean $n$, and the
+cost of $\mu$ is $n^{-1}\sum_ic(i,\mu(i))=E(\mu)$. If $\E\,n^{-1}\#\{i:\mu_n(i)\ne\sigma(i)\}\ge\delta$, then
+Corollary~\ref{cor:explower} gives $\liminf_n\E R(\mu_n)\ge\clo\delta^3$, and combined with
+$\E E(\sigma)\to\zeta(2)$~\cite[Theorem~1]{Aldous2001} it gives $\liminf_n\E E(\mu_n)\ge\zeta(2)+\clo\delta^3$. This is
+the conclusion of~\cite[Theorem~4]{Aldous2001} with $\varepsilon(\delta)=\clo\delta^3$. The excess form, which is all
+that Corollary~\ref{cor:explower} asserts, does not use~\cite{Aldous2001}.
+\end{remark}
+
+\paragraph{Comparison of the two bounds.} As expressions in free parameters neither bound dominates the other.
+The examples do not assert that these failure probabilities occur. Write $a=\E\,d_n(\pi)$ and
+$p=\Pr(\mathcal L_n^c)$. If $a=1$, $p=0.1$ and $\varepsilon_n$ is negligible, \eqref{eq:explowA} gives about $0.9\,\clo$
+and \eqref{eq:explowB} about $0.729\,\clo$. If $a$ is small, \eqref{eq:explowB} is positive as soon as
+$a>\varepsilon_n+p$, while \eqref{eq:explowA} needs $a^3>\varepsilon_n^3+p$; so for shrinking distances
+\eqref{eq:explowB} is the useful form, giving $G_n(d_n)\ge\clo d_n^3(1-o(1))$ whenever $\varepsilon_n+p=o(d_n)$. This deduction alone does not estimate $p$.
+For $r=\lceil C_1n^{11/12}\rceil\le n$, \eqref{eq:finitegood} and \eqref{eq:finitefail}
+with $a=\clo$ bound $p$ explicitly for $n\ge1000$. If $r>n$ then $p=0$.
+
+\subsection{Proof of Corollary~\ref{cor:expfixed}}
+Fix $d\in(0,1/4]$. For each $n\ge2$ the minimum defining $F_n(d)$ is over a finite nonempty set of permutations
+(Section~\ref{sec:intro}); let
+$\pi^\ast_n$ be the least minimizer in a fixed order, a measurable function of $Y$ with $d_n(\pi^\ast_n)\ge d$ and
+$R(\pi^\ast_n)=F_n(d)$.
+
+\emph{Lower bounds.} Since $d_n(\pi^\ast_n)\ge d$ pointwise, $\pi^\ast_n$ is admissible for $G_n(d)$, so $G_n(d)\le\E
+F_n(d)$ for every $n\ge2$ (the same argument applies to every $d\in(0,1]$). Corollary~\ref{cor:explower} gives $\liminf_nG_n(d)\ge\clo d^3$, hence also $\liminf_n\E
+F_n(d)\ge\clo d^3$.
+
+\emph{Upper bound.} For $n\ge2$, Lemma~\ref{lem:fallback} provides a minimizer $\pi^{\mathrm{fb}}$ for $F_n(1)$ with
+$d_n(\pi^{\mathrm{fb}})\ge1/4\ge d$, so $F_n(d)\le R(\pi^{\mathrm{fb}})$ everywhere. If $d\in[d_0,1/4]$, then for every
+$n\ge2$, by the Cauchy--Schwarz inequality and Lemma~\ref{lem:fallback},
+\[
+  G_n(d)\le\E F_n(d)\le\E R(\pi^{\mathrm{fb}})\le\bigl(\E R(\pi^{\mathrm{fb}})^2\bigr)^{1/2}<11<\Cupc d_0^3\le\Cupc d^3,
+\]
+using $\Cupc d_0^3=192/(c_2c_3\,2001^3)>11$ (Appendix~\ref{app:numerics}, item~\ref{num:quarter}). This elementary
+bound gives no information about the true size of $\E F_n(d)$ on $[d_0,1/4]$. Now let $d\in(0,d_0]$; then
+$d_0<1/4$ (item~\ref{num:fallback}). Once $n$ is so large that $C_1'n^{-1/12}\le d$, the event $\mathcal U_n$ of
+Theorem~\ref{thm:upper} yields a permutation $\pi$ with $d_n(\pi)\ge d$ and $R(\pi)\le\Cupc d^3$, so $F_n(d)\le\Cupc
+d^3$ on $\mathcal U_n$. Hence, by the Cauchy--Schwarz inequality and Lemma~\ref{lem:fallback},
+\[
+  \E F_n(d)\le\Cupc d^3+\E\bigl[R(\pi^{\mathrm{fb}})\one_{\mathcal U_n^c}\bigr]\le\Cupc d^3+11\,\Pr(\mathcal U_n^c)^{1/2}.
+\]
+Since $\Pr(\mathcal U_n^c)\to0$, $\limsup_n\E F_n(d)\le\Cupc d^3$, and $\limsup_nG_n(d)\le\limsup_n\E F_n(d)$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:expuniform}}
+Let $n\ge2$ and $d\in[C_1n^{-1/12},1]$. Fix an outcome in $\mathcal L_n$. The set $\{\pi:d_n(\pi)\ge d\}$ is nonempty
+(Section~\ref{sec:intro}), and each of its members has $d_n(\pi)\ge d\ge C_1n^{-1/12}$, hence $R(\pi)\ge\clo
+d_n(\pi)^3\ge\clo d^3$ by the definition of $\mathcal L_n$. So $F_n(d)\ge\clo d^3$ on $\mathcal L_n$, for every such $d$
+on the same outcome. Everywhere $F_n(d)\ge0$, and $F_n(d)$ is a measurable function of $Y$ (a minimum of finitely many
+measurable functions over a measurably chosen index set). Therefore
+$\E F_n(d)\ge\E[F_n(d)\one_{\mathcal L_n}]\ge\clo d^3\Pr(\mathcal L_n)$ for every $d$ in the interval, and the
+remaining statements follow from $\Pr(\mathcal L_n)\to1$ (Theorem~\ref{thm:lower}). No rate for $\Pr(\mathcal L_n^c)$
+enters, because the failure probability multiplies the bound instead of being subtracted from it. \qed
+
+\begin{remark}[What is and is not uniform]
+The proofs of Corollaries~\ref{cor:explower}--\ref{cor:expuniform} use only the events $\mathcal L_n$, $\mathcal U_n$ of
+\mbox{Theorems}~\ref{thm:lower} and~\ref{thm:upper}, the boundedness $0\le d_n\le1$, Jensen's inequality and the derangement of
+Lemma~\ref{lem:fallback}. This argument alone uses no explicit rates. Theorem~\ref{thm:finite} and
+\eqref{eq:finitefail} separately strengthen the lower estimates. This affects the three kinds of expectation bound differently.
+\begin{itemize}[leftmargin=*]
+\item \emph{Lower bound for $\E F_n(d)$:} uniform over $d\in[C_1n^{-1/12},1]$, with no rate needed
+(Corollary~\ref{cor:expuniform}).
+\item \emph{Lower bound for $G_n(d)$:} the error $\Pr(\mathcal L_n^c)$ is additive, because the constraint
+$\E\,d_n(\pi)\ge d$ holds only on average and the proof gives no control of the disagreement placed on $\mathcal
+L_n^c$. A relative version uniform over $d=d_n\to0$ would follow from \eqref{eq:explowB} if $C_1n^{-1/12}+\Pr(\mathcal
+L_n^c)=o(d_n)$; the direct estimate of Theorem~\ref{thm:finite} needs no such restriction.
+\item \emph{Upper bounds for $\E F_n(d)$ and $G_n(d)$:} here derived for fixed $d\in(0,1/4]$; on $[d_0,1/4]$ they are
+elementary and hold for every $n\ge2$. In the fixed-distance argument
+used here, the additive error $11\Pr(\mathcal U_n^c)^{1/2}$ would be negligible relative to $d_n^3$ along
+$d=d_n\to0$ (with $C_1'n^{-1/12}\le d_n\le d_0$) if $\Pr(\mathcal U_n^c)^{1/2}=o(d_n^3)$. That rate is sufficient
+for this argument; it is not shown to be necessary for the conclusion. Theorem~\ref{thm:finiteupper} obtains uniform estimates
+by a different argument.
+\end{itemize}
+\end{remark}
+
+\subsection{Ledger of finite-size cutoffs}\label{sec:cutoffs}
+The height and broom estimates in Theorem~\ref{thm:main} hold for each fixed
+$\rho\in(0,1)$ and $n\ge n_\ast(\rho)$ sufficiently large, with no computed threshold.
+Theorems~\ref{thm:finiteupper} and~\ref{thm:twoforms} are independent of these thresholds.
+The definitions give these thresholds for the height and broom arguments.
+\begin{center}
+\begin{tabular}{@{}p{5.6cm}p{4.6cm}p{4.6cm}@{}}
+\toprule
+Requirement & Condition & Threshold\\
+\midrule
+Height scales $1200\le h\le H$ in Section~\ref{sec:common} exist & $H\ge1200$ & $n\ge1200^{12}\approx10^{36.95}$\\
+\raggedright Nonempty height-based lower window & $C_1n^{-1/12}\le1$ & $n\ge C_1^{12}\approx10^{64.90}$\\
+\raggedright Nonempty height-based upper interval & $H\ge C_1'/d_0=2M(h_{\min}+1)$ & $n\ge(2M(h_{\min}+1))^{12}\approx10^{157.53}$\\
+\raggedright Nonempty window in Theorem~\ref{thm:main} & $C_1n^{-1/12}\le d_0$ & $n\ge(C_1/d_0)^{12}\approx10^{293.59}$\\
+\midrule
+\raggedright Nonempty two-sided interval in Corollary~\ref{cor:quarter} & $C_1n^{-1/12}\le1/4$ & $n\ge(4C_1)^{12}\approx10^{72.12}$\\
+\raggedright Nonempty window in Corollary~\ref{cor:penalty} & $2C_1n^{-1/12}\le d_0$ & $n\ge(2C_1/d_0)^{12}\approx10^{297.20}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Among the first four rows the last threshold dominates the others.
+The two-sided interval of Corollary~\ref{cor:quarter} is nonempty
+much earlier, but for $(4C_1)^{12}\le n<(C_1/d_0)^{12}$ its upper
+bound comes only from the derangement bound, independently of the broom
+construction. The separate upper-only interval
+$[C_1'n^{-1/12},1/4]$ is nonempty for every $n\ge2$ and includes
+distances covered by the broom construction once
+$n\ge(C_1'/d_0)^{12}$. These are domain statements, not guarantees
+of high probability at any specified finite size.
+The penalty window of Corollary~\ref{cor:penalty} needs $n$ larger still. The threshold $(C_1/d_0)^{12}$ refers only to the window as stated in Theorem~\ref{thm:main};
+it is not a value of $n$ beyond which the probability bounds are known to be small. The original height argument alone does not give a numerical success probability
+at a specified size. Theorem~\ref{thm:finiteupper} gives such a bound separately.
+The constants $\clo$ and $\Cupc$ are far from optimal; the scaling, not the constants, is the content of the
+results. The decimal exponents in the table are approximations only. The exact thresholds are the integer powers in
+the table, and certified two-sided brackets for them are given separately in Appendix~\ref{app:numerics},
+item~\ref{num:cutoffs}. In particular $(C_1/d_0)^{12}<10^{293.6}$, so $10^{293.6}$ must not be used as a necessary
+inequality.
+
+\subsection{Proofs of the further consequences}\label{ssec:further-proofs}
+\begin{proof}[Proof of Corollary~\ref{cor:quarter}]
+Let $\pi^{\mathrm{hp}}$ attain $F_n(1)$ and put
+$\mathcal Q_n=\{R(\pi^{\mathrm{hp}})\le7\}$. By Lemma~\ref{lem:fallback},
+$\Pr(\mathcal Q_n^c)\to0$, so
+$\Pr(\mathcal L_n\cap\mathcal U_n\cap\mathcal Q_n)\to1$. Fix an outcome in this event. For
+$d\in[C_1'n^{-1/12},1/4]$ with $d\le d_0$, the event $\mathcal U_n$ supplies the witness. For $d\in(d_0,1/4]$,
+the permutation $\pi^{\mathrm{hp}}$ has $d_n(\pi^{\mathrm{hp}})\ge1/4\ge d$ and
+$R(\pi^{\mathrm{hp}})\le7<\Cupc d_0^3<\Cupc d^3$ (Appendix~\ref{app:numerics}, item~\ref{num:quarter}). This gives the
+witnesses, hence $F_n(d)\le\Cupc d^3$ for $d\in[C_1n^{-1/12},1/4]$ because $C_1>C_1'$. The lower bound
+$F_n(d)\ge\clo d^3$ for $d\ge C_1n^{-1/12}$ is proved exactly as in Section~\ref{ssec:assemblymain}. The interval is nonempty
+if and only if $n^{1/12}\ge4C_1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:radius}]
+Fix an outcome in $\mathcal L_n\cap\mathcal U_n$ and $t$ in the stated range, and put $d=(t/\Cupc)^{1/3}$, so that
+$d\in[C_1n^{-1/12},d_0]\subseteq[C_1'n^{-1/12},d_0]$. The event $\mathcal U_n$ supplies $\pi$ with $d_n(\pi)\ge d$ and
+$R(\pi)\le\Cupc d^3=t$, so $A_n(t)\ge d$. Conversely, let $R(\pi)\le t$. If $d_n(\pi)\ge C_1n^{-1/12}$, the event
+$\mathcal L_n$ gives $\clo d_n(\pi)^3\le R(\pi)\le t$. Otherwise $d_n(\pi)<C_1n^{-1/12}\le(t/\Cupc)^{1/3}\le(t/\clo)^{1/3}$,
+because $\clo<\Cupc$. Hence $A_n(t)\le(t/\clo)^{1/3}$. For the diameter, $R(\sigma)=0\le t$, so pairs $(\pi,\sigma)$
+give $\mathrm{diam}_n(t)\ge A_n(t)$, and the triangle inequality for the Hamming distance through $\sigma$ gives
+$\mathrm{diam}_n(t)\le2A_n(t)$. All bounds hold for every $t$ in the range on the same outcome.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:penalty}]
+Write $C=\Cupc$ and fix an outcome in $\mathcal L_n\cap\mathcal U_n$, a real $\lambda$ in the window and a penalized
+optimum $\pi_\lambda$, with $D=d_n(\pi_\lambda)$ and $R=R(\pi_\lambda)$. Comparing with $\sigma$, for which
+$R(\sigma)-\lambda d_n(\sigma)=0$, gives
+\begin{equation}\label{eq:penalcompare}
+  R\le\lambda D .
+\end{equation}
+
+\emph{Upper bounds.} If $D\ge b$, the event $\mathcal L_n$ and \eqref{eq:penalcompare} give $\clo D^3\le\lambda D$, so
+$D\le(\lambda/\clo)^{1/2}$. If $D<b$, then $D<b\le(\lambda/(16C))^{1/2}\le(\lambda/\clo)^{1/2}$, by the lower end of
+the window and $\clo<16C$. In both cases $D\le(\lambda/\clo)^{1/2}$, and then $R\le\lambda D\le\lambda^{3/2}/\clo^{1/2}$.
+
+\emph{Lower bounds.} Put $d=(\lambda/(4C))^{1/2}$. The window is equivalent to $2b\le d\le d_0$, so $d\in[C_1'n^{-1/12},d_0]$,
+and $\mathcal U_n$ supplies $\pi$ with $d_n(\pi)\ge d$ and $R(\pi)\le Cd^3$. Since $\lambda>0$ and $Cd^2=\lambda/4$,
+\[
+  R(\pi_\lambda)-\lambda D\le R(\pi)-\lambda d_n(\pi)\le Cd^3-\lambda d=-\tfrac34\lambda d .
+\]
+As $R(\pi_\lambda)\ge0$, this gives $D\ge\frac34d=\frac38(\lambda/C)^{1/2}$. In particular $D\ge\frac32b\ge b$, so
+$\mathcal L_n$ gives $R\ge\clo D^3\ge\clo(\tfrac34d)^3=\frac{27}{512}\clo(\lambda/C)^{3/2}$.
+
+All bounds hold simultaneously for every $\lambda$ in the window and every penalized optimum on the same outcome. The
+window is nonempty if and only if $16Cb^2\le4Cd_0^2$, that is, $2C_1n^{-1/12}\le d_0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exact}]
+The set of competitors for $G^{=}_n(d)$ is contained in that for $G_n(d)$, and it is nonempty (use $c\circ\sigma$ for an
+$n$-cycle $c$ with probability $d$ and $\sigma$ otherwise, by independent randomness), so $G_n(d)\le G^{=}_n(d)$.
+Conversely, let $\pi$ be a random permutation with $a=\E\,d_n(\pi)\ge d>0$, and let $\beta$ be a Bernoulli variable with
+$\Pr(\beta=1)=d/a$, independent of $Y$ and of the auxiliary randomness of $\pi$ (enlarging the probability space by a
+product factor if necessary). Put $\pi'=\pi$ if $\beta=1$ and $\pi'=\sigma$ otherwise. Then $\E\,d_n(\pi')=(d/a)a=d$ and
+$\E R(\pi')=(d/a)\E R(\pi)\le\E R(\pi)$, the latter holding also when $\E R(\pi)=\infty$. Taking the infimum over
+$\pi$ gives $G^{=}_n(d)\le G_n(d)$.
+\end{proof}
+
+%======================================================================
+\section{Certified numerical inequalities}\label{app:numerics}
+%======================================================================
+
+The original height and broom calculations are recorded here using rational
+arithmetic. Four kinds of statement should be distinguished. (i) \emph{Machine-checked arithmetic}. A named check verifies the
+implemented finite arithmetic predicate. Some are sufficient comparisons
+or reduced identities after symbolic substitution. The reductions, the
+short hand proofs and the application of each test remain mathematical steps.
+(ii) \emph{Algebraic deductions}: statements over unbounded ranges (for instance $4^j\ge1+3j$ for all $j$,
+$(2m-1)2m/m^2\le4$ for all $m$, $(n-1)/(2n)\ge1/4$ for all $n\ge2$, and $4/(4q+3)<7/160$ for all $q\ge23$) are proved
+by the induction, identity or equivalence stated with them; the script only samples them on the finite ranges
+recorded in its output (for $4/(4q+3)<7/160$, the range $23\le q\le436$ together with failure at $q=22$; the left side is
+decreasing in $q$). (iii) \emph{Asymptotic bounds}: every statement containing ``eventually'' or $o(\cdot)$ is a
+deduction in the text and is not machine-checked. (iv) \emph{Rounded displays}: decimal values such as
+$\clo\approx1.6\times10^{-14}$ or $10^{293.6}$ in the text are displays; what is certified is the two-sided bracket
+stated here, not that a display is the nearest rounding.
+For a rational $x\ge0$ and an integer $N$ with $x<N+2$ we use
+\begin{equation}\label{eq:taylor}
+  \sum_{k=0}^N\frac{x^k}{k!}\;\le\;\eu^x\;\le\;\sum_{k=0}^N\frac{x^k}{k!}+\frac{x^{N+1}}{(N+1)!}\cdot\frac1{1-x/(N+2)} ,
+\end{equation}
+which follows from the Taylor series of $\eu^x$ by comparing the tail with a geometric series. An inequality
+$\log a<b$ is equivalent to $a<\eu^b$, and $\log a>b$ to $a>\eu^b$. The named predicates were checked in exact rational arithmetic, using \eqref{eq:taylor} at $N=80$ where an exponential bound is
+required and integer powers where the claim is a comparison of powers (items~\ref{num:28} and~\ref{num:cutoffs}); no
+floating-point number enters any check, and every decimal is entered as an exact fraction; the script (\texttt{certify\_numerics.py}), its output (\texttt{certify\_numerics.log}) are in \texttt{paper/checks/}. Run \texttt{python3 certify\_numerics.py} there for the $70$ named checks. The
+script needs only the Python~3 standard library. For the reader's convenience we also give short hand proofs, which are not machine-checked.
+
+\begin{enumerate}[label=I.\arabic*,ref=I.\arabic*,leftmargin=*]
+\item\label{num:log32} $\log\frac32<0.41$. Indeed $\eu^{0.41}>1+0.41+0.41^2/2+0.41^3/6>1.5$.
+\item\label{num:log8} $66(2+\log8)<269.3$. This is equivalent to $\log8<269.3/66-2=2.080303\ldots$; we verify the
+stronger sufficient bound $\log8<2.0803$. Indeed $\log 8=3\log2$ and $\log2<0.6932$ because
+$\eu^{0.6932}>2$ by \eqref{eq:taylor}.
+\item\label{num:log826} $-\log0.826>0.191$, i.e.\ $\eu^{0.191}<1/0.826$. The upper bound in \eqref{eq:taylor} with
+$N=3$ gives $\eu^{0.191}<1.2105<1.2106<1/0.826$.
+\item\label{num:log24000} $\log24000<10.1$, since $\eu^{10.1}>24000$ by the lower bound in \eqref{eq:taylor}
+($\eu^{10.1}\approx24343$).
+\item\label{num:power} $0.879\cdot1.3183=1.1587857>1.154$.
+\item\label{num:e6} $\eu^6<404$ ($\eu^6\approx403.43$), by the upper bound in \eqref{eq:taylor}.
+\item\label{num:28} $28^{-3/20}<61/100$, equivalently $28^3\cdot61^{20}>100^{20}$, an integer inequality; and
+$42.04/h<1/28$ for $h\ge1200$ since $28\cdot42.04<1200$.
+\item\label{num:e19} $\eu^{19.075}>1747\cdot106340=185\,775\,980$, by the lower bound in \eqref{eq:taylor}
+($\eu^{19.075}\approx1.924\times10^8$).
+\item\label{num:cutoffs} Brackets for the thresholds of Section~\ref{sec:cutoffs}:
+$10^{36.95}<1200^{12}<10^{36.96}$, $10^{64.89}<C_1^{12}<10^{64.90}$,
+$10^{157.52}<(2M(h_{\min}+1))^{12}<10^{157.53}$ and $10^{293.58}<(C_1/d_0)^{12}<10^{293.59}$; and, for
+Corollaries~\ref{cor:quarter} and~\ref{cor:penalty}, $10^{72.12}<(4C_1)^{12}<10^{72.13}$ and
+$10^{297.19}<(2C_1/d_0)^{12}<10^{297.20}$. Here
+$C_1/d_0=C_1\cdot16(h_{\min}+1)\cdot4M\cdot65C_V=2\,920\,229\,233\,408\,081\,920\,000\,000$, $2M(h_{\min}+1)$ and
+$4C_1=1\,024\,000$ are integers, so each claim is an integer comparison after raising to the denominator power, and the script checks both
+strict inequalities of each bracket directly in exact integer arithmetic. In particular $(C_1/d_0)^{12}<10^{293.6}$, because $(C_1/d_0)^{60}<10^{1468}$; so $10^{293.6}$ is \emph{not} a
+valid lower threshold, only an approximate display.
+\item\label{num:fallback} Arithmetic for the moment bound in Corollary~\ref{cor:expfixed}: $2(4+\sqrt2)<11$, since
+$\sqrt2<3/2$ ($2<9/4$); $(2m-1)2m/m^2=4-2/m\le4$; $(n-1)/(2n)\ge1/4$ for $n\ge2$ (equivalent to $n\ge2$); and
+$d_0<1/4$.
+\item\label{num:quarter} For Corollaries~\ref{cor:expfixed}, \ref{cor:quarter}, \ref{cor:radius} and~\ref{cor:penalty}:
+\[
+  \Cupc d_0^3=\frac{192}{c_2c_3(h_{\min}+1)^3}=\frac{44\,602\,228\,736\,000\,000\,000}{8\,012\,006\,001}>5\times10^{9}>11>7,
+\]
+an exact rational identity followed by integer comparisons; and $\clo<\Cupc$, $\clo<16\Cupc$.
+\end{enumerate}
+
+\emph{Constants.} The identities $M=3\,350\,528\,000$, $K_0=4\,253\,600\,000$, $c_a/4=1/106340$, $C_1'=c_a/32$,
+$C_1'/d_0=2M(h_{\min}+1)$ and $1024\eu^2\clo\Ch^2=1/2$ follow from \eqref{eq:lowconst}--\eqref{eq:upconst}. The
+displayed decimal values satisfy $1.61\times10^{-14}<\clo<1.62\times10^{-14}$, $8.76\times10^{-20}<d_0<8.77\times10^{-20}$,
+$1.17\times10^{-6}<C_1'<1.18\times10^{-6}$ and $8.2\times10^{66}<\Cupc<8.4\times10^{66}$.
+
+\emph{Further elementary arithmetic.} For Lemma~\ref{lem:nuinf} the
+current bound follows directly:
+$4/(0.174\cdot24000)=1/1044<959/10^6$ and
+$4/3-959/10^6>1.3183$. The three historical
+\texttt{aux:nuinf} checks use an earlier estimate, not this calculation.
+The following comparisons are used where indicated:
+$\log2<0.7$ (Lemma~\ref{lem:bernoulli}); $2/(1-\eu^{-0.02})<102$ (Lemma~\ref{lem:proportions});
+$\min(0.16/4.84,0.4/4.4)\ge0.033$ (Lemma~\ref{lem:spacingfluct}); $0.04/(2(2+1/15))\ge0.0096$ and $1.9/56000\ge1/30000$
+(Lemma~\ref{lem:rowdev}); $1/0.4875<2.052$, $1-1/24000-0.025\ge0.974$, $0.95\cdot0.974>0.879$ (Lemma~\ref{lem:laplace});
+$\eu^{0.14}<1.2$, $\log48000>10$, $0.24+11.52\cdot1.2\le30$ (Lemma~\ref{lem:inflated}); $0.175(1-1/175)\ge0.174$
+(Lemma~\ref{lem:doeblin}); $4/0.174=4000/174<23$ (that is, $4000<23\cdot174=4002$) and $0.879\cdot46/42+0.879^2\cdot529/328\le2.21$ (Lemma~\ref{lem:transform});
+$2.102/0.154<13.65$, $42.04\cdot0.61<25.65$ and $404(13.65+25.65)<15880$ (proof of Proposition~\ref{prop:A2E});
+$65(0.125-0.0009)^2>1$ and $4/(4q+3)<7/160\iff q\ge23$ (Section~\ref{sec:supply}); $4^j\ge1+3j$ (proof of
+Theorem~\ref{thm:lower}).
+
+\emph{Direction of rounding.} Every decimal constant used inside a proof is rounded conservatively, that is, on the
+side that keeps the inequality valid: upper bounds are rounded up and lower bounds are rounded down. Decimal \emph{displays} of
+constants and thresholds (marked $\approx$) are for orientation only; the certified statements are the brackets
+above.
+
+%======================================================================
+\section{Proof of Lemma~\ref{lem:coeff}}\label{app:coeff}
+%======================================================================
+
+Fix $1200\le h\le H$ and recall \eqref{eq:hparams}. Throughout, $n$ is large enough that $K<s_\ast$ and
+$b_\ast/n\le1/2$, which holds eventually, uniformly in $h$ (Section~\ref{sec:common}); the second condition is used in
+the bound on $-\log(1-b_\ast/n)$ below. By definition, for $s\le s_\ast$,
+\[
+  c_s=\frac{n-s+\frac12}{s(n-s)}\sum_{w\le s}\frac{g_w}{n-w+\frac12},\qquad\text{so}\qquad
+  c_s=\frac{n-s+\frac12}{n-s}\cdot\frac1s\sum_{w\le m_s}\frac{g_w}{n-w+\frac12}
+\]
+whenever $g$ vanishes off $I=[K]$, with $m_s=\min(s,K)$. Note $n-s\ge b_\ast$ for $s\le s_\ast$, so
+$1\le(n-s+\frac12)/(n-s)\le1+1/(2b_\ast)$, and $n-K\ge\eta n/2\ge n^{11/12}/40$.
+
+\emph{(a) Weighted coefficients, $g=r^\ast$.} For $w\le K$, $g_w=2(n-w)/n$ and
+\[
+  \frac2n\Bigl(1-\frac1{2(n-K)}\Bigr)\le\frac{g_w}{n-w+\frac12}=\frac2n\cdot\frac{n-w}{n-w+\frac12}\le\frac2n .
+\]
+Hence $0\le c_s\le\frac2n\cdot\frac{m_s}s(1+\frac1{2b_\ast})\le3/n$, and
+\[
+  c_s=\frac{2m_s}{ns}(1+\theta_s),\qquad|\theta_s|\le\frac1{2(n-s)}+\frac1{2(n-K)}.
+\]
+Let $v\in I$. Splitting at $K$,
+\[
+  \sum_{s=v}^{s_\ast}\frac{2m_s}{ns}=\frac{2(K-v+1)}n+\frac{2K}n\sum_{s=K+1}^{s_\ast}\frac1s .
+\]
+Now $\log\frac{s_\ast+1}{K+1}\le\sum_{s=K+1}^{s_\ast}\frac1s\le\log\frac{s_\ast}K$, and the two logarithms differ by at most
+$1/K$. Also $\log\frac nK-\log\frac{s_\ast}K=-\log(1-b_\ast/n)\in[b_\ast/n,\,b_\ast/n+(b_\ast/n)^2]$. Since $K/n=1-\omega$
+and $\log(n/K)=-\log(1-\omega)$,
+\[
+  \frac{2(K-v)}n+\frac{2K}n\log\frac nK=2\Bigl[(1-\omega)\bigl(1-\log(1-\omega)\bigr)-\frac vn\Bigr]=\mu_\omega(v/n).
+\]
+Collecting errors,
+\[
+  \Bigl|\sum_{s=v}^{s_\ast}\frac{2m_s}{ns}-\mu_\omega(v/n)\Bigr|\le\frac2n+\frac2K+2\Bigl(\frac{b_\ast}n+\frac{b_\ast^2}{n^2}\Bigr),
+\]
+and the relative errors contribute at most $\sum_{s\le s_\ast}\frac3n\bigl(\frac1{2(n-s)}+\frac1{2(n-K)}\bigr)\le
+\frac{3\log n}{2n}+\frac{60}{n^{11/12}}$. Since $b_\ast=\lceil\sqrt n\log^4n\rceil$, the total is at most
+$2\log^4n/\sqrt n+o(\log^4n/\sqrt n)\le3\log^4n/\sqrt n$ eventually, uniformly in $h$ and $v$.
+
+For the comparison with $r_v=2(1-v/n)$, let $\varphi(\omega)=(1-\omega)(1-\log(1-\omega))-1$. Then $\varphi(0)=0$ and
+$\varphi'(\omega)=\log(1-\omega)$, so $\varphi(\omega)=\int_0^\omega\log(1-t)\,dt\in[-\omega^2/(2(1-\omega)),0]$, using
+$-\log(1-t)\le t/(1-t)$. Since $\mu_\omega(v/n)=r_v+2\varphi(\omega)$, we get $\mu_\omega(v/n)\le r_v$ and
+$\mu_\omega(v/n)\ge r_v-\omega^2/(1-\omega)$. On $I$, $r_v\ge2\omega$, so $\omega^2/(1-\omega)\le\frac{\omega}{2(1-\omega)}r_v$,
+and $\omega/(2(1-\omega))\le(\eta/2+1/n)(1+2\eta)/2\le0.26\eta$ eventually, because $\eta\le1/24000$ and $1/n=o(\eta)$.
+This proves (a).
+
+\emph{(b) Unweighted coefficients, $g=\one_I$.} Since $x\mapsto1/(n-x+\frac12)$ is convex on $[0,n]$, its value at $w$
+is at most its average over $[w-\frac12,w+\frac12]$, so
+\[
+  \sum_{w\le m}\frac1{n-w+\frac12}\le\int_{1/2}^{m+1/2}\frac{dx}{n-x+\frac12}=\log\frac n{n-m}\qquad(m<n).
+\]
+For $s\le K$ this gives $c'_s\le(1+\frac1{2b_\ast})\frac1n\cdot\frac{\log(1/(1-x))}x$ with $x=s/n$, and the function
+$x\mapsto\log(1/(1-x))/x$ is increasing on $(0,1)$, so at most its value at $x=K/n=1-\omega$. For $K<s\le s_\ast$ it
+gives $c'_s\le(1+\frac1{2b_\ast})\frac1s\log\frac n{n-K}\le(1+\frac1{2b_\ast})\frac1n\cdot\frac{\log(1/\omega)}{1-\omega}$.
+In both cases
+\[
+  0\le c'_s\le\Bigl(1+\frac1{2b_\ast}\Bigr)\frac{\log(1/\omega)}{(1-\omega)\,n}\le1.1\frac{L_h}n ,
+\]
+because $\omega\ge\eta/2=1/(40h)$ gives $\log(1/\omega)\le\log(40h)=L_h$, and $(1+\frac1{2b_\ast})/(1-\omega)<1.1$. This
+step uses the exact value $n-K=\omega n$; replacing $\log(n/(n-K))$ by a bound of the form $\log(1+1/K)$ would be
+wrong. Finally, since $s_\ast<n-1$, $\sum_{s=v}^{s_\ast}c'_s\le1.1L_h(s_\ast-v+1)/n\le1.1L_h(n-v)/n=0.55L_hr_v$. \qed
+
+%======================================================================
+\clearpage
+\section{Notation for the height argument}\label{app:notation}
+%======================================================================
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.2cm}p{7.4cm}p{3.4cm}@{}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+$Y$, $E(\pi)$, $\sigma$ & cost matrix, cost of $\pi$, optimal permutation & \S\ref{sec:intro}\\
+$d_n(\pi)$, $R(\pi)$, $F_n(d)$ & distance, excess cost, minimal excess at distance $\ge d$ & \S\ref{sec:intro}\\
+$H$ & $n^{1/12}$ & \eqref{eq:H}\\
+$C_0,\Ch,C_1,\clo$ & lower-bound constants & \eqref{eq:lowconst}\\
+\raggedright $C_V,M,c_V',c_a,K_0,c_2,c_3$, $\csup,h_{\min},d_0,C_1',\Cupc$ & upper-bound constants & \eqref{eq:upconst}\\
+$o$, $T$, $a$ & root, shortest-path in-tree, auxiliary mark & \S\ref{sec:chart}\\
+$U$, $D$, $q$, $a_{ij}$ & potentials, scaled diagonal cost, tree potentials, chart offsets & \S\ref{sec:chart}\\
+$R_{ij}$, $\xi$ & reduced costs, residuals (independent $\Exp(1)$ given the chart and tree) & Prop.~\ref{prop:chart}\\
+$S_r$, $\mathcal E_s$, $A_w(s)$ & spacings, normalized spacings, cumulative hazards & Prop.~\ref{prop:spacings}, \S\ref{sec:common}\\
+$k_v$, $k_{\min}$ & prefix length of rank $v$, its minimum & \S\ref{sec:chart}, \S\ref{sec:prefix}\\
+$\rh_v$ & row hazard function & Prop.~\ref{prop:spacings}\\
+$f$, $\cyc(f)$, $\phi_f$ & auxiliary prefix map, its cyclic set, its hanging forest & \S\ref{sec:chart}\\
+$\Sp(T,a)$ & spine of $(T,a)$ & \S\ref{sec:chart}\\
+$\height_T$, $V_{\ge h}(T)$ & descendant height, vertices of height $\ge h$ & Def.~\ref{def:height}\\
+$W_h$, $Z_h$ & $|f^h([n])|$ and $|f^h([n])\setminus\cyc(f)|$ & \eqref{eq:Wh}, Prop.~\ref{prop:forest}\\
+$P$, $\Pr_k$, $\E_k$ & kernel $P(x,y)=\one\{y\le k_x\}/k_x$, law of $f$ given $k$ & \S\ref{sec:prefix}\\
+$\rho$, $\delta$, $s$, $s_0$ & tolerance parameter and prefix thresholds & \eqref{eq:s}\\
+$\Gset$, $\varphi_\alpha$ & good targets, proportion functions & Lemma~\ref{lem:proportions}\\
+$\Phi_1,\Phi_2$, $C_\rho$, $E_B(\rho)$ & hitting envelopes, cycle-size constant, envelope event & \S\ref{sec:prefix}\\
+$\eta,K,\omega,I,r_v,r^\ast,L_h$ & height-scale parameters & \eqref{eq:hparams}\\
+$s_\ast,b_\ast,\Delta_\ast$ & spacing cutoffs & \S\ref{sec:common}\\
+$\A$, $\B$, $Q_g$ & killed column operator, inflated operator, column sums & \S\ref{sec:common}, \S\ref{sec:A2E}\\
+$\mathfrak E$, $\mathfrak E_U$ & common chart event and its $U$-part & Prop.~\ref{prop:common}\\
+$F_\gamma$, $B_\gamma$, $X_\gamma$ & path event, path-avoidance event, inverse-tree count & Lemma~\ref{lem:pathidentity}\\
+$\nu$, $\nu_\infty$ & normalized $r^\ast$, stationary law of $P$ & \S\ref{sec:A2E}\\
+$\mathcal D$, $E_{\mathrm{prof}}$ & dyadic heights, height-profile event & Prop.~\ref{prop:heights}\\
+$\Hd_b$, $\Bu_b$, $\mathcal N_j$ & handle, bush, good roots & \S\ref{sec:supply}, \S\ref{sec:broom-wiring}\\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,583 @@
+%======================================================================
+\section{Joining paths and the finite upper bound}\label{sec:wiring}
+%======================================================================
+
+\subsection{The finite-size transition}\label{sec:newwindow}
+\begin{theorem}[Finite-size cubic window]\label{thm:finiteupper}
+Put $D_n(d)=\max\{d,1/\sqrt n\}$. For every $n\ge2$, with probability at least $0.95$,
+\[
+  10^{-3} D_n(d)^3 \le F_n(d)\le 2\cdot10^{12} D_n(d)^3
+  \qquad\text{simultaneously for }0<d\le1.
+\]
+For every deterministic $0<b_n\le1$ with $b_n\sqrt n\to\infty$, the probability
+that both inequalities hold throughout $[b_n,1]$ tends to one.
+For every $n\ge2$ and $0<d\le1$,
+\[
+   \frac{d^3}{34^2}\le G_n(d)\le\E F_n(d)
+   \le2\cdot10^{12}\max\{d,1/\sqrt n\}^3 .
+\]
+\end{theorem}
+For simultaneous order bounds above the same cutoff and the
+obstruction at fixed multiples of $\sqrt n$, see also
+D'Ambrosio~\cite[Theorem~1 and Proposition~7]{DAmbrosio2026}.
+The constants here are deliberately conservative. At $n<40\,960\,000$
+or $d\ge1/6400$ the proof of the upper bound uses full disagreement.
+The cubic ceiling improves on $7$ only at $d<(3.5\cdot10^{-12})^{1/3}$.
+The extended edition gives additional finite bounds and a separate
+construction using the number of distinct queried rows.
+
+\subsection{The random assignment problem has bounded optimal cost}
+
+The following domination is a consequence of Atashbar's Gamma-mixture representation~\cite[Section~18,
+Proposition~18]{Atashbar2026}, which writes $\mathsf C_m$ as a mixture of $\Gam(2m-1,\Lambda)$ laws with random
+rate $\Lambda\ge m$; the domination then follows from Lemma~\ref{lem:gammadom}. To keep the paper self-contained we
+derive the mixture from Proposition~\ref{prop:chart}; the argument is the same as Atashbar's.
+
+\begin{proposition}[Radial Gamma domination; Atashbar]\label{prop:radial}
+Let $m\ge1$ and let $(E_{ij})_{i,j\in[m]}$ be independent $\Exp(1)$. Then $\mathsf C_m=\min_\tau\sum_iE_{i,\tau(i)}$ is
+stochastically dominated by $\Gam(2m-1,1)/m$. In particular $\Pr(\mathsf C_m>3)\le\eu^{-0.18m}$.
+\end{proposition}
+
+\begin{proof}
+For $m=1$, $\mathsf C_1=E_{11}\sim\Gam(1,1)$. Let $m\ge2$. Apply Section~\ref{sec:chart} with $n$ replaced by $m$
+(unscaled coordinates). The optimal cost is $\sum_id_i$, the sum of the aligned diagonal, and is not affected by
+the root $o$, which is independent of $E$; so we may work conditionally on $o=1$. By
+Proposition~\ref{prop:chart}, after integrating out the residuals and summing over eligible trees rooted at $1$, the
+vector $x=(d,q)\in(0,\infty)^m\times\R^{m-1}$ (with $q_1=0$) has a density proportional to
+$G(x)\eu^{-\Lambda(x)}$, where $G(x)$ is the number of spanning in-arborescences rooted at $1$ all of whose arcs
+satisfy $a_e>0$. Since $a_{ij}=d_i+q_j-q_i$ is linear in $x$, $G$ is invariant under positive scaling, and $\Lambda$ is
+homogeneous of degree one. Writing $x_+=x+(-x)_+$ and using $\sum_{i\ne j}(q_j-q_i)=0$,
+\[
+  \Lambda(d,q)=\sum_id_i+\sum_{i\ne j}(a_{ij})_+=m\sum_id_i+\sum_{i\ne j}(q_i-q_j-d_i)_+\ \ge\ m\sum_id_i .
+\]
+Use radial coordinates $r=\sum_id_i$ and $\hat x=x/r$, parametrized by $(r,\hat d_1,\dots,\hat d_{m-1},\hat q)$ with
+$\hat d_m=1-\sum_{i<m}\hat d_i$. The Jacobian matrix has columns $\hat x$, $r(e_i-e_m)$ and $re_{q_j}$; adding the
+first $m-1$ diagonal rows to the $m$-th turns that row into $(1,0,\dots,0)$, so the Jacobian determinant has absolute
+value $r^{2m-2}$. Hence the joint density of $(r,\hat x)$ is proportional to
+$G(\hat x)\,r^{2m-2}\eu^{-r\Lambda(\hat x)}$, and a regular conditional law of $r$ given $\hat x$ is, for almost
+every shape $\hat x$ with $G(\hat x)>0$ (which carries the whole law of $\hat x$), the $\Gam(2m-1,\Lambda(\hat x))$
+law, with rate $\Lambda(\hat x)\ge m$. By Lemma~\ref{lem:gammadom} each of these conditional laws, hence their mixture, is dominated by $\Gam(2m-1,1)/m$. The tail bound
+is Lemma~\ref{lem:gammatail}. No independence of cost and shape is used.
+\end{proof}
+
+
+\begin{lemma}[Full disagreement]\label{lem:fallback}
+For $n\ge2$ let $m=\lfloor n/2\rfloor$. There is a measurable derangement
+relative to the optimum with excess $F_n(1)$. This excess is stochastically
+dominated by a sum of independent variables
+\[
+  \frac{G_1+G_2}{m}+
+  \one_{\{n\text{ odd}\}}\frac{X}{n-1}
+   +\sum_{j=1}^{n-1}\frac{Z_j}{\max(j,n-j)},
+  \qquad G_i\sim\Gam(2m-1,1),\quad X,Z_j\sim\Exp(1).
+\]
+In particular $\|F_n(1)\|_2\le 6\sqrt2<9$ and
+$\Pr(F_n(1)>7)\le\eu^{-n/100}$.
+\end{lemma}
+\begin{proof}
+Use ranked, aligned coordinates. On every off-diagonal arc put
+$X_{ij}=\xi_{ij}$ off the tree and independent auxiliary unit exponentials
+on the tree. The whole array has a fixed independent product law given the
+structure, hence is independent of it. By the chart,
+\[
+   R_{ij}\le X_{ij}+(U_i-U_j)_+/n .
+\]
+For any permutation moving at most $l$ labels, the number crossing the cut
+after rank $j$ from left to right equals the number crossing back.
+It is at most $\min(j,n-j,\lfloor l/2\rfloor)$. Thus the sum of all
+potential charges is bounded simultaneously by
+\begin{equation}\label{eq:cutcharges}
+  \sum_{j<n} b_j(l)Z_j,\qquad
+  b_j(l)=\frac{\min(j,n-j,\lfloor l/2\rfloor)}{j(n-j)},\qquad
+  Z_j=\frac{j(n-j)}n S_j .
+\end{equation}
+The $Z_j$ are independent unit exponentials by Proposition~\ref{prop:spacings}.
+For $l=n$ this is the final term in the display of the lemma.
+
+For even $n$ partition the labels into two equal sets and minimize the
+$X$-cost in each direction across the partition. For odd $n$ take a fixed
+label $u$ and first send it to the minimizer $v\ne u$ of $X_{uv}$.
+Partition the other $2m-1$ labels outside $\{u,v\}$ by rank into sets
+$A,B$ of sizes $m-1,m$. Solve from $A\cup\{v\}$ to $B$ and from $B$ to
+$A\cup\{u\}$. No diagonal is available, every label has one incoming and
+one outgoing edge, and the two square arrays are independent with the same
+product law even given the first row inspected. The extra edge costs
+$\Exp(n-1)$ in $X$. Proposition~\ref{prop:radial} applied twice proves the
+domination. A minimizer for $F_n(1)$, with deterministic tie breaking, costs
+no more and does not require auxiliary randomness.
+
+The dominating sum has the form $\sum c_i E_i$ for independent unit
+exponentials, with $\max c_i\le3/n$ and
+$\sum c_i\le 4-2/m+1/(n-1)+2(n-1)/n\le6$. Minkowski gives the claimed
+second moment. For $0<t<1/\max c_i$, the log moment generating function
+is at most $t\sum c_i/(1-t\max c_i)$ by $-\log(1-y)\le y/(1-y)$.
+Take $t=n/50$ to obtain the stated tail since $(7-6/0.94)/50>1/100$.
+\end{proof}
+
+\begin{proposition}[Joining disjoint routes]\label{prop:routes}
+Before revealing the independent residuals, choose $m$ disjoint regions. In each region
+any designated input must have a tree path to any designated exit of that region, with at
+least $\ell\ge2$ vertices, staying inside the region. For each ordered pair of regions, including a repeated one,
+suppose there is a block of at least $N$ eligible off-tree nondiagonal arcs from exits of the first
+to inputs of the second. Require disjoint arc blocks. Then, conditionally, there is a competitor moving
+at least $m\ell$ rows whose excess is dominated by $\mathsf C_m/N$.
+\end{proposition}
+\begin{proof}
+Let $W_{ij}$ be the minimum residual in the block of size $N_{ij}$. The $N_{ij}W_{ij}$ are independent rate-one exponentials.
+Evaluate the unscaled block costs on an optimal permutation for these scaled costs.
+The minimum unscaled assignment cost is at most $\mathsf C_m/N$ under this coupling.
+Use one minimizing arc per selected block. Every region receives exactly one incoming and one
+outgoing endpoint. Send the internal path along the tree from the input to the exit, then
+use the selected arc at the exit. This is a permutation of all path vertices, also for a block
+returning to its own region. Fix all other vertices. Only the selected jumps contribute to excess.
+\end{proof}
+\subsection{Sampling paths and measuring their supply}\label{sec:probes}
+
+We now prove the estimates needed for Theorem~\ref{thm:finiteupper}. This construction
+uses the chart, the map correspondence and the radial bound, bypassing the image estimate.
+We sample disjoint paths, then probe them from new starts. Hitting many distinct paths
+implies that many have large sets of possible incoming endpoints. The probes are used
+only to establish supply. All sets for wiring will be chosen before exposing any residuals.
+
+\paragraph{The chart event.}
+Use $Q,w,p,B,\mu$ of Section~\ref{sec:finite} conditional on $U$ alone.
+Let $N=\lfloor n/3\rfloor$, $b_0=1+4\log n$ and $n_0=64^2\cdot10^4=40\,960\,000$.
+For $n\ge n_0$ let $\mathcal D_{\rm path}$ require
+\[
+ w_j\ge 1-(j-1)/n-0.01\quad(j\in[n]),\qquad
+ np_1\le b_0,\qquad n^{-1}\sum_j(np_j-1)^2\le 2.1.
+\]
+Then
+\begin{equation}\label{eq:pathchart}
+  \Pr(\mathcal D_{\rm path}^c)\le 4/n^3.
+\end{equation}
+Indeed the uniform order statistics following~\eqref{eq:finitegood}
+give the first condition except with probability at most
+$n\exp(-n/6000)$, by Hoeffding on the count exceeding each positive
+threshold (for $j\ge2$ its mean exceeds $j-2$ by at least $0.0099n$).
+The scores $np_j-1$ are bounded by the decreasing order statistics
+of $n-1$ independent unit exponentials $X_i$ and one zero as in
+\eqref{eq:prefmom}. The maximum exceeds $4\log n$ with probability
+at most $n^{-3}$. Truncate each $X_i^2$ at $16\log^2 n$. The truncated
+variables have mean at most two and second moment at most 24.
+Bernstein bounds the probability that their sum exceeds $2.1n$ by
+\[
+ \exp\left(-\frac{0.01n}{48+(3.2/3)\log^2 n}\right)\le n^{-3}.
+\]
+Both exponential estimates follow at $n_0$ using $\log n_0<18$,
+and $n/(\log n)^j$ is increasing here for $j\le3$.
+
+On this event $\mu\ge0.49$, $B\le1+\sqrt{2.1}<3$,
+$n\sum p_j^2\le(1+\sqrt{2.1})^2<6$, and
+$w_{\lceil n/3\rceil}\ge0.65$. For a fresh draw from any row $q$ of
+$Q$ or the uniform law, the mean of the score $p_j$ is at most $4/n$.
+Indeed $nq_j\le np_j$ gives $n^{-1}\sum(nq_j-1)^2\le 2.1+1$ by
+separating positive and negative parts. Hence $n\sum q_j^2\le4.1$,
+and $\sum q_j np_j\le1+\sqrt{4.1\cdot2.1}<4$.
+The same mean is at most $4.1/n$ for a uniform draw from a subset
+of at least $0.23n$ labels, using $1+\sqrt{2.1/0.23}<4.1$.
+
+\begin{lemma}[One sampled scale]\label{lem:sampled}
+Let $h\ge64$ be a multiple of 16 with $L=n/h^2\ge10^4$.
+Given $U$ in $\mathcal D_{\rm path}$, except with probability at most $4\eu^{-0.09\sqrt L}$,
+\[
+  F_n(1/(100h))\le K/h^3,\qquad K=3\cdot24\cdot9000.
+\]
+\end{lemma}
+\begin{proof}
+We use the following elementary conventions for adapted trials. If observations are
+in $[0,b]$ and their successive conditional means sum to at most $A$, the upper tail
+at $x$ is bounded for $t>0$ by
+\begin{equation}\label{eq:pathmgf}
+  \exp\{((\eu^t-1)A-tx)/b\}.
+\end{equation}
+Indeed, bound $\eu^{t y/b}$ by its chord and multiply the conditional moment bounds
+after compensating at each step by $\exp(- (\eu^t-1)\E[y\mid\text{past}]/b)$.
+For indicators with conditional success probability at least $p$ for $r$ trials,
+the lower tail at $x<rp$ is at most $\exp(-(rp-x)^2/(2rp))$, by the same argument
+with negative exponent and $\eu^{-t}\le1-t+t^2/2$. We also use the additive
+Hoeffding bound $\exp(-2(rp-x)^2/r)$ by conditional Hoeffding's lemma.
+Whenever the relevant hypothesis is enforced only up to a stopping time, pad
+with successes for a lower tail and zeros for an upper tail. The bounds then
+control failure before stopping, without conditioning on future success.
+
+We also use a simultaneous version of~\eqref{eq:pathmgf} for
+successive scores. If they have conditional means at most $a/n$ and
+range $[0,b_0/n]$, the probability that their sum ever exceeds
+$c i/n+0.04/h$ at any prefix length $i$
+is at most $\exp(-0.008n/(hb_0))$
+for $(a,c)=(4,4.5)$ or $(8.1,9.2)$. Indeed stop the compensated
+product at the first crossing, with $t=0.2$, using
+$(\eu^t-1)a\le tc$. The product stopped by any fixed horizon has
+expectation at most one by successive conditioning. We use
+\begin{equation}\label{eq:pathscore}
+ \exp(-0.008 Lh/b_0)\le\exp(-0.7\sqrt L)
+\end{equation}
+throughout, since $h\sqrt L/b_0=\sqrt n/(1+4\log n)\ge 87.5$
+for $n\ge n_0$.
+
+\emph{Step 1.} Make $A_0=\lfloor0.4L\rfloor$ attempts. Start each at
+an independent uniform vertex and follow $f$ to obtain $h$ vertices
+indexed $0,\dots,h-1$. Stop an attempt on any repeat, including a
+vertex seen in an earlier attempt. Freeze every visited label,
+including visits in failed attempts, in a set $D_0$. Reveal each row's
+prefix length and image together on first query. Given $U$, unqueried
+rows retain their independent laws. After $i$ attempts the sum of
+scores over frozen labels is at most $(4.5 i/L+0.04)/h$ outside the
+failure in~\eqref{eq:pathscore}, by padding each attempt to $h$ draws
+with zero scores.
+
+Keep a completed path if its first $3h/8$ vertices (its targets) have
+total $w$ at least $0.115h$, and if at least $h/24$ vertices at indices
+$3h/4,\ldots,15h/16-1$ have $k_x\ge\lceil n/3\rceil$ (its exits).
+At attempt $i+1$, before the frozen score cutoff fails, the conditional
+success probability is at least
+\[
+ \exp(-1.04(4.5 i/L+0.04))-0.021 .
+\]
+To see this, simulate a fresh walk resampling rows even at repeats,
+agreeing until the first repeat. Each draw avoids earlier attempts
+with probability at least $1-z/h$, $z=4.5i/L+0.04\le1.84$.
+Thus avoidance throughout has probability at least
+$(1-z/h)^h\ge\exp(-1.04z)$ by $-\log(1-x)\le x/(1-x)$.
+Within-attempt repeats cost at most $2h^2/n=2/L$, by summing the
+expected previous scores over the draws.
+
+Before conditioning on avoidance, each label in this fresh walk has
+a nonincreasing conditional distribution, so its weight stochastically
+dominates a uniform variable on $[0,1]$ minus $0.01$, by the chart
+event and the uniform rank coupling. Its negative exponential moment
+at $t\ge0$ is at most $\exp(-0.49t+t^2/24)$ by the calculation in
+Section~\ref{sec:finite}. Each fresh prefix is large enough with
+conditional probability at least $0.65$. For the first estimate
+reveal a transition jointly with its prefix, and for the second reveal
+the prefix before the image. Successive conditioning and optimization
+of the exponential bounds give total failure at most
+\[
+ 2/L+\eu^{-6(0.49-0.115\cdot8/3)^2\,3h/8}
+ +\eu^{-2(0.65-2/9)^2\,3h/16}<0.021 .
+\]
+The sum of the lower probabilities divided by $L$ is at least
+$\int_0^{0.3999}\exp(-1.04(4.5x+0.04))\,dx-0.4\cdot0.021>0.164$.
+Using conditional Hoeffding with these deterministic lower probabilities
+and padding after a cutoff failure, shortage of
+$m_0=\lfloor0.14 L\rfloor$ kept paths before cutoff failure costs
+at most $\exp(-0.002L)$. Use the first $m_0$ kept paths.
+
+\emph{Step 2.} The basin of a kept path consists of all starts in
+$[N]\setminus D_0$ whose first visit to $D_0$ hits its targets.
+These disjoint basins are defined by the full map, which has not yet
+been revealed. Expose $T_0=\lfloor6n/h\rfloor$ additional rows outside
+$D_0$. Launch a probe at a uniform unused label in $[N]\setminus D_0$.
+Follow $f$ until reaching $D_0$ or a label already used as a probe row,
+then launch again. Stop at the prescribed number of queries.
+At least $0.23n$ labels are available at each launch since
+$|D_0|+T_0\le6.4n/h$.
+
+Take the history just after selecting a query label but before
+drawing its image. The next query label is its image if fresh and a
+new launch otherwise. Its expected score given this history is at most
+$(4+4.1)/n$ by bounding the two contributions separately. The first
+launch obeys this bound too. Thus the score of the first $i$ queried
+labels is at most $9.2i/n+0.04/h$ simultaneously except for the second
+failure in~\eqref{eq:pathscore}. Until either cutoff fails, the conditional
+chance that query $i$ ends its probe is at most $1.88/h+9.2i/n$.
+These bounds sum to at most $180L$, since
+$1.88\cdot6+9.2\cdot18+27.6/(Lh)<180$.
+Consequently more than $R_0=\lceil200L\rceil$ launches before failure
+costs at most $\exp(-L)$ by~\eqref{eq:pathmgf} at $t=0.1$,
+counting ends of probes.
+
+Condition on a successful first step with its frozen score bound.
+For any subset of $j$ kept paths the probability that all are missed
+at their targets is at most
+$(1-0.115jh/n)^{T_0}\le p^j$, where $p=\exp(-0.115\cdot5.99)<0.503$.
+Indeed each queried row is fresh and~\eqref{eq:annealed} applies.
+Thus the positive exponential moment of the number missed is at most
+that of $\mathrm{Bin}(m_0,p)$, by expanding the product of one plus
+$(\eu^t-1)$ times each miss indicator. Hoeffding shows that fewer
+than $0.44m_0$ distinct hits costs at most $\exp(-0.0009L)$, since
+$m_0\ge0.1399L$. Each hit certifies that the launch lies in that basin.
+
+Now condition instead on the entire map and first step. A basin is
+small if it contains fewer than $h^2/9000$ labels. At each launch the
+chance of starting in any small basin is at most $5m_0h^2/(9000n)$,
+even with adaptive exclusions. This uses the independent randomness
+of the launch. By~\eqref{eq:pathmgf} at $t=0.35$, among the first
+$R_0\le201L$ launches (padded by zeros), the chance of at least
+$0.16m_0$ such starts is at most $\exp(-0.0012L)$. This remains true
+after averaging out the map. Combining the two conditionings by a
+union bound gives at least $0.28m_0$ distinct paths with nonsmall
+basins outside the listed failures.
+
+\emph{Step 3.} Couple the map to the tree using the explicit cycle concatenation
+in Remark~\ref{rem:NPS}, conditionally on all prefixes.
+One outgoing arc per cycle is cut or changed. Delete a path if any outgoing arc
+at indices $0,\ldots,15h/16-1$ changes, or if a changed arc occurs on the route
+from any of its basin starts up to first hitting $D_0$. A changed arc in the
+first case lies on a cycle of length at least $h/16$, since the rest of the
+sampled path stays on this cycle and has distinct vertices. In the second
+case the cycle reaches a target and then follows the rest of its path, again
+giving length at least $h/16$. Each changed arc can affect at most one path
+of the first kind by disjointness and at most one of the second kind because
+its forward orbit has a unique first frozen label if it reaches one.
+The two cases are exclusive for each changed arc: its tail is in
+$D_0$ in the first case and outside $D_0$ in the second (stop before
+querying the first frozen label). Thus each cut deletes at most one path.
+
+For clarity, consider an ordered list of $q$ cycle lengths with sum $s$.
+The weight for the closing arc to starting label $j$ is at most $p_j$.
+Thus the sum over distinct labels for these cycles (each written from a
+chosen first vertex) is at most $B^q$ times the probability of no repeat
+for fresh walks started with law $p/B$ and continued with transitions $Q$.
+Every draw is nonincreasing in rank with mass at least $w_j/(3n)$ at $j$.
+The shuffled-deck comparison of Section~\ref{sec:finite}, now with all
+$s$ draws, bounds the probability by
+$\E_J\exp(-\sum_i(s-i)w_{J_i}/(3n))$ at fixed $U$.
+For completeness this expectation is at most the product of its
+single-factor means. Indeed, given the first sampled weight, the
+conditional expected product for the remaining draws increases in that
+weight, by coupling the two remaining decks in sorted order. Its covariance
+with the decreasing first factor is nonpositive. The remaining draws
+marginally form a uniform sample, so induction proves the inequality.
+Hoeffding's lemma and $\mu\ge 2/5$ therefore bound the probability by
+\[
+ \exp\left(-\frac{s(s-1)}{15n}
+   +\frac{s(s-1)(2s-1)}{432n^2}\right)
+ \le 1.01\exp(-s^2/(34n)).
+\]
+For the last step use $s\le n$ and $s\ge2$, with $s=1$ immediate
+since $n\ge64^2\cdot10^4$.
+
+For $q=\lceil 0.011L\rceil$ the conditional probability given $U$ of at least
+$q$ such long cycles is at most
+\[
+ \frac{1.01}{q!}\left(3\sum_{j\ge h/16}\frac{\eu^{-j^2/(34n)}}j\right)^q
+ \le 1.01\left(\frac{3\eu(2+\log(16\sqrt{34L}))}{q}\right)^q
+ \le 1.01(0.84)^q.
+\]
+Indeed bound the expected number of unordered collections of $q$ long cycles
+by summing over ordered lengths $j_i$, dividing by $q!\prod_i j_i$
+for the ordering and starting positions, and using $B\le3$ and
+$(\sum j_i)^2\ge\sum j_i^2$. For the sum use the first term
+and the integral of the decreasing summand, splitting at $\sqrt{34n}$.
+The tail integral is at most $\int_1^\infty u\eu^{-u^2}\,du<1$.
+The final inequality uses $q\ge 0.011L$ and monotonicity of
+$(2+\log(16\sqrt{34L}))/L$ for $L\ge10^4$. This estimate is unconditional
+on the two sampling steps. Off its failure event fewer than $0.011L$ paths
+are deleted, leaving at least $(0.28\cdot0.1399-0.011)L>L/36$
+paths with nonsmall basins.
+
+\emph{Step 4.} Select $m=\lceil L/36\rceil$ surviving paths by a fixed rule.
+For each use its exits as outgoing labels and its basin as incoming labels.
+Every route from a basin to an exit first enters $D_0$ at a target and then
+follows the corresponding path, moving at least $3h/8$ vertices. Routes for
+different paths cannot meet outside $D_0$ since a common vertex would have
+the same first frozen image. Inside $D_0$ the path segments are disjoint.
+Each exit has its tree parent inside $D_0$, whereas every basin is outside,
+so every exit-to-basin arc is off-diagonal and off-tree. Every such arc
+is eligible by the prefix and rank conditions.
+
+The construction has the correct joint law: sample $U,D$, then the independent
+prefix map and its auxiliary starts, construct the tree and mark by the
+bijection, and finally draw residuals independently given the chart and tree.
+The preceding exposures without $D$ fixed are just deferred sampling of
+these same independent row pairs given $U$. No path selection uses residuals.
+Thus the $m^2$ disjoint blocks have independent exponential minima with rates
+at least $(h/24)(h^2/9000)$. Apply the assignment comparison and path wiring
+of Proposition~\ref{prop:routes}, using the route properties just proved.
+Except with probability $\eu^{-0.18m}$, the excess is at most $K/h^3$ and the
+disagreement is at least $3mh/(8n)\ge1/(100h)$.
+
+The sum of the eight failure bounds is at most $4\exp(-0.09\sqrt L)$.
+Indeed the missed-path term is at most $\exp(-0.0009L)$.
+The remaining seven terms are each at most $1.01\exp(-0.12\sqrt L)$
+for $L\ge10^4$, since $0.84\le\eu^{-0.17}$.
+\end{proof}
+
+\subsection{A uniform finite-size upper bound}\label{sec:finup}
+\begin{proof}[Proof of Theorem~\ref{thm:finiteupper}]
+Write $d_h=1/(100h)$, $D=\max(d,1/\sqrt n)$ and $C=2\cdot10^{12}$.
+Lemma~\ref{lem:fallback} gives $F_n(d)\le F_n(1)$ for all
+$0<d\le1$, with mean at most 6, second moment at most 72 and tail
+$\Pr(F_n(1)>7)\le\eu^{-n/100}$. We use this cycle estimate as the
+coarsest scale.
+
+If $n<n_0$ or $D\ge d_{64}$ then $CD^3\ge C/6400^3>7$.
+This covers expectation by the mean bound. For $n\ge1000$ use
+the derangement tail at 7. For $n<1000$ use the second moment at
+$C/1000^{3/2}$. Both failure probabilities are below $0.001$.
+
+Use the grid starting with $h=64$ and repeatedly replacing $h$ by
+$16\lfloor 5h/64\rfloor$. Each ratio lies in $[8/7,5/4]$ since
+$\lfloor k/4\rfloor/k\ge1/7$ for integers $k\ge4$.
+For $D<d_{64}$ take the largest grid member $h$ with $D\le d_h$.
+Then $D\le d_h<5D/4$ and $\sqrt n/h\ge100D\sqrt n\ge100$.
+Success at this scale implies
+\[
+ F_n(d)\le F_n(d_h)\le K/h^3\le K\cdot125^3 D^3<1.27\cdot10^{12}D^3 .
+\]
+For simultaneous control, union over grid members with $\sqrt n/h\ge100$.
+The sum of the conditional errors in Lemma~\ref{lem:sampled} is at most
+$4\sum_{j\ge0}\exp(-9(8/7)^j)\le4\eu^{-9}/(1-\eu^{-9/7})<0.001$.
+Adding~\eqref{eq:pathchart} and the derangement tail gives less
+than $0.003$. Together with the $0.04$ from Theorem~\ref{thm:finite}
+this proves the simultaneous assertion. For $d\ge b_n$ with
+$b_n\sqrt n\to\infty$, only scales with $\sqrt n/h\ge100 b_n\sqrt n$
+are needed eventually. The same geometric bound tends to zero, and the
+lower bound follows from Theorem~\ref{thm:finite}.
+
+For expectation, take $D<d_{64}$ and try the grid backwards from $h$
+to 64 on $\mathcal D_{\rm path}$. Reaching a coarser scale requires
+failure at the preceding scale. We may take success to mean the cost
+inequality itself. Thus the contribution from the first success is at most
+\[
+ \frac K{h^3}\left(1+4\sum_{j\ge0} (5/4)^{3(j+1)}
+       \exp(-9(8/7)^j)\right)<1.01\frac K{h^3}
+\]
+since the series ratio is at most $(5/4)^3\exp(-9/7)<0.55$.
+The contribution from $\mathcal D_{\rm path}^c$ or failure through
+scale 64 is at most
+\[
+  11\left(4/n^3+4\eu^{-0.09\sqrt n/64}\right)^{1/2}
+  \le 7\cdot10^{10}n^{-3/2}
+\]
+by Cauchy--Schwarz with $F_n(1)$. For the last inequality put
+$x=\sqrt n/64\ge100$ and use that $x^3\eu^{-0.045 x}$ decreases there.
+Since $n^{-3/2}\le D^3$, the claimed bound follows. There is no independence
+assumption between scales or between $F_n(1)$ and a failure event.
+\end{proof}
+
+\subsection{Changing only on cheap instances}\label{sec:rare}
+\begin{theorem}[Two expectation constraints]\label{thm:twoforms}
+For every $n\ge2$ and $0<d\le1$, writing $D=D_n(d)$,
+\begin{align*}
+  9\cdot 10^{-4}D^3 &\le \E F_n(d)\le 2\cdot10^{12}D^3,\\
+  \frac{d^2 D}{34^2}&\le G_n(d)\le 2\cdot10^{13}d^2D .
+\end{align*}
+More precisely, $G_n(d)\ge d^2/(50\sqrt n)$ when $d\sqrt n\le1$,
+and $G_n(d)\le 5d^2/\sqrt n$ when $d\sqrt n\le1/10$.
+\end{theorem}
+Thus the two expectations have different orders if $d\sqrt n\to0$.
+A pointwise change always costs at least the gap to the second assignment.
+An expected constraint allows changes to be concentrated on rare cheap instances.
+Section~\ref{sec:rare} gives the proof. Allowing independent
+randomization in $G_n$ leaves its value unchanged. For $0<d<1$ an
+optimizer at a suitable deterministic penalty attains the infimum
+(Section~\ref{sec:responses}), and at $d=1$ full disagreement is
+necessary almost surely.
+
+\begin{proof}[Proof of Theorem~\ref{thm:twoforms}]
+The assertions for $\E F_n$ follow immediately from Theorem~\ref{thm:finiteupper}
+and nonnegativity. Put $Z=Z_{n,1}$ as in Section~\ref{sec:finite}.
+For $0<u=ns\le 1/20$ let $p=\Pr(T_n^*\le s)$. By
+Theorem~\ref{thm:first}, $p\le u/2$. The penalized saving $P_n(s)$
+is zero unless the first change has occurred. Integrating the joint
+tail by Theorem~\ref{thm:finite} gives
+\[
+ \E[Z^{-1/2}\one_{\{T_n^*\le s\}}]\le32p+
+ \int_{32}^\infty\min(p,40/v^2)\,dv
+ \le32p+2\sqrt{40p}\le 13\sqrt u.
+\]
+The integral from zero splits at $\sqrt{40/p}$. Section~\ref{sec:finiteprice}
+now gives $\E P_n(s)\le 26s^2\sqrt n/(3\sqrt3)<6s^2\sqrt n$.
+Every assignment with expected disagreement at least $d$ has expected
+excess at least $sd-\E P_n(s)$. Taking $s=d/(20\sqrt n)$ when $d\sqrt n\le1$ will
+give a coefficient $1/20-6/400$ in units of $d^2/\sqrt n$.
+This is greater than $1/50$. For $d\sqrt n>1$ use
+Theorem~\ref{thm:finite}.
+
+For the upper estimate the key is to exclude a first change made up
+of too few rows. We show that for $0<u\le1$,
+\begin{equation}\label{eq:rare}
+ \E X_n(u/n)\ge u/(10\sqrt n).
+\end{equation}
+The probability of a change is at least
+$1-\exp(-(n-1)u/(2n))$ by Theorem~\ref{thm:first} (ties have probability zero).
+For $n\le15$ this is at least $0.22u$ by concavity, and at least two
+rows change. For $16\le n\le25$ use $0.37u$ and again two rows.
+Both give~\eqref{eq:rare}.
+
+Suppose $n\ge26$, when the change probability is at least $0.381u$.
+At price $u/n$ a winning competitor moving $m$ rows costs in excess at
+most $um/n^2$. In~\eqref{eq:finitecode} take the path probability one
+and take the series variable to be $y=um^2/n$.
+The sum $\sum_{k\ge1}k y^k/(k!)^2\le y\eu^{y/2}$ since
+$(j+1)!\ge2^j$. Hence for $b=0.4\sqrt n\ge2$ the probability of any
+such competitor moving fewer than $b$ rows is at most
+\[
+ \frac{u\eu^{0.08}}n\sum_{1\le m<b}m
+ \le 0.12\eu^{0.08}u<0.131u,
+\]
+using $b(b+1)/2\le3b^2/4$. Thus with probability at least $u/4$
+the optimizer moves at least $0.4\sqrt n$ rows, proving~\eqref{eq:rare}.
+
+The function $q(s)=\E X_n(s)$ is continuous by almost sure uniqueness
+at each fixed price and bounded convergence. Also $\E P_n(s)=\int_0^s q(v)\,dv$
+by integrating the slopes of the piecewise linear maximum. For
+$t=d\sqrt n\le1/10$, choose $s\le1/n$ with $q(s)=d$, by
+\eqref{eq:rare} and $q(0)=0$. The price optimizer is feasible, so
+\[
+ G_n(d)\le sd-\E P_n(s)\le sd-s^2\sqrt n/20\le 5d^2/\sqrt n .
+\]
+For $1/10<t<1$ instead choose a minimizer for $F_n(1/\sqrt n)$
+with independent probability $t$, and the optimum otherwise.
+Theorem~\ref{thm:finiteupper} bounds expected excess by
+$2\cdot10^{12}d^2/(t\sqrt n)$. For $t\ge1$ use
+$G_n(d)\le\E F_n(d)\le2\cdot10^{12}d^3$. These bounds imply the stated constant.
+\end{proof}
+
+\subsection{Why high probability stops at the square-root scale}\label{sec:sharp}
+\begin{proposition}[Sharp window for fixed comparison constants]\label{prop:sharp}
+For a deterministic sequence $0<b_n\le1$, there exist fixed $0<c<C<\infty$ with
+\[
+  \Pr\{c d^3\le F_n(d)\le C d^3\text{ for all }d\in[b_n,1]\}\longrightarrow1
+\]
+if and only if $nb_n^2\to\infty$. Necessity holds even for the upper inequality alone.
+\end{proposition}
+The obstruction is the upper tail of the gap to the second assignment
+(Section~\ref{sec:sharp}). It concerns probability tending to one.
+The fixed-confidence estimate in Theorem~\ref{thm:finiteupper} has a different quantifier.
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+Write $\Delta_n=\min_{\pi\ne\sigma}R(\pi)$. We show that for every fixed $A>0$,
+\begin{equation}\label{eq:gaplarge}
+   \liminf_{n\to\infty}\Pr(\Delta_n>A n^{-3/2})>0 .
+\end{equation}
+Take $t=A n^{-3/2}$. Given the full structure $(U,D,o,T)$, let
+$p_\pi$ denote the conditional probability of $R(\pi)\le t$ in aligned labels,
+for each nonidentity permutation, and put $S=\sum_{\pi\ne\mathrm{id}}p_\pi$.
+The counting leading to \eqref{eq:finitecode} bounds an expected count,
+since it sums probabilities over all valid codes. With threshold $t$,
+the series variable is $tnm$.
+Equations~\eqref{eq:finitecode} and~\eqref{eq:disjoint} and the series
+estimate of Section~\ref{sec:finite} give for $n\ge70$
+\[
+ \E S\le 500 A\sum_{m=1}^n \frac{1}{\sqrt n}
+ \exp\left(-2x_m^2/9+2\sqrt{Ax_m}\right)\le B_A,
+ \qquad x_m=m/\sqrt n .
+\]
+For $m\le2$ the path bound is trivially true since its right side exceeds one.
+Here $B_A<\infty$ depends only on $A$, since the integrand is bounded
+on compact intervals and eventually dominated by $\exp(-x^2/480)$.
+
+Given the full structure, the events $R(\pi)>t$ are increasing in the
+independent residuals. They are positively associated by the product-measure
+inequality of Harris: in one coordinate the covariance of increasing
+functions is half the expected product of their differences at independent
+copies, and induction by conditioning proves the general inequality.
+Apply it successively to intersections. Since each nonidentity permutation
+uses a jump, $p_\pi\le 1-\eu^{-t}\le1/2$ for all sufficiently large $n$.
+Thus
+\[
+ \Pr(\Delta_n>t\mid U,D,o,T)\ge\prod_\pi(1-p_\pi)\ge \eu^{-2S}.
+\]
+Jensen's inequality gives at least $\eu^{-2B_A}$ after averaging,
+proving \eqref{eq:gaplarge}.
+
+If $b_n\sqrt n$ does not tend to infinity, there is an infinite subsequence
+on which $b_n\le B/\sqrt n$ for some fixed $B>0$. For any fixed $C>0$ take
+$A=CB^3$. On the event in \eqref{eq:gaplarge}, $F_n(b_n)\ge\Delta_n>C b_n^3$.
+The upper bound alone therefore fails with probability bounded away from
+zero along that subsequence. Sufficiency is Theorem~\ref{thm:finiteupper}.
+\end{proof}

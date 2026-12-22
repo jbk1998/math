@@ -1,0 +1,331 @@
+\subsection{Counting queries and measuring basins}\label{sec:recycle}
+
+For square exponential assignment we prove the independent estimates
+\[
+ \Pr(F_n(d)\le1980d^3)\to1,\qquad \limsup_n \E F_n(d)/d^3\le1980
+\]
+when $d\to0$ and $nd^2\to\infty$. This argument does not need the
+collision comparison or the limiting coefficient.
+Two changes help. We count queries instead of attempts, so a collision
+early in a path is inexpensive. We also measure the number of paths
+missed by a stream of probes. Repeating this with different launch
+distributions gives information about the rank composition of the basins.
+
+Let $h$ tend to infinity through multiples of 100, with
+$L=n/h^2\to\infty$, and write $R=n/h=hL$. All convergence below is
+in probability unless indicated otherwise. Use the independent row
+pairs conditional on $U$ as in Section~\ref{sec:probes}, with the
+image and prefix of a row exposed together. Write $u_i=i/n$ and set
+\[
+ K(x,y)=\frac{-\log\max(x,y)}{1-x},\qquad
+ \rho(x)=2(1-x),
+\]
+\[
+ g(x)=\int_0^1 K(x,y)\rho(y)\,dy,\qquad
+ q=\int_0^1\rho^2=4/3 .
+\]
+Here $K(1,y)=1$ for $0<y<1$. Endpoint values in the integration
+variable do not matter. This is the density of a uniform draw on
+$[0,Z]$ for $Z$ uniform on $[x,1]$, interpreted at $x=1$ by $Z=1$.
+Thus it is a Markov kernel, and $\rho$ is invariant by symmetry
+of $\rho(x)K(x,y)$. In particular $\int g\rho=q$.
+
+\paragraph{Averaging along fresh rows.}
+We detail the approximation used in the exploration. Uniformly in $i$,
+for every fixed $0<\delta<1/2$,
+\begin{equation}\label{eq:strip}
+ \sup_{\delta\le u_j\le 1-\delta}
+ |nQ(i,j)-K(u_i,u_j)|=o_{\Pr}(1).
+\end{equation}
+Indeed $w_j=1-u_j+o_{\Pr}(1)$ uniformly by the uniform order statistics
+and a finite grid. The survival law of $k_i$ beyond $i$ is $w_j/w_i$.
+This gives convergence of $k_i/n$ to a uniform draw on $[u_i,1]$
+uniformly for $u_i\le1-\delta'$ for every fixed $\delta'>0$.
+For $u_i$ close to one both variables lie in $[u_i,1]$. In particular
+$np_i$ is approximated by $-\log(u_i)/(1-u_i)$ uniformly for
+$u_i\ge\delta$, with value one at the right endpoint. Now use
+$Q(i,j)=p_i$ for $i>j$ and $Q(i,j)=p_j w_j/w_i$ otherwise.
+This proves~\eqref{eq:strip}. For any continuous $v$,
+$Qv$ (on the grid) converges uniformly in probability to $Kv$:
+discard the two end strips by Cauchy--Schwarz and $n\sum p_j^2<6$
+on $\mathcal D_{\rm path}$, and use $K(x,y)\le1-\log y$
+(which follows from $-y\log y\le1-y$) for the integral.
+This also proves continuity of $Kv$.
+
+For a bounded test $v$ of the current rank or the pair of current
+rank and prefix fraction, the limiting mean used below is the mean
+under $x$ of density $\rho$ and $Z$ uniform on $[x,1]$.
+The marginal density of $Z$ is $2z$. We use continuous tests
+of the rank and indicators of fixed intervals of the prefix.
+Their conditional expectations given the current row converge uniformly
+to continuous functions of rank, for the latter by the survival law
+at fixed interior endpoints (use intervals including the endpoint one
+for the last bin).
+
+Here are precise averaging rules. Inspect $O(R)$ distinct rows,
+choosing the next row as the current image except at restarts.
+Each restart samples uniformly with fresh randomness from all unused labels of the specified fixed rank interval of positive length.
+Only $O(R)=o(n)$ labels have been consumed, so these masses are uniformly $O(1/n)$. Suppose there are $O_{\Pr}(L)$ restarts.
+For each of the above tests, the sum minus its limiting mean times
+the number of terms is $o_{\Pr}(R)$ uniformly over prefixes of this
+exploration. This holds for each specified uniformly bounded predictable weight sequence
+of total variation $O_{\Pr}(L)$, centering each term before weighting.
+Moreover, over any disjoint collection of intervals of query times of
+length at least $\epsilon h$ and at most $h$, for fixed $\epsilon>0$,
+the sum of the absolute centered interval sums is $o_{\Pr}(R)$.
+The intervals may be chosen after the exploration. This last simultaneous assertion is separate from
+the predictable estimate. In particular no supremum over retrospectively chosen signs of the individual
+increments is taken. The fresh-row filtration is used until the map is fixed. Averages conditional
+on a completed map below instead use independent launch randomness with deterministic prefix bounds.
+
+To verify these claims, write $v_0$ for the limiting conditional
+mean minus its stationary average. The bounded continuous function
+$H=\sum_{j\ge0}K^j v_0$ satisfies $H-KH=v_0$. The series converges
+uniformly since $K(x,y)\ge 1-y$ gives oscillation contraction by $1/2$
+and each term is centered. At row $i$ substitute $QH$ for $KH$
+with uniformly vanishing error and add and subtract $H$ at the
+observed image. This writes each centered observation as a bounded
+martingale difference (including the prefix noise), a telescoping
+difference of $H$ and a uniformly vanishing error. Restarts cost at
+most $2\|H\|_\infty$ each in telescoping. The weighted assertion follows
+by summation by parts for this difference and the martingale maximal
+inequality for the weighted noise. For the interval assertion, partition
+time into deterministic blocks of length $h$. Each block intersects
+at most $2+1/\epsilon$ disjoint intervals of the indicated lengths.
+The expected maximal partial sum in absolute value for the noise in
+each block is $O(\sqrt h)$ by the same inequality. The sum of these
+maxima is $O_{\Pr}(L\sqrt h)=o_{\Pr}(R)$. Boundary terms in telescoping
+cost $O_{\Pr}(L)$ in total.
+
+We shall also use the interval assertion with $nQ(i,j)$ as a test of
+the queried label $j$, centered by $g(u_i)$, taking the supremum
+over $i$ separately on each interval. The analogous unweighted
+prefix assertion holds as well. On the interior strip in~\eqref{eq:strip}
+use a continuous cutoff and a finite uniform net of the continuous
+functions $K(x,\cdot)$ times that cutoff. For the omitted strips $E$
+of total width at most $4\delta$, all possible errors from the observed
+labels are bounded by the total of $np_j\one_{\{u_j\in E\}}$.
+At each transition, conditional before drawing the image, its
+expected contribution is bounded by
+$n\sum_{u_j\in E}p_j^2$ for the image, plus a constant times
+$\sum_{u_j\in E}p_j$ for a possible restart. These bounds vanish
+in probability as $\delta\downarrow0$ after $n\to\infty$.
+Indeed Section~\ref{sec:finite} bounds the empirical fourth moment
+of $np_j$ in expectation by $\E(1+X)^4$, $X\sim\Exp(1)$, so
+Cauchy--Schwarz gives the claim even in mean. The first draw has
+the same restart bound. Markov's inequality and integrability of
+$1-\log y$ finish the approximation.
+
+\paragraph{Supply by counting queries.}
+Query $\lfloor4R\rfloor$ fresh rows. Start uniformly, and restart
+uniformly among unused labels whenever the image is among the rows
+queried so far (including the current row), or whenever a path
+completes $h$ vertices. Count a completion even if the last image is
+a repeat. Freeze all queried rows in $D_0$. We shall subsequently
+run probes for $\lfloor15R\rfloor$ more queries, restarting on any
+hit to the previously queried rows, now choosing starts uniformly among
+unused labels in a specified rank interval. No length cap is imposed
+in the probe phase.
+
+For either exploration together with its past, the restart condition
+in the averaging rules holds. Indeed at most $4L$ restarts come from
+the length cap. On $\mathcal D_{\rm path}$ the expected sum of $p_j$
+over the first $i$ queried labels given $U$ is $O(i/n)$ by the
+score estimate in Section~\ref{sec:probes}, allowing a constant
+depending on the launch interval, which loses only $o(n)$ labels.
+The conditional repeat probability is at most the accumulated score,
+so the expected number of repeats is $O(R^2/n)=O(L)$.
+The kernel prefix rule now gives the following more precise repeat
+probability just before the image at query $i$ is drawn, with
+$x=i/R$ and $X_i$ the normalized rank of the queried label:
+\begin{equation}\label{eq:haz}
+ \Pr(\text{repeat at }i\mid\text{past and current label},U)
+   =h^{-1}\{xg(X_i)+o_{\Pr}(1)\}
+\end{equation}
+uniformly in $i$. This follows by summing $nQ$ over the first $i$
+labels and dividing by $n$. Throughout, sums of repeat indicators
+minus these conditional probabilities, even with bounded predictable
+weights, are $o_{\Pr}(L)$ uniformly over prefixes. The maximum is over
+prefixes for each specified uniformly bounded predictable process.
+It does not range over processes. Their martingale
+maximal second moment on the chart event is $O(L)$ by the same
+expected repeat count.
+
+Let $M$ be the number of completions. We claim
+\[
+ \frac ML\longrightarrow
+ \int_0^4 \lambda(x)\,dx>1.20,\qquad
+ \lambda(x)=\frac{qx}{\exp(qx)-1}.
+\]
+At query $i$ let $s$ be the number of preceding vertices of its
+current path divided by $h$, and set
+$V(x,s)=(\exp(qxs)-1)/(\exp(qx)-1)$, using continuous extensions
+at zero. Thus $V(x,0)=0$, $V(x,1)=1$, and
+$V_s=\lambda(x)+qxV$. For one step, the increment of $V$ plus
+the completion indicator, writing $J_i$ for a repeat on a noncompletion step, equals
+\[
+ h^{-1}V_s(x,s)-V(x,s)J_i
+ +O\big(h^{-2}+R^{-1}+\one_{\{\text{restart}\}}/h\big).
+\]
+Indeed on a completion the reset is offset by the indicator. For the sum we may replace $J_i$ by the full repeat indicator up to an
+$o_{\Pr}(L)$ error.
+A repeat on a completion step has conditional probability $O_{\Pr}(1/h)$
+uniformly by~\eqref{eq:haz}, on at most $4L$ predictable completion
+steps. The number of these coincidences is $o_{\Pr}(L)$ by stopping at a fixed large
+multiple of $1/h$ for the conditional probability and using Markov.
+Apply~\eqref{eq:haz} and then replace $g(X_i)$ by $q$ in the weighted
+sum, since $xV(x,s)$ has total variation $O_{\Pr}(L)$ and bounded
+derivatives on the compact domain give the displayed error estimate.
+Telescoping leaves $M=\sum_{i\le4R}\lambda(i/R)/h+o_{\Pr}(L)$.
+For the numerical bound one can use the decreasing right sum with
+500 equal subintervals.
+
+\paragraph{Measuring basins by misses.}
+Take the first $m_0=\lfloor1.20L\rfloor$ completions, with targets
+their first $0.30h$ labels. Ignore the event of shortage, of
+probability tending to zero (define all subsequent counts as zero
+there). A basin comprises all labels outside $D_0$ whose orbit first
+enters $D_0$ at the corresponding targets. For a fixed rank interval
+$I$ of positive length, run the probes described above, launching
+in $I$. We may implement each restart by discarding already used
+labels from an independent stream of uniform labels of $I$ sampled
+with replacement. Conditionally on $U$, presample this whole sequence
+independently of the map and of the first-phase randomization. Every comparison
+of launch counts below uses prefixes of this same sequence.
+The number of discarded launches is $o_{\Pr}(L)$:
+among the first $CL$ trials the conditional chance of a discard
+is $O(R/n)$, and the number of accepted launches is tight on scale
+$L$. Take $C$ large and use Markov's inequality.
+
+Write $b$ for elapsed probe queries divided by $R$, $0\le b\le15$.
+By~\eqref{eq:haz} and the averaging rules, the number of attempted
+launches through time $b$, divided by $L$, is
+\[
+ q(4b+b^2/2)+o_{\Pr}(1).
+\]
+The initial launch contributes at most one. For this calculation discard the rejected draws and reveal only
+the accepted query labels and their row pairs in order. Let $A_i$ be the number
+of still untouched target sets after $i$ probe queries, with $A_0=m_0$.
+Given the next queried label with normalized rank $x$, the conditional
+chance of touching a new one is
+\[
+ \frac1h\left(0.30\,g(x)\frac{A_i}{L}+o_{\Pr}(1)\right).
+\]
+Indeed the kernel interval rule applied to the disjoint target
+segments gives a sum of absolute errors $o_{\Pr}(R)$, uniformly
+for every subset of them and every source row. Division by $n$
+gives the stated error. A new touch ends a probe and is counted in the repeat bound, so its cumulative
+martingale error is again $o_{\Pr}(L)$. The weights $A_i/L$ are
+bounded and monotone. Consequently for $a(b)=A_{\lfloor bR\rfloor}/L$
+the averaging rules give, uniformly,
+\[
+ a(b)=1.20-0.30q\int_0^b a(v)\,dv+o_{\Pr}(1).
+\]
+By the integral Gronwall inequality the fraction missed at the end
+converges to $\exp(-0.30q\cdot15)=\exp(-6)$.
+
+For a given completed map let $S_j(I)$ count the labels of $I$
+in basin $j$, and let $N_I$ count all labels of $I$. The touched
+sets agree with the basins represented among the attempted launches,
+apart from at most the last unfinished probe. A discarded label
+in $D_0$ belongs to no basin. A label on a previously queried probe
+has the same eventual first frozen label as its earlier launch,
+or they both reach a cycle avoiding $D_0$. This also handles mergers
+into earlier probes by induction. The number of attempted launches
+is $230L+o_{\Pr}(L)$, so we may replace it by $\lfloor230L\rfloor$
+at a cost of $o_{\Pr}(L)$ touched sets. This replacement is made
+before conditioning on the full map. Given the map and first phase,
+the deterministic number of random starts gives mean missed fraction
+\[
+ \frac{1}{m_0}\sum_{j=1}^{m_0}
+ (1-S_j(I)/N_I)^{\lfloor230L\rfloor}.
+\]
+The missed fraction concentrates about this conditional mean since
+one replacement changes the count by at most one. Thus with
+$v_j(I)=L S_j(I)/N_I$,
+\begin{equation}\label{eq:basin-lap}
+ \frac1{m_0}\sum_j \exp(-230v_j(I))\longrightarrow \exp(-6).
+\end{equation}
+Here $(1-x)^k-\exp(-kx)$ tends to zero uniformly on $[0,1]$
+by splitting at $k^{-2/3}$, and rounding the exponent has vanishing
+uniform effect as well.
+
+\input{parts/basins}
+\paragraph{Choosing the edge blocks.}
+Use~\eqref{eq:basin-lap} for all ranks and for the sixteen consecutive
+equal rank bins $((j-1)/16,j/16]$. All experiments use the same
+map and first phase, with separate probe randomness. For each basin
+the whole-rank value $v$ is the weighted mean of its sixteen values,
+with bin weights $N_I/n\to1/16$. The mean Jensen gap for
+$\exp(-230v)$ therefore tends to zero. By the distributional limit the fraction of basins
+with $v<0.022$ is at most $0.0965+o_{\Pr}(1)$.
+Apart from a further $o_{\Pr}(1)$ fraction, every basin with
+$v\ge0.022$ has every bin value at least $0.02195$. Indeed this
+exception gives a strictly positive gap bounded away from zero:
+on compact sets use strict convexity with all weights bounded below,
+and as $v\to\infty$ the low bin alone contributes a fixed positive amount
+while the exponential at the mean vanishes. Thus we may retain
+$\lfloor0.0219h^2/16\rfloor$ incoming labels in each bin of each
+such basin, chosen by rank.
+
+Take exits at zero-based indices $i$ with $0.63\le i/h<0.99$.
+For an exit in prefix bin $j$ (that is, $k_x/n$ in bin $j$), use only
+incoming labels from bins $1,\ldots,j-1$. All these arcs are eligible.
+The limiting proportion of usable bins averaged over the prefix law is
+\[
+ \beta=\frac1{16}\sum_{j=1}^{16}(1-(j/16)^2)=325/512.
+\]
+For all but $o_{\Pr}(L)$ paths, the sum over exits of the usable
+fractions, divided by $h$, approaches $0.36\beta$, and the average
+of $i/h$ weighted by these fractions approaches $0.81$.
+More precisely the number violating any fixed positive tolerance is
+$o_{\Pr}(L)$. This follows from the prefix interval rule applied to
+the exit segments and each of a fixed finite partition of them,
+then approximating $i/h$ by step functions. Hence, discarding the
+exceptions, each block has at least $0.005h^3$ arcs, and the
+mean normalized exit index over these arcs is at least $0.809$.
+Here $0.0219\cdot0.36\beta>0.005$.
+
+The cycle deletion argument of Section~\ref{sec:probes} still applies:
+a deletion requires a cycle of length at least $h/100$ and
+costs at most one path per cut. Its expected count on the chart
+event is $O(1+\log L)$ by the same cycle sum with one cycle and
+$100$ in place of $16$. Since $1.20(1-0.0965)>1.083$, with probability
+tending to one we have $m=\lfloor1.083L\rfloor$ surviving paths.
+Choose them before exposing the residuals. Their routes obey the
+disjointness and off-tree conditions of the sampled-scale proof.
+
+As in the sampled-scale argument, all selections so far precede
+the independent residual draws. Each block minimum has an independent uniform location in that block,
+even given all minimum values and the structure used to form the
+blocks. Choose a minimizing assignment of the blocks using values
+alone. Conditional on this choice and the values, the selected exit
+indices divided by $h$ average at least $0.808$ with probability
+tending to one, by Hoeffding. Every route enters by time $0.30h$
+on its path. Thus the wired permutation moves at least $0.508mh$
+rows, exceeding $0.55n/h$ eventually since $0.508(1.083)>0.55$. Write $N_{ij}$ for the actual cardinality of block $(i,j)$ and
+$W_{ij}$ for its minimum. Given the pre-residual information, the
+$N_{ij}W_{ij}$ are independent unit exponentials. Evaluating the
+unscaled costs on a permutation minimizing the scaled costs gives
+\[
+ \min_\pi\sum_i W_{i,\pi(i)}
+ \le \frac{\min_\pi\sum_i N_{i,\pi(i)} W_{i,\pi(i)}}{0.005h^3}
+ =\frac{\mathsf C_m}{0.005h^3},
+\]
+where the last equality realizes $\mathsf C_m$ on this array as in
+Proposition~\ref{prop:routes}. Here $m\to\infty$ is deterministic.
+By Proposition~\ref{prop:priceexist} at zero and the mean limit
+\cite[Theorem~1]{Aldous2001}, $\mathsf C_m\to\pi^2/6$ in probability.
+Only the fixed-price convergence at zero is used here, which follows from the
+radial bound, uniform repair and the local approximation alone. The proof
+does not use this refinement or the coefficient theorem. For comparison,
+the radial bound alone gives $2.01/(0.005h^3)$ with high probability,
+sufficient for the upper constant $2420$.
+
+\paragraph{Conclusion and passage to the mean.}
+Take $h$ the largest multiple of 100 at most $0.55/d$.
+Then $h\to\infty$, $L\to\infty$ and $hd\to0.55$.
+Since $\pi^2/(6\cdot0.005\cdot0.55^3)<1980$ this gives the probability
+claim. Eventually $d>1/\sqrt n$, so $F_n(d)/d^3\le U_n$.
+Proposition~\ref{prop:integrable-window} gives uniform integrability,
+whence $\E[(F_n(d)/d^3-1980)_+]\to0$.

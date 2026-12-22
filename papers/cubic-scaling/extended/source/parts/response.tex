@@ -1,0 +1,426 @@
+\section{Response to a price and transfer to other laws}
+\begin{theorem}[Small budgets and penalties]\label{thm:smallregime}
+For all $s,t>0$,
+\[
+ \E A_n(t)\asymp\min(1,t^{1/3},nt),\qquad
+ \E X_n(s)\asymp\min(1,\sqrt s,s\sqrt n).
+\]
+The radius estimate also holds for the expected diameter. With $a_{2,n}$
+given by the tree statistic in~\eqref{eq:intensities}, bounded above and
+away from zero by absolute constants, we have the uniform expansions
+\begin{align*}
+ \E A_n(t)&=\tfrac{n-1}{2}t\bigl(1+O(n^{3/2}t)\bigr),&
+   &n^{3/2}t\to0,\\
+ \E X_n(s)&=a_{2,n}\sqrt n\,s\bigl(1+O(ns)\bigr),&
+   &ns\to0,\\
+ G_n(d)&=\frac{d^2}{2a_{2,n}\sqrt n}\bigl(1+O(d\sqrt n)\bigr),&
+   &d\sqrt n\to0 .
+\end{align*}
+For $0<s_n,t_n\le1$, comparisons $X_n(s)\asymp\sqrt s$ and
+$R(\pi_s)\asymp s^{3/2}$ hold simultaneously throughout $[s_n,1]$
+for every optimizer with probability tending to one exactly when
+$ns_n\to\infty$. The analogous statement for $A_n(t)\asymp t^{1/3}$
+throughout $[t_n,1]$ holds exactly when $n^{3/2}t_n\to\infty$.
+All comparison constants can be taken absolute.
+\end{theorem}
+The proof uses the first-change law of Section~\ref{sec:firstproof} and is completed in Section~\ref{sec:responses}.
+The quadratic expansion for $G_n$ is below the transition. Its coefficient
+is distinct from the limiting cubic coefficient.
+The extended edition also gives the joint first-switch limit.
+If $M_n$ is the number of changed rows of the first tying competitor,
+then $(nT_n^*,M_n/\sqrt n)$ converges to a pair of independent variables
+with respective survival functions $e^{-x/2}$ and $e^{-2x^2/3}$ for $x\ge0$.
+In particular $a_{2,n}\to\sqrt{3\pi/2}/4$.
+\ifdefined\WithSupplement
+See Theorem~\ref{thm:marked} for the proof.
+\else
+See Appendix M of the extended edition for the statement and proof.
+\fi
+
+\subsection{The contribution from one jump}\label{sec:intensity}
+Let $\mathcal J$ contain all arcs from a strict ancestor to a descendant in $T$.
+Each closes one cycle of $m_e$ vertices along the tree. They are precisely
+the jumps that can alone complete a nonidentity permutation. Set $x_e=m_e/\sqrt n$,
+and for $j=0,1,2$ put
+\begin{equation}\label{eq:intensities}
+ a_{j,n}=n^{-3/2}\E\sum_{e\in\mathcal J}\one_{\{a_e>0\}} x_e^j.
+\end{equation}
+For fixed $n$ these numbers can be computed by averaging over prefixes and
+trees. We prove that, uniformly in $n$, for $0<u\le1$,
+\begin{align}
+ \sqrt n\,\E A_n(u n^{-3/2})&=u a_{1,n}+O(u^2),\label{eq:smallrad}\\
+ \Pr(T_n^*\le u/n)&=u a_{1,n}+O(u^2),\label{eq:smallfirst}\\
+ \sqrt n\,\E X_n(u/n)&=u a_{2,n}+O(u^2).\label{eq:smallpen}
+\end{align}
+All error constants below are absolute.
+
+\paragraph{Moments of the available paths.}
+Let $H_v$ be the number of vertices on the path from $v$ to the root,
+including both endpoints. For a uniform independent $v$, the single-path case of
+\eqref{eq:disjoint} gives $\Pr(H_v\ge m)\le500\eu^{-2m^2/(9n)}$
+for $n\ge70$ (trivially for $m\le2$).
+Thus $\sup_{n\ge2}\E(H_v/\sqrt n)^j<\infty$ for every fixed integer $j\ge1$,
+by tail integration up to $n$ and the trivial estimate for smaller $n$.
+Consequently the random variables
+\[
+ B_j=n^{-3/2}\sum_{e\in\mathcal J}(1+x_e)^j
+ \le n^{-1}\sum_{v=1}^n (1+H_v/\sqrt n)^{j+1}
+\]
+have bounded second moments by Jensen for each fixed $j\ge0$.
+
+\paragraph{Multiple jumps.}
+For $m$ moved rows write $x=m/\sqrt n$ and $b_m=u(1+x)n^{-3/2}$.
+In each of the three tests an alternative that contributes must have
+$R(\pi)\le b_m$. The expected sum of $1+x$ over all such alternatives
+using at least two jumps is $O(u^2)$. To see this, for $n\ge70$ use~\eqref{eq:finitecode} and
+\eqref{eq:disjoint} with threshold $b_m$. At fixed $m$ the expected
+count is bounded by
+\[
+ \frac{500}{m}\eu^{-2x^2/9}\sum_{k\ge2}\frac{k y^k}{(k!)^2},
+ \qquad y=b_mnm=u x(1+x).
+\]
+The series is at most $y^2\exp(2\sqrt y)$ by removing two factors from
+each factorial. After weighting by $1+x$ we obtain at most a constant times
+\[
+ \frac{u^2}{\sqrt n}x(1+x)^3
+ \exp\{-2x^2/9+2\sqrt{x(1+x)}\}.
+\]
+The sum is uniformly bounded by a constant times $u^2$, since the function is
+bounded on compact sets and eventually bounded by a decreasing Gaussian.
+For the finitely many $n<70$ simply use $v_{m,k}\le1$.
+
+\paragraph{Shifts and simultaneous candidates.}
+Condition first on $U,o,T$, leaving $D$ random. Dividing the density of
+$(U,D)$ by the number of eligible pairs in Proposition~\ref{prop:forest}(a)
+cancels the prefix factors. Thus $D_i$ has density proportional to
+$\exp(-\rh_i(z))$ on $z>l_i$, where $l_o=0$ and otherwise
+$l_i=(U_i-U_{\parent(i)})_+$. This normalized density is at most one:
+$\rh_i$ is nondecreasing with slopes at most one, so the integral is
+at least $\exp(-\rh_i(l_i))$. For $e=(i,j)\in\mathcal J$ the conditional
+probability that $0\le -a_e\le b_{m_e}$ is therefore at most $n b_{m_e}$.
+A residual at most $b_{m_e}$ is also necessary. Averaging the independent
+residual after fixing $D$ bounds the expected weighted contribution of
+ineligible single jumps by
+\[
+ \E\sum_{e\in\mathcal J}(1+x_e)n b_{m_e}^2
+ =u^2 n^{-1/2}\E B_3=O(u^2).
+\]
+Given the full structure, distinct single jumps have independent residuals.
+The expected sum of $1+x_e$ over eligible single jumps passing their test
+when another eligible single jump also passes is at most
+$u^2\E[B_2 B_1]=O(u^2)$, by summing over ordered pairs.
+
+\paragraph{Leading terms.}
+Here a qualifying alternative is a nonidentity permutation with $R\le t$
+in the radius test and $R\le s d_n$ in the other two tests, at the displayed
+$t=u n^{-3/2}$ and $s=u/n$. For the radius test, a single eligible jump qualifies with probability
+$1-\eu^{-u n^{-3/2}}$. For either penalty test the probability is
+$1-\eu^{-u x_e n^{-3/2}}$. Weight a qualifying jump by $x_e$ for
+the scaled radius or scaled disagreement, and by one for the first-change
+indicator. The expectation of the sum of weights gives the right sides
+of~\eqref{eq:smallrad}--\eqref{eq:smallpen}, by
+$0\le z-(1-\eu^{-z})\le z^2/2$ and the moment bounds.
+
+For precision about possible displacement by another optimizer, the sum of
+eligible weights can exceed the actual statistic even when exactly one
+eligible jump qualifies. Let $W$ be the sum of $1+x$ over all qualifying
+alternatives other than eligible single jumps. We have $\E W=O(u^2)$.
+For the radius the excess of the sum over the maximum is controlled by
+the pair bound, and the reverse error by $W$. The same holds for the
+indicator. For penalized disagreement, account also for a unique
+qualifying eligible jump $e$ which loses to an exceptional competitor.
+We must cover the weight $x_e$ even if the competitor moves fewer rows.
+
+If the competing optimizer uses the same jump $e$ and moves a fraction $X$,
+its excess $R$ satisfies $R\ge R_e$ by nonnegativity of all other jumps.
+Optimality gives $s(X-x_e/\sqrt n)\ge R-R_e\ge0$.
+As $s>0$, its own scaled movement already charged to $W$ covers $x_e$.
+For a competitor with
+a disjoint jump set we give the details next.
+
+Given the full structure, let $p$ be the conditional probability of
+any qualifying exceptional competitor. Then $\E p\le\E W=O(u^2)$.
+For a fixed eligible $e$, existence of such a competitor avoiding $e$
+is independent of its residual conditional on the structure, and has
+conditional probability at most $p$. Thus the expected missed weight
+from these pairs is at most
+$u\E[B_2 p]\le u(\E B_2^2\,\E p)^{1/2}=O(u^2)$.
+This completes the three expansions, including competitors selected after
+the costs are seen.
+
+Taking $u\downarrow0$ at fixed $n$ in~\eqref{eq:smallfirst} and using
+Theorem~\ref{thm:first} gives the exact identity
+\[
+ a_{1,n}=\frac{n-1}{2n},\qquad
+ \E\sum_{e\in\mathcal J}\one_{\{a_e>0\}}m_e=\binom n2 .
+\]
+Since $a_{1,n}^2\le a_{0,n}a_{2,n}$ and both factors are bounded above
+by the moment estimates, both are also bounded away from zero.
+
+\subsection{Response at all scales}\label{sec:responses}
+\begin{proof}[Proof of Theorem~\ref{thm:smallregime}]
+The two expansions for the means now follow directly. To invert the
+penalty response, put $q(s)=\E X_n(s)$ and $\bar P_n(s)=\E P_n(s)$.
+The convex piecewise linear function $P_n$ has slope $X_n(s)$ at each
+point of uniqueness. For each fixed $s$ the maximizer is unique almost
+surely by the finite hyperplane argument used for Theorem~\ref{thm:first}.
+As the slopes lie in $[0,1]$, dominated convergence gives $\bar P_n'=q$ and
+continuity of $q$. Also $q(0)=0$ and $q(s)\to1$ as $s\to\infty$
+by availability of a derangement. For $0<d<1$ choose any $s$ with $q(s)=d$.
+Every assignment with expected disagreement at least $d$ has expected
+excess at least $sd-\bar P_n(s)$, with equality for $\pi_s$. In particular
+\[
+ G_n(d)=sd-\bar P_n(s)=\E R(\pi_s).
+\]
+As $d\sqrt n\to0$, one may take
+$s\le 2d/(a_{2,n}\sqrt n)$, since~\eqref{eq:smallpen} gives $q(s)\ge d$
+at that endpoint for all sufficiently small $d\sqrt n$, uniformly in $n$.
+Hence $s=d(1+O(d\sqrt n))/(a_{2,n}\sqrt n)$. Integrating $q$ from $0$
+to $s$ gives $\bar P_n(s)=a_{2,n}\sqrt n\,s^2(1+O(ns))/2$.
+Substitution proves the expansion for $G_n$.
+
+For global bounds on $q$, let $c,C$ denote the lower and upper constants
+for $G_n$ in Theorem~\ref{thm:twoforms}. Then
+$c\max(q^3,q^2/\sqrt n)\le\E R(\pi_s)\le s q$ when $q=q(s)>0$.
+For the reverse inequality take $z=\eta\min(1,\sqrt s,s\sqrt n)$ with
+$0<\eta<1$ sufficiently small that $C\eta\le1/2$.
+Since $G_n(z)\le sz/2$, we have
+$sq(s)\ge \bar P_n(s)\ge sz-G_n(z)\ge sz/2$, proving the comparison.
+
+Write $r=\E A_n(t)$. A maximizer realizing the radius incurs cost at most
+$t\one_{\{\Delta_n\le t\}}$. For $r>0$, Theorems~\ref{thm:finite}
+and~\ref{thm:twoforms} therefore imply
+\[
+ c\max(r^3,r^2/\sqrt n)\le G_n(r)
+ \le t\min(1,10^3 n^{3/2}t).
+\]
+This gives both upper bounds in addition to $r\le1$.
+For $t\ge4\cdot10^{12}n^{-3/2}$ put
+$z=\min(1,(t/(4\cdot10^{12}))^{1/3})$.
+Theorem~\ref{thm:finiteupper} and Markov give $\Pr(A_n(t)\ge z)\ge1/2$.
+For $t\le\epsilon n^{-3/2}$ use~\eqref{eq:smallrad} with a sufficiently
+small absolute $\epsilon>0$. In between use monotonicity at
+$\epsilon n^{-3/2}$, where $r\ge\epsilon/(8\sqrt n)$, and
+$t^{1/3}\le(4\cdot10^{12})^{1/3}/\sqrt n$. The diameter lies between
+the radius and twice the radius by the triangle inequality.
+
+Finally take $c_*=10^{-3}$ and $C_*=2\cdot10^{12}$.
+Suppose $ns_n\to\infty$. Put $z(s)=\sqrt{s/(2C_*)}$ for $s\in[s_n,1]$.
+Apply Theorem~\ref{thm:finiteupper} throughout $[z(s_n)/2,1]$.
+A candidate of disagreement at least $z(s)$ costs at most $s z(s)/2$,
+so every optimizer satisfies $X_n(s)\ge z(s)/2$ and
+$c_* X_n(s)^3\le R(\pi_s)\le s X_n(s)$. These inequalities prove the
+claimed orders simultaneously. If $ns_n$ is bounded along a subsequence,
+Theorem~\ref{thm:first} gives a probability bounded away from zero there
+that $X_n(s_n)=0$. For the radius when $n^{3/2}t_n\to\infty$ take
+$z(t)=(t/C_*)^{1/3}$ and apply Theorem~\ref{thm:finiteupper}, throughout $[z(t_n),1]$.
+Then $z(t)\le A_n(t)\le(t/c_*)^{1/3}$ for all $t\in[t_n,1]$.
+If $n^{3/2}t_n$ is bounded on a subsequence,~\eqref{eq:gaplarge}
+gives a probability bounded away from zero of zero radius there.
+\end{proof}
+\subsection{Transfer to other cost distributions}\label{sec:transfer}\label{sec:transferintro}
+For this subsection take independent copies of a nonnegative random
+variable $Y$ with density $f$ and, for some $c>0$, $\gamma>1/2$,
+\begin{equation}\label{eq:localclass}
+ f(y)=c+O(y^\gamma)\quad (y\downarrow0).
+\end{equation}
+Use superscripts $Y$ and $E$ for this model and the rate-one exponential
+model. The optimum used for disagreement is always that of the model in
+question. A curve is determined by its values at the $n$ grid points $m/n$.
+
+\begin{theorem}[Transfer of the whole constrained curve]\label{thm:transfer}
+The total variation distance between the laws of
+$(cF_n^Y(d))_{0<d\le1}$ and $(F_n^E(d))_{0<d\le1}$ tends to zero.
+In particular, the sharp high-probability criterion of
+Proposition~\ref{prop:sharp} holds for $cF_n^Y$ with the same comparison
+constants. For $cF_n^Y$ the simultaneous event of Theorem~\ref{thm:finiteupper}
+has probability at least $0.95-o(1)$. The laws of the first change and the radius transfer under
+the corresponding rescaling of prices and budgets.
+If $\E Y^\eta<\infty$ for some $\eta>0$, the first supremum below tends
+to zero. If in addition $f$ is bounded, then
+\[
+ \sup_{0<d\le1}\left|\frac{c\E F_n^Y(d)}{\E F_n^E(d)}-1\right|
+ +\sup_{0<d\le1}\left|\frac{c G_n^Y(d)}{G_n^E(d)}-1\right|\longrightarrow0.
+\]
+\end{theorem}
+This includes uniform costs on $[0,1]$. The transfer is asymptotic.
+It does not give the exponential model's numerical confidence guarantee at
+a specified finite size. The proof in Section~\ref{sec:transfer} uses
+a repair that never restores a match of the original optimum.
+
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Replace $Y$ by $cY$ so that the density at zero is one. Costs and the
+two excess functions scale by $c$. Write $P$ for the exponential law
+and $Q$ for the rescaled law in this proof only. Set
+\[
+ r=500\log n/n,\qquad L=\lceil\log_2 n\rceil+1,\qquad
+ b=(2L+2)r.
+\]
+All estimates below are for sufficiently large $n$. Censor each entry
+above $b$ by replacing it by a common symbol. We first show why that
+symbol suffices even for a constraint requiring every row to move.
+
+\paragraph{Expansion.}
+Join a row to a column if its entry is at most $r$. With probability
+$1-O(n^{-30})$ under either law, after any deletions of at most three
+edges at each vertex, every set of $a\le k=\lfloor n/4\rfloor+1$ vertices
+on either side has at least $2a$ neighbours on the other side.
+Indeed the edge probability is at least $r/2$. For any such set and any
+$2a$ opposite vertices, the mean number of edges to the complement
+is at least $100a\log n$ since $n-2a\ge0.4n$. Losing all of them by
+the permitted deletions requires that the original number be at most
+$3a$. The binomial lower tail from Section~\ref{sec:probes} bounds
+this by $\exp(-0.4\cdot100a\log n)$ for large $n$. Sum over at most
+$2n^{3a}$ choices for each $a$. Denote this robust expansion event by $B$.
+
+\paragraph{Repair.}
+Fix any permutation $\pi$ and any forbidden permutation $\sigma_0$.
+Remove their edges from the cheap graph. Relabel columns by $\pi$,
+so an arc $i\to j$ represents the edge $(i,\pi(j))$.
+On $B$ every vertex reaches more than half the vertices in at most
+$L$ steps: while fewer than $k$ are reachable the size at least doubles,
+and from $k$ vertices one step gives at least $2k>n/2$.
+The same holds in reverse. Consequently any vertex reaches any other
+in at most $2L$ steps. Since loops are absent and every vertex has
+an out-neighbour, there is a simple directed cycle through any specified
+vertex of length at most $2L+1$, by taking one outgoing arc and a shortest
+return. If a row of $\pi$ costs more than $b$, rotate its cycle along
+the arcs. The new edges together cost at most $(2L+1)r<b$, so the total
+cost strictly decreases. Every touched row now avoids $\sigma_0$.
+Thus disagreement relative to $\sigma_0$ cannot decrease.
+
+Taking any forbidden permutation first shows that an unconstrained
+optimum uses only entries at most $b$. Then take $\sigma_0$ to be this
+optimum. Every minimizer subject to any lower bound on disagreement uses
+only entries at most $b$, by the same repair. This last step uses the
+at-least constraint. It would not justify the same assertion at an
+exact prescribed number of changed rows. On $B$, the whole function $F_n$
+is therefore the same deterministic function of the censored matrix for
+both laws. It also determines $A_n$, $T_n^*$ and $P_n(s)$, since
+\begin{align*}
+ A_n(t)&=\max(\{0\}\cup\{m/n:F_n(m/n)\le t\}),\quad
+ T_n^*=\min_{1\le m\le n}\frac{F_n(m/n)}{m/n},\quad\\
+ P_n(s)&=\max\left(0,\max_{1\le m\le n}\{sm/n-F_n(m/n)\}\right).
+\end{align*}
+Each identity follows by using a constrained minimizer in one direction
+and testing a permutation at its own distance in the other.
+
+\paragraph{Comparison of the censored laws.}
+Write $\beta=\min(1,\gamma)>1/2$. Let $\ell$ be the single-entry
+log likelihood ratio of censored $Q$ to censored $P$.
+For $y\le b$ the ratio is $1+O(b^\beta)$, and for the censoring symbol
+it is $1+O(b^{1+\beta})$ by integration. Under either law,
+\[
+ |\ell|=O(b^\beta),\qquad
+ \E \ell^2=O(b^{1+2\beta}),\qquad |\E\ell|=O(b^{1+2\beta}).
+\]
+For the last estimate expand $\eu^\ell$ under $P$ and $\eu^{-\ell}$
+under $Q$, each with mean one. For $\delta=(2\beta-1)/4$ set
+$\epsilon=n^{-\delta}$. The total variance and absolute mean of
+the log likelihood $Z$ for the $n^2$ entries are
+$O(n^2 b^{1+2\beta})=o(\epsilon^2)$.
+Bernstein applied to both signs gives
+$\Pr(|Z|>\epsilon)=O(n^{-30})$ under either law. Indeed
+$\epsilon^2/(n^2 b^{1+2\beta})$ and $\epsilon/b^\beta$
+grow faster than $\log n$. The same conclusion holds with any one
+entry omitted and threshold $\epsilon/2$.
+
+On $H=B\cap\{|Z|\le\epsilon\}$ the censored density ratio lies
+between $\eu^{-\epsilon}$ and $\eu^\epsilon$. The failure probability
+of $H$ under each law is $O(n^{-30})$. Comparing any event of the curve
+on $H$ proves the asserted total variation bound, indeed $O(\epsilon)$.
+This proves transfer of both sufficiency and necessity in
+Proposition~\ref{prop:sharp}, without any moment assumption.
+
+\paragraph{Relative expectations.}
+Assume any positive moment. Under either law $F_n(1)$ has second moment
+$O(n^2)$ by the following robust cutoff argument. In raw cost units let $T$ be the smallest
+threshold for which, after deletion of any one matching, a perfect matching
+remains below threshold. Failure at $t$ implies by Hall's criterion an
+$a$ by $(n-a+1)$ rectangle with at most one cheap entry per row after
+transposing if necessary, $a\le(n+1)/2$. With $p_t=\Pr(Y>t)$, choose
+the sets and the exceptional locations. Then
+\[
+ \Pr(T>t)\le2\sum_{a\le(n+1)/2,\ a\ge1}n^{4a}p_t^{a(n-a)}
+ \le4p_t^{n/4}
+\]
+for $p_t\le1/2$ and large $n$, since $n^{4a}\le2^{an/8}$ and
+$n-a-n/8\ge n/4$. Integrating using the positive moment gives
+$\E T^2=O(1)$ for sufficiently large $n$, and $F_n(1)\le nT$.
+Hence the contribution on $H^c$ is $O(n^{-14})$ uniformly.
+Comparing the good-event integrals
+and using the order $n^{-3/2}$ lower floor in
+Theorem~\ref{thm:twoforms} gives the first relative estimate.
+
+Assume now also that the density is bounded. The same additive error would be insufficient for arbitrarily small
+expected disagreement. To handle it write $p_i(s)=\E_i P_n(s)$,
+$i=P,Q$. We first claim
+\begin{equation}\label{eq:transferprice}
+ |p_Q(s)-p_P(s)|\le
+ \begin{cases}
+ O(\epsilon) p_P(s),&0<s\le1,\\
+ O(\epsilon),&s\ge1 .
+ \end{cases}
+\end{equation}
+For $s\ge1$ compare $s-P_n(s)$, between zero and $F_n(1)$,
+using $\E_P F_n(1)\le6\sqrt2$ and the same exceptional contribution.
+For $0<s\le1$ note that $0\le P_n(s)\le s\one_{\{\Delta_n\le s\}}$,
+where $\Delta_n$ is the excess of the second assignment. For each entry
+$e$, there is an event $H_e'$ depending only on the other entries
+with probability $O(n^{-30})$ under either law and containing $H^c$.
+Take failure of expansion allowing three deletions after removing $e$,
+or absolute log likelihood excluding $e$ above $\epsilon/2$.
+Failure of $B$ implies failure of this test by monotonicity, and the same
+binomial calculation with $3a+1$ in place of $3a$ bounds its probability.
+The likelihood containment uses $|\ell|=o(\epsilon)$.
+
+If $\Delta_n\le s$, choose an edge belonging to the optimum but absent
+from the second assignment. The best costs including and excluding that
+edge then differ by at most $s$. With the other entries fixed, these two
+costs are $Y_e+A$ and $D$ for fixed $A,D$. The event requires $Y_e$ in
+an interval of length at most $2s$. Independence, the bounded density
+and a union bound over $e$ therefore give
+$\Pr(H^c,\Delta_n\le s)=O(n^{-28}s)$, and the exceptional contribution to
+$p_i(s)$ is $O(n^{-28}s^2)$. The lower bound
+$p_P(s)\ge c_0 s^2$ with absolute $c_0>0$ follows by taking $d=\eta s$
+in $p_P(s)\ge sd-G_n^E(d)$ and using Theorem~\ref{thm:twoforms} for
+sufficiently small fixed $\eta$. This proves~\eqref{eq:transferprice}.
+
+\paragraph{From prices to disagreement.}
+For both laws,
+$G_i(d)=\sup_{s\ge0}\{sd-p_i(s)\}$, writing $G_P=G_n^E$ and $G_Q$
+for the rescaled model. The argument of Section~\ref{sec:responses}
+works for $0<d<1$ by absolute continuity. At $d=1$,
+$s-P_n(s)$ increases to $F_n(1)$, as is seen by taking the minimum
+of finitely many affine functions, so monotone convergence applies.
+
+For clarity we give the uniformity argument. For $0<s\le1$ put
+$q_0(s)=\min(\sqrt{s},s\sqrt n)$. Theorem~\ref{thm:twoforms} implies
+$p_P(s)\asymp s q_0(s)$, by testing $d=\eta q_0(s)$ with small fixed
+$\eta$ for the lower bound and maximizing $sd-G_P(d)$ for the upper
+bound (or using $p_P(s)\le s\E_P X_n(s)$).
+Thus for both laws $c_1s q_0(s)\le p_i(s)\le C_1^*s q_0(s)$ there,
+with absolute positive constants for large $n$. For $s\ge1$ convexity
+gives $p_i(s)\ge c_1s$. When $d<c_1/2$, a price with positive dual
+value must satisfy $s<1$ and $q_0(s)\le d/c_1$, hence
+$s\le C d\max(d,n^{-1/2})$ for an absolute $C$. On the union of these
+prices for the two laws,~\eqref{eq:transferprice} bounds the difference
+by $O(\epsilon)d^2\max(d,n^{-1/2})$. Taking suprema and including zero
+proves the relative estimate by Theorem~\ref{thm:twoforms}. For
+$d\ge c_1/2$ use the uniform additive $O(\epsilon)$ bound in
+\eqref{eq:transferprice} and the positive constant lower bound on
+$G_P(d)$. This completes the proof.
+\end{proof}
+
+\paragraph{Why a density restriction matters at tiny mean quotas.}
+Even bounded support does not permit dropping the global density
+assumption without replacement in the relative mean-quota result.
+Take density one on $[0,1/4]$ and masses $p_j=(3/4)2^{-j}$ uniformly
+spread over disjoint intervals of lengths $2^{-j^2-4}$ in $[1,2]$,
+$j\ge1$. For fixed $n$, if all entries lie in interval $j$ use a
+cyclic shift of the optimum's columns, otherwise use the optimum.
+The mean disagreement is $d_j=p_j^{n^2}$ and the mean excess is at most
+$nd_j2^{-j^2-4}=o(d_j^2/\sqrt n)$ as $j\to\infty$. Compare the
+exponential lower bound of Theorem~\ref{thm:twoforms}.

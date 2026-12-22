@@ -1,0 +1,317 @@
+\section{The number of rows at the first change}\label{app:mark}
+This supplement is independent of the conditional height argument and the
+limiting cubic coefficient. It uses the finite path estimates in Section~\ref{sec:finite}.
+
+\begin{theorem}\label{thm:marked}
+Let $M_n$ be the number of changes of the competitor tying the optimum at
+the first price $T_n^*$. For exponential costs,
+\[
+ (nT_n^*,M_n/\sqrt n)\ \Longrightarrow\ (E,Z),\qquad
+ \Pr(E>x)=\eu^{-x/2},\quad \Pr(Z>z)=\eu^{-2z^2/3}
+ \quad(x,z\ge0),
+\]
+where $E,Z$ are independent. Moreover $a_{2,n}\to\sqrt{3\pi/2}/4$.
+Consequently $G_n(d)\sqrt n/d^2\to 2/\sqrt{3\pi/2}$ for $n\to\infty$ and $d\sqrt n\to0$.
+\end{theorem}
+\begin{proof}
+The minimizing ratio has a unique competitor almost surely. Conditional on
+a specified optimum, two distinct alternatives have different supports off
+the optimum, hence equality of ratios lies in a proper hyperplane. A ratio
+for several cycles is an average of their separate ratios, weighted by length.
+
+\paragraph{Completion of one path.}
+Use the good events for \eqref{eq:mesolower} and further require
+$\max_i np_i\le b=1+4\log n$, which costs $o(1)$ by the exponential
+order-statistic bound in Section~\ref{sec:finite}. Work conditionally on $U$.
+We may further condition on all $D_i>x/n$ for bounded $x\ge0$, and
+on eligibility of a single closing arc from an endpoint to a specified start.
+These restrictions preserve independence of the prefixes and stochastically
+increase them. Let $Q',p'$ denote the resulting averaged rows and first
+entries. The rows still dominate $w_j/n$ and have maximum $p'_i\in[1/n,b/n]$.
+Each row is constant through its own index, so $A=I-Q'+p'\mathbf1^\top$
+is unit upper triangular, writing $p'$ as a column.
+
+Given these restrictions, the probability of an in-tree with root $o$ is
+$n p'_o\prod_{i\ne o}Q'(i,\parent(i))$, by averaging
+$n/\prod_i k_i$ on compatible prefixes. For a prescribed distinct path
+$v_1,\ldots,v_m$, its probability is the product of the $m-1$ transition
+probabilities times $\det A_*$, where $A_*$ replaces each forced row $v_i$
+of $A$ by $e_{v_i}^\top-e_{v_{i+1}}^\top$. In fact make the corresponding
+transition deterministic and set that root weight to zero. The rank-one
+determinant identity, with the cofactor formula of Section~\ref{sec:finite},
+then sums the weights of precisely the allowable completions. The adjugate
+formula extends to stochastic matrices with zeros by continuity. The last
+vertex of the path may be a root.
+
+We show $\det A_*=1+o(1)$ uniformly for $m\le C\sqrt n$ with fixed $C$.
+The stationary probability column $\pi'$ satisfies $\max\pi'_j\le b/n$.
+For $z=A^{-1}e_j$, multiplication by $\pi'^\top$ gives
+$t=\sum_i z_i=\pi'_j/(\pi'^\top p')\le b$. Then
+\[
+ (I-Q')(z-e_j)=Q'e_j-p't.
+\]
+The right side is centered under $\pi'$ and has sup norm at most
+$(b+b^2)/n$. The sum of its iterates has sup norm at most twice this
+divided by $.49$ by oscillation contraction. Adding a constant to meet
+the sum condition changes the answer by $O(b^2/n)$ at most, so $A^{-1}-I$
+is entrywise $O(b^2/n)$. Multiply $A_*$ on the right by $A^{-1}$ and
+replace each forced row by the sum of that and all later forced rows on
+the path, using the original rows for these sums. This operation has
+determinant one and telescopes to $(e_{v_i}-e_{v_m})^\top A^{-1}$.
+Delete all identity rows and their corresponding columns, including the
+terminal column. The remaining matrix differs entrywise from the identity
+by $O(b^2/n)$. Its determinant differs from one by at most
+$\sum_{j=1}^{m-1}\binom{m-1}{j}j!(C'b^2/n)^j=o(1)$.
+
+\paragraph{Distinctness with a terminal test.}
+First omit both extra restrictions. Start uniformly and follow $Q$ for
+$m$ vertices, $m/\sqrt n\to z>0$. As in Section~\ref{sec:finite}, generate
+labels $Y_i$ excluding all previous labels and renormalizing. For a bounded
+test on the start and end, its original expectation times the indicator
+of distinctness is obtained by weighting its value in this process by
+$\prod_{i<m}(1-h_i)$, where $h_i=\sum_{l\le i}Q(Y_i,Y_l)$.
+Each transition has total variation error at most $mb/n$ from $Q$.
+For all initial intervals and $g(i)=n\sum_jQ(i,j)\pi_j$, the maximal
+discrepancy of empirical partial sums from $i$ times the stationary mean is
+\[
+ O_{\Pr}(\sqrt{m\log n}+m^2 b/n+1)=o_{\Pr}(m/b).
+\]
+Indeed use the same Poisson equation as for \eqref{eq:mesolower}, with
+one boundary term, predictable error $O(m^2b/n)$ and a bounded-difference
+martingale, union bounding over at most $(n+1)m$ tests.
+Partial summation against a decreasing row of maximum $b/n$ gives
+$h_i=i g(Y_i)/n+o_{\Pr}(m/n)$ uniformly. A second partial summation gives
+$\sum_{i<m}h_i\to(4/3)z^2/2$ in probability since $\pi g\to4/3$.
+As $\max h_i=o(1)$ the product tends to $\eu^{-2z^2/3}$ in mean.
+The joint law of start and end tends in total variation to the product of
+the uniform law and $\pi$, in the sense that their distance tends to zero:
+replace the last $\lceil\log^2 n\rceil$ transitions by $Q$, at cost at most
+$\lceil\log^2 n\rceil mb/n$, then use contraction.
+
+For a closing jump from $v$ to start $u$, eligibility before forcing the
+path has probability $w_{\max(u,v)}/w_v$. Use it as the terminal test.
+The determinant above uses the endpoint row conditioned on eligibility,
+which is not a forced row. Under independent uniform start and stationary end
+the test has mean $\sum_{u,v}w_{\max(u,v)}/(n^2\mu)\to 2/3$.
+Conditioning also on $\min D_i>x/n$ changes any unrestricted row law and
+the terminal test by at most $x/n$ in total variation and absolute error
+respectively, since $\rh_i(t)\le t$. Coupling the original fresh walks
+costs at most $mx/n$ before imposing distinctness. Thus even with this
+diagonal restriction, the conditional expected fraction of starts giving
+an eligible return on $m$ vertices tends to $(2/3)\eu^{-2z^2/3}$.
+
+\paragraph{Counting marks.}
+There is at most one return of each length per start.
+Consequently the measures
+$n^{-3/2}\E\sum_{e\in\mathcal J}\one_{\{a_e>0\}}\delta_{x_e}$
+converge on bounded intervals to $(2/3)\eu^{-2z^2/3}\,dz$ by bounded
+convergence of the step functions of mesh $1/\sqrt n$. The path moment
+bounds of Section~\ref{sec:intensity} justify integrating all fixed
+nonnegative powers, by first using a higher power. In particular
+$a_{2,n}\to\int_0^\infty (2/3)z^2\eu^{-2z^2/3}\,dz=\sqrt{3\pi/2}/4$.
+
+On $nT_n^*>x$ translate the optimal entries up by $x/n^2$ as in
+Section~\ref{sec:firstproof}. Each scaled ratio decreases by $x$, with
+the minimizing mark unchanged. For a Borel set $B$ the density in $x$
+with mark in $B$ is therefore
+\[
+ \eu^{x/n}n^{-3/2}\E\left[\one_{\{\min D_i>x/n\}}
+ \sum_{e\in\mathcal J}\one_{\{a_e>0\}} x_e\one_{\{x_e\in B\}}\right].
+\]
+Indeed translate $(x,x+h]$ to $(0,h]$. At fixed $n$ the errors from
+multiple jumps, ineligible singles and two qualifying eligible singles are
+$O_n(h^2)$ by Section~\ref{sec:intensity}, also upon intersection with the
+diagonal restriction. Conditional on the structure the eligible rates are
+unchanged. Sum intervals on a finite mesh and pass to the limit using
+continuity from atomlessness of $\min D_i$. By the proof of
+Theorem~\ref{thm:first}, $\eu^{x/n}\Pr_U(\min D_i>x/n)$ tends in mean
+to $\eu^{-x/2}$. Applying the restricted calculation on bounded rectangles
+gives joint density $(2/3)z\eu^{-x/2-2z^2/3}$ in the limit. Its integral
+is one, which proves tightness and the asserted law. The expectation
+claim follows from Theorem~\ref{thm:smallregime}.
+\end{proof}
+
+The pair is measurable from the constrained curve: minimize
+$F_n(j/n)/(j/n)$ over $1\le j\le n$. Its realizing assignment must
+change exactly $j$ rows, since otherwise using its own distance would
+strictly reduce the ratio. The total variation assertion in
+Theorem~\ref{thm:transfer} thus transfers the joint limit with price
+multiplied by $c$. Its mean comparison for $G_n$ transfers the quadratic
+constant under the additional moment and density assumptions.
+
+\subsection{The competitors after the first tie}
+
+The first tie price is independent of more than the length of the
+winning change. In exponential square assignment let $\mathcal L_n$
+list the pairs
+\[
+ X=\sqrt n\,d_n(\pi),\qquad Z=n^{3/2}R(\pi),\qquad \pi\ne\sigma.
+\]
+Write $\mathcal L$ for the nonempty competitors of
+Section~\ref{sec:crt-new}, with the same coordinate names.
+Let $S_u$ act on lists by $(X,Z)\mapsto(X,Z-uX)$. Put
+$\tau_n=\min_{\mathcal L_n} Z/X=nT_n^*$ and
+$\tau=\min_{\mathcal L} Z/X$.
+
+\begin{theorem}[Invariance at the first tie]\label{thm:tie-list}
+For fixed $u\ge0$, the laws of $S_u\mathcal L_n$ given $\tau_n>u$
+and of $\mathcal L_n$ without conditioning, each restricted to costs
+at most $T$, differ in total variation by $O_u((1+T)/\sqrt n)$.
+In the limit
+\[
+ (S_u\mathcal L\mid\tau>u)\ \stackrel{\rm law}{=}\ \mathcal L,
+ \qquad \tau\sim\Exp(1/2),\qquad
+ \tau\ \text{is independent of }\ \mathcal R=S_\tau\mathcal L .
+\]
+The list includes competitors that never minimize any priced objective.
+\end{theorem}
+\begin{proof}
+\emph{Translation.}
+On survival raise each of the $n$ selected costs by $u/n^2$.
+This subtracts $uX$ from every scaled excess. The chamber bijection
+in Theorem~\ref{thm:first} has constant density multiplier $\exp(-u/n)$.
+Its normalized image is the law conditional on
+$E_u=\{\min D_i>\delta\}$, $\delta=u/n$, in the image matrix.
+
+\emph{The conditional tree law.}
+Under the original law let $\mathcal B=(U,o,T_{\rm tree})$ contain
+the potentials, root and rooted tree. Set
+$I_i=\one_{\{D_i\le\delta\}}$, $p_i=\E(I_i\mid\mathcal B)$,
+$q_i=\E(I_i\mid U)$. The diagonals are independent given $U$ by
+Proposition~\ref{prop:spacings} and independent given $\mathcal B$
+by the prefix cancellation in Section~\ref{sec:intensity}.
+In both cases the densities are at most one, so $p_i,q_i\le\delta$.
+For $i\ne j$,
+\[
+ \E(p_i p_j\mid U)=\E(I_i I_j\mid U)=q_iq_j,\qquad
+ \E\left|\sum_i(p_i-q_i)\right|\le\sqrt n\,\delta .
+\]
+The bound follows by conditional variance, with no independence
+assumption on the $p_i$. For $\delta\le1/2$ each product
+$\prod(1-p_i)$ or $\prod(1-q_i)$ differs from the exponential of
+the negative sum by at most $2n\delta^2$. By the pair calculation in
+Theorem~\ref{thm:first},
+\[
+ \prod(1-q_i)=\exp(-(n+1)\delta/2-H_n),\quad
+ H_n\ge0,\quad \E H_n\le n\delta^2/8.
+\]
+Thus $\E|\Pr(E_u\mid\mathcal B)-e^{-u/2}|=O_u(n^{-1/2})$.
+Since $\Pr(E_u)\ge e^{-u}$ by the unit hazard bound given $U$,
+dividing the conditional probability by $\Pr(E_u)$ shows that the
+law of $\mathcal B$ changes by $O_u(n^{-1/2})$ in total variation.
+
+\emph{The remaining coordinates.}
+Sample the base $\mathcal B$ under $E_u$ and independently given
+this base draw the diagonals $D_i^+$ above $\delta$ and the free
+residuals. Toss independent flags of probabilities $p_i$ given the
+base, independently of these draws. At a flagged row replace $D_i^+$
+by a draw from the conditional part below $\delta$, keeping all other
+coordinates of the chart. This restores the original conditional law
+given the base. Tree steps stay free, and off-tree reduced costs
+$\xi_{ij}+(U_i-U_j-D_i)_+/n$ can only increase. All contenders
+through $T$ before replacement take their off-tree jumps from
+$\{(i,j)\notin T_{\rm tree}: i\ne j,\ n^{3/2}\xi_{ij}\le T\}$,
+where $T_{\rm tree}$ denotes the tree, to distinguish it from the
+cost cap $T$. The expected size of this set is at most $T\sqrt n$.
+Given the pre-replacement data, a flag hits its sources with probability
+at most $\delta$ times its size. Without such a hit both capped lists
+agree, since no new contender can enter. Adding the base error gives
+the finite assertion.
+
+\emph{Passage to the full list.}
+In the mesh count of Section~\ref{sec:crt-new} substitute $T+uz$ for
+the cap at $z=m/\sqrt n$. Summing in the jump number gives the bound
+per unit mesh
+\[
+ C(T+uz)\exp\{-2z^2/9+2\sqrt{(T+uz)z}\}.
+\]
+It is integrable and has uniformly negligible mesh tails at zero and
+infinity. Thus the lists in the wedge $Z\le T+uX$ converge jointly
+with the ordinary capped lists and any finite number of other such
+wedges. Indeed, on bounded lengths the wedge
+uses an ordinary fixed cap, and exhaustion passes the same tail bounds
+to the limit. Fixed boundary equalities are null by varying a selected
+cost. Taking $T=0$ gives finite lists of bounded ratio. There is a
+competitor almost surely, hence a positive attained minimum ratio.
+It is unique since distinct configurations differ in a proposal
+whose continuous cost varies one ratio alone. In particular
+$\tau_n\Rightarrow\tau$, with the stated law by Theorem~\ref{thm:first}.
+
+The wedge contains both the survival test and the list through $T$
+after subtraction on survival. Pass the finite comparison to the
+limit for each cap and then exhaust by integer caps. This proves
+the law identity and also gives local finiteness after the random
+shift by bounding $\tau$ by integers. On survival the first ratio
+decreases by $u$, so subtracting the new first line yields exactly
+the same $\mathcal R$. Applying the law identity to this measurable
+function proves independence for every half-line $\{\tau>u\}$.
+\end{proof}
+
+For example, the whole curve $t\mapsto Q(\tau+t)$, $t\ge0$, is
+independent of $\tau$. The unshifted gap retains a dependence on the
+clock. Indeed $D_*=\min_{\mathcal R}(W+\tau X)$, where $W$ is the new
+cost, so
+\[
+ \Pr(D_*>t\mid\mathcal R)=
+ \exp\left\{-\tfrac12\max_{(X,W)\in\mathcal R}
+                         (t-W)_+/X\right\},\qquad t\ge0 .
+\]
+Only finitely many terms can be positive. This argument keeps the
+original reference matching throughout.
+
+\begin{corollary}[Two different competitors]\label{cor:distinct-tie}
+In exponential square assignment the probability that the first
+price-selected competitor differs from the runner-up converges to a
+number greater than $0.1230$.
+\end{corollary}
+\begin{proof}
+Joint convergence of the ordinary and wedge lists, obtained above
+before the independence argument, gives convergence of the indicator
+in distribution. Indeed restrict to bounded cost
+and ratio lists containing the respective minimizers, with probability
+arbitrarily close to one by Theorems~\ref{thm:first}
+and~\ref{thm:crossover-new}. Form one list in the dominating wedge $Z\le T+uX$, then
+filter that same indexed list by $Z\le T$ and $Z/X\le u$.
+This preserves the identity of a competitor present in both lists.
+Away from ties and boundary equalities the two minimizing indices
+are locally constant. Separate marginal convergence would not suffice.
+For the numerical lower bound only the marginal results are needed.
+The scaled excess $J_n=(nT_n^*)M_n/\sqrt n$ at the first tie dominates
+$n^{3/2}\Delta_n$. By Theorem~\ref{thm:marked}, $J_n$ converges to a
+product of independent factors, the second denoted here by $M$.
+For $t=5/2$ the difference of the two limiting survival probabilities
+therefore bounds the desired limit below by
+\[
+ \E\exp(-t/(2M))-\exp(-t\sqrt{\pi/6}).
+\]
+For the first term keep $[0.1,4)$ only and sum
+$e^{-t/(2l)}(e^{-2l^2/3}-e^{-2h^2/3})$ over consecutive intervals
+$[l,h)$ of width $1/1000$. The sum exceeds $0.286849$ and the
+subtracted term is below $0.163818$. The calculation in
+\texttt{paper/checks/critical.py} brackets $e^{-v}$ between $1-v$
+and $1/(1+v)$ for $v$ equal to the exponent magnitude divided by
+$2^{32}$, then squares 32 times, rounding outward as in
+Section~\ref{sec:crt-new}.
+\end{proof}
+
+\paragraph{A process version of the hard curve.}
+On $[0,A]$, $A>0$ fixed, let $C_n^+(x)=\min_{X>x}Z$ on
+$\mathcal L_n$ for $\sqrt n>A$ and define $C^+$ similarly on
+$\mathcal L$. At zero these give the gap. Then $C_n^+\Rightarrow C^+$
+in the Skorokhod $J_1$ topology, jointly with the locally uniform price
+limit of Theorem~\ref{thm:crossover-new}. To see this, distinct limiting
+configurations have distinct lengths almost surely. In any finite
+observation fix the tree, the edges carrying the sources and their
+order. Vary a source exclusive to one configuration. Its length is
+the sum of destination heights minus the sum of source heights, so
+only that total varies. Boundaries are null and each valid proposal
+set has a unique wiring. Exhaustion gives the claim and excludes
+lengths exactly $A$. At a fixed cost cap add a dummy of length $A+1$
+above the cap. On converging finite lists the length and cost orders
+eventually agree with their limits. Align the corresponding interior
+record jumps by piecewise linear time changes fixing $0,A$. Both the
+time displacements and the aligned value errors tend uniformly to zero.
+The dummy is unnecessary with probability tending to one as the cap
+increases, by using a witness for $A+1$. The same wedge truncation
+gives joint convergence with prices. The strict inequality here takes
+right limits of the original positive-quota process.

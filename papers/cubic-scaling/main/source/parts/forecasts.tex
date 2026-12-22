@@ -1,0 +1,165 @@
+\section{One approximation across all positive quotas}\label{sec:all-quotas}
+
+The hard-quota mean, the cost at a specified reliability level and
+the cost with a quota imposed only in expectation need three different
+corrections near the scale $n^{-1/2}$. The next result gives a single
+form of approximation for all three. It uses Sections~\ref{sec:collision-comparison}
+and~\ref{sec:crt-new}, independently of the uniqueness and undirected
+results. There is no rate in this assertion.
+
+For a random variable $X$, write $q_u(X)=\inf\{z:\Pr(X\le z)\ge u\}$,
+$0<u<1$. With $C(x),D_*,g(x)$ from Section~\ref{sec:crt-new}, put
+\[
+ C(0)=D_*,\qquad H_*(x)=\E C(x),\qquad H_u(x)=q_u(C(x)).
+\]
+The value $C(0)$ denotes the right limit through positive quotas.
+The actual problem at zero quota has cost zero.
+
+\begin{theorem}[Uniform relative approximation]\label{thm:composite}
+Fix $0<\delta<1/2$. For $0<d\le1$ put $x=\sqrt n\, d$ and
+$A_n^{\rm sc}(d)=\mathcal F(d)/(\kappa x^3)$. In exponential square
+assignment, the following equivalents hold with relative errors tending
+to zero uniformly over all such $d$:
+\begin{align*}
+ \E F_n(d)&\sim A_n^{\rm sc}(d)\, H_*(x),\\
+ q_u(F_n(d))&\sim A_n^{\rm sc}(d)\,H_u(x)
+                       &&(\delta\le u\le1-\delta),\\
+ G_n(d)&\sim A_n^{\rm sc}(d)\, g(x).
+\end{align*}
+The quantile assertion is uniform also in $u$. The limits of the first
+two correction functions at zero are $c_*$ and $q_u(D_*)$, respectively,
+whereas $g(x)\sim 2x^2/\sqrt{3\pi/2}$ there. All three functions
+are equivalent to $\kappa x^3$ at infinity. Under \eqref{eq:localclass}
+the quantile result holds for $cF_n^Y$, the hard mean for $c\E F_n^Y$
+if any positive moment exists, and the last line for $cG_n^Y$ if
+also the density is bounded.
+\end{theorem}
+
+\begin{proof}
+On a compact interval of $x$ the limiting hard curve is the minimum
+over finitely many choices almost surely, by the finite-list argument
+with the random cap $C$ at the right endpoint (bound it first by
+integers). No nonempty configuration has length zero or a given
+deterministic positive length with positive probability. Thus $C$ is
+continuous at $x$ with probability one for each deterministic
+$x\ge0$, from the right at zero. The null set may depend on $x$:
+the cost can jump just after a random attainable length is passed.
+Domination by the integrable cost
+at a larger argument gives continuity of $H_*$. Each $C(x)$ is
+positive, finite and atomless. Its survival is log-concave by
+Proposition~\ref{prop:survival} and convergence in distribution,
+using the gap at zero. Consequently its distribution is strictly
+increasing where its values are strictly between zero and one:
+a flat interval there contradicts concavity of the log survival
+and its value zero at the origin. Hence $H_u(x)$ is jointly
+continuous in $(x,u)$ for $u\in(0,1)$, by bracketing the quantile
+with two strict CDF inequalities.
+
+If $x_n=\sqrt n\,d_n\to x<\infty$ with $d_n>0$, monotonicity
+sandwiches the scaled hard cost between those at fixed neighboring
+arguments. Use $n^{3/2}\Delta_n$ as the lower bound at zero.
+Theorem~\ref{thm:crossover-new} and the continuity just proved
+give convergence in law to $C(x)$, convergence of means and
+convergence of quantiles at every $u_n\to u\in(0,1)$.
+For the mean quota use the same sandwich at $x>0$: $g$ is finite
+convex there and $g(x)\ge x^3/34^2$ by Theorem~\ref{thm:finite}.
+At zero use the uniform expansion of Theorem~\ref{thm:smallregime}
+and \eqref{eq:tipmom}. They give
+\[
+ n^{3/2}G_n(t/\sqrt n)=\frac{t^2}{2a_{2,n}}(1+O(t)),
+ \qquad a_{2,n}\longrightarrow\sqrt{3\pi/2}/4
+\]
+for small positive $t$. First fixing $t$ and sending $n$ to infinity
+gives the small-$t$ equivalent for $g$. Using the same display at
+$t=x_n\downarrow0$ gives relative convergence even though $g(x_n)$
+tends to zero. In all these cases
+$n^{3/2}A_n^{\rm sc}(d_n)\to1$ by Theorem~\ref{thm:coeffmain}.
+
+Now take $x_n\to\infty$. Corollary~\ref{cor:cross-large} implies
+$H_*(x_n),g(x_n)\sim\kappa x_n^3$, and convergence in probability
+of $C(x_n)/x_n^3$ gives the same equivalent uniformly for the indicated
+quantiles. If $d_n\to0$, use Theorem~\ref{thm:all-window}; if
+$d_n\to d>0$, use Theorem~\ref{thm:uniform} and positivity of
+$\mathcal F(d)$. In either case $F_n(d_n)/\mathcal F(d_n)$ tends
+to one in probability and mean, and $G_n(d_n)/\mathcal F(d_n)\to1$.
+Any sequence of violations admits one of the preceding subsequences,
+which proves uniformity. For other laws use Theorem~\ref{thm:transfer}
+for both expectation ratios. For quantiles its total variation bound
+preserves all the convergence-in-law and convergence-in-probability
+arguments, including those with varying $d_n$.
+\end{proof}
+
+\subsection{When can one number predict the cost?}\label{sec:prediction}
+A forecaster knows $n,d$ and the cost law, but cannot inspect the
+realized matrix. For a positive random variable $X$ define
+\[
+ J(X,u)=\sup_{z>0}\Pr\{(1-u)z\le X\le(1+u)z\},\qquad 0<u<1.
+\]
+The supremum allows a different prediction at every quota.
+Independent randomization cannot improve it, by conditioning on the
+prediction. Relative error measured against $X$ instead gives the
+same supremum, since the family of intervals has the same endpoint ratios.
+
+\begin{corollary}[Predictability threshold]\label{cor:predict}
+Under \eqref{eq:localclass}, for every $0<u_0<1$,
+\[
+ \sup_{0<d\le1,\ u_0\le u<1}
+ \big|J(F_n^Y(d),u)-J(C(\sqrt n\,d),u)\big|\longrightarrow0 .
+\]
+For every fixed $0<u<1$ and every deterministic $0<d_n\le1$,
+$J(F_n^Y(d_n),u)\to1$ if and only if $nd_n^2\to\infty$.
+\end{corollary}
+\begin{proof}
+The functional is invariant under positive rescaling. Along any
+subsequence with $x_n=\sqrt n\,d_n\to x<\infty$, both $n^{3/2}cF_n^Y(d_n)$
+and $C(x_n)$ converge in law to the atomless $C(x)$ by the preceding
+proof. The two distribution functions therefore converge uniformly to
+the same continuous function (use a finite grid of quantiles).
+Probabilities of intervals then differ by $o(1)$ uniformly in both
+endpoints. If $x_n\to\infty$, both successes tend uniformly to one
+by using centers $\mathcal F(d_n)/c$ and $\kappa x_n^3$ respectively.
+This proves uniformity by subsequences.
+
+For fixed $x<\infty$, $C(x)>0$ almost surely and $\Pr(C(x)<t)>0$ for each $t>0$. Indeed the first segment
+can have length greater than $x+2$. A proposal of cost below $t$
+on its first unit from the root can have a destination whose attachment
+to that segment lies farther than $x+1$ from the root. These joint
+events have positive probability by line breaking and the Poisson law,
+and one such return supplies the required cycle. The interval probability
+is continuous in its center and tends to zero at zero and infinity.
+Its maximum is attained and strictly below one since every interval
+misses a positive lower tail. This excludes any bounded subsequence of $x_n$
+if success tends to one. This necessity uses only the bounded-argument
+limit, not Lemma~\ref{lem:erase-window}. Sufficiency for $x_n\to\infty$
+with $d_n\to0$ is where the moving-window assertion is essential.
+\end{proof}
+
+For exponentials the necessity alone also follows from
+D'Ambrosio~\cite[Theorem~1 and Section~6.1]{DAmbrosio2026}.
+If $\sqrt n\,d_n$ stays bounded, monotonicity and his fixed-multiple
+obstruction give $\liminf_n\Pr(n^{3/2}F_n(d_n)<a)>0$ for every
+$a>0$. His gap bound gives $\liminf_n\Pr(n^{3/2}F_n(d_n)>b)>0$
+for some $b>0$. For $a/b<(1-u)/(1+u)$ no
+admissible interval can meet both tails.
+
+\paragraph{Quotas chosen after seeing the matrix.}
+Suppose $0<d_n\le1$ is random, possibly selected from the costs,
+$d_n\to0$ and $\sqrt n\,d_n\to\infty$ in probability. Then
+$F_n(d_n)/d_n^3\to\kappa$ in probability. Indeed choose deterministic
+integers $j_n\uparrow\infty$ sufficiently slowly, with $j_n\le n^{1/4}$,
+so that $d_n\in[j_n/\sqrt n,1/j_n]$ with probability tending to one.
+Apply Theorem~\ref{thm:all-window} on this deterministic interval.
+If $d_n\ge n^{-1/2}$ almost surely, domination by $U_n$ from
+Proposition~\ref{prop:integrable-window} gives every finite moment.
+Without such control even convergence in mean may fail. With independent
+probability $1/n$ take $d_n=1/n$ and otherwise take $n^{-1/4}$.
+The rare choice alone contributes $n^2\E\Delta_n$ to the mean ratio,
+which diverges by Corollary~\ref{cor:runner}.
+
+\paragraph{What a finite budget means.}
+A two-sided prediction tests closeness to one number. A budget asks only
+that the cost be below a ceiling. At $n=10{,}000$ and $d=0.05$,
+Proposition~\ref{prop:strip} rules out $95\%$ accuracy within $10\%$
+of the bare cubic value, using no simulation. The asymptotic theorems
+give no numerical error for this matrix size. Appendix O of the extended
+edition studies both questions statistically at this and one other quota.

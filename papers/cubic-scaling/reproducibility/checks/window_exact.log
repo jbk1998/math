@@ -1,0 +1,8 @@
+PASS determinant + rank-one complements n=2..8 501 subsets; rooted forest direct sum n<=5
+PASS 1500 packed optima and single edge edit checks, 48 applicable unbranched contractions
+PASS binned cut/reset examples 108
+PASS gap quadratic coefficient -1/4
+PASS exact raw versus deferred attempt table 3000 records, 1968 atoms
+PASS one-edit padded prefix coupling 5306 choices of sizes and insertion point
+PASS shifted price inequalities 1920 tests; 97 changed incumbent pairs among 640 trials
+PASS paired raw-slot loss bound 276326 order/size/placeholder cases

@@ -1,0 +1,239 @@
+\section{The small-price limit}\label{sec:small}
+\subsection{A bound from a close second choice}
+Write $\delta=\sqrt s$, $b=\max(\delta,\E U_+)$ and $A=U/b$, $D=V/b$ for $s>0$. By Lemma~\ref{exist}, $b\to0$. This choice of scale will avoid assuming a square-root law.
+
+\begin{lemma}\label{tail}
+For absolute constants and all small $s$,
+\[
+ \PP_\nu(U>2t)\le C sb/t^3,\qquad 32b\le t\le1.
+\]
+Here the subscript changes only the marginal of the parent type from $\mu$ to $\nu$. Under $\mu$, the pairs $(A,D)$ are uniformly integrable as $s\downarrow0$ and hence tight. Every weak limit under $\nu$ has positive $A$ tail $O(z^{-3})$.
+\end{lemma}
+\begin{proof}
+By the old dual bound, $R_s$ is exactly the expected original dual slack on the new edge, with the original potentials evaluated on the full tree. Insert an edge joining types $x,y$ with length $w=x+y+r>0$ and $r>0$. Write $G_x,G_y$ for the gaps between first and second original scores \emph{on the two sides before insertion}. This edge is absent originally. Its original dual slack after insertion is
+\[
+ r-\tfrac12(\min(r,G_x)+\min(r,G_y)).
+\]
+It is newly selected precisely when $r<U_x+U_y$.
+
+Consider $U_x>2t$, $\max(1,1-x)\le y\le\max(1,1-x)+1$, $t/2<r<t$.
+At the second endpoint, given its type $y$, we claim conditional probability at least $c t$ of $G_y\le t/4$ and $U_y\ge-t/4$. For the second inequality it suffices that $V_y\ge-t/4$. Require the winning child to have $U_i\le t/4$, which has probability at least $1-8b/t$ because $L(y)\ge1/2$. Among other children of score $y+a$, $a>0$, forbid all with $U_i>t/4+a$. Their intensity is at most $\E(U-t/4)_+\le b$. Require at least one with $0<a<t/4$ and $U_i\le t/4$. Their intensity is at least $(t/4)(1/2-4b/t)$. These Poisson restrictions are disjoint and independent of the winning child. The stated event follows from $v=\min_i(\xi_i-f_i)$.
+On this event the new edge is selected and has slack at least $t/8$. The $y$ interval has $\mu$ mass at least $c L(x)$ also for negative $x$. Integrating the slack first over $r$ and then the endpoint marks gives
+\[
+ c t^3\PP_\nu(U>2t)\le R_s\le 2sb
+\]
+by \eqref{q}.
+
+For any event with conditional probability $p(x)$, its $\mu$ probability satisfies
+$\int p\dd\mu\le u+\int p\dd\nu/(2u)$ by splitting at $L(x)=u$.
+Thus $\PP_\mu(A>z)\le C z^{-3/2}$ for $64\le z\le 2/b$, since $s\le b^2$.
+For $U>2$, the probability is $O(b^{3/2})$ and the uniform fourth moment yields $\E[U_+\ind_{\{U>2\}}]/b=O(b^{1/8})$. This proves uniform integrability for the positive part.
+For the negative tail, the winner and the remaining Poisson points give
+\[
+ \PP_\mu(D<-z)\le\PP_{\mu K}(A>z)+b\E_\mu(A-z)_+ .
+\]
+Here $\mu K$ has density $-\log(1-L(y))$ relative to $\mu$, so its integral on small probability events is uniformly small. In fact this density belongs to $L^4(\mu)$. By H\"older the
+first probability is $O(z^{-9/8})$ up to $2/b$. For the part above $2/b$ we give a separate moment estimate.
+The integral of the second term over $z>0$ is $b\E A_+^2/2=o(1)$.
+Indeed for $z\le2/b$ use the $O(z^{-3/2})$ tail, giving $O(\sqrt b)$
+after multiplication by $b$. For $U>2$, the eighth moment and
+$\Pr(U>2)=O(b^{3/2})$ give $b^{-1}\E[U^2\ind_{\{U>2\}}]=O(b^{1/8})$.
+For the first term above $2/b$ one can directly use H\"older with exponents
+$16,16,8/7$ on the density, $U_+$ and the exceptional indicator:
+$b^{-1}\E_{\mu K}[U_+\ind_{\{U>2\}}]=O(b^{5/16})$.
+These bounds give uniform integrability along $s\downarrow0$ by the integrated
+tail criterion. Use $A\ge D$ for the other two tails. The last tail statement follows from the displayed $\nu$ bound at fixed large $z$.
+\end{proof}
+\subsection{Projection on the stationary type measure}\label{projection}
+Along any sequence $s\downarrow0$, pass to a weakly convergent subsequence for $(x,A,D)$ under $\mu$ with $s/b^2\to\theta\in[0,1]$. Let $h_s(x,z)$ and $g_s(x,z)$ denote the conditional survival functions of $A$ and $D$. Put $\eta=s/b$ and
+\begin{align*}
+ J_s(x,z)&=\int_0^\infty\PP_\mu\{y>-x-bt,\ A>t-z\}\dd t,\\
+ T_s(x,z)&=\exp(-bJ_s(x,z)).
+\end{align*}
+Here $(y,A)$ is a fresh child. $T_s$ excludes competitors below the test level. With $K$ acting on the type coordinate, the exact identities for almost every $z$ are
+\begin{equation}\label{surv}
+ h_s(z)=T_s(z)K[1-g_s(\eta-z)],\qquad
+ g_s(z)=T_s(z)K[1-h_s(-z)] .
+\end{equation}
+Using almost every $z$ bypasses any atoms at the winner. These identities follow by conditioning on the original minimum: the winning candidate contributes $\eta-D_J$ to $A$, or $-A_J$ to $D$. All other candidates contribute their scaled score gaps minus their $A_i$ to both.
+
+\begin{lemma}\label{collapse}
+In the weak limit the two conditional marginal laws are independent of the type. The limit of $A$ has survival $H$, and the limit of $D$ is its reflection. Moreover in distributions on $\R$,
+\begin{equation}\label{theta}
+ \theta H'(z)=\tfrac23[(1-H(z))M(z)-H(z)M(-z)],\qquad
+ M(z)=\int_z^\infty H(t)\dd t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On compact $z$ ranges $J_s\le |z|+1$. For every continuity level of the limiting marginal, the corresponding conditional tails converge weakly against bounded continuous functions of $x$, and hence against all $L^1(\mu)$ tests by density and boundedness. This still holds for moving levels tending to a continuity point, by squeezing. Take a countable subsequence of prices and discard the union of the null sets of exceptional levels, including their translates and reflections as needed. In particular $K$ applied to those tails converges pointwise for each finite $x$. Any further use of $K$ after such a pointwise limit is justified by bounded convergence. Passing in \eqref{surv} for a.e. $z$ gives $h(z)=K^2 h(z)$ and $g(z)=K[1-h(-z)]$. In the coordinate $u=L(x)$ the kernel chooses a point uniformly on $[1-u,1]$. Thus $K^2$ dominates half of Lebesgue measure restricted to $[1/2,1]$, so bounded harmonic functions are constant by oscillation contraction. This proves the marginal assertion; independence of the two fields from each other is neither claimed nor needed.
+
+By uniform integrability and the atomless type marginal, for every fixed $x,z$,
+$J_s(x,z)\to L(x)M(-z)$, also along converging levels. Indeed truncate the integral at large $t$, apply weak convergence away from the at most countably many exceptional levels, and control the rest by $\E(A-T+z)_+$ for cutoff $T$. Substitute the second identity in the first and subtract $K^2 h_s(z-\eta)$ to obtain
+\begin{align*}
+ h_s(z)-K^2 h_s(z-\eta)
+ &=(T_s(z)-1)K^2h_s(z-\eta)\\
+ &\quad+T_s(z)K\{(1-T_s(\eta-z))(1-K h_s(z-\eta))\}.
+\end{align*}
+Integrate against $\nu$, divide by $b$ and test against a smooth compactly supported function of $z$. The left side converges to $\theta H'$ by stationarity and translation of the test function, since $\eta/b=s/b^2$. Dominated convergence applies on the right by the compact bounds, the pointwise kernel convergence and $(1-T_s)/b\le J_s$. Each rate averages to $\int L\dd\nu=2/3$, giving \eqref{theta}.
+\end{proof}
+
+\paragraph{Ruling out the wrong scale.}
+If $\theta=0$, then $\E A_+=1$ eventually, so $M(0)=1$ by uniform integrability. The proof of Lemma~\ref{tail} gives $\PP_\nu(A>z)\le C(s/b^2)z^{-3}$ at any fixed $z>64$ for small $s$. Hence the positive support in the limit is bounded. Yet \eqref{theta} gives $H(z)=M(z)/(M(z)+M(-z))$ a.e. on $z\ge0$, where $M(-z)\ge1$. Thus $M'\ge-M$ there and $M$ cannot vanish at a finite point. This rules out $\theta=0$, proving $b=O(\delta)$ along all such sequences.
+
+Consequently the projection proof applies directly with $b=\delta$ throughout (the compact bound becomes $|z|+O(1)$). It gives \eqref{ode} in distributions. Its right side is locally bounded, hence $H$ is absolutely continuous locally and then continuously differentiable. The limit cannot be concentrated at a point because its survival function is continuous. Both tails are $O(|z|^{-3})$ since the positive tail has this bound, $A\ge D$ and the limiting $D$ has the reflected law. In particular $M(0)>0$ because stochastic domination over its reflection excludes support wholly on the negative side except for a mass at zero.
+
+
+\subsection{A first integral and a comparison argument}\label{sec:unique}
+We now show uniqueness in the class of Theorem~\ref{thm:coeffmain}, without a tail
+expansion. Write $r=2/3$, $t=\sqrt r\,z$ and, for $t\ge0$, put
+\[
+ X=\sqrt r M(z),\quad Y=\sqrt r M(-z),\quad h=H(z),\quad k=H(-z).
+\]
+Derivatives in this subsection are in $t$. We have
+\begin{equation}\label{eq:four}
+ X'=-h,\qquad Y'=k,\qquad h'=X-(X+Y)h,\qquad k'=(X+Y)k-Y.
+\end{equation}
+This is exactly D'Ambrosio's system~\cite[(40)]{DAmbrosio2026}
+with $(P,Q,v)=(X,Y,t)$. The first integral and comparison below
+are common to the two arguments.
+By direct differentiation $(hk-XY)'=0$. The tails imply $X=O(t^{-2})$,
+$Y=O(1+t)$ and $h\to0$, so
+\begin{equation}\label{eq:integral}
+ hk=XY,\qquad X(0)=Y(0)=h(0)=k(0)=a.
+\end{equation}
+Indeed $X(0)=Y(0)$ and $h(0)=k(0)$ and the values are nonnegative.
+If $a=0$, uniqueness of the polynomial initial value problem forces the zero
+solution, whereas $k(\infty)=1$. For every finite $t\ge0$, $X>0$:
+a zero of $X$ forces $h=0$, and the linear subsystem in $(X,h)$ with coefficient
+$X+Y$ fixed along the solution would vanish also at zero. Moreover $k\ge a>0$
+and $Y>0$, so $h>0$ by \eqref{eq:integral}.
+
+In fact $X'/X=-Y/k\le-Y$ and $Y(t)\ge a(1+t)$, so $X$ decays
+at least at a Gaussian rate. The same is true of $h=XY/k$ since
+$Y\le a+t$, $k\ge a$. The other tail satisfies
+\[
+ 1-k(t)=\int_t^\infty X(v)\exp\Big(-\int_t^v(X+Y)(w)\,dw\Big)\,dv
+\]
+by the linear equation for $1-k$. These are tails of the limiting
+solution only.
+
+Put $u=k/Y$. The first integral gives
+\begin{equation}\label{eq:cooperative}
+ X'=-X/u,\qquad Y'=uY,\qquad u'=u(X+Y)-1-u^2,\qquad (X,Y,u)(0)=(a,a,1).
+\end{equation}
+On any common interval of positivity, increasing $a$ increases all three
+variables in the weak order. Indeed the difference satisfies a linear system
+with nonnegative off-diagonal entries by averaging the Jacobian on the
+segment between solutions. On each compact interval add a scalar multiple
+of the identity to make the diagonal nonnegative too, and apply successive
+integration after the corresponding exponential rescaling.
+For $a_2>a_1$, $Y_2/Y_1\ge a_2/a_1$ by integrating $u_2-u_1\ge0$.
+In particular $k_2/k_1\ge a_2/a_1>1$, impossible as both tend to one.
+This gives uniqueness. It also shows $k(t)/a$ is nondecreasing in the
+starting value whenever the two trajectories remain positive.
+
+\subsection{Response by addition and by replacement}
+All subsequences now give the same limiting law of $(x,U/\delta)$, with independent coordinates. By \eqref{q}, uniform integrability and the absence of an atom at $x_1+x_2=0$,
+\[
+ \frac{q_s}{\delta}\longrightarrow
+ \PP(x_1+x_2>0)\E(A_1+A_2)_+
+ =\tfrac12\int_\R H(z)H(-z)\dd z=B.
+\]
+Here $A_i$ are independent with tail $H$. For negative $x_1+x_2$ the scaled positive part in \eqref{q} vanishes in the limit, whereas for positive sum it is $(A_1+A_2)_+$. The integral counts the length of the interval $(-A_2,A_1)$. 
+As a check on signs and normalization, count removed old edges instead. Under
+edge insertion an old edge has $0<w<x_1+x_2$. It is retained precisely for
+$w<v_1+v_2-s$ within that interval. Thus
+\[
+ q_s=\E\left[(x_1+x_2)_+-(v_1+v_2-s)_+\right]_+ .
+\]
+Dividing by $\delta$ is justified by the negative-tail estimate in
+Lemma~\ref{tail}, since the quotient is bounded by
+$(-V_1/\delta)_++(-V_2/\delta)_++\delta$.
+The limiting reflection for $V/\delta$ gives the same integral $B$.
+This test charges the other old edges too. Changing just the tested edge
+would miss the perturbation of both endpoint fields.
+
+At almost every price $s$ the convex function $p$ has derivative $q_s$
+by Lemma~\ref{fixed}. Since $p(0)=0$ and $p$ is Lipschitz, integration yields
+$p(s)\sim(2B/3)s^{3/2}$. We have $B>0$ by positivity near zero.
+For the dual formula of Theorem~\ref{thm:uniform}, $p(s)/s$ is nondecreasing.
+For small $d$ the maximizing price is $O(d^2)$, since $p(s)\ge(B/3)s^{3/2}$
+near zero and $p(s)/s$ stays bounded below away from zero thereafter.
+Substituting $s=d^2 v$ gives uniform convergence of the scaled objective on
+bounded $v$ to $v-(2B/3)v^{3/2}$, with maximum $1/(3B^2)$ at $v=B^{-2}$.
+This proves the analytic assertion of Theorem~\ref{thm:coeffmain}.
+
+\paragraph{Consequences for finite optimizers.}
+The two observable responses have corresponding iterated limits. For the
+set $\mathcal O_n(s)$ of all optimizers at price $s$,
+\[
+ \lim_{s\downarrow0}\limsup_{n\to\infty}
+ \E\max_{\pi\in\mathcal O_n(s)}
+ \left(\left|\frac{d_n(\pi)}{\sqrt{s}}-B\right|
+ +\left|\frac{R(\pi)}{s^{3/2}}-\frac B3\right|\right)=0.
+\]
+Indeed every disagreement is a subgradient of $P_n$ at $s$, between the
+two secant slopes with endpoints at $(1\pm\epsilon)s$ and $s$, for
+$0<\epsilon<1$. At fixed $s$ the two slopes converge in $L^1$ to those
+of $p$. Dividing by $\sqrt s$, then sending $s\downarrow0$, brackets the
+normalized response by the two slopes of $(2B/3)v^{3/2}$ adjacent to
+$v=1$ with the same step $\epsilon$. Both tend to $B$ as $\epsilon\downarrow0$.
+Now use $R(\pi)=s d_n(\pi)-P_n(s)$.
+
+For clarity about moving quotas, write
+$e_n=\E\|F_n-\mathcal F\|_\infty+\|G_n-\mathcal F\|_\infty$.
+If $0<b_n\le c_n\to0$ and $e_n=o(b_n^3)$, then
+\[
+ \E\sup_{b_n\le d\le c_n}|F_n(d)/d^3-\kappa|
+ +\sup_{b_n\le d\le c_n}|G_n(d)/d^3-\kappa|\to0.
+\]
+The left side is bounded by $e_n/b_n^3+
+2\sup_{0<d\le c_n}|\mathcal F(d)/d^3-\kappa|$.
+This estimate loses a factor $b_n^{-3}$. Section~\ref{sec:collision-comparison}
+avoids the need for a rate on $e_n$ by comparing the priced values directly.
+
+\subsection{Integer enclosure of the coefficient}\label{sec:enclose}
+Let $I(t)=\int_0^t X(v)Y(v)\,dv$. Then $B=I(\infty)/\sqrt r$ by
+\eqref{eq:integral}. Thus $I(\infty)$ is $J$ in
+\cite[Theorem~B]{DAmbrosio2026} and $1/(3B^2)=2/(9J^2)$.
+The following bounds are obtained by the supplied
+integer interval calculation \texttt{paper/checks/enclose.py}. The inputs
+$a_- =0.7323228047900$ and $a_+=0.7323228047902$ are exact decimals.
+Integrate \eqref{eq:four} from the common initial coordinate $a_\pm$
+together with $I'=XY$, $I(0)=0$. The verified endpoints satisfy
+\[
+\begin{array}{c|c|c|c}
+ &k(7)&Y(7)&X(7)\\\hline
+ a_-&(0.37,0.39)&(7,8)&(0,10^{-12})\\
+ a_+&(1.48,1.49)&(7,8)&(0,10^{-12})
+\end{array}
+\]
+All four coordinates stay positive on both trials through time 7.
+Since a survival solution satisfies $a\le k(t)\le1$, the comparison of
+$k(t)/a$ at the lower end and of $k(t)$ at the upper end implies
+$a_-<a<a_+$. Comparison of $X,Y$ now bounds the true integral through time 7.
+For the true solution $XY=-kX'$ and $0<k\le1$, so the remaining integral
+is at most $X(7)\le X_+(7)$, where the subscript indicates
+the upper trial. This gives
+\[
+ .64580128546<I(\infty)<.64580128548,\quad
+ .5328312353995162<\frac{2}{9I(\infty)^2}<.5328312354118709.
+\]
+
+For reproducibility, on a step of length $1/N$, $N=128$, expand all five
+unknowns in powers of the fraction of the step elapsed. The coefficient
+of order $j+1$ is the coefficient of order $j$ on the polynomial right-hand
+side divided by $N(j+1)$. The script uses integer endpoints in units $2^{-200}$
+and rounds outwards. It bounds every starting magnitude by $L=9$.
+Inductively the absolute coefficients of every exact solution are bounded by
+$L(3L/N)^j$: each right-hand side has at most two quadratic products and one
+linear term, and each product coefficient has $j+1$ summands.
+The geometric majorant proves convergence on a neighborhood of the step,
+and the sum solves the initial value problem there by termwise differentiation.
+The tail after degree 64 is bounded in each coordinate by
+$L(3L/N)^{65}/(1-3L/N)$. A lower bound throughout a step is the starting
+lower endpoint plus all negative lower coefficient endpoints minus the
+tail. Positivity is checked with this bound at every step. The final
+comparisons use integer cross multiplication. This calculation concerns
+the differential equation only. The passage from assignments to this
+equation was mathematical and is not machine verified.

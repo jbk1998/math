@@ -1,0 +1,211 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ABGcritical}
+Louigi Addario-Berry, Nicolas Broutin, and Christina Goldschmidt,
+  \emph{Critical random graphs: limiting constructions and distributional
+  properties}, 2009, \href{https://arxiv.org/abs/0908.3629}{arXiv:0908.3629}.
+
+\bibitem{AldousCRT1993}
+David Aldous, \emph{The continuum random tree {III}}, Annals of Probability
+  \textbf{21} (1993), 248--289.
+
+\bibitem{Aldous2001}
+David~J. Aldous, \emph{The $\zeta(2)$ limit in the random assignment problem},
+  Random Structures \& Algorithms \textbf{18} (2001), no.~4, 381--418,
+  arXiv:math/0010063.
+
+\bibitem{AldousBandyopadhyay2005}
+David~J. Aldous and Antar Bandyopadhyay, \emph{A survey of max-type recursive
+  distributional equations}, The Annals of Applied Probability \textbf{15}
+  (2005), no.~2, 1047--1110, arXiv:math/0401388.
+
+\bibitem{AldousBordenaveLelarge2008}
+David~J. Aldous, Charles Bordenave, and Marc Lelarge, \emph{Near-minimal
+  spanning trees: a scaling exponent in probability models}, Annales de
+  l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques \textbf{44}
+  (2008), no.~5, 962--976, arXiv:math/0609547.
+
+\bibitem{AldousBordenaveLelarge2009}
+\bysame, \emph{Dynamic programming optimization over random data: the scaling
+  exponent for near-optimal solutions}, SIAM Journal on Computing \textbf{38}
+  (2009), no.~6, 2382--2410, arXiv:0710.0857.
+
+\bibitem{AldousPercus2003}
+David~J. Aldous and Allon~G. Percus, \emph{Scaling and universality in
+  continuous length combinatorial optimization}, Proceedings of the National
+  Academy of Sciences of the USA \textbf{100} (2003), no.~20, 11211--11215,
+  arXiv:cond-mat/0301035.
+
+\bibitem{Atashbar2026}
+Tohid Atashbar, \emph{Strict log-convexity of normalized cumulants for
+  exponential matchings: selected sizes, long rectangles, and the square
+  assignment cost}, Hexagon preprint 2612.02578v1,
+  \url{https://hexagonmath.org/pdf/2612.02578v1}, 2026, Version~2.2, 15
+  December 2026.
+
+\bibitem{BanLog}
+Antar Bandyopadhyay, \emph{Bivariate uniqueness and endogeny for the logistic
+  recursive distributional equation}, 2006,
+  \href{https://arxiv.org/abs/math/0401389}{arXiv:math/0401389v2}.
+
+\bibitem{BellFrieze2026}
+Tolson Bell and Alan~M. Frieze, \emph{Solving a random asymmetric {TSP} exactly
+  in quasi-polynomial time {W.H.P.}}, Random Structures \& Algorithms
+  \textbf{68} (2026), no.~2, e70052.
+
+\bibitem{BellFriezeArXiv}
+\bysame, \emph{Solving a random asymmetric {TSP} exactly in quasi-polynomial
+  time w.h.p.}, arXiv:2308.02946, 2026, Version~16, 14 December 2026, withdraws
+  the preprint, stating that equation~(15) is incorrect and that no replacement
+  argument has been found.
+
+\bibitem{BoucheronLugosiMassart2013}
+St\'ephane Boucheron, G\'abor Lugosi, and Pascal Massart, \emph{Concentration
+  inequalities: A nonasymptotic theory of independence}, Oxford University
+  Press, Oxford, 2013.
+
+\bibitem{BuhlerGraham1994}
+Joe Buhler and Ron Graham, \emph{A note on the binomial drop polynomial of a
+  poset}, Journal of Combinatorial Theory, Series A \textbf{66} (1994), no.~2,
+  321--326.
+
+\bibitem{ChatterjeeRay2024}
+Sourav Chatterjee and Souvik Ray, \emph{On the stability of solutions to random
+  optimization problems under small perturbations}, arXiv:2410.21513v1
+  [math.PR], 2024, Preprint, 28 October 2024.
+
+\bibitem{CheboluEtAl}
+Prasad Chebolu, Alan Frieze, P{\'a}ll Melsted, and Gregory~B. Sorkin,
+  \emph{Average-case analyses of {Vickrey} costs},
+  \href{https://www.math.cmu.edu/~af1p/Texfiles/Vickrey.pdf}{Authors'
+  manuscript}.
+
+\bibitem{DAmbrosio2026}
+Ian D'Ambrosio, \emph{Cubic scaling and the exact leading coefficient for
+  near-optimal random matchings}, 2026, Preprint,
+  \href{https://doi.org/10.5281/zenodo.25431799}{Zenodo 25431799}, 19 December;
+  also \href{https://hexagonmath.org/2612.04577v1}{Hexagon 2612.04577v1}.
+
+\bibitem{Friedlander2026}
+Michael~P. Friedlander, \emph{Smoothed analysis of stability radii over {0/1}
+  polytopes}, 2026, Preprint dated 4 December 2026,
+  \href{https://arxiv.org/abs/2611.01584v2}{arXiv:2611.01584v2}.
+
+\bibitem{FKPS2025}
+Michael~P. Friedlander, Sharvaj Kubal, Yaniv Plan, and Matthew~S. Scott,
+  \emph{Average-case thresholds for exact regularization of linear programs},
+  2025, \href{https://arxiv.org/abs/2510.13083v1}{arXiv:2510.13083v1}.
+
+\bibitem{FriezeSorkin2007}
+Alan Frieze and Gregory~B. Sorkin, \emph{The probabilistic relationship between
+  the assignment and asymmetric traveling salesman problems}, SIAM Journal on
+  Computing \textbf{36} (2007), no.~5, 1435--1452.
+
+\bibitem{GSdirected}
+Christina Goldschmidt and Robin Stephenson, \emph{The scaling limit of a
+  critical random directed graph}, 2019,
+  \href{https://arxiv.org/abs/1905.05397}{arXiv:1905.05397}.
+
+\bibitem{Heilman2022}
+Steven Heilman, \emph{Tree/endofunction bijections and concentration
+  inequalities}, Electronic Journal of Combinatorics \textbf{29} (2022), no.~2,
+  Paper No.~2.33, Preprint arXiv:2006.06724 (2020); section numbers refer to
+  the journal version.
+
+\bibitem{HoudayerMartin1998}
+J.~Houdayer and O.~C. Martin, \emph{Droplet phenomenology and mean field in a
+  frustrated disordered system}, Physical Review Letters \textbf{81} (1998),
+  2554--2557, \href{https://doi.org/10.1103/PhysRevLett.81.2554}{Journal
+  article}; \href{https://arxiv.org/abs/cond-mat/9808316v1}{preprint}.
+
+\bibitem{Joyal1981}
+Andr{\'e} Joyal, \emph{Une th{\'e}orie combinatoire des s{\'e}ries formelles},
+  Advances in Mathematics \textbf{42} (1981), no.~1, 1--82.
+
+\bibitem{Mordant2026}
+Gilles Mordant, \emph{A central limit theorem for the random assignment
+  problem}, arXiv:2608.05123v1 [math.PR], 2026, Preprint, 5 August 2026.
+
+\bibitem{MordantSegers2020}
+Gilles Mordant and Johan Segers, \emph{Maxima and near-maxima of a {G}aussian
+  random assignment field}, arXiv:2004.14722 [math.PR], 2020.
+
+\bibitem{NairPrabhakarSharma2005}
+Chandra Nair, Balaji Prabhakar, and Mayank Sharma, \emph{Proofs of the {P}arisi
+  and {C}oppersmith--{S}orkin random assignment conjectures}, Random Structures
+  \& Algorithms \textbf{27} (2005), no.~4, 413--444.
+
+\bibitem{NguyenOnak}
+Huy~N. Nguyen and Krzysztof Onak, \emph{Constant-time approximation algorithms
+  via local improvements},
+  \href{https://onak.pl/download/publications/Nguyen_Onak-constant_time_approximation.pdf}{Authors'
+  manuscript}.
+
+\bibitem{PagnaniParisiRatieville2003}
+Andrea Pagnani, Giorgio Parisi, and Matthieu Rati\'eville, \emph{Near optimal
+  configurations in mean field disordered systems}, Physical Review E
+  \textbf{68} (2003), no.~4, 046706, arXiv:cond-mat/0307250.
+
+\bibitem{ParisiRatieville2000}
+Giorgio Parisi and Matthieu Rati\'eville, \emph{Neighborhood preferences in
+  random matching problems}, arXiv:cond-mat/0012326, 2000.
+
+\bibitem{ParisiRatieville2002}
+\bysame, \emph{On the finite size corrections to some random matching
+  problems}, arXiv:cond-mat/0204595, 2002.
+
+\bibitem{Prekopa1973}
+Andr{\'a}s Pr{\'e}kopa, \emph{On logarithmic concave measures and functions},
+  Acta Scientiarum Mathematicarum (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Ratieville2003}
+Matthieu Rati\'eville, \emph{Pr\'evisions de champ moyen d\'etaill\'ees sur des
+  syst\`emes d\'esordonn\'es}, Ph.D. thesis, Universit\'e Paris VI, 2003,
+  Supervised by M. M\'ezard and G. Parisi. National thesis identifier
+  2003PA066280. Full text not read.
+
+\bibitem{SalezShah}
+Justin Salez and Devavrat Shah, \emph{Belief propagation: an asymptotically
+  optimal algorithm for the random assignment problem}, 2009,
+  \href{https://arxiv.org/abs/0902.0585}{arXiv:0902.0585}.
+
+\bibitem{Shkrob2026}
+Jacob Shkrob, \emph{Free energy of the bipartite random assignment problem},
+  arXiv:2611.30801v1, 2026, Preprint, November 2026.
+
+\bibitem{Tharunekam2026}
+{tharunekam}, \emph{Individual optimal edge costs from a grounded {F}errers
+  tree determinant}, Public research notes, GitHub repository
+  tharunekam/math-work, commit
+  \href{https://github.com/tharunekam/math-work/blob/ce124cf7315758cbe03390062ed99b181558447e/research/lefttosolve/arxiv-2602.07563/grounded-ferrers-optimal-edge-law.md}{ce124cf},
+  2026, Undated file; dated 3--8 December 2026 by Atashbar.
+
+\bibitem{Wastlund2006}
+Johan W{\"a}stlund, \emph{Random assignment and shortest path problems}, Fourth
+  Colloquium on Mathematics and Computer Science: Algorithms, Trees,
+  Combinatorics and Probabilities, Discrete Mathematics and Theoretical
+  Computer Science Proceedings, vol.~AG, 2006.
+
+\bibitem{WastlundSeminar2026}
+\bysame, \emph{Moment generating functions in combinatorial optimization},
+  Analysis and Probability Seminar, Chalmers University of Technology and
+  University of Gothenburg, 7 April 2026, abstract at
+  \url{https://www.chalmers.se/en/current/calendar/mv-analysis-and-probability-johan-wastlund/},
+  2026.
+
+\bibitem{WastlundWorkshop2026}
+\bysame, \emph{The random assignment problem: sampling and a central limit
+  theorem}, Talk at the Workshop on Complexity Problems in Theoretical Computer
+  Science: from Neural Networks to CLT, Lund University, 24 September 2026,
+  workshop announcement at
+  \url{https://calendar.prodwebb8.lu.se/evenemang/workshop-complexity-problems-theoretical-computer-science-neural-networks-clt},
+  2026.
+
+\end{thebibliography}

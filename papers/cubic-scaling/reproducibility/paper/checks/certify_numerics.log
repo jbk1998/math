@@ -1,0 +1,72 @@
+PASS  const:M          M = 512*C0*C_V = 3,350,528,000
+PASS  const:K0         K0 = 10*C0/c_a = 4,253,600,000
+PASS  const:C1p        C1' = M*csup/8 = c_a/32
+PASS  const:C1p<C1     C1' < C1
+PASS  const:ca4        c_a/4 = 1/106340
+PASS  const:d0<1       d0 < 1
+PASS  const:d0window   C1'/d0 = 2M(h_min+1)
+PASS  const:clo        1024 e^2 c_lo Ch^2 = 1/2 (definition of c_lo)
+PASS  disp:clo         1.61e-14 < c_lo < 1.62e-14
+PASS  disp:d0          8.76e-20 < d0 < 8.77e-20
+PASS  disp:C1p         1.17e-6 < C1' < 1.18e-6
+PASS  disp:Cup         8.2e66 < C_up < 8.4e66
+PASS  num:log32        log(3/2) < 0.41
+PASS  num:log8         66(2 + log 8) < 269.3, i.e. log 8 < 269.3/66 - 2 = 2.080303...
+PASS  num:log8b        log 8 < 2.0803 < 269.3/66 - 2 (sufficient stronger bound displayed in A.2)
+PASS  num:log826       -log(0.826) > 0.191
+PASS  num:log24000     log 24000 < 10.1
+PASS  num:power        0.879 * 1.3183 > 1.154
+PASS  num:e6           e^6 < 404
+PASS  num:28           28^3 * 61^20 > 100^20, i.e. 28^(-3/20) < 61/100
+PASS  num:28b          42.04/1200 < 1/28
+PASS  num:e19          e^19.075 > 1747 * 106340
+PASS  aux:bern         log 2 < 0.7, hence (1 - log 2)/2 > 0.15 > 1/8
+PASS  aux:gamma        -m + 2m*0.41 = -0.18m
+PASS  aux:prefix102    2/(1 - e^-0.02) < 102
+PASS  aux:spfluct1     min(0.16/4.84, 0.4/4.4) >= 0.033
+PASS  aux:spfluct2     eta^3 n/288 >= n^(3/4)/2304000 when eta >= 1/(20 n^(1/12))
+PASS  aux:rowdev       0.04/(2(2+1/15)) >= 0.0096
+PASS  aux:rowdev2      1.9/56000 >= 1/30000
+PASS  aux:laplace1     (1 - 0.05/2)/2 = 0.4875
+PASS  aux:laplace2     1/0.4875 < 2.052
+PASS  aux:laplace3     1 - 1/24000 - 0.025 >= 0.974
+PASS  aux:laplace4     0.95 * 0.974 > 0.879
+PASS  aux:laplace5     2.052/0.05 = 41.04
+PASS  aux:inflated1    e^0.14 < 1.2
+PASS  aux:inflated2    log 48000 > 10
+PASS  aux:inflated3    0.24 + 11.52*1.2 <= 30 (uses 2.4L <= 0.24 L^2 for L > 10)
+PASS  aux:doeblin      0.175(1 - 1/175) >= 0.174
+PASS  aux:transform1   4/0.174 = 4000/174 < 23 (4000 < 23*174 = 4002)
+PASS  aux:transform2   0.879*46/42 + 0.879^2*529/328 <= 2.21
+PASS  aux:transform3   23^2/(8*41) = 529/328
+PASS  aux:nuinf1       4/0.191 < 20.95
+PASS  aux:nuinf2       20.95*10.1/24000 + 6/24000 < 0.0091
+PASS  aux:nuinf3       4/3 - 0.0091 > 1.3183 (strict, absorbs o(1))
+PASS  aux:integ1       2.102/0.154 < 13.65
+PASS  aux:integ2       42.04*0.61 < 25.65
+PASS  aux:integ3       404(13.65 + 25.65) < 15880
+PASS  aux:integ4       15880 + o(1) + 6/L < 16000 (final budget only)
+PASS  aux:supply1      65(0.125 - 0.0009)^2 > 1
+PASS  aux:supply2      0.35/8 = 0.04375 = 7/160
+PASS  aux:supply3      4q+3 = 1747 and 7q/160 = 19.075 at q = 436
+PASS  aux:supply4      4/(4q+3) < 7/160 exactly for q >= 23 (checked 23 <= q <= 436 and failure at q = 22; decreasing in q)
+PASS  aux:wiring1      0.18 * 64 = 11.52
+PASS  aux:wiring2      c_2 = 0.15/8
+PASS  aux:lower1       4^j >= 1 + 3j (checked j < 200; induction for all j)
+PASS  num:cutoffs1     10^36.95 < 1200^12 < 10^36.96
+PASS  num:cutoffs2     10^64.89 < C1^12 < 10^64.90
+PASS  num:cutoffs3     10^157.52 < (2M(h_min+1))^12 < 10^157.53
+PASS  num:cutoffs4     10^293.58 < (C1/d0)^12 < 10^293.59
+PASS  num:cutoffs6     C1/d0 = 2920229233408081920000000 and (C1/d0)^60 < 10^1468, so (C1/d0)^12 < 10^293.6
+PASS  num:cutoffs5     C1/d0 is an integer
+PASS  num:cutoffs7     4C1 = 1024000 and 10^72.12 < (4C1)^12 < 10^72.13 (Corollary quarter)
+PASS  num:cutoffs8     2C1/d0 = 5840458466816163840000000 and 10^297.19 < (2C1/d0)^12 < 10^297.20 (Corollary penalty)
+PASS  num:fallback1    sqrt(2) < 3/2 (since 2 < 9/4), hence 2(4 + sqrt 2) < 2(4 + 3/2) = 11
+PASS  num:fallback2    (2m-1)2m/m^2 = 4 - 2/m <= 4 (checked m <= 2000; algebraic identity for all m)
+PASS  num:fallback3    d0 < 1/4
+PASS  num:fallback4    (n-1)/(2n) >= 1/4 for n >= 2 (checked n <= 2000; equivalent to n >= 2)
+PASS  num:quarter1     C_up d0^3 = 192/(c2 c3 (h_min+1)^3) = 44602228736000000000/8012006001
+PASS  num:quarter2     C_up d0^3 > 5e9 > 11 > 7
+PASS  num:quarter3     c_lo < C_up and c_lo < 16 C_up (c_lo < 1.62e-14)
+
+70/70 checks passed

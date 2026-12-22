@@ -1,0 +1,186 @@
+\section{Other entry laws and complete-graph matching}\label{sec:complete}
+Here the root cost is the length of the edge of a uniformly chosen vertex.
+The average root cost is the total length divided by the number of pairs.
+This convention places both models on the same scale.
+For the exponential case of both models, including almost sure
+uniform convergence of the hard profile, see
+D'Ambrosio~\cite[Theorems A, B and~2]{DAmbrosio2026}.
+
+\begin{theorem}\label{thm:complete}
+Let $Y$ be nonnegative with continuous distribution function satisfying
+$\Pr(Y\le y)\sim cy$ as $y\downarrow0$, $0<c<\infty$. Use independent copies
+on distinct edges in either model:
+\begin{enumerate}[label=(\roman*)]
+\item a bipartite graph with $n$ vertices per side and all lengths $cnY$,
+\item a complete undirected graph on even $N$ vertices with lengths $cNY$.
+\end{enumerate}
+In each case let $F(d)$ be the least increase in average root cost needed
+to change the partners of at least a fraction $d$ of all vertices in a
+perfect matching. Then $\|F-\mathcal F\|_\infty\to0$ in probability.
+If $\E Y^\eta<\infty$ for some $\eta>0$, the convergence holds in mean,
+and the corresponding mean-quota curve converges uniformly to $\mathcal F$.
+In particular, for uniform or exponential input, both models have the
+iterated coefficient of Theorem~\ref{thm:coeffmain}.
+\end{theorem}
+We use $N\ge4$. In (i) the changed fraction equals that of the rows.
+In (ii), if instead both the number of new edges and the sum of excess
+lengths are divided by $N$, the limiting curve is
+$\mathcal F(2d)/2$ for $0\le d\le1/2$, with coefficient $4\kappa$.
+If only the cost is halved the coefficient is $\kappa/2$.
+Section~\ref{sec:undirected-new} gives a rate under a quantitative
+origin hypothesis, and a necessary condition at shrinking quotas.
+
+\subsection{Simultaneous repair on the complete graph}
+In either model, with probability $1-O(m^{-10})$ where $m$ is the number
+of pairs, the conclusion of Lemma~\ref{lem:patch} holds with an absolute
+increase of $C$. Count edits by the fraction of vertices whose incident
+choice changes, including initially unmatched vertices. In the bipartite
+model use the same proof, increasing 1000 to 4000. At the thresholds in
+that proof the edge probability is at least the threshold divided by $2n$
+for all large $n$. Counting changed vertices on both sides at most doubles
+the edited fraction. We give the undirected proof because a partition
+chosen after seeing a matching need not have expansion.
+
+Put $\beta=10^{-6}$, $a_0=\lfloor\beta N\rfloor$, and $l_a=\log(eN/a)$.
+With the indicated probability, every set of $a\le a_0$ vertices has at
+least $100a l_a$ exterior neighbors within length $2000l_a$. Indeed the
+count is binomial of mean at least
+$(N-a)(1-\exp(-1000a l_a/N))>480a l_a$ for large $N$, using
+$1000\beta\log(e/\beta)<1$. A half-mean bound costs at most
+$\exp(-60a l_a)$, summable against $\binom Na$ with the stated error
+by splitting at $\sqrt N$. Also every two disjoint sets of size $a_0$
+have more than $2N$ edges between them of length at most $200/\beta^2$.
+The mean exceeds $80N$ for large $N$, so a half-mean bound and $3^N$
+choices suffice. Both graph properties hold before choosing matchings.
+
+Fix a partial matching and a forbidden matching. Remove their edges from
+the graph of allowed new edges. Pair the free vertices arbitrarily and
+retain the current pairs. Independently orient each pair by a fair coin
+to make two equal sides. For any small set as above, its remaining
+exterior neighborhood has size $q\ge98a l_a$. The number on one side
+has mean $q/2$, with at most $q$ independent singleton coins and the
+other contributions constant. The probability of fewer than $2a$
+on either side is at most $2e^{-q/8}$ by Hoeffding. The sum over all
+small sets is less than one for large $N$, so a suitable orientation
+exists for each choice of the two matchings. There is no union over
+matchings.
+
+With $r$ free vertices per side, impose the length cutoff
+$\max(200/\beta^2,2000l_{\min(r,a_0)})$ only on new crossing edges.
+Search forward from
+the free left vertices, using allowed new edges forward and current
+edges backward. Search in reverse from free right vertices.
+Until an augmentation is found, each two steps at least double the
+corresponding reachable set up to size $a_0$. An allowed crossing
+edge then joins the two sets by the second property. Erasing directed
+loops gives a simple augmenting path since current pairs cross the cut.
+Its length in steps is $O(\log(eN/r))$. Orient anew after each augmentation.
+Summing added lengths and edits as in Lemma~\ref{lem:patch} proves the
+assertion. In particular on this event the least cost at full disagreement
+is bounded by an absolute constant by starting empty.
+
+\subsection{Identifying the marks without an odd-cycle relaxation}
+Ignore the names and colors of vertices. In both models one or two uniform
+roots with any fixed length cutoff and depth converge to one or two independent
+PWITs. This follows by the exploration of Lemma~\ref{lem:local} with edge
+probabilities asymptotic to $K/n$ or $K/N$ at cutoff $K$. The conditional
+length laws converge weakly to uniform on $[0,K]$. We use only almost surely
+continuous tests here, as convergence in total variation need not hold.
+Cutoff degrees have uniformly bounded second moments.
+
+For either model at price zero the optimal average root cost converges
+in probability to $\zeta(2)$. For the upper bound use the observable original
+matching on the PWIT and the symmetric local edge tests of Lemma~\ref{fixed},
+trimming to a partial matching and using the repair just proved. The tests
+can have null discontinuity sets: approximate the indicator in bounded-cutoff
+incidence $L^1$ by continuous local functions of the ordered finite neighborhoods,
+symmetrize, and threshold between $1/3$ and $2/3$ away from atoms. This uses
+regularity of finite Borel measures on the countable disjoint union of
+finite-dimensional neighborhood spaces. For fixed choices the resulting
+bounded vertex costs and deficits concentrate by the two-root argument.
+The test is independent of colors since the original messages use lengths alone.
+
+For the reverse bound, pass to subsequential limits of the finite optimal
+marks as in Theorem~\ref{thm:whole}. If an event of probability bounded
+away from zero forces average cost below $\zeta(2)-\epsilon$, work
+conditionally on that event. Choose the uniform root \emph{after}
+conditioning on the graph event. If its probability is at least $p>0$,
+each exceptional probability and the degree second moment increase
+by at most a factor $1/p$. Unmarked empirical bounded continuous local
+averages still converge to the same constants by concentration. The
+degree moment bound survives this conditioning, so the marked limit is
+invariant. A uniform bound on average cost on the event guarantees partners
+in the limit. Truncation contradicts Theorem~\ref{thm:whole}. Now restrict
+to events of probability tending to one with cost at most $\zeta(2)+o(1)$.
+Every subsequential marked limit has mean at most $\zeta(2)$, hence must
+agree with $M_0$ by the strict margin in that theorem. Here one can add
+independent fair parity colors to the limit. For two uniform roots each
+marginal mark is a measurable function of its length tree, so joint
+convergence to independent marked trees follows from independence of the
+unmarked limits. This proves concentration of bounded almost surely
+continuous local averages with the true optimal marks.
+
+\paragraph{Comparing prices by integral local improvements.}
+Fix $s$, charge $s$ for an original edge, and first allow missing pairs
+at charge $R$. The bounded-degree optimization part of
+Lemma~\ref{lem:local} works verbatim on a graph with $2m$ vertices:
+the symmetric difference of \emph{two matchings} consists of paths
+and even cycles even when the graph has odd cycles. Omitting optimum
+edges splits the difference into feasible toggles under the same
+$2Rm/k$ loss estimate. No bipartite rounding of a fractional matching
+is involved. The rule can ignore colors in both models.
+
+At cutoff $R$, delete high-degree vertices, with mean benefit loss per
+pair bounded by $2R$ times a degree tail, uniformly small for large
+degree cap. Apply the same finite-round local rule with independent
+continuous labels to both models. Ties in a nonempty toggle gain, or
+at the benefit cutoff, have probability zero on the limiting tree:
+for any fixed binary marks these equalities are proper affine hyperplanes
+in finitely many continuously distributed lengths, and the choices of marks
+on any fixed finite neighborhood are finite. Ignore zero-benefit edges.
+The ordering and priority tests are also almost surely continuous.
+Thus the two local reported benefits per pair, obtained by averaging
+the incident benefits over vertices, converge to the same deterministic
+number for fixed parameters. Markov's inequality controls the difference
+from the relaxed optima by the expected local error. On the repair
+and bounded-optimum event a relaxed optimum misses at most
+$(\zeta(2)+1+s)/R$ of the pairs. Completion therefore costs a vanishing
+extra amount as $R\to\infty$. Taking the cutoff, degree cap and local
+accuracy successively, and comparing with the exponential square result
+of Proposition~\ref{prop:priceexist}, gives convergence in probability
+to $W(s)$ in both models. This reasoning identifies values, without
+assuming convergence of perturbed optimizers.
+
+\subsection{From prices to the full curve}
+Take a mixture of at most two perfect matchings supporting the per-instance
+convexification as in Section~\ref{sec:profile}. In the undirected model
+their union comprises common pairs and alternating even cycles. Keep
+components with at most $2k$ vertices intact and partition longer cycles
+into consecutive blocks of $k$ to $2k$ vertices, $k=\lfloor\sqrt N\rfloor$.
+Independently choose a parent per block, billing each vertex its chosen
+partner length and recording disagreement. The expected billed average
+is the optimum plus the convexified excess, bounded on the repair event,
+and the variance of average disagreement is at most $2k/N$. The same
+Markov and Chebyshev bounds with slack $N^{-1/8}$ give a realization
+meeting both targets within that slack. Keep only mutual choices.
+At most two vertices per cut lose partners and the billed cost cannot
+increase. Remove further agreeing pairs until at most
+$\lfloor N(1-d)/2\rfloor$ remain, losing an additional fraction at most
+$N^{-1/8}+2/N$. Complete while forbidding the original matching.
+This gives uniform $o(1)$ rounding error including $d=1$. In the square
+model use the original rounding proof. Cap removal as in
+Section~\ref{sec:profile} uses only the bounded cost at full
+disagreement and uniform repair. By Lipschitz convergence on compact
+price intervals this proves uniform convergence in probability.
+
+\paragraph{Mean control.}
+For both models use a fixed bipartite subgraph on $m$ vertices per side.
+For the raw cost threshold $T$ of Section~\ref{sec:transfer} on this subgraph
+we have $\E T^2=O(1)$ for sufficiently large $m$ by the rectangle count
+there, which requires only a positive moment. The intersection of a
+forbidden matching with this subgraph is still a matching. Thus the
+endpoint cost is at most $2cmT$ even for an adaptively chosen forbidden
+matching. Its expected contribution on repair failure is $o(1)$ by
+Cauchy--Schwarz, and it is bounded on success. This proves convergence in
+expected uniform norm and the mean-quota statement follows by Jensen as
+in Section~\ref{sec:profile}. This proves Theorem~\ref{thm:complete}.

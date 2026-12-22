@@ -1,0 +1,7 @@
+stable 256 of 256
+lower 255 of 256
+upper 256 of 256
+both 255 of 256
+P_0.95(X>=k) 2.8696045139460093e-05 reject at 1% True
+failed indices ['236']
+minimum lower, maximum upper 0.03281399358456838 7.214242529698822

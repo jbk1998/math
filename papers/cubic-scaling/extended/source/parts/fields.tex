@@ -1,0 +1,216 @@
+\section{Identifying the price limit on the Poisson tree}\label{sec:fields}
+The next argument identifies the value from Proposition~\ref{prop:priceexist}.
+A coupling between the old and the new optimizers is needed. Aldous and Percus~\cite{AldousPercus2003} give the three fields and the two
+insertion tests. We use the update of Pagnani, Parisi and Ratiéville
+\cite[eqs.~(19)--(22)]{PagnaniParisiRatieville2003}. The old winner contributes
+$\xi_i+s-v_i$ because retaining that edge costs an additional $s$.
+With $(X,Y,Z)=(x,f,v)$ the printed $\xi_i-(Z_i+\lambda)$ in
+\cite[p.~3 of arXiv v2]{AldousPercus2003} and
+\cite[eq.~(96)]{AldousBandyopadhyay2005} has the opposite multiplier sign.
+Our sign agrees with the retention test $w+s<v_1+v_2$. See also
+D'Ambrosio~\cite[Sections~12 and~14.2]{DAmbrosio2026} for the
+two tree certificates and the sign comparison. We draw no
+conclusion about the implementation of the earlier simulations.
+In this section $\xi_i$ denotes a Poisson point and $f$ a scalar field. Neither
+denotes the chart variable used in the finite proof.
+
+\subsection{The original mark}
+We recall the bivariate uniqueness property of the logistic recursion
+\cite{BanLog}. Write $L(x)=(1+\eu^{-x})^{-1}$, $\ell(x)=1-L(x)$ and
+$\mu(dx)=L(x)\ell(x)\,dx$. Applying $\min_i(\xi_i-x_i)$ to independent
+logistic child marks at rate-one Poisson points preserves this law since
+$\exp(-\E(t+x)_+)=\ell(t)$.
+For completeness suppose two logistic fields solve the bivariate recursion
+on the same Poisson points with independent child pairs. For their equal-threshold
+joint survival $j(t)$ let $d(t)=\ell(t)-j(t)\ge0$.
+Taking the void probability for the union of the two forbidden sets gives
+\[
+ j(t)=\ell(t)\exp\{-\int_{-t}^\infty d(y)\,dy\},\qquad
+ d(t)\le\ell(t)\int_{-t}^\infty d(y)\,dy .
+\]
+Multiplying the inequality by $L(t)$ and integrating yields equal integrals,
+since $\int_{-y}^\infty L(t)\ell(t)\,dt=L(y)$ and $d\le\ell$.
+The inequality is strict wherever the inner integral is positive. Hence $d=0$
+and the two coordinates coincide almost surely.
+
+In a recursive tree realization the original message is therefore a
+measurable function of the length tree. Indeed, make two conditionally independent
+copies of all original fields given all lengths. The unconditioned descendant
+branches with their upward fields are independent. Consequently this conditional
+resampling factors over branches, and the two root messages solve exactly the
+bivariate recursion just treated. Their conditional law must be a point mass.
+Equivalently this is the endogeny assertion of \cite{BanLog}.
+
+\subsection{Two further fields}
+At a vertex let $(\xi_i)$ be a rate-one Poisson process on $(0,\infty)$ and attach independent copies $(x_i,f_i,v_i)$ of a triple, independently of the process. Set
+\begin{equation}\label{rde}
+ x=\min_i(\xi_i-x_i),\quad J=\arg\min_i(\xi_i-x_i),\quad
+ v=\min_i(\xi_i-f_i),\quad
+ f=\min\{\xi_J+s-v_J,\min_{i\ne J}(\xi_i-f_i)\}.
+\end{equation}
+Require equality in law with the input triple, $v\le f$, and $x$ standard logistic with law $\mu$ and CDF $L(x)=1/(1+e^{-x})$. All fields below have finite moments. Write $U=f-x$ and $V=v-x$ for \emph{unscaled} increments.
+
+\begin{lemma}\label{exist}
+For each $s\ge0$ there is such a solution with uniform exponential tail bounds on $f,v$, independent of $s$. Along any sequence of these solutions with $s\downarrow0$, $(U,V)\to(0,0)$ in probability.
+\end{lemma}
+\begin{proof}
+First clip the outputs $v,f$ to $[-D,D]$ for $D>0$, leaving $x$ unchanged. The set of probability laws with the required first marginal and ordered clipped fields is compact convex in the weak topology. The map is continuous. For bounded marks only finitely many points can matter with arbitrarily high probability, the logistic minimum is a.s. unique, and the probability that a point beyond $K$ has $\xi_i-x_i$ below a fixed level tends to zero uniformly. The logistic marginal is fixed by the Poisson void formula. Apply Schauder--Tychonoff.
+
+Put $I(t)=\E(t+f)_+$ and $a=I(0)$. The unclipped output $f$ lies between the first and second smallest $\xi_i-f_i$ since at most one candidate is raised. Hence for $|t|<D$,
+\[
+ e^{-I(t)}\le\PP(f>t)\le(1+I(t))e^{-I(t)},\qquad \PP(v>t)=e^{-I(t)}.
+\]
+As $I'(t)=\PP(f>-t)$ a.e., for $0<t<D$,
+\[
+ (e^{-I(-t)})'=e^{-I(-t)}I'(-t)\le I'(t)(1+I(t))e^{-I(t)}.
+\]
+Integration gives $1-e^{-a}\le(a+2)e^{-a}$, bounding $a$ uniformly. Now $I(t)\ge a+te^{-a}$ for $0<t<D$, giving a uniform exponential upper tail. The lower tail follows from $\PP(v\le-t)\le I(-t)$. Pass to a subsequence as $D\to\infty$. Uniform exponential tails justify removing distant Poisson points by a first moment bound, first cutting off the candidate scores at a large level. The integration above is over $[0,D]$ with $I(-D)=0$.
+For the negative tail use $I(-t)=\int_t^\infty\Pr(f>v)\,dv$.
+The same argument permits $s\downarrow0$.
+
+Conditional on $x$, the winner has child type $y$ with kernel
+\[
+ K(x,\dd y)=\ind_{\{y>-x\}}\,\mu(\dd y)/L(x).
+\]
+Its other marks have their conditional law given $y$. The remaining points are independent with scores $x+r$, $r>0$, and type intensity $\ind_{\{y>-x-r\}}\mu(\dd y)\dd r$, with the same conditional marks. This follows by ordering the marked Poisson process by score. The measure $\nu(\dd x)=2L(x)\mu(\dd x)$ is reversible for $K$.
+
+At $s=0$ we have $0\le f-v\le f_J-v_J$. Average with the parent type sampled from $\nu$ to get equality a.s. If $\PP(U>V)>0$, some real $a$ and bounded set of types have positive probability of $V<a<U$ with a fixed positive clearance. Sample a sufficiently large parent type, so both the winner and another point with a sufficiently small positive gap can independently have marks in this set with positive probability. Then the other point gives score $x+r-U_i<x-V_J$. This forces $f-v<f_J-v_J$, a contradiction. Thus $f=v$. Its marginal is logistic since its survival is $e^{-I(t)}$ and $I'(t)=e^{-I(-t)}$, so $e^{-I(t)}+e^{-I(-t)}=1$ by differentiation and the boundary values. Now $x,f$ solve the logistic bivariate recursion on the same innovations. The bivariate argument gives equality. Every subsequential limit is thus diagonal.
+\end{proof}
+
+\subsection{Symmetric matching and dual witnesses}
+Use the usual recursive tree construction of Aldous~\cite{Aldous2001}. At a finite depth start with independent triples of the fixed law and compute towards the root. Adding a boundary generation preserves the joint
+product law of the previous inputs by the fixed point and disjoint innovations.
+Thus the retained coordinates are projectively consistent, giving all
+child-to-parent messages without any assertion of convergence on a common
+tree as the boundary recedes. Compute reverse messages from the other neighbours by the same recursion, omitting the receiving neighbour. In the intensity measure of a distinguished incident edge of length $w$, the two incoming half trees are independent copies with measure $\dd w$ times their product law. This follows from the Poisson insertion formula at the root. Reverse messages are determined recursively from these two copies and the joining edge. Taking a root of either color with equal probability, the edge-rooted law is invariant under interchanging endpoints. The countably many omitted-neighbour recursions are well-defined: along an outward path each update has at most one exceptional input from the parent, and the other candidate minima exist by local finiteness of the score process. These statements also hold for any finite collection of the induced marks, by finite-depth consistency. This exchange identity permits summing over all incident edges and then exchanging endpoints for nonnegative or integrable functions. It follows by applying the Poisson insertion formula to entire independently marked branches at the root, so no independence of overlapping rooted neighbourhoods is presumed.
+
+Select the original matching by minimizing $w-x_{\rm in}$ at each vertex. Across a distinguished edge it is selected iff $w<x_1+x_2$, which is symmetric. Give the edge length $c=w+s$ if selected and $c=w$ otherwise. For each directed message use $v$ when the omitted edge is original and $f$ otherwise. These effective messages $m$ satisfy
+\[
+ m_{i\to j}=\min_{k\ne j}(c_{ik}-m_{k\to i}).
+\]
+Indeed, in the first case no other incident edge is original. In the second case the minimizing original neighbour in the deleted tree is still the original neighbour, and sends $v$. Hence the new minimizing choices for $c_{ij}-m_{j\to i}$ form a perfect matching by the same symmetric test. Ties have probability zero by the edge insertion formula since the edge length would have to equal one of two sums of independent-side marks, possibly shifted by $s$.
+
+At each vertex let $a,b$ be the first two scores for the new length and let $\alpha=(a+b)/2$. These are integrable. Indeed, compared with the process $w-f_{\rm in}$, one point has been raised, so the first three of that process bound both scores. Poisson void probabilities and the field tails give integrability. For a selected edge $ij$, $c_{ij}=a_i+b_j=a_j+b_i$. For any other edge $c_{ij}\ge b_i+a_j$ and $c_{ij}\ge b_j+a_i$. Thus $\alpha_i+\alpha_j\le c_{ij}$ with equality on selected edges. The same construction applies to the original matching. In both constructions the selected length is integrable since it equals a sum of two integrable vertex potentials on a perfect matching, and edge exchange makes the root and its partner identically distributed. By edge exchange the mean new length at the root is $2\E\alpha$, and every invariant matching costs at least this, provided its coupling with the potentials is jointly invariant under incidence reversal. Projection below avoids any such extra coupling hypothesis.
+
+Write $W_{\rm tree}(s)=2\E\alpha$, $q_s$ for the probability the root changes and $R_s$ for the increase in mean original length. Then
+\begin{equation}\label{q}
+ 0\le R_s\le s q_s,\qquad
+ q_s=\E\pl{f_1+f_2-(x_1+x_2)_+}\le 2\E U_+ .
+\end{equation}
+The inequalities use the old and new dual bounds, compared on the two matchings. The formula integrates the lengths of new edges absent from the old matching, using two independent triples.
+
+In particular the last identity integrates over $w>0$ with $w\ge x_1+x_2$ and $w<f_1+f_2$.
+The product law of the two halves holds before imposing either of these tests.
+
+\begin{lemma}[Matching the two optimal values]\label{fixed}
+For each fixed $s\ge0$ and each solution above, $W(s)=W_{\rm tree}(s)$
+and $q_s$ is a subgradient of $p$ at $s$.
+\end{lemma}
+\begin{proof}
+All projections below use the unmarked length tree, with its root color.
+The original matching is observable from this tree by the bivariate argument.
+No such measurability is assumed for the charged matching. It suffices
+to transfer feasible potentials and fractional loads, in opposite directions.
+For a bounded cutoff the intensity measure of a distinguished incident edge
+is finite. A function of its doubly rooted tree may be approximated in $L^1$
+of this measure by bounded local functions: increase the depth and length cutoff,
+using conditional expectations on the increasing neighborhood sigma fields.
+They generate the rooted length tree since every finite edge has finite length
+and local orders can be recovered from the lengths. Symmetrize by averaging under
+edge reversal if needed. Auxiliary labels, when needed, are sampled independently of the fields and lengths.
+A local function is evaluated arbitrarily within its
+bounds on finite neighborhoods containing cycles. Such neighborhoods disappear
+in the local limit.
+
+\paragraph{Dual projection.}
+Clip $\alpha$ to $[-D,D]$. This preserves feasibility because costs are
+nonnegative: if a coordinate is raised to $-D$, the other is at most $D$.
+Write $a_o$ for the clipped value at the root and $\bar a_o$ for
+its conditional expectation given the full observable rooted tree.
+For any bounded observable doubly rooted test $\phi$,
+\[
+ \E\sum_{v:\,w_{ov}\le2D} a_o\phi(o,v)
+ =\E\left[\bar a_o\sum_{v:\,w_{ov}\le2D}\phi(o,v)\right].
+\]
+The sum of tests is root-observable and integrable by the finite mean
+cutoff degree. Thus $\bar a_o$ also gives the projection under incident
+edge intensity: the degree bias is already in the sum, which runs over
+all such edges before any partner selection. Apply exchange at the
+other endpoint. The projected constraints follow by conditional
+expectation, since the original matching and hence the penalized costs
+are observable. Longer edges are automatic.
+
+\paragraph{Original local marks.}
+First take price zero and use the original potentials. Projected clipped
+potentials can be approximated in rooted $L^1$ by bounded local functions
+taking values in $[-D,D]$. The same holds in degree-weighted $L^1$ at
+cutoff $2D$ by degree truncation. The finite optimal average is bounded
+below by twice the empirical vertex mean of these functions minus the sum of
+positive constraint violations divided by $n$. By Lemma~\ref{lem:local}
+this loss can be made arbitrarily small, first fixing $D$, then choosing
+the approximation. Let $D\to\infty$ to get $W(0)\ge W_{\rm tree}(0)$.
+
+Conversely, for any fixed $K$ approximate the original matching indicator
+on edges of length $\le K$ in edge $L^1$ by symmetric local zero-one tests
+(threshold at $1/2$). Drop all candidate edges touching any vertex of
+load greater than one. This is local and leaves a partial matching.
+On the tree its expected number of deleted edges per root is bounded by a
+constant times the indicator error: for load $l\ge2$, $l\le2(l-1)$
+and the excess is bounded by the incident error count. Use exchange to count
+both ends. The resulting tree rule misses an arbitrarily small fraction of
+the original matching for large $K$ and sufficiently accurate approximation.
+Its expected cost per root is at most $W_{\rm tree}(0)$ plus $K$ times
+the expected number of false positives. Transfer to finite matrices by
+Lemma~\ref{lem:local}. Complete by Lemma~\ref{lem:patch}, making the extra cost
+arbitrarily small. This gives $W(0)\le W_{\rm tree}(0)$. Moreover, for each
+tolerance, choosing the cost and repair errors sufficiently small forces
+the finite partial rule to agree with the actual optimum on all but that
+fraction of rows in expectation for large $n$, by the fixed-distance lower
+bound as in Proposition~\ref{prop:priceexist}. We use the vanishing
+failure assertion with a fixed positive endpoint, since a fixed confidence
+level would not suffice. The same rule approximates
+the tree indicator and the actual finite optimum.
+
+\paragraph{Local convergence with the original marks.}
+For bounded observed neighborhoods, mark errors on a vanishing fraction of
+vertices affect only a vanishing fraction of roots in the approximation limit.
+Count unmatched vertices as errors on both sides. If a uniformly rooted
+vertex has error probability $p$, the probability of a neighbor with an error
+is at most $\E[\deg_K(\mathrm{root})\one_{\{\mathrm{error\ at\ root}\}}]$
+by edge exchange on the tree or double counting in the finite graph. Here
+$\deg_K$ counts incident edges of length at most the fixed cutoff $K$.
+This is $O_K(\sqrt p)$ by the degree second moment. Keep observation cutoff and radius fixed while the approximation
+errors go to zero. Repeat with the enlarged error event a fixed number of times. Thus Lemma~\ref{lem:local} transfers
+the marked local averages by approximation, including
+edge sums by degree truncation. Applying the preceding dual argument
+at price $s$ proves $W(s)\ge W_{\rm tree}(s)$.
+
+\paragraph{Primal projection.}
+For $w\le K$ project the perturbed matching indicator to the observed
+doubly rooted tree under edge intensity. These are symmetric fractions.
+Their sum at the root equals the conditional expectation of the truncated
+matching load by the same root test argument. Thus the sum is at most one,
+and the expected deficit is the tail probability of the selected length.
+Before truncation the expected cost of this matching at any other
+price $t\ge0$ is $W_{\rm tree}(s)+(t-s)(1-q_s)$, since the retained
+fraction in expectation is $1-q_s$. Deleting long edges can only
+decrease the $t$-cost, and projection preserves its truncated mean.
+Approximate the fractions by symmetric local functions in $[0,1]$ in edge $L^1$.
+The resulting errors in the mean overload and deficit are bounded by
+the approximation error, and in the cost by $(K+t)$ times that error.
+Transfer those statistics to the finite graph as above.
+
+Trim at overloaded vertices in turn. Total mass lost is at most the initial
+sum of overloads over both sides since later trimming can only reduce loads.
+For every $\eta>0$, choosing $K$ large and approximation error sufficiently
+small gives, with probability tending to one, mass at least $(1-\eta)n$
+and average cost at most $W_{\rm tree}(s)+(t-s)(1-q_s)+\eta$.
+Scale to mass $\lfloor(1-\eta)n\rfloor$. An integral matching of this
+size costs no more by bipartite min-cost flow integrality (unit vertex
+capacities and integral supply). Patch using Lemma~\ref{lem:patch}, with
+surcharge bounded by $t$, then let $\eta\downarrow0$. Thus
+$W(t)\le W_{\rm tree}(s)+(t-s)(1-q_s)$. Taking $t=s$ proves equality,
+and subtracting from $t+W(0)$ gives the asserted subgradient.
+\end{proof}
+
+\input{parts/invariant}

@@ -1,0 +1,8 @@
+Combined failure probability at most 0.04996207406913228
+quota 500 bare cubic hits 147 maximum possible empirical hits 188
+10 percent ceiling 0.321 exact tail rounded 2.225983479829529e-06
+minimum feasible relative tolerance for 699 brackets 0.5476547170714711
+quota 1000 bare cubic hits 319 maximum possible empirical hits 355
+10 percent ceiling 0.545 exact tail rounded 2.5843840309502105e-06
+minimum feasible relative tolerance for 699 brackets 0.28848139047697363
+Exact tests passed. Conditional on input brackets and the sampling model.

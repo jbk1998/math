@@ -1,0 +1,340 @@
+\section{A simultaneous window for undirected matching}\label{sec:undirected-new}
+
+\begin{theorem}\label{thm:log-general}
+Use either model and the root units of Theorem~\ref{thm:complete},
+and write $m$ for the number of pairs. Suppose the continuous entry
+law satisfies $\Pr(Y\le y)=cy+O(y^{1+\eta})$ at zero for some $\eta>0$.
+Let $b=(\log m)^{-\alpha}$, $0<\alpha<1/3$, and $b\le c_m\to0$.
+Then
+\[
+ \|F-\mathcal F\|_\infty=o_{\Pr}(b),\qquad
+ \sup_{b\le d\le c_m}|F(d)/d^3-\kappa|\longrightarrow0
+ \quad\text{in probability}.
+\]
+With any positive moment the two random errors (the first divided
+by $b$) tend to zero in mean and both estimates hold deterministically
+for the mean-quota curve. For the relative estimate on that curve
+no moment assumption is necessary.
+\end{theorem}
+
+\begin{proof}
+Use the parameters $l,S,R,D,T,\gamma$ in Section~\ref{sec:rates}
+with $m$ in place of $n$, and put
+$\epsilon_m=3RD/T+b^4$. Constants in $O(\epsilon_m)$ may be enlarged.
+First use exponential entries. The extragradient rule there is
+color-free. Its proof, up to comparison with an integral optimum,
+uses only the unsigned incidence matrix and works on $2m$ vertices
+with the same normalized error. Each vertex reports $R$ minus its
+incident benefit, so the average uses the per-pair convention.
+
+Here is a bound for the fractional advantage in the undirected case.
+An extreme fractional matching with just vertex bounds and nonnegativity
+has fractional components which are odd cycles with weights $1/2$.
+Indeed restrict to the edges of weights strictly between 0 and 1.
+Their incidence columns on tight vertices must be independent, or
+a small perturbation in either direction is feasible. Each tight
+vertex touches at least two such edges if any, so in each component
+the number of edges is at most the number of tight vertices and at
+least that number by degree summation. Equality forces every incident
+vertex tight of degree two. An even cycle permits alternating
+perturbation and an odd one forces halves. On each odd cycle one
+can lose at most $R/2$ in benefit by taking a best near-perfect
+alternating matching: the average over all omitted vertices selects
+each edge with probability $(j-1)/(2j)$ on a $j$-cycle, a drop of
+$1/(2j)$ per edge. This loss compares the charged partial objectives;
+there is no additional debit for the omitted vertex.
+Take $J=\lfloor(\log m)^\gamma\rfloor$. Long cycles therefore cost
+$O(R/J)$ per pair. At cutoff $R$ the expected number of cycles of
+length at most $J$ is at most $\sum_{j\le J}(2R)^j=m^{o(1)}$
+by counting ordered vertices and using the independent edge bound.
+Their total loss per pair is at most $b^4$ outside an exception
+of probability $o(b^k)$ for every fixed $k$. This is simultaneous
+over marks, even if chosen after seeing all lengths. The degree
+deletions have the same tail guarantee as in Section~\ref{sec:rates}.
+Consequently the reported fractional value is within $O(\epsilon_m)$
+of the integral optimum with charge $R$ per missing pair.
+Apply the saved-penalty bound \eqref{eq:credit} and the simultaneous
+repair of Section~\ref{sec:complete} to compare with the perfect optimum.
+
+For the stated input law couple each entry to a unit exponential
+by its quantile, with $M=m$ or $2m$ according to model. In the
+scaled lengths $cMY$ and $M E$ the difference is
+$O(R^{1+\beta}M^{-\beta})=o(b^k)$ for every fixed $k$ whenever
+either length is at most $R$, where $\beta=\min(1,\eta)$.
+Indeed at small quantile $u$ the two unscaled quantities $cY,E$
+both equal $u+O(u^{1+\beta})$ by the hypothesis and monotonicity.
+Use the exponential lengths to compute the local rule and marks.
+For any \emph{same} marks the best integral charged partial values
+in the two arrays differ by at most this uniform edge error:
+take positive-part benefits and use at most $m$ edges. Both
+perfect values differ from their charged partial values by less
+than every fixed power of $b$ on the respective repair events.
+No identification of the two original optima is assumed.
+
+Let $X$ be the trimmed local fractional output at price zero on
+the coupled exponential graph. For a perfect matching $M'$ write
+$A_X(M')=m^{-1}\sum_{e\in M'}X_e$. Let $W_X(s)$ minimize average
+root length in the actual graph plus $s A_X(M')$, and put
+$P_X(s)=W_X(0)+s-W_X(s)$. The same two local runs as in
+Section~\ref{sec:rates} approximate $W_X(0),W_X(s)$ with error
+$O(\epsilon_m)$. Their reported averages, at mesh spacing at most
+$b^4$ in $[0,S]$, are within $O(b^4)$ of the same respective tree
+means as for the exponential square model of size $m$, except
+with probability $o(b^k)$ for every fixed $k$. Indeed at cutoff
+$R$ the radius is $O(T+1)$; the one- and two-root explorations in
+Section~\ref{sec:rates} couple to the identical uncolored Poisson
+tree. In the undirected case expose unseen unordered edges, using
+mean $R/(2m)$ per possible neighbor, counting the absent self-label
+among discarded labels. At size stop $m^{1/8}$ the expected
+collision, earlier-edge and multiple-point counts are
+$O(m^{1/4}R^2/m)$ and the size exception is $m^{-1/8+o(1)}$.
+Thus the bounded-output mean and variance estimates, Chebyshev
+and the mesh union bound apply unchanged.
+
+On the square reference, the zero-price mark bound of
+Section~\ref{sec:rates} at each comparison size $m'\ge m$ with the
+parameters of $m$ is $O(b^2+\epsilon_m^{1/3})$. Comparing the
+same tree means and sending $m'$ to infinity as in the proof of
+\eqref{eq:weighted-price} gives, using Lipschitz interpolation,
+\[
+ |P_X(s)-p(s)|\le C(\epsilon_m+s(b^2+\epsilon_m^{1/3})),
+ \qquad 0\le s\le S .
+\]
+This is a statement about the \emph{proxy} marks.
+If $M_0'$ is the actual unpriced optimizer, testing it gives
+$s(1-A_X(M_0'))\le P_X(s)$. Take $s=\epsilon_m^{2/3}$ and use
+$p(s)=O(s^{3/2})$. This bounds the mark deficit by
+$O(b^2+\epsilon_m^{1/3})$ even without a finite undirected
+separation theorem. For any perfect matching its overlap error
+under replacement of $X$ by the actual mark is at most this deficit:
+at each vertex a different edge has mass at most one minus the
+mass of the correct edge, and summation over vertices counts each
+edge twice. Therefore the same weighted estimate holds for the
+true price saving.
+
+Finally $S(b^2+\epsilon_m^{1/3})=o(b)$ and $\epsilon_m=o(b^3)$.
+Use the price cap, conjugacy and hard rounding of
+Sections~\ref{sec:rates}--\ref{sec:complete}; the latter costs
+$O(m^{-1/8}\log^2 m)$ from the stated disagreement slack and
+repair modulus. For the endpoint cap one can remove agreements
+of an optimizer at $S$, save the surcharge and repair forbidding
+them, just as in the square case. For the relative errors restrict
+to $s\le Kd^2$ with fixed large $K$ as in Section~\ref{sec:rates}.
+All price and rounding exceptions on the repair event cost less
+than every fixed power of $b$ in expected hard error, since the
+full-disagreement cost there is bounded. On repair failure the
+positive-moment estimate of Section~\ref{sec:complete} gives
+$O(m)O(m^{-5})$ by Cauchy--Schwarz. For the mean quota use the
+hard upper bound and the tangent lower bound $sd-\E P(s)$
+with $s=d^2/B^2$; for the absolute error use convexity of
+$\mathcal F$ and Jensen as in Section~\ref{sec:profile}.
+Even without moments, the weighted price bound gives
+$\E P(s)/s^{3/2}\to A_*=2B/3$ uniformly on every fixed enlargement
+of $[b^2,c_m^2]$: the exceptional ratio is bounded by $1/\sqrt s$
+and the failure probability is smaller than every power of $b$.
+The expected movement of a measurably tie-broken optimizer lies
+between the two secants of $\E P$ at $(1\pm u)s$ and $s$. Divide by
+$\sqrt s$, take the limit and then $u\downarrow0$ to get $B$ uniformly.
+At $(1+t)^2d^2/B^2$ this optimizer meets the mean quota for large $m$;
+its expected excess is $s$ times expected movement minus $\E P(s)$.
+Letting $t\downarrow0$ and using the same tangent lower bound proves
+the last assertion without invoking endpoint integrability.
+\end{proof}
+
+\begin{corollary}[A polynomial square window without a density]\label{cor:poly-cdf}
+In the square case of Theorem~\ref{thm:log-general}, let
+$\beta=\min(\eta,1)$ and suppose
+$n^{-\beta}(\log n)^{2+2\beta}=o(b_n^2)$, $0<b_n\le c_n\to0$.
+Using Theorem~\ref{thm:all-window}, on $[b_n,c_n]$ the hard cubic
+ratio converges uniformly to $\kappa$ in probability and, with any
+positive moment, with the supremum inside expectation. The mean-quota
+ratio converges uniformly without a moment assumption.
+\end{corollary}
+\begin{proof}
+Use total cost units $cY$ and the quantile coupling of the preceding
+proof. On the common robust cheap-edge events of
+Section~\ref{sec:transfer}, of failure probability $O(n^{-30})$
+by the same binomial bound under the CDF hypothesis, both original
+optima and all hard or penalized optimizers use only entries at most
+$C\log^2 n/n$ in their own arrays. The latter assertion follows also
+by testing an optimizer at its own disagreement. On the union of the
+two cheap entry sets the discrepancy per entry is at most $\rho/(2n)$,
+where $\rho=O(n^{-\beta}\log^{2+2\beta}n)=o(b_n^2)$ by quantile
+inversion. Thus the error in a cost \emph{difference} of two such
+permutations at distance $z$ from one another is at most $\rho z$.
+
+Let $Z=Z_{n,1}$ for the exponential array, let $q_0$ be the distance
+between the two optima, and take $x$ to denote displacement from the
+exponential optimum. Then $Zq_0^3\le\rho q_0$ so
+$q_0\le\sqrt{\rho/Z}$. Also the excess in the second law of the first
+optimum is between zero and $\rho q_0$. Consequently for $s>\rho$
+the two savings obey
+\[
+ P_E(s-\rho)-(s+\rho)q_0\ \le\ P_Y(s)\
+ \le P_E(s+\rho)+s q_0 ,
+\]
+by testing the optimizing permutations and using the triangle
+inequality. Throughout fixed enlargements of $[b_n^2,c_n^2]$
+these errors divided by $s^{3/2}$ are negligible in mean supremum
+by $\E Z^{-1/2}=O(1)$; off the event use the bound $1/\sqrt s$
+for the normalized prices. Theorem~\ref{thm:all-window} and its
+secant and witness argument now yield the hard conclusion in
+probability and the mean-quota claim.
+
+For the hard upper tail, if $q_0\ge d$ use the first optimum itself,
+of second-law excess at most $\rho^{3/2}Z^{-1/2}$. Otherwise a first-law
+hard witness at $2d$ suffices, of second-law excess at most
+$F_E(2d)+\rho(F_E(2d)/Z)^{1/3}+\rho q_0$. Put
+$J=\sup_{[b_n,c_n]} F_E(2d)/d^3$. The normalized supremum on
+the event is thus bounded by
+\[
+ J+(\rho/b_n^2)J^{1/3}Z^{-1/3}
+       +(\rho/b_n^2)^{3/2}Z^{-1/2}.
+\]
+The first term is uniformly integrable by Theorem~\ref{thm:all-window}
+and the others tend to zero in mean by H\"older with exponents $3,3/2$.
+The positive-moment endpoint bound on failure is as in
+Corollary~\ref{cor:extra-transfer-window}. This proves the result.
+\end{proof}
+
+\subsection{A necessary scale on the complete graph}
+The following result is independent of the preceding quantitative proofs.
+Use $m$ pairs, and put $a=m$ in the square model, $a=2m$ in the
+undirected model. Write $H$ for the continuous distribution function
+of an entry and couple $W=caY$ to $V=-a\log(1-H(Y))$ edge by edge.
+Thus $V$ is exponential of mean $a$. All optimality tests use $W$.
+Write $M_0$ for the optimum and put
+\[
+ T=\min_{M\ne M_0}\frac{\sum_{e\in M}W_e-\sum_{e\in M_0}W_e}
+                              {|M_0\setminus M|}.
+\]
+This is the excess in average root units divided by disagreement.
+Let $\widehat T$ instead be the infimum of shifts causing a change when all selected
+$V$'s are raised together, converting back to $W$ by the quantile map
+before each optimization.
+
+\begin{theorem}[Microscopic thinning and first price]\label{thm:tiny-new}
+Under the assumptions of Theorem~\ref{thm:complete}, the point
+processes of $mW_e$ on selected and on unselected edges converge
+jointly on bounded intervals to independent Poisson processes of
+rate $1/2$ each. Also $m\widehat T$ converges to an exponential of
+rate $1/2$. If in a neighborhood of zero the entry law has density
+tending to $c$, then
+\[
+ \Pr(mT>y)\longrightarrow e^{-y/2}\qquad(y\ge0).
+\]
+In particular, in either model under this last assumption a
+high-probability upper bound $F(d_m)\le C d_m^3$ with a fixed
+finite $C>0$ and $d_m>0$ requires $m d_m^2\to\infty$.
+If $md_m^2\to0$ then $F(d_m)/d_m^3\to\infty$ in probability.
+\end{theorem}
+\begin{proof}
+Fix $k$ vertex-disjoint edges. Consider the probability that all
+are selected when their lengths in $W$ units are fixed in $[0,\delta]$,
+with all other entries sampled as usual. As $m\to\infty$, the limsup of its oscillation over those
+$k$ values is at most $k\delta$.
+Here is a uniform argument avoiding any density assumption.
+Vary just $e=uv$. The best matching containing it does not change,
+nor does the best one excluding it. They are unique almost surely:
+two distinct matchings cannot differ only on a set of disjoint
+edges, and the other variables are atomless. Write the first cost
+as $W_e+A$, and the second as
+$\min_{j\ne v}(W_{uj}+B_j)$, over permissible neighbors.
+Condition on all entries except the other edges at $u$, so $A,B_j$
+are fixed. A change requires this minimum in $[A,A+\delta]$.
+If the minimizing edge at $u$ has length at most $K$, a union
+bound over at most $a$ candidates gives probability at most
+$\delta+o_K(1)$ as $m\to\infty$ for fixed $K$, since
+$a\Pr(W\le t)=t+o(1)$ uniformly on $[0,K]$.
+The conditioning need not include any information about the
+minimizing edge.
+
+The probability of a longer minimizing edge is uniformly small
+as $K\to\infty$ after $m\to\infty$. Indeed enumerate the subsets of
+the other $k-1$ designated edges that are used. In each case delete
+their endpoints and forbid the remaining designated edges and $e$.
+The residual problem has independent original lengths on all
+unforbidden edges. Fill the finitely many forbidden edges independently.
+Its unconstrained optimizer avoids them with probability $1-O_k(1/m)$
+by symmetry. Its edge at $u$ is tight by the original marked limit
+in Section~\ref{sec:complete} and vertex symmetry, since the scaling
+changes by a factor tending to one. Union over the fixed number of
+subsets, without conditioning on which subset wins. This proves
+the claimed oscillation by varying one coordinate at a time.
+
+Let $N_\delta$ be the number of selected edges with $W\le\delta$.
+The same empirical marked convergence gives
+\[
+ N_\delta/m\ \longrightarrow\
+ h(\delta)=\int_0^\delta\Pr(x_1+x_2>t)\,dt
+ \quad\text{in probability}
+\]
+by the original incident-edge test with independent logistic inputs.
+In particular $h(\delta)/\delta\to1/2$ by symmetry and continuity.
+The falling factorial $(N_\delta)_k$ counts ordered disjoint
+selected edges. There are $(m)_k^2$ possible ordered disjoint tuples
+in the square model and $(2m)_{2k}/2^k$ in the undirected model,
+both asymptotic to $(ma)^k$.
+Taking expectations and dividing by $m^k$ gives
+$h(\delta)^k$ in the limit by boundedness. Thus conditional on the
+$k$ specified lengths being at most $\delta$ the chance of selecting
+them all tends to $(h(\delta)/\delta)^k$.
+By oscillation, first taking $m\to\infty$ and then $\delta\downarrow0$,
+the same probability tends to $2^{-k}$ uniformly over any prescribed
+lengths in $[0,C/m]$ for fixed $C$. The argument also applies
+to any specified subset with the other designated lengths held
+fixed: for this assertion compare to the experiment in which
+\emph{all} $k$ lengths are conditioned to be at most $\delta$.
+The mixed count for $j$ specified selected edges and $k-j$ unrestricted
+cheap edges, divided by $m^k$, has limiting expectation
+$h(\delta)^j\delta^{k-j}$. Indeed the total cheap count divided by $m$
+converges to $\delta$ with all moments by the binomial law, and
+tuples with repeated vertices contribute $o(1)$ after normalization:
+for distinct edges they have one fewer free vertex and the same
+independent cheap probabilities; repeated edges are lower factorial
+orders. The oscillation proof bounds the variation of any selection
+pattern, since it bounds the probability of a change of optimizer.
+Inclusion-exclusion now gives the fair independent marks on the tuple.
+
+For any disjoint bounded intervals in the microscopic variable,
+the mixed factorial moments of the two marked counts therefore
+converge to those of the asserted independent Poisson counts.
+Indeed each length interval of width $b$ has probability
+$(b+o(1))/(ma)$, and distinct-edge tuples sharing vertices are
+negligible by the same counting argument. The total count in a
+bounded range is binomial with uniformly bounded exponential moments,
+so this proves convergence, including tightness on bounded sets.
+Replacing $W$ by $V$ for the locations does not change the result,
+since $V/W\to1$ uniformly at these scales and the limit has no
+fixed atoms.
+
+For fixed $s>0$ translate the selected $V$-coordinates up by $s$
+on the event their matching remains optimal. Just as in
+Section~\ref{sec:firstproof}, the image consists precisely of the
+winning chambers with every selected $V>s$: lowering the winning
+coordinates cannot spoil optimality. The quantile map is nondecreasing,
+and deterministic positive shifts yield absolutely continuous laws
+in the exponential coordinates, so boundary ties and discontinuity
+points have probability zero. Thus
+\[
+ \Pr(\widehat T>s)=e^{ms/a}
+     \Pr\{\min_{e\in M_0}V_e>s\}.
+\]
+Take $s=y/m$ and use the zero-count probability. Finally all selected
+$W_e$ are $O(\log^2 m)$ with probability tending to one: remove one
+pair and apply the simultaneous repair in Section~\ref{sec:complete}
+at deficit $1/m$. A more expensive edge than the total added cost
+would contradict optimality. If the density tends to $c$, the map
+$V\mapsto W$ has all difference quotients $1+o(1)$ uniformly in
+this range and up to the indicated shifts, by integration of the
+density and the exponential density near zero. Each rival thus
+compares to a surcharge between $(1-o(1))s$ and $(1+o(1))s$ per
+lost incumbent edge. Squeezing at fixed neighboring multiples of
+$y/m$ proves the claim for $T$.
+Since $F(d)\ge dT$, along any subsequence with $md_m^2\le A$
+the liminf probability of violating the upper bound is at least
+$e^{-CA/2}$. The test uses the average per pair throughout, so the price
+scale here is $1/m$ also for a graph of $2m$ vertices.
+Taking $A$ arbitrarily small in the vanishing case
+finishes the proof.
+\end{proof}

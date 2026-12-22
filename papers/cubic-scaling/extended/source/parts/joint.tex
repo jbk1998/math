@@ -1,0 +1,76 @@
+\section{A joint small-price limit}\label{app:joint}
+We give a supplementary consequence of Section~\ref{sec:fields} and
+Lemma~\ref{collapse}. It is independent of the calculation of $\kappa$.
+
+\begin{proposition}
+With $b=\sqrt{s}$, $A=(f-x)/b$ and $D=(v-x)/b$, the triple $(x,A,D)$
+converges in law as $s\downarrow0$ for every choice of the fixed points
+of Lemma~\ref{exist}. In the limit the pair is independent of $x$ and
+has no mass on the diagonal. Its marginals have survivals $H(z)$ and
+$1-H(-z)$. For $z\ge y$ write $C(z,y)=\Pr(A\le z,D>y)$ for the
+limiting rectangle probability. It is uniquely specified by $C(y,y)=0$
+and the following equation on $z>y$:
+\begin{align*}
+ (\partial_z-\partial_y) C={}&\tfrac23\big\{
+ [M(-z)-M(-y)](1-H(-y))\\
+ &+[M(y)-M(z)](1-H(z))-[M(-z)+M(y)]C\big\}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Take any weakly convergent subsequence using the marginal tightness
+proved in Section~\ref{projection}. Let $C_s(x;z,y)$ be the conditional
+probability of $\{A\le z,D>y\}$ given the type $x$.
+For $z\le y$ it is zero since $A\ge D$. We suppress the type $x$
+in $C_s(z,y)$ and $T_z=T_s(x,z)$. The kernel $K$ acts on this
+type variable. Exact conditioning on the common best
+competing score gives, for almost every threshold pair \emph{with $z>y$},
+\[
+ C_s(z,y)=(T_y-T_z)K(1-h_s(-y))+T_zKC_s(-y,b-z).
+\]
+Indeed if the competing score is in $(y,z]$ only the winner test $A_J<-y$
+is needed. Above $z$ one needs also $D_J\ge b-z$. Boundary equalities can
+be ignored upon integrating thresholds.
+
+The marginal limits are continuous. For any converging pair of thresholds,
+applying $K$ to the conditional probabilities gives pointwise convergence
+to $K$ applied to the limiting conditional probabilities, since the type
+cutoff is atomless and $L(x)>0$ at every finite $x$. As in
+Lemma~\ref{collapse}, test in type and thresholds and use the recurrence
+twice, only on compact subsets of $z>y$. Take $2b<\inf(z-y)$
+on the chosen compact set, so that $(-y,b-z)$ and $(z-b,y+b)$
+also lie in this region of strict order. Outside $z>y$ use the zero
+value directly. The terms with $T_y-T_z$ vanish and the remaining term gives
+$K^2$-harmonicity, hence independence from type. This first holds for
+almost every threshold pair and then determines the entire law by the
+continuous marginals.
+
+To identify the resulting $C$, put $S_s(z,y)=(T_y-T_z)K(1-h_s(-y))$.
+On compact subsets of $z>y$ the twice-iterated identity, for small $b$, is
+\begin{align*}
+ C_s(z,y)-K^2C_s(z-b,y+b)
+ &=S_s(z,y)+T_z K S_s(-y,b-z)\\
+ &\quad +(T_z-1)K^2C_s(z-b,y+b)\\
+ &\quad +T_z K\big[(T_{-y}-1)K C_s(z-b,y+b)\big].
+\end{align*}
+The second call has arguments $(-y,b-z)$, so its continuation is
+$T_{-y}K C_s(z-b,y+b)$. The factor $T_{b-z}$ enters only the
+second source. Thus the second loss after averaging is
+$-(2/3)M(y)C(z,y)$.
+Integrate against $\nu$ and divide by $b$. On the left translate a smooth
+compactly supported test function, using stationarity. On the right
+$(1-T_z)/b\to L(x)M(-z)$ along moving thresholds as well, with compact
+domination from Section~\ref{projection}. Thus the two source terms
+give the first two terms in braces, the other terms give the last, and
+each rate averages to $\int L\,d\nu=2/3$.
+
+In coordinates $c=(z+y)/2$ and $t=(z-y)/2$ the derivative is $\partial_t$.
+Fubini gives the scalar linear differential equation distributionally for
+almost every $c$. The continuous solution with zero data at $t=0$ is
+unique by an integrating factor. This also gives equality for every
+$c$ by continuity. These rectangles and the marginals determine the law
+since $A\ge D$. On a compact range the source is $O(t)$ by the Lipschitz
+bound on $M$, so $C=O(t^2)$ there near zero. Covering a bounded diagonal
+segment by $O(1/t)$ intervals of width $2t$ gives diagonal mass zero.
+This proves full convergence independently of the positive-price uniqueness argument in
+Section~\ref{sec:unique-new}.
+\end{proof}

@@ -1,0 +1,52 @@
+PASS eighth moment
+PASS completion
+PASS lower exponent
+PASS integral
+PASS short and middle
+PASS negative moment
+PASS cheap price lower
+PASS change probability 2
+PASS change probability 16
+PASS change probability 26
+PASS exclude short competitors
+PASS chart binomial
+PASS chart Bernstein
+PASS score moments
+PASS score mean
+PASS prefix score
+PASS avoidance
+PASS retention
+PASS paths
+PASS launches
+PASS distinct hits
+PASS small basins
+PASS long cycles
+PASS survivors
+PASS failure envelope
+PASS grid
+PASS coarse scale
+PASS cost
+PASS scale expectation
+PASS residual
+PASS uniform tilt base
+PASS historical reserve: local threshold 1/16
+PASS random path
+PASS price tail 3
+PASS price tail 6
+PASS joint risk
+PASS rectangles 180
+PASS rectangles 226
+PASS chord 0.026
+PASS chord 0.04
+PASS chord 0.17
+PASS start 1500
+PASS slopes 1500
+PASS simultaneous 1500
+PASS start 1000
+PASS slopes 1000
+PASS simultaneous 1000
+PASS renewal integral
+PASS basin law
+PASS eligibility
+PASS historical reserve: exits 3700
+51 targeted rational checks

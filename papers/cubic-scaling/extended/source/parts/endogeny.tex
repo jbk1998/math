@@ -1,0 +1,302 @@
+\section{A branch insertion argument for the charged recursion}\label{sec:unique-new}
+
+Use the three fields $(x,f,v)$, $v\le f$, of Lemma~\ref{exist}, with
+the positive surcharge convention of \eqref{rde}. We work at each
+fixed finite price, not simultaneously on a single realization at
+all prices. The comparison of first and second choices follows
+Aldous~\cite[Propositions 18 and 20, Lemma 22 of the preprint]{Aldous2001}.
+Here a branch insertion will rule out the infinite alternating path.
+
+\begin{theorem}\label{thm:charged-new}
+For each $s\ge0$ the fixed law in the class of Lemma~\ref{exist}
+is unique. In its recursive tree process the triple is measurable
+with respect to the length innovations. The invariant perfect
+matching minimizing expected charged root length is unique up to
+almost sure equality given the length tree. The function $p$ is
+continuously differentiable on $[0,\infty)$ (right derivative at zero),
+with $p'(s)=q_s$ strictly increasing from zero to the limit one.
+Consequently $\mathcal F$ is strictly convex and continuously
+differentiable on $(0,1)$ with $\mathcal F'(d)=q^{-1}(d)$.
+At every $0\le d<1$ the invariant minimizing matching of
+Theorem~\ref{thm:whole} is unique in the same sense.
+\end{theorem}
+
+\begin{proof}
+First observe a support property for $s>0$. With $U=f-x$,
+$V=v-x$, for every finite $a$,
+\[
+ \Pr\{1<x<2,\ U>a\}>0 .
+\]
+Indeed the event has positive probability for some sufficiently
+negative $a$. Conditional on the type in $(1,2)$ the old winner
+kernel dominates the restriction of $\mu$ to that interval.
+The recursion gives $V\le-U_J$. Thus the winner's winner can
+carry the preceding event with the intermediate type also in
+$(1,2)$, giving $s-V_J>s+a$. The other candidates at the top
+can all be required to have score above $x+s+a$: the number violating
+this has finite mean bounded by $\E(U+s+a)_+$ by the conditional
+competitor intensity of Section~\ref{sec:fields}, independently
+of the winning branch given the type. Hence we can replace $a$
+by $a+s$ repeatedly. At $s=0$ the two other fields simply equal $x$.
+
+Use the invariant marked construction of Section~\ref{sec:fields}.
+Let $a_i,b_i$ be the first and second charged scores at vertex $i$.
+They are distinct and the first two choices are each unique almost
+surely: at the root only the old winner is raised among the raw
+Poisson scores, and an equality involving that candidate has
+zero incidence by integrating its length while fixing the other
+branches and its incoming triple. Propagate the root assertion
+by incidence reversal. Draw the selected edges, and also the
+unselected edges that are second at both ends. This invariant
+subgraph of the tree has degree one or two. It has no component
+which is a one-ended infinite path: the probability of being at
+distance $j$ from the endpoint of such a path is the same for
+$j$ and $j+1$, by reversing incidences between the two levels.
+Here the transport uses only edges of the subgraph of degree
+at most two; equivalently truncate by edge length and increase
+the cutoff by monotone convergence. All these level probabilities
+are consequently zero. In particular the root cannot have
+a neighbor which is the endpoint of such a component, by reversal.
+
+Suppose with positive probability the root $i$ is on a doubly infinite
+component. Let $j$ be its mutual second neighbor. Insert a fresh
+independent marked branch of length $w$ with incoming triple
+$(x',f',v')$. Require
+\begin{equation}\label{eq:addbranch-new}
+ w-x'>x_{i\to j},\qquad a_i<w-f'<b_i ,
+\end{equation}
+where $x_{i\to j}$ is the original minimum at $i$ excluding $j$.
+In particular the new branch is not old-selected. At $s>0$ the
+set of such insertions has positive $dw$ times branch measure:
+take $x'\in(1,2)$ and $f'-x'$ sufficiently large by the support
+property, then any $w$ in the open interval after translating by
+$f'$. For $s=0$, $x_{i\to j}=a_i$ and one may instead take
+$x'=f'$ sufficiently positive. By countable exhaustion there is
+a finite $R$ for which insertion with $w$ uniform on $(0,R)$
+has positive probability of the desired event. Insertion of one
+such independent branch gives a law absolutely continuous with
+respect to the original root branches: its density before imposing
+the tests is the number of root points in $(0,R)$ divided by $R$,
+by the Poisson insertion identity. Entire descendant branches,
+not just the triples, are the independent marks here. Recompute
+reverse fields from the new root branches as in Section~\ref{sec:fields}.
+
+The first inequality in \eqref{eq:addbranch-new} protects the
+\emph{excluded} original minimum. In particular this works also when
+$j$ itself was the original partner, in which case merely protecting
+the old full minimum might change the outgoing message.
+The original message $i\to j$ does not change, by the first test.
+The old statuses in the $j$-side are consequently unchanged by
+recursion, including the status of the joining edge. The effective
+charged message $i\to j$ is still $a_i$: the excluded edge was
+second, and the inserted score lies above the minimum. Hence the
+effective messages and choices on the $j$-side are unchanged too,
+by the ordinary omitted-edge recursion for the effective messages.
+This argument only preserves the needed effective coordinate, not
+necessarily both new fields. At $i$ the neighbor $j$ is no longer
+second. At $j$ the root is still second but no longer reciprocal.
+Thus $j$ is now an endpoint of a one-ended infinite component, a
+null event by the preceding paragraph. Absolute continuity is the
+contradiction.
+
+For completeness, invariant markings with common observable length
+tree can be coupled conditionally independently given that tree.
+The joint law still has incidence reversal. In fact on a bounded
+edge cutoff the conditional expectation of a marked test at a
+distinguished edge, given the doubly rooted observable tree, is
+obtained by using the root conditional law of the marks and pointing
+at that edge. Test this by summing at the root, indexing neighbors
+by their distinct lengths. By reversal these kernels transform
+under endpoint exchange, almost everywhere for the incidence measure.
+Indeed for the finite incidence measure let $K_t(\cdot)$ denote
+the conditional marking kernel given the unmarked oriented tree $t$
+and let $\iota$ reverse the oriented edge. Uniqueness of disintegration
+gives $K_{\iota t}=\iota_* K_t$ almost everywhere, using a countable
+determining class of tests on the ordered rooted trees. The product
+kernel therefore transforms likewise; increase the cutoff. This argument does not condition on a selected partner.
+
+Apply this coupling to a charged optimal invariant perfect matching
+and the fixed-law construction. The dual potentials
+$\alpha_i=(a_i+b_i)/2$ have equality on the selected matching.
+By invariance and equality of expected costs, the other matching
+also has zero slack almost surely on its edges. For an unselected
+edge, the two inequalities $c_{ij}\ge b_i+a_j$ and
+$c_{ij}\ge b_j+a_i$ have average $\alpha_i+\alpha_j$.
+Equality requires both to bind, hence this edge is mutual second.
+A difference between the matchings would form a doubly infinite
+alternating path in the subgraph just excluded. This proves optimal
+matching uniqueness, including agreement of the canonical matchings
+for any two fixed laws: both give the optimum by the same dual
+argument. Conditional replicas in particular agree almost surely.
+
+We now recover the fields, not just the partner. In the incidence
+coupling of two laws (possibly the same law twice) the two
+incoming sides are independent copies of a coupled half-tree.
+Indeed before conditioning, in either construction separately,
+the incidence law is $dw$ times the product of the two independent
+marked sides, with reverse messages then determined. Disintegrating
+over the two observable sides and $w$ therefore factors by sides;
+taking the conditional product of the two constructions preserves
+this property. Colors, if present, can be forgotten since both
+recursions ignore them. The original fields agree by original
+endogeny. On the range $w>(x_1+x_2)_+$ of nonoriginal edges,
+equality of the two charged matchings implies
+\[
+ \max\{f_1+f_2,(x_1+x_2)_+\}
+ =\max\{\widetilde f_1+\widetilde f_2,(x_1+x_2)_+\}
+ \quad\hbox{almost surely},
+\]
+by integrating the two threshold tests in $w$. This argument uses the
+\emph{whole interval}, not a selected-edge distribution.
+For $s>0$ restrict both independent copies to
+$E_m=\{1<x<2,\ f>m\}$, $m>3$. On $E_m\times E_m$ the sum
+$f_1+f_2$ exceeds the common floor $(x_1+x_2)_+$. Thus the two
+untruncated sums must agree there. The two independent
+differences then sum to zero almost surely, so each is the constant
+zero (the copies have the same conditional distribution). This holds on every $E_m$,
+all of which have positive probability. By Fubini, for almost every
+unrestricted first copy the identity holds for almost every second
+copy, simultaneously on all these events for integer $m$. Choose
+$m>3$ with $f_1+m>(x_1+2)_+$. On $E_m$ for the second copy
+the sums are again exposed and $f_2=\widetilde f_2$ almost surely.
+Hence $f_1=\widetilde f_1$ almost surely.
+The equality of $v$ follows by its recursion using child $f$'s;
+conditional resampling on the length tree factors over the child
+branches for the upward fields. Identical conditional replicas
+force point-mass conditional laws, and comparison of distinct
+solutions forces the same law. The case $s=0$ was already proved
+in Lemma~\ref{exist}.
+
+Finally the fixed laws vary weakly continuously with $s$:
+uniform tails give compactness and passage through the recursion
+at finite prices by the same truncation as in Lemma~\ref{exist};
+uniqueness removes subsequences. Formula~\eqref{q} gives continuity
+of $q_s$ by uniform integrability. A continuous choice of
+subgradients is the derivative, by bounding each secant from
+both sides. If $q_s=q_t$ for $s<t$, the matching at $s$ is optimal
+also at $t$ by equality on the affine price interval, so the
+matchings coincide. For $s>0$ the preceding nonoriginal-edge
+comparison gives $f_s=f_t$ and then $v_s=v_t$. For $s=0$ use the
+positive price as the exposed side instead. With the same incoming
+fields, raising the old winning candidate from price $s$ to $t$
+strictly raises the output $f$ whenever that candidate was strictly
+best at $s$. This has positive probability: given the type and
+winning branch, exclude all other raw scores below that finite
+level by the Poisson void probability. This contradicts equality.
+Thus $q_s$ is strictly increasing, starts at zero, and tends to one
+since $s-\mathcal F(1)\le p(s)\le s$. The asserted properties of
+the conjugate follow by the unique tangent price at each interior
+distance. Its realizing invariant matching is uniquely determined
+by that charged problem (at zero use the old matching).
+\end{proof}
+
+\begin{corollary}[Deleting the old matching]\label{cor:delete-old-new}
+At $d=1$ the minimizing invariant matching in Theorem~\ref{thm:whole}
+is also unique and measurable from the lengths. The limiting recursion
+with the original winner forbidden, that is,
+\[
+ x=\min_i(\xi_i-x_i),\qquad v=\min_i(\xi_i-f_i),\qquad
+ f=\min_{i\ne J}(\xi_i-f_i),
+\]
+has a unique endogenous law in the same class. The laws at price $s$
+converge to it as $s\to\infty$.
+\end{corollary}
+\begin{proof}
+Take a weak accumulation point using the uniform field tails of
+Lemma~\ref{exist}. The first two raw scores are tight by the same
+Poisson estimates; the old winner's input $v_J$ is tight too, since
+its type has a fixed law absolutely continuous with respect to $\mu$
+and conditional on type the same child kernel applies. More explicitly
+its density relative to $\mu$ is
+$\int_{x>-y}\mu(dx)/L(x)$, an integrable function of $y$; truncate
+this density before using the uniform tail bound. Thus
+$\xi_J+s-v_J$ escapes to infinity. The ordinary truncation of the
+remaining candidates proves the stated recursion, preserving $v\le f$.
+Conversely the same field tail argument applies to any solution
+in this class, since again only the first two raw scores can be used.
+
+Delete the original matching edges, testing scores only on allowed
+edges. On an allowed edge the excluded minimum uses $f$, as omitting
+that edge does not remove the old winner. Thus the ordinary effective
+recursion holds on the allowed graph. The first two allowed scores
+are bounded between the first and third raw scores. They are integrable,
+and the same symmetric test gives a perfect matching and feasible
+tight dual on allowed edges. Every invariant perfect matching of
+disagreement one uses only allowed edges almost surely, by incidence
+reversal iterated at finite cutoffs. The dual therefore proves optimality.
+The support test for large $f-x$ given $1<x<2$ is even simpler: exclude
+all competitors with $\xi_i-f_i\le x+a$ by the finite-mean void test;
+the winner is forbidden. Draw the degree-one-or-two subgraph of
+Theorem~\ref{thm:charged-new} using the first and second allowed choices.
+For an inserted edge satisfying \eqref{eq:addbranch-new}, the old
+winner stays fixed and the excluded minimum toward the second neighbor
+is preserved. The same insertion therefore rules out double paths.
+The zero-slack argument proves uniqueness. The recovery proof uses
+only nonoriginal edges, and hence applies without change to $f$,
+then to $v$. Conditional replicas prove endogeny and all accumulation
+points coincide.
+\end{proof}
+
+\begin{corollary}[Uniform stability of hard optimizers]\label{cor:uniform-opt-new}
+Use either model and only the continuous distribution and origin
+assumptions of Theorem~\ref{thm:complete}, in its root units. Let
+$\mathcal A_m(d,\varepsilon)$ be the perfect matchings of disagreement
+at least $d$ and excess at most $F(d)+\varepsilon$, and let
+$\operatorname{dist}$ be the fraction of vertices with different
+partners between two matchings. For any deterministic
+$\varepsilon_m\ge0$ tending to zero,
+\[
+ \E\sup_{0\le d\le1}\ \max_{M,M'\in\mathcal A_m(d,\varepsilon_m)}
+ \operatorname{dist}(M,M')\ \longrightarrow\ 0 .
+\]
+This is an absolute assertion, not agreement on a $1-o(1)$
+fraction of the changed vertices at a shrinking quota.
+\end{corollary}
+\begin{proof}
+Suppose that with probability bounded below along a subsequence one
+can exhibit two such matchings at distance at least $\delta>0$.
+Choose witnesses measurably, including a common quota $D_m$:
+the smaller of their two actual disagreements is admissible by
+monotonicity of $F$, so a finite search suffices. Condition on this
+event and then choose a uniform vertex. Retain the original and both
+witness matching marks, and $D_m$ as a scalar common to all roots.
+Theorem~\ref{thm:complete} and its proof give, still in conditional
+probability, convergence of the original average cost to $\zeta(2)$
+and of the uniform profile error to zero. In particular the three
+average costs are bounded by a fixed constant with probability tending
+to one. No conditional expectation bound on those costs is needed.
+
+Pass to a subsequential joint rooted limit, including $D_m\to D$
+in distribution, as in Theorem~\ref{thm:whole}. Given $D$, the
+unmarked limit is still the Poisson tree: empirical averages of
+bounded continuous local tests converge in probability to constants,
+so multiplication by any bounded continuous function of $D_m$
+preserves the limiting factorization. Reversal survives with the
+scalar by the cutoff degree second moment and holds conditionally
+almost everywhere by disintegration on a countable determining
+class. A partner is missed at cutoff $K$ with probability at most
+$O(1/K)+o(1)$ by the high-probability average cost bound. Thus all
+three marks give perfect matchings and the coincidence tests pass
+to the limit. In particular each witness has conditional disagreement
+at least $D$ almost surely: test the finite inequality after
+multiplication by any nonnegative continuous function of $D_m$,
+then remove the cutoff.
+
+Likewise, first count root cost only when the partner is within
+$K$. Its empirical average for either witness is bounded above by
+$\zeta(2)+\mathcal F(D_m)+o_{\Pr}(1)$, and also by $K$.
+Multiplication by those same test functions, convergence at the
+atom-free length cutoff and then monotone convergence show that
+conditional expected root cost is at most $\zeta(2)+\mathcal F(D)$.
+For the original mark use the bound $\zeta(2)$ instead, so it is
+the observable original matching by uniqueness at zero. Conditional
+on $D$, both witnesses are therefore minimizing by
+Theorem~\ref{thm:whole}. By Theorem~\ref{thm:charged-new} and
+Corollary~\ref{cor:delete-old-new} they coincide on the common tree
+almost surely, contradicting a root mismatch probability at least
+$\delta$. For the mismatch conclusion, the two partners can be compared at
+a fixed edge cutoff with error at most the sum of their two tail
+probabilities. Let the cutoff increase after taking the limit.
+This proves convergence in probability of the supremum,
+and boundedness gives convergence in mean.
+\end{proof}

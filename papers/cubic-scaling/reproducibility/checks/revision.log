@@ -1,0 +1,6 @@
+normal-tail upper, degree 7 0.09634276540236805
+completion right sum lower 1.206823540119643
+cubic Taylor integral minus tail 0.9624228814662028
+N scalar test: direct, T(-y), rejected T(b-z) 11/30 11/30 17/45
+mixed length block tests 1368
+PASS

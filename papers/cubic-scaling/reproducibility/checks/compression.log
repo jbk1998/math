@@ -1,0 +1,5 @@
+400 small directed graphs, independent enumeration vs assignment OK
+2300 chain contractions and K-edit / reward bounds OK
+reward redistribution changed optimum 1925 edge deletion changed optimum 1195 paired arrivals 4203
+95th percentile ranks OK, lower and upper tail errors 0.0036211685229216076 0.004359868511644532
+gap tangent comparison, strict curvature and upper constant OK

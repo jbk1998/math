@@ -1,0 +1,61 @@
+\subsection{The whole-tree disagreement problem}\label{sec:invariant}
+On the PWIT, spatial invariance means symmetry under reversal of the oriented
+incidence measure, including the matching marks
+\cite[Definition~10]{Aldous2001}. Write $M_0$ for the observable optimum
+constructed above and $w(M)$ for the length of the partner edge at the root.
+Allow any additional randomness compatible with spatial invariance.
+
+\begin{theorem}\label{thm:whole}
+For $0\le d\le1$, over spatially invariant perfect matchings whose root
+partner differs from that of $M_0$ with probability at least $d$,
+\[
+ \min_M \E w(M)=\zeta(2)+\mathcal F(d).
+\]
+The minimum is attained at disagreement exactly $d$. In particular a matching
+of disagreement $x$ has excess at least $x^3/81$.
+\end{theorem}
+\begin{proof}
+Use colors independent of the marks, assigning the root a fair color and
+alternating thereafter. The projected clipped potentials in Lemma~\ref{fixed}
+depend only on this observable tree. Their inequalities hold simultaneously
+on all edges at the root by restriction to successive bounded lengths.
+The matching $M_0$ is an equivariant function of the lengths, so adding it
+preserves the exchange identity. Test the projected inequalities on $M$,
+exchange the ends of the matched edge and remove the clip by integrability.
+For every $s\ge0$ this gives
+$\E w(M)+s(1-x)\ge W(s)$, including the trivial infinite-mean case.
+Take the supremum after subtracting $W(0)=\zeta(2)$. For each fixed $x>0$,
+Theorems~\ref{thm:uniform} and~\ref{thm:finite} imply
+$\mathcal F(x)\ge a x^3$ for every $a<1/81$.
+
+For attainment root the finite bipartite instance uniformly among both sides.
+Mark the edges of the optimum and of a least-cost assignment meeting quota $d$.
+Their expected root costs are uniformly bounded by the radial and derangement
+bounds. Pass to a joint subsequential limit on finite-depth neighborhoods at
+integer length cutoffs. Indeed the unmarked neighborhoods converge by
+Lemma~\ref{lem:local}, their sizes are tight, and each bounded-size neighborhood
+allows finitely many binary markings. Use ordered lengths to label neighbors.
+Ties and cutoff atoms have zero probability in the unmarked limit, so restrictions
+are consistent and a diagonal subsequence gives marks on the whole tree.
+Incidence reversal passes first for bounded continuous local tests at fixed
+cutoff by the second moment of the cutoff degree, then for measurable tests by
+generation. Each marking has root load at most one. The chance of no partner
+by cutoff $K$ is $O(1/K)$ by Markov's inequality. Thus the root has a partner
+almost surely. Reversal propagates this assertion to all neighbors at each
+bounded cutoff and hence, by iteration, to every vertex.
+The already established local convergence of the original marked marginal
+at price zero (Lemma~\ref{fixed}) identifies its law along this subsequence
+as well. Its mark is the measurable function $M_0$ of the underlying tree,
+so this identity holds also in the joint limit. For local tests one may
+first bound the neighborhood size, approximate on each shape by length
+boxes with null boundary for the limiting incidence measure, and symmetrize. Agreement can be tested at cutoff $K$ with error $O(1/K)$, so the
+second disagreement $x$ is at least $d$. Truncating root costs and passing to
+the limit gives mean at most $W(0)+\mathcal F(d)$ by Theorem~\ref{thm:uniform}.
+The lower bound and strict increase of $\mathcal F$ force equality and $x=d$.
+\end{proof}
+
+For the finite hard constraint, every minimizing assignment overshoots its
+quota by $o(1)$ in mean, even taking a supremum over quotas and minimizers.
+Indeed $F_n(d)=F_n(x)$ at its realized disagreement $x\ge d$, so
+$\mathcal F(x)-\mathcal F(d)\le2\|F_n-\mathcal F\|_\infty$.
+Use uniform continuity of the inverse and boundedness.

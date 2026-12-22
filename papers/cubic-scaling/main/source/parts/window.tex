@@ -1,0 +1,1012 @@
+\section{A comparison at the collision scale}\label{sec:collision-comparison}
+
+Here we work first with square exponential assignment. Write
+$P_n(s)=\max_\pi\{s d_n(\pi)-R(\pi)\}$ and put $A_*=2B/3$,
+with $B$ as in the coefficient theorem. The two large parameters in this section
+are independent: neither is required to exceed a logarithm of the other.
+
+We prove Theorem~\ref{thm:all-window}. The price proof uses Section~\ref{sec:finite}, the fixed-price limit
+and its small-price equivalent. The passage from probability to moments
+for hard quotas uses Proposition~\ref{prop:integrable-window}.
+We first sample enough map paths to see almost all vertices used by
+any competitive solution. Opening a cycle costs a fixed amount, so a
+small number of errors in the sampled graph is tolerable. Dual
+potentials bound the advantage of the open ends. Finally we replace
+short consecutive runs by bins whose random graph law has only one
+size parameter.
+
+The comparison will be between two \emph{finite} systems with the same real
+$L=ns$ and possibly very different $n$. There is no infinite-volume assertion
+about the auxiliary optimization below. Its concentration and its dependence on
+$L$ alone suffice. The limiting value can then be read off along a slowly
+shrinking reference sequence.
+
+\subsection{Scales and a sampled map}\label{sec:sample-window}
+
+Set $h=s^{-1/2}$, $H=n/h$, $L=n/h^2$; thus $H=hL$.
+All estimates below concern $h,L$ sufficiently large. We work conditionally on
+$U$ of Proposition~\ref{prop:spacings}. Given $U$, generate independent row packets, each consisting
+of the diagonal $D_i$, its prefix and the auxiliary image $f(i)$ as in
+Section~\ref{sec:probes}. The tree and the map coincide away from the cyclic
+points of $f$ under the explicit correspondence of Lemma~\ref{lem:ferrers}.
+Neither the tree nor the map has an outgoing step from these points to their
+complement. Use independent Poisson processes on $[0,\infty)$, one of rate
+$1/(nh)$ for every ordered pair, independently of the entire map construction.
+The first point is $nh\xi_{ij}$, including unused dummy variables. A jump
+off the tree costs this point plus $nh(-a_{ij})_+$; tree steps cost zero.
+All edges in the cycle problem are nondiagonal. The exact value
+\[
+ V=nhP_n(s)
+\]
+is the maximum reward on vertex-disjoint directed cycles, allowing the empty
+family, with reward $1/h$ per visited vertex minus the costs just specified.
+In particular $V/L=P_n(s)/s^{3/2}$. Self arcs in the auxiliary map are not
+edges of this problem.
+
+For this section only, $H$ denotes the scale $n/h$, not the survival
+function in Theorem~\ref{thm:coeffmain}.
+We give some details of probability bookkeeping to make the moving supremum
+unambiguous. For fixed tolerances we may exclude one event in $U$ of
+probability $o(1)$, common to all prices under consideration. Conditional
+on any remaining $U$, call an exception \emph{small} if its probability is
+at most $C(L^{-1/2}+h^{-1/2})$. Constants and lower cutoffs on $h,L$ may
+depend on all fixed tolerances. Statements with arbitrary fixed accuracy
+below always allow such exceptions. Only finitely many parameters are chosen
+for a given final accuracy. No rate in the common event is needed.
+
+Use $w,p,Q,\mu$ of Section~\ref{sec:finite}, and $\pi_j=w_j/(n\mu)$.
+We may assume $\sup_j|w_j-(1-j/n)|=o(1)$, $n^2\sum p_j^3\le C_0$ and
+$n\sum p_j^2\le C_0$ for an absolute $C_0$. These hold on common events
+by the uniform and exponential order-statistic bounds of that section and
+the law of large numbers (take a deterministic vanishing tolerance).
+We use
+\[
+ w_j/n\le Q(i,j)\le p_j,\qquad \pi Q=\pi,\qquad
+ q_n=n\sum_j\pi_j^2\longrightarrow q=4/3 .
+\]
+In particular the oscillation contraction factor of $Q$ is at most $2/3$
+eventually. The empirical mass of any interval of $U$-values of length
+$K/h$ is $o(1)$, uniformly for fixed $K$ as $n,h\to\infty$.
+Indeed $\log(w_i/w_j)=\sum_{r=i}^{j-1}r S_r/n\le U_i-U_j$ for $i<j$,
+so the rank fraction in such an interval is at most
+$1-e^{-K/h}+o(1)$. Also the number of cyclic vertices is $\le\epsilon H$
+outside a small exception for each fixed $\epsilon>0$. To see this, sum the
+probability that independent-row trajectories form simple cycles of length
+$r$, counting each starting point. The chance of not repeating through
+$r-2$ transitions is at most $C\exp(-c r^2/n)$, uniformly in the start:
+at each step use the independent minorization draw from $\pi$ with
+probability $\mu$, and apply the binomial lower tail and the uniform
+birthday bound to those draws (no-repeat probability maximized by uniform
+masses by pairwise averaging). The last return probability to $i$ is
+at most $p_i$. Summing over $i,r$ gives $O(\sqrt n)$, as claimed.
+
+\paragraph{Chronological exploration.}
+Query distinct rows, following $f$ when the image is fresh and restarting
+uniformly on unused labels at a repeat. We may force a fixed number of
+additional restarts. Each query exposes the diagonal, prefix and image jointly.
+It leaves the whole outgoing Poisson array hidden until the end of that
+wave. Coordinates within a row packet need not be independent.
+Write $S(t)$ for the first $\lfloor tH\rfloor$ queried vertices.
+We record estimates, also valid for an initial interval of fixed length in
+this clock followed by fresh restarts as specified below.
+
+Before half the rows have been queried, the conditional mass of a next label
+$j$, just before the preceding image is drawn, is bounded by $p_j+2/n$.
+Consequently the first $m$ labels have sum of scores $p_j$ at most $C m/n$
+except with probability $O(1/m)$: conditional first and second moments
+are bounded by $C/n,C/n^2$, so use the martingale second moment.
+These estimates apply before the draw, without conditioning on whether
+it will cause a restart. Their sum
+of $w_j$ is at least $c m$ with the same exception, since the conditional
+mean is bounded below (for a uniform unused label any remaining half
+suffices; for a followed image use the minorization, or its replacement
+by a uniform unused label). More explicitly the unconditional-in-the-step
+lower bound is $\sum_{j\ {\rm unused}}w_j^2/n$ before the next draw, with
+the current label removed. Constants may be decreased at endpoints.
+Stopping when the score bound for the entire block is exceeded, the
+conditional chance of a repeat at each step is at most $Cm/n$.
+Exponential Markov's inequality for adapted indicators gives at most
+$C' m^2/n$ repeats for $m\ge H$, except with probability
+$O(1/m)+\exp(-c m^2/n)$, in addition to forced restarts. Here and below
+this bound follows by multiplying the conditional factors
+$1+p(e^\lambda-1)$ with the indicated one-sided bound $p$; the lower
+tail uses $\lambda<0$.
+
+For later use, divide a fixed $O(H)$ run into bins of
+$u=\lfloor\tau h\rfloor$ rows, $\tau>0$ fixed. Up to any prescribed
+fraction of bad bins, the average in each bin of any finite list of
+bounded row or row-prefix tests is within any prescribed tolerance of
+its stationary mean, outside a small exception. For a test with conditional
+mean $v$ given the row, solve $g-Qg=v-\pi v$ by the centered geometric
+series, uniformly bounded by contraction. Add and subtract $g$ at the
+observed image. The sum is a bounded-increment martingale plus telescoping
+end terms and a bounded error per restart, including the prefix noise
+in the martingale. Summing absolute bin errors and dividing by the run
+length gives expected martingale contribution $O(u^{-1/2})$, and
+$O(1/u+1/h)$ for the other terms on the repeat event. Use Markov's
+inequality. This applies in particular to $n\pi_j$, of mean $q_n$, to
+$w_j$, and to indicators that the prefix fraction lies in a given fixed
+interval. The last means tend to the masses of density $2z$ on $[0,1]$:
+the prefix survival at rank $j$ for $i\le j$ is $w_j/w_i$,
+and one for $i>j$. Weighting by $\pi_i$ gives limiting survival $1-z^2$.
+
+\begin{lemma}[Coverage]\label{lem:cover-window}
+For any $a,e>0$ there is a fixed $A\ge1$ such that, outside a small
+exception, \emph{every} family of $r$ disjoint simple $f$-paths has at
+most $ahr+eH$ vertices outside $S(A)$. The sample is made with no forced
+restart in its interior. The same conclusion holds for a longer sample.
+\end{lemma}
+\begin{proof}
+Continue after the sample in doubling layers, from $xH$ to $2xH$,
+$x=A2^j$, while $2xH\le n/2$, forcing a fresh restart at each boundary;
+round sizes down. At the end the old set has at least $n/4-1$ labels.
+At the end of layer $j$ at most $j+2$ arrows leave the entire queried
+set: one possible interrupted $f$-step for the initial block and each
+completed layer. The arrows of earlier interrupted steps need not
+have been absorbed.
+The score, mass and repeat bounds just proved hold at all these sizes
+with total exception $O(1/H)+O(e^{-cL})$ by summation (there are only
+$j+1$ extra cuts through layer $j$). With an enlarged absolute constant,
+at most $N_x=\lceil C x^2 L\rceil$ independent uniform attempts on $[n]$
+suffice for the restarts in this layer, discarding used labels. Indeed at
+least half of the labels remain, and the adapted binomial bound applies.
+To be explicit, first run the query clock until the prescribed number
+of \emph{distinct rows} is exposed, with unlimited attempts. The repeat
+bound on this record controls the number of \emph{accepted restarts}
+it took, not just successes among a preset number of roots:
+every accepted restart except the first follows a repeat. If that
+bound holds and the first $N_x$ attempts were exhausted before the
+layer ended, they yielded fewer than $N_x/4$ accepted restarts by
+choice of $C$. Each conditional acceptance probability is at least
+$1/2$ (continue by ones after the layer). Thus the claimed exception
+bound follows without a separate length lower tail for one orbit.
+
+Condition only on the past through the old set $S$ of size $\lfloor xH\rfloor$
+with the indicated mass. Pre-sample these $N_x$ attempts. From each
+run the full $f$-orbit until $S$ or its own first repeat, counting distinct
+outside vertices, with length $Z$ (zero on $S$). These are tests on the
+same remaining map. In the moment bounds we average over the attempts
+as well as the unexposed map, not conditional on the attempted labels.
+Each test has
+$\Pr(Z>t)\le C\exp(-cxt/h)$ by fresh draws.
+Let $a_j=c_a 2^{-j/2}$ with $\sum a_j<a/2$, and put
+$Y=Z\mathbf1_{\{Z>a_jh\}}$. For $r=1,2,4$,
+\[
+ \E Y^r\le C_r(h/x)^r e^{-c'xa_j}.
+\]
+Two tests can be coupled to independent tests up to the second hitting
+a vertex visited outside $S$ by the first. This probability is at most
+$C(h/x)^2/n=C/(x^2 L)$. Indeed the first accumulates expected score
+at most $C(h/x)/n$, by summing the bound on the next score conditional
+before each draw, using the geometric survival to that draw; the uniform
+initial draw also has this bound per draw. The independent second test
+has at most $C h/x$ expected draws, each hitting a fixed visited set
+with probability at most its total score. Resample the shared rows for
+the independent copy. Cauchy--Schwarz, with the fourth moments for
+both products, gives
+\[
+ \frac{\E\sum Y}{H}\le C x e^{-c'xa_j},\qquad
+ \frac{\operatorname{Var}(\sum Y)}{H^2}
+ \le C e^{-c''xa_j}\{1/L+x/\sqrt L\}.
+\]
+In these sums the index runs over all $N_x$ attempts, not a selected
+subsequence. Choose $A$ large so the mean bounds sum to less than $e/4$.
+By Chebyshev with tolerances proportional to $e2^{-j/2}$ the total
+is at most $eH/2$ except with probability $O_{a,e}(L^{-1/2})$.
+
+Every vertex of a layer is reached by one of its attempted orbits.
+The length of the forward simple orbit from such a vertex before the old
+set or a repeat is no greater than that of the discovering orbit
+(the cyclic part, if any, is counted once). A path's intersection
+with layer $j$ has at most $2j+3$ extra pieces, in aggregate over the
+family, from the possible outgoing arrows of the two nested sets:
+entry back from the inner set or departure from the outer set.
+Thus all but at most $(r+2j+3)a_jh$ vertices in this layer on the paths
+are covered by the counted long orbits. For the final unsampled layer
+use all $n$ possible starts and the same threshold at the next index.
+The expected number whose simple orbit exceeds that threshold is at
+most $C n\exp(-c_a'\sqrt h)$, since $x$ is now comparable to $h$
+with $A$ fixed. Every vertex of a path piece except the last
+$\lceil a_jh\rceil$ has such a long continuation. Here the rounding
+adds $O(r+\log h)$, absorbed using the strict slack in $\sum a_j<a/2$
+and $H=hL$. Markov's inequality suffices. Summing, and absorbing
+$O_a(h)=o(H)$ since $\sum_j(j+1)a_j<\infty$, proves the claim. Each conditional estimate was made
+before exposing the layer, not conditional on successful coverage.
+\end{proof}
+
+\subsection{A bound on endpoint potentials}
+
+By assignment duality there are $y_i\ge0$ and real $u_i$ with
+\begin{equation}\label{eq:banddual}
+ \sum_i y_i=V,\qquad
+ y_i\ge h^{-1}-c_{ij}+u_j-u_i\quad (i\ne j),
+\end{equation}
+where $c_{ij}$ are the true jump or tree costs above. Indeed use zero
+diagonal weights and off-diagonal weights $1/h-c_{ij}$ for maximization;
+take the column potential to be $-u_i$ and the sum of the two potentials
+at index $i$ to be $y_i$.
+
+\begin{lemma}[Endpoint band]\label{lem:band-window}
+Fix $D<\infty$ and $e>0$. Outside a small exception, for any
+$y_i\ge0,u_i\in\R$ satisfying the inequalities of \eqref{eq:banddual}
+and $\sum_i y_i\le DL$ (equality with $V$ is unnecessary), there is an
+interval of length $W=W(D,e)$ containing the potentials $u_i$ on all
+but $eH$ vertices of any disjoint family of at most $DL$ simple
+$f$-paths. The interval may depend on the potentials but not the paths.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:cover-window} to leave out at most $eH/4$ such
+vertices beyond $S(A)$. Choose the initial exploration with its fresh
+uniform starts independent of the residuals. We establish a simultaneous
+connection property on this sample. All choices in the next paragraph
+are fixed before exposing unused map rows or Poisson points.
+
+Divide the sample into bins of $\lfloor\tau h\rfloor$ rows. At most
+$C_A L$ bins contain a repeat, outside a small exception. Discard those
+and the incomplete last bin, choosing $\tau$ small enough to lose at
+most $eH/16$ including the rounding. For a sufficiently small fixed
+$\lambda\in(0,\tau/4)$ take the first and last $\lfloor\lambda h\rfloor$
+rows of each bin. In all but bins of total length at most $eH/16$,
+the first piece has total $w$ at least $c\lambda h$ and the last piece
+has at least $c\lambda h$ rows with prefix at least $\lfloor n/2\rfloor$.
+This follows from the bin averaging proof applied to these disjoint
+pieces (their total fraction is fixed and positive). Take $\lambda$
+so small that the sum of the first and last piece sizes over all bins
+is at most $eH/16$. The estimates require only a small exception.
+These bins, before any potential-dependent exclusions, are the options
+for the following property.
+
+For any disjoint sets of at least $\beta L$ such bins each, where
+$\beta>0$ is a sufficiently small fixed constant, let $I$ denote the
+specified high-prefix rows of the last pieces of the first set,
+and $J$ the first pieces of the second set. Then
+$|I|\ge c_1H$ and $\sum_{j\in J}w_j\ge c_1H$. With only a small
+exception, simultaneously for these choices there exist at least
+$\lfloor L\rfloor$ vertex-disjoint directed connections from $I$ to $J$,
+each by a proposal of cost at most a fixed $W_0$ to the first half of
+the ranks outside the sample, then by $f$ until the first hit of the
+sample. Here the cost of a proposal means the Poisson point itself.
+
+To prove this, we may also require on the common event that
+$n^{-1}\sum_j(1+np_j)\exp(\theta n p_j)\le C$ for some absolute
+$\theta>0$: use the exponential order-statistic envelope with, for
+example, $\theta=1/4$. Condition only on the initial exploration, with
+sample score at most $C_A/h$. For a fixed choice, try $\lceil B_0 H\rceil$
+fresh queries outside the sample, restarting on a hit to the sample
+or any previously queried row, including the current one. Starts are
+uniform unused labels of the first half. The following estimates can
+first be obtained using unlimited independent starts. Up to a failure
+$\exp(-c B_0H)$ the sum of scores added is at most $C B_0/h$,
+by multiplying the conditional exponential moments of $n p_j$
+(the next-label bound is now $p_j+3/n$). Thus with probability at least
+$1-\exp(-c'B_0^2L)-\exp(-cB_0H)$ at most $C'B_0^2L$ starts are
+needed, for $B_0$ sufficiently large compared with $A$; stop on excess
+score as before. Until $\lfloor L\rfloor$ successful hits of distinct
+labels in $J$, the chance at each fresh step to hit a new such label is
+at least $c_1/(2h)$, since $L=o(H)$. The chance of too few is at most
+$\exp(-c_2 B_0 L)$ for large $B_0$, by the adapted lower tail.
+Keep only the individual runs terminating at these hits; by the stopping
+rule their interiors are disjoint.
+
+To realize the starts, take at most the first proposal of cost at most
+$W_0$ to the first half from each row in $I$. These independent tests
+succeed with probability at least $W_0/(4h)$ eventually. Their destinations
+are independent uniform labels in that half. Skip any used labels.
+The chance of a usable destination at a request is at least $1/2$.
+Hence choosing $W_0$ sufficiently large supplies all the starts except
+with probability at most $\exp(-c_3 W_0 L)$, with $c_3>0$ depending
+on $c_1$; use the binomial lower tail twice, extending tests after
+success. Thus the unlimited experiment can be coupled up to exhaustion.
+There are at most $3^{2AL/\tau}$ choices. Here $B_0 H$ counts \emph{map rows}, not launches: only the
+$O(B_0^2 L)$ starts consume proposals.
+Choose $B_0$ and then $W_0$
+so all the exponential bounds beat this count. This proves the property
+without conditioning on the dual variables, the completed map or which
+queries succeed.
+
+Now additionally discard bins meeting the cyclic set. In a bin with
+no repeat, once on a cyclic vertex, subsequent rows stay cyclic. Within
+each uninterrupted run at most one bin can be partially cyclic. The
+total extra length lost is at most the cyclic count plus
+$(C_A L+1)\tau h$, at most $eH/8$ by the cyclic bound and decreasing
+$\tau$ at the outset. Discard bins of total $y$ exceeding $J_0$ per
+bin, losing at most $D L\tau h/J_0<eH/16$ for large fixed $J_0$.
+On remaining bins $u$ increases by at most $J_0$ from any earlier
+point to any later one by \eqref{eq:banddual} on tree steps.
+
+Ignore the first and last pieces for choosing quantiles. If two tails
+of at least $eH/10$ vertices each on the remaining interiors are
+separated by more than $2J_0+W_0+2D+1$, the bins containing a low and
+a high witness, respectively, each number at least $eL/(10\tau)$.
+The two sets may overlap. Take any $\lceil\beta L\rceil$ low
+bins first, with $\beta<e/(40\tau)$. Deleting these from the high
+set leaves at least $eL/(10\tau)-\lceil\beta L\rceil
+\ge\lceil\beta L\rceil$ high bins for large $L$. This selection
+does not assume a bound on downward jumps within a bin. The last pieces of low bins are low up to $J_0$;
+the first pieces of high bins are high up to $J_0$. Use the simultaneous
+connections. All following $f$-steps are tree steps since they lead
+to noncyclic labels. The proposal is eligible, and its actual cost
+is at most $W_0$, including if it is a tree step. Summing
+\eqref{eq:banddual} along each connection costs more than $2D$
+in $y$. This contradicts disjointness and the total budget.
+Trimming the two quantiles therefore supplies the interval. If too few
+interior points remain, simply discard them. The discarded fractions
+including endpoints, rounding and coverage sum to less than $e$.
+\end{proof}
+
+\subsection{A finite open-path comparison}\label{sec:open-window}
+
+Choose a large fixed $K$ and set
+\[
+ C=K^6,\qquad \alpha_0=C,\quad \alpha_1=100K,\quad
+ \alpha_2=10^4K^2/C.
+\]
+Use three consecutive query waves of $\alpha_i H$ rows, to be rounded
+down to whole bins of $\lfloor\tau h\rfloor$ rows as specified below.
+Precisely, use $\lfloor\alpha_iL/\tau\rfloor$ bins, so the sizes
+$m_i$ satisfy $m_i/ H\to\alpha_i$ for fixed $\tau>0$. Force a fresh
+restart at each wave boundary. Within the first wave grow the ordinary
+sample, independent of the residuals. All later waves have the same
+marginal exploration rule, with restarts supplied as follows.
+
+At the end of a wave consider all raw proposals up to $K$ from its rows,
+including proposals for dummy pairs. Their count $N_i$ is Poisson of
+mean $Km_i/h$, and given the count each has an independent uniform
+source among the rows of this wave, uniform cost in $[0,K]$ and
+uniform destination among all $n$ labels. For $i=0,1$ put
+$R_i=\lfloor 2K\alpha_i L\rfloor$. Assign proposals uniformly without
+replacement to the first $R_i$ \emph{attempts} at restarts of the next
+wave and fill vacant slots with independent uniform labels. If there are
+more proposals, use a uniform random ordering and allocate only its
+first $R_i$ terms. The excess keep independent uniform destinations.
+At a repeat or the beginning of the wave use the next attempt, skipping
+used labels, with additional independent attempts as necessary.
+This gives an i.i.d.\ uniform stream even given the allocation,
+counts, source indices and costs at this stage.
+
+Equivalently, start with two independent streams, independent also
+of the map and prefixes given $U$. Run all three waves using these
+streams. Only then draw the counts and uniform allocations, reading
+each allocated destination from its original slot. To see the
+equivalence, at the end of each sending wave its rows were chosen
+without inspecting their outgoing Poisson processes. The count law
+depends only on the deterministic wave size, and the stream just
+described has the same law for every allocation. Apply this argument
+successively, including to the middle wave. Complete unused rows and
+the processes above $K$ independently. Given the map, diagonals, prefixes,
+streams, counts, allocations and destinations, source positions and
+costs are still independent with the stated laws. We have not
+conditioned on eligibility or on any optimization.
+
+Write $S$ for the union of the three waves. Form a directed graph on
+$S$ with $f$-steps of cost zero, except at the last row of each wave,
+and with links of the indicated proposal cost from the first two waves
+to the next. Keep a link only if \emph{its own allocated attempt}
+was used and successful and its destination belongs to the source
+prefix. If two consecutive attempts draw the same label and the first
+succeeds, a proposal on the second is omitted. Do not shift or refill
+slots. This deletion affects only the sampled graph, not the original
+costs. Omit loops; keep proposal indices distinct even for parallel
+proposals, and allow a proposal on a map edge. On this graph use
+vertex-disjoint directed cycles and simple directed open paths (including
+singletons), reward $1/h$ per vertex, minus the link costs, minus $K$
+per open path. Denote its maximum by $V_K$. In any such problem deleting
+an edge costs at most $K$ in the optimal value: cut its component and
+pay at most one additional path charge. This estimate does not involve
+the length of the component.
+
+\paragraph{Counts of links and exceptional edits.}
+Outside a small exception $N_i\le2K\alpha_iL$, by the Poisson bound, and
+the first $R_i$ attempts are used. For the latter claim, the initial wave
+has $w$-mass at least $C H/3$ outside a small exception: the bin estimate
+gives the limiting mean $2/3$. Each following fresh draw has probability
+at least $C/(3h)$ of hitting this wave. The adapted lower tail proves
+the claim since $C\alpha_{i+1}=100 K\alpha_i$. The expected number of
+skipped attempts in these slots is $O_K(L/h)$ by the explored fraction.
+Thus, for any fixed $\delta>0$, outside a small exception at most
+$\delta L$ raw links are missed there. Even if one first included
+links to earlier successes with the same label, deleting those links
+would cost at most $K$ per skip. The last wave has at most
+$2K\alpha_2 L$ proposals. Also at most $\delta L$ proposals on the
+sample can be ineligible yet have true off-tree cost at most $K$,
+outside a small exception. For each queried source expose its packet first.
+An affordable ineligible destination must lie in the one-sided strip
+of width $K/h$ just beyond its eligibility threshold in $U$, of uniform
+mass at most $K/h+2\sup_j|w_j-(1-j/n)|+2/n$.
+Conditional on the history before that wave's outgoing arrays, count
+\emph{all} raw points through $K$ in these strips. Their conditional
+Poisson mean is at most $Km_i/h$ times this mass bound. This dominates
+the required count without conditioning on which point was first.
+Use a Poisson upper tail on the common chart event, paying once for
+the complement of the common event. Finally the number of proposals of cost at most $K$
+from cyclic rows of the entire map is at most $\delta L$ outside a
+small exception: the map is independent of the original array of
+Poisson processes and the expected count is $O(K\sqrt L)$.
+
+\begin{lemma}[Uniform tightness of the budgets]\label{lem:budgets-window}
+There is an absolute $D$ such that, for every sufficiently large fixed
+$K$, outside a small exception, in both optimizations every solution
+of nonnegative value has jump count $k$ and normalized length $m=M/h$
+at most $DL$, where $M$ counts visited vertices. In particular this
+holds for the maximizers, since the empty solution is feasible.
+In the second optimization such a solution has $Kp\le m$ for its
+open-path count $p$.
+\end{lemma}
+\begin{proof}
+In the second problem call a selected proposal a jump. In either problem
+take a nonnegative-value solution. Its total jump cost is at most $m$.
+In the first problem the climbs off the spine are $f$-paths; in the
+second, remove pure map cycles, losing at most the cyclic count in
+length for this estimate. Splitting at jumps and path ends and using
+Lemma~\ref{lem:cover-window} with $e=1$ gives, for a fixed small $a>0$,
+\[
+ m\le C_a L+a(k+p).
+\]
+For the first problem $p=0$; a tree climb can leave the noncyclic
+set at most once. In the second problem a path made entirely of map
+steps is one of the counted stretches. The sample in the coverage
+lemma is an initial part of the first wave for all sufficiently large $K$.
+Thus $m\le 2C_a L+2ak$ and, if $k\ge D_0L$ for sufficiently large
+$D_0=D_0(a)$, $m\le 3ak$. We now exclude the latter case with $k$
+large. Write $m_*=3ak$.
+
+For the first problem Lemma~\ref{lem:count}, conditional on the full
+chart, and the exponential simplex bound give at most
+$(2m_*^2)^k/(k!)^2$ for the probability of a witness with
+$M\le h m_*$ and cost at most $m_*$. Here the proposal cost has
+rate $1/(nh)$. The coverage event itself need not be conditioned upon.
+
+For the second problem condition as in the deferred description, before
+the source and cost tests. Ignore eligibility. Order the distinct
+proposal indices in each component containing proposals, reading them
+along the component. Put the $p'$ open lists first, then the cyclic
+lists, choosing any cyclic origins. Separators and types cost at most
+$8^k$ choices, and one may divide by $p'!$ since any permutation of
+the open lists describes the same witness. There are $k-p'$ constrained
+sources: all except the first of each open list. Each is obtained from
+the preceding destination by following $f$ for $\ell-1$ steps with
+$\ell\ge1$, including the closing constraint on cyclic lists. Their
+lengths sum to at most $hm_*$, hence at most
+$\binom{\lfloor hm_*\rfloor}{k-p'}$ length choices. There is no need
+to specify either loose endpoint of an open list. We test only
+necessary conditions for existence: omit the initial and final
+map-only stretches of each open list, all map-only components, and
+every disjointness test on the loose ends. The length and cost
+bounds were already imposed on the \emph{whole} solution, so this
+can only enlarge the union event. A successful code with $p'$ open
+lists yields at least $p'!$ successful ordered codes even if some
+of the ignored extensions are not unique. After fixing the
+indices and lengths, every constrained label is fixed, so the source
+test costs at most $1/m_i$ per constrained proposal in wave $i$.
+For summing this product over distinct index lists, drop distinctness
+\emph{after} applying the product bound. Each constrained slot then
+contributes at most $\sum N_i/m_i\le 10K/h$ and a free slot at most
+$10CKL$. Independently, the cost test is at most $(m_*/K)^k/k!$.
+Consequently the probability for a given $k,p'$ on the count event
+is bounded by
+\[
+ 80^k\,\frac{m_*^k}{k!}\,
+       \frac{m_*^{k-p'}}{(k-p')!}\,
+       \frac{(CL)^{p'}}{p'!}.
+\]
+For $k\ge D_0L$, $D_0\ge1$, we have $r=p'/k\le 3a/K$.
+Using $j!\ge(j/e)^j$, the $k$th root is at most
+$80(3ea)(3ea/(1-r))^{1-r}(e C/r)^r$, with the last factor one at
+zero. This is less than $1/2$ by choosing $a$ small and then $K$
+large, since $\log C=6\log K$. The first problem has the same geometric
+decay for this choice. Summing over $p'$ and $k$ proves the lemma,
+increasing $D$ to cover the length bound. All constants in $D$ precede
+the choice of the large price cutoff $K$.
+\end{proof}
+
+\begin{proposition}\label{prop:open-window}
+For each $\epsilon>0$ and all sufficiently large fixed $K$, for every
+fixed sufficiently small bin size parameter $\tau$, one has
+$|V-V_K|\le\epsilon L$ outside a small exception.
+\end{proposition}
+\begin{proof}
+Fix the absolute budget from Lemma~\ref{lem:budgets-window}.
+Choose two loss tolerances first, $e$ for the endpoint band
+and $\gamma$ for coverage, both small compared with $\epsilon$.
+Use the band for the $O_D(L)$ path and stretch budgets below
+and fix its width $W$. Next take $K>W+1$ sufficiently large for
+coverage of all but $\gamma H$ optimal vertices in the first wave
+(including the negligible spine loss) and for $K^2\alpha_2=10^4/K^2$
+to be sufficiently small. Only then choose the exceptional edit
+tolerance $\delta$ with $K\delta$ small compared with $\epsilon$. Cut every selected jump
+of cost greater than $K$, paying for that cut from the deleted cost.
+Other edges missing from the sampled graph cost at most $K$ per cut
+when both ends are retained. To see the bookkeeping, first cut
+the expensive jumps on the whole graph. Then cut cheap jumps from
+cyclic vertices, and the exceptional cheap jumps from sampled rows
+(skips, ineligible links, last-wave proposals), as well as the at most
+three interrupted map steps. In detail, any remaining sampled
+noncyclic tail either takes an uninterrupted $f$-step, whose
+destination was already queried or is the very next row, or uses
+a proposal sent to a successful restart of the following wave.
+A proposal not assigned to a slot is either from the last wave
+or on the count exception already excluded. Thus no bound on
+\emph{incoming} jumps from the unexplored complement is needed.
+From noncyclic sampled vertices no
+retained edge now leads outside $S$ except possibly into the cyclic
+set. On entering the cyclic set no remaining edge can leave it.
+Thus restriction to noncyclic sampled vertices cannot split any
+remaining path into two, or open any cycle meeting those vertices.
+Discarding other vertices loses at most their gross reward.
+This proves $V\le V_K+O(\gamma L+K\delta L+K^2\alpha_2 L+K)$.
+
+Conversely cut the cheap proposals from cyclic vertices of an open
+optimizer and discard cyclic vertices by the same rule. All its
+remaining edges have actual cost no larger than the billed cost.
+There are at most $(3D+3)L$ map stretches and $O_D(L)$ paths
+after these cuts, taking the edit tolerance less than one.
+Use the band of Lemma~\ref{lem:band-window} fixed above.
+This is applicable because $V\le m\le DL$ in the true
+problem. Trim every open path at each end up to the first vertex in
+the band, deleting it if it never visits the band. At most $eH$
+vertices are lost. Sum \eqref{eq:banddual} over the retained paths
+and cycles. Each cycle is paid for by its $y$'s. Each retained path
+costs at most its $y$'s plus $W+1/h$ in gross reward net of link
+costs, allowing for the last vertex. Its $K$ charge covers this.
+All discarded costs are nonnegative. This proves
+$V_K\le V+eL+O(K\delta L+\delta L)$ and gives the claim.
+\end{proof}
+
+\subsection{Erasing the microscopic size}
+
+Recall $L=ns$, $h=s^{-1/2}$ and the conditional exception bound
+of Section~\ref{sec:sample-window}. We compare the open-path value
+$V_K$ of Section~\ref{sec:open-window}, using the same slot counts
+$R_i$, with the following experiment. Its law depends on $K,\tau,L$,
+\emph{not} $h$. All bin numbers are global in chronological order, starting
+at one. For $\tau$ sufficiently small depending on $K$ use the following
+independent records, one per bin $i$. For each $j<i$ assign probability
+$q\tau^2/L$ to outcome $j$ (mutually exclusive alternatives), and use
+no contact with the remaining probability. This is a probability law
+because the number of bins is at most $(\sum\alpha_i)L/\tau$.
+A contact means a cut in $i$ with arrow to $j$. Use chains of three
+vertices per bin, in sequence within each wave, with reward $\tau$ at
+the first and zero at the other two. Without a cut the arrows follow
+the sequence, stopping at the wave end. At a cut, replace the arrow
+from the middle vertex by one to the middle vertex of the target bin.
+The third vertex of the cut bin is a restart. The first vertex of
+a wave is also a restart. All these arrows are free.
+
+For each of the first two waves $i$, take the first $R_i$ restarts
+of wave $i+1$ (pad by null slots if short). Choose a uniform subset
+of size $\lfloor K\alpha_i L\rfloor$ without replacement. For each
+chosen real restart independently draw a uniform source bin in wave $i$,
+a cost uniform on $[0,K]$, and allow the arrow from the source middle
+vertex to this restart with probability $2/3$, all independently.
+Apply the same open-path optimization with charge $K$. Write $Z_{K,\tau,L}$
+for its value. No integrality or local convergence result for sparse
+graphs will be needed.
+
+\begin{lemma}[Comparison and concentration]\label{lem:erase-window}
+For fixed $K$ as above and any $\epsilon>0$, one may choose fixed $\tau>0$
+so that a coupling satisfies
+\[
+ |V_K-Z_{K,\tau,L}|\le\epsilon L
+\]
+outside a small exception. For each such fixed $K,\tau$,
+$\operatorname{Var}(Z_{K,\tau,L})=O_{K,\tau}(L)$.
+\end{lemma}
+\begin{proof}
+A single mismatched restart could shift all later links if we paired
+by position. The following order separates the conditional estimates
+from the calculation of the ideal law.
+
+\begin{center}
+\fbox{\begin{minipage}{0.93\linewidth}
+\small
+\textbf{Which draws are shared?}
+\begin{enumerate}[leftmargin=*,nosep]
+\item Given $U$, couple the contact records bin by bin, before
+reading the first row packet in each bin. On a common cut share
+the fresh restart mark. Keep rejected attempts in the actual stream.
+\item Given both histories and the proposal counts, pair raw slots
+by common restart names first. Draw one priority per pair, shared
+within it and independent across pairs and sending waves.
+\item Couple source positions and costs on paired successes.
+Use fresh draws even on repeated source bins. Test eligibility
+only after drawing the attributes.
+\item To recover the ideal law, integrate out the actual history,
+then the ideal restart marks. Only at this stage do the acceptance
+tests have the independent Bernoulli law of parameter $2/3$.
+\end{enumerate}
+\end{minipage}}
+\end{center}
+Before assigning the proposals to slots, the chronological process uses
+only independent fresh restarts, with rejected uniform attempts. Counts
+and uniform allocations may be sampled independently of this process.
+At a successful restart an independent uniform variable on $[0,1]$
+can generate its label by the quantile of the unused set. Its normalized
+rank differs from that variable by $O_K(1/h+1/n)$, since only $O_K(H)$
+labels have been used. Rejected attempts are retained separately; this
+is the same independent stream law. Indeed, given the used set of
+size $b$, first draw the number of failures before a success of
+probability $1-b/n$, fill them independently and uniformly from
+the used set, and draw the success uniformly from its complement.
+Indeed any specified admissible word of $j$ failures and one success
+has probability $(b/n)^j(1-b/n)b^{-j}/(n-b)=n^{-j-1}$ for $b>0$;
+at $b=0$ there is just one uniform draw. Complete the unused tail with
+fresh attempts.
+
+\paragraph{First conditional estimate (contact vector).}
+Let $\mathcal H_i$ be generated by $U$ and both histories through the first label in bin
+$i$, including previous marks but excluding this label's row packet.
+Let $a_i$ be the law given $\mathcal H_i$ of the first repeat category (each earlier
+bin, internal, or none), and $b_i$ the ideal law ($q\tau^2/L$ per earlier
+bin, zero for internal). For any fixed $\eta>0$, outside a small exception,
+\[
+ \sum_i\|a_i-b_i\|_{\rm TV}\le C_K\tau L+\eta L .
+\]
+At wave ends omit the last outgoing arrow, allowing a bounded number of
+edits. The estimate concerns the sum of conditional probabilities along
+the exploration. We never condition the draws on success of this estimate.
+
+\emph{Proof and conversion to edits.}
+For each bin couple its first repeat to a previous bin with the ideal
+contact, keeping the uniform variable of the ensuing restart as a mark.
+If its first repeat is internal to the bin, count a mismatch. Ignore the
+outgoing arrow at a wave end as in the construction. We claim that
+the total number of edits of cut arrows and associated restarts needed
+is at most
+\[
+ C_K\tau L+\eta L
+ \tag{*}
+\]
+outside a small exception, for any fixed $\eta>0$ and sufficiently
+large $h,L$ depending also on $\tau,\eta$. An edit can replace a repeat
+by a chronological step or conversely. A missing final restart at a wave
+boundary costs at most a constant number of edits. For matched cuts the
+restart marks can be identical. Records in the ideal experiment,
+with their independent uniform marks, have the prescribed product law.
+
+For precision, reveal a bin through its first label but before drawing
+any component of its packet. The outcome to couple is the target bin
+of the first repeat, with separate outcomes for an internal repeat and
+for no repeat. Conditional on this past one can draw the pair of outcomes
+by maximal coupling, then draw the actual path up to and including that
+image from its conditional law. Only at this point is a new restart
+uniform used. Complete the bin and, if needed, generate the next first
+label. At a last row of a wave omit its outgoing draw from the comparison,
+with an $O(1)$ total edit allowance. Give unmatched ideal contacts and forced ideal starts fresh
+independent marks. For every past, including previous marks, the next
+ideal record and mark have the same prescribed product distribution.
+This induction is the independence used below. It does not assert
+independence of a real restart rank and the later real trajectory.
+
+In particular, within a bin we use the actual exploration law given
+$\mathcal H_i$, \emph{not} the law given either coupled outcome.
+Indeed, summing the conditional path kernel over the pair of outcomes
+first gives the original mixture with weights $a_i$. In that marginal
+one can stop on the score bound and use the fresh-row kernel at each
+draw. We return to the joint filtration at the next bin boundary.
+
+Here are bounds proving the claim. Stop estimates on exceeding total
+score $C_K/h$, a small exception with a suitably chosen constant.
+In a bin of $u=\lfloor\tau h\rfloor$ steps, conditional on its beginning,
+a repeat to a previous bin has probability at most $C_K/h$ per draw,
+by the initial score bound. To evaluate its first-hit distribution, run
+$Q$ without stopping from the first queried label of the bin. Up to
+the first repeat these are the actual transitions. Sum the probabilities
+of hits to each previous bin $D_j$ over the $u$ transitions. The resulting
+vector differs in total absolute mass from
+$(u\pi(D_j))_{j<i}$ by at most $C_K/h$: at offset $r$ the total
+variation mixing bound is $O((2/3)^r)$ and the vector of one-step
+hit probabilities has $\ell^1$ norm at most $C_K/h$ at every label.
+Specifically for $A(v,j)=Q(v,D_j)$ the error at draw $r+1$ is
+\[
+ \|(\delta_{v_1}Q^r-\pi)A\|_1
+ \le \|\delta_{v_1}Q^r-\pi\|_1\sup_v\sum_j A(v,j)
+ \le 2(2/3)^r C_K/h.
+\]
+We use the distribution \emph{before} the last transition; merely
+taking the minimum of two bounds on the terminal hit law would lose
+a logarithm.
+Counting only the first hit instead of all hits costs $O_K(\tau^2)$
+by the conditional pair bound $(C_K/h)^2$. The probability of a
+within-bin repeat before this hit is at most
+\[
+ u p_{v_1}+C u^2/n
+\]
+given the first label $v_1$, by summing the one-step expected scores
+of unrestricted $Q$ draws. Summed in expectation over the bins this
+is $O_K(1)$ since $\E p_{v_1}\le C/n$, including forced starts.
+This argument also bounds the expected total number of actual
+within-bin repeat arrows: each earlier label in the bin has expected
+score $O(1/n)$ and bounds the hit probability to that label at a later
+step. Markov's inequality permits $\eta L$ such errors. The first label
+here is known before applying the conditional comparison; its
+unconditional score bound does not presume fresh sampling given its
+value.
+
+Replace $u\pi(D_j)$ by $q\tau^2/L$. The sum of absolute errors for
+all preceding bins at a given bin is at most
+\[
+ \frac{u^2}{n}\sum_j
+ \left|u^{-1}\sum_{v\in D_j}n\pi_v-q\right|
+ + O_K(1/h),
+\]
+where the sum may include all bins. The bin averaging estimate, or
+its summed absolute-error proof, makes the sum of these bounds over
+bins at most $\eta L$ outside a small exception. Indeed $n\pi_v$ is
+bounded, and for fixed $K,\tau$ the mean absolute bin error can be
+taken arbitrarily small. The common difference $q_n-q$ tends to zero.
+The discrepancy in no-contact probability is bounded by the sum of
+the other absolute discrepancies. The sum of conditional
+mismatch probabilities has the asserted bound with adjustable $\eta$.
+Indeed there are $O_K(L/\tau)$ bins, the per-bin terms
+$O_K(\tau^2)$ total $O_K(\tau L)$, and $O_K(1/h)$ contributes
+$O_{K,\tau}(L/h)$. The sum of predictable internal-repeat errors
+has expectation $O_K(1)$. Bound it by Markov before using the
+martingale estimate.
+For the maximal couplings, the conditional mismatch probabilities
+are exactly $\|a_i-b_i\|_{\rm TV}$. The difference between the
+mismatch count and their predictable sum has
+second moment at most the number of bins, $O_{K,\tau}(L)$.
+For additional actual repeats in a bin, while the score bound holds
+the count is conditionally dominated by a binomial with parameters
+$u,C_K/h$ up to stopping. The excess over one has conditional mean
+and second moment $O_K(\tau^2)$ by factorial moments. The same
+martingale argument over bins proves (*) including these repeats:
+for $r$ stopped repeats, $(r-1)_+^2\le r(r-1)$.
+Stopping is used only for estimates; it is not conditioning the
+kernel on subsequent nonfailure.
+
+\paragraph{Second conditional estimate (allocation and eligibility).}
+Given both histories, including restart marks and counts, we couple the
+two uniform allocations and then the source and cost draws. Except on
+a small event, at most $O_K(\tau L)+O_K(\eta L)+O(1)$ links fail to
+match in their restart name, source bin, cost or eligibility. The
+probability assertion includes the histories. Conditional uniformity of
+each allocation holds for every history, even a bad one.
+
+\emph{Proof.}
+Keep the first $R_i$ \emph{raw} slots in each receiving wave.
+A skip or unused attempt is a distinct placeholder for link purposes;
+it still takes part in the uniform allocation. Name a successful
+restart by its generating cut, not by its rank or label. Name matched
+cuts alike. Pair common names in the two prefixes first, then pair
+the remaining slots arbitrarily. The number not paired at common
+successful restarts is at most
+$O_K(\tau L)+O_K(\eta L)+O(1)$ outside a small exception.
+Indeed, in comparing lists only, each insertion or deletion changes
+prefix membership by at most two names. Use (*) and the bound on
+skips; charge forced starts, unmatched cuts, skips and ideal nulls
+as exceptions. The real stream supplies $R_i$ attempts except on a
+small event, so any shortfall on the ideal side is covered by these edits.
+
+Fix the bijections before drawing priorities. For each sending wave
+independently, give every pair of raw slots one fresh continuous
+priority, shared by its real and ideal members. Use independent uniform
+priorities across pairs. Take the same ordering on the paired sets and
+use its prefixes of lengths $N_i$ and $\lfloor K\alpha_i L\rfloor$
+respectively (capped at $R_i$). Their size difference
+is at most $\eta L$ outside a small exception by Poisson concentration
+and $m_i/H\to\alpha_i$. With common priorities, the smaller set maps
+into the larger. This preserves both conditional uniform laws even
+though the bijection uses the trajectories. In particular, if $b$
+pairs lack a common name and the two subset sizes differ by $a$, at
+most $a+2b$ selected slots in total have no selected partner of the same
+name. This deterministic bound holds for every ordering. Randomly order
+the allocated indices. A discrepancy in the middle wave can change all
+its subsequent labels, but the next allocation pairs \emph{last-wave}
+restarts. Its sources in the middle wave are fresh uniform positions,
+not labels inherited from the preceding allocation.
+
+For proposals paired at common successes use the same source bin and cost.
+For every unpaired draw use fresh attributes of the required marginal
+law, even when the link will be discarded. Given the
+actual trajectory the source position is uniform inside the bin.
+Couple its prefix fraction with a fresh draw of density $2z$:
+partition $[0,1]$ into finitely many intervals of width at most $\rho$,
+couple the interval labels maximally, then choose the source uniformly
+among the positions of the specified class, with the corresponding
+conditional continuous draw. Use independent couplings per proposal,
+including when a source bin is repeated. By bin averaging, for any
+fixed $\rho$ the mean mismatch probability over uniform source bins
+is arbitrarily small outside a small exception. Hence by conditional
+independence and the second moment bound, at most $\eta L$ proposals
+need fail this test, with the averaging accuracy chosen correspondingly.
+In the ideal marginal, the slot permutation remains uniform even
+conditional on both cut lists and their marks, because the priorities
+were generated only after choosing the bijection. For every source
+bin and given this same information, the continuous prefix fraction
+has the same density $2z$ and uses an independent draw per proposal.
+The ideal arrow is accepted when the independent uniform restart
+mark lies below the new prefix fraction. The actual test can disagree
+on a successfully coupled proposal only within $\rho+O_K(1/h+1/n)$
+of the threshold. The continuous prefix draw has density at most two,
+conditional on the trajectories and restart marks, before conditioning
+on class agreement. Choose $\rho$
+sufficiently small and apply the same count bound. This estimate retains the real
+trajectory. For the product law integrate it out. In the ideal
+marginal the distinct restart marks are independent uniforms,
+independent of the unmarked cut records and fresh source draws.
+At a fixed mark $v$ the success probability is $1-v^2$, not $2/3$.
+Conditional on the ideal unmarked records, slots and
+source bins, distinct tested slots use distinct independent marks
+$U_i$. With the independently coupled continuous prefix draws $Z_i$,
+the joint probability of acceptance on any such $k$ slots is
+$\prod_i\Pr(U_i<Z_i)=(2/3)^k$. Conditioning instead on the actual
+trajectory at this final integration would be invalid.
+This argument would not be valid for destinations
+chosen after testing source eligibility.
+
+\paragraph{Locations inside a bin.}
+Mark a bin occurrence for each cut source, its target, and each
+allocated proposal source, before eligibility. The arrival at the
+restart created by a cut is part of that cut, not a second independent
+occurrence. In the ideal records the total number of occurrences in
+bins with two or more is $O_K(\tau L)+O(\eta L)$ outside a small
+exception. Indeed in each bin the sum of mean incidences is
+$O_K(\tau)$: each earlier or later pair has probability $q\tau^2/L$,
+and proposal sources are uniform within the sending wave. The two ends
+of a cut are distinct. The expected number in multiply occupied bins
+is bounded by summing second factorial moments, $O_K(\tau L)$.
+One can generate the list of raw uniform source bins independently
+of the cut records, pairing them randomly with the chosen slots
+(including nulls). Changing one independent cut or source changes
+the total in multiply occupied bins by at most a constant, since
+$j\mathbf1_{\{j\ge2\}}$ has bounded first differences. The variance
+is $O_{K,\tau}(L)$ by the bounded-difference variance inequality.
+The same conclusion transfers to the coupled records by (*)
+and the proposal edits.
+
+Actual contacts at the first or last row of a bin can be discarded
+at negligible additional cost. The expected number of such cut
+sources is $O_{K,\tau}(L/h)$ by expected cumulative score at a
+fixed step, and that of cut targets has the same bound by summing
+expected scores of earlier boundary labels over later queries.
+The uniform proposal sources satisfy this too. This estimate concerns
+actual positions, not the reset destination immediately following
+a cut. Delete unmatched or conflicting contacts, including boundary
+contacts, on both sides, restoring chronological steps at deleted
+cuts and dropping the possible proposal to each deleted restart.
+Also drop a proposal to a forced wave start on either side, at
+most one per receiving wave on that side by injective allocation.
+Keep only the common matched arrows. Each changed occurrence costs
+$O(K)$ in optimum by the edge-edit bound. In particular one need
+not reassign later slots after deletion. If a proposal but not its
+cut is discarded the restart is simply left free of that proposal.
+The number of affected occurrences is bounded as above: a dropped
+cut removes at most one incoming proposal to its reset, and deleting
+a proposal never requires another cut deletion.
+
+The remaining bins have identical incidence patterns with at most
+one special position per bin. Split an actual bin into nonempty
+before, middle (the special position), and after pieces, using
+any interior position for an untouched bin. If the middle is a cut,
+the restart is exactly the first row of the after piece. Otherwise
+no arrival enters the interior of a piece and no exit leaves it.
+Contract each unbranched piece to a single vertex of summed reward.
+This preserves the optimum: along such a chain an internal zero-cost
+edge with only that outgoing option at its tail and only that incoming
+option at its head can always join occupied pieces, including into a
+cycle, or extend one piece for free. Nonnegative rewards and a
+nonnegative path charge allow this without loss. Expanding gives
+the converse. For untouched bins one may contract the entire chain
+on either side. Redistributing the reward within a touched bin costs
+at most $2\tau$; there are $O_K(L)$ touched bins outside a small
+exception, by the Poisson and repeat bounds. The rounding
+$|u/h-\tau|\le1/h$ costs $O_{K,\tau}(L/h)$ in all.
+We have therefore lost at most $O_K(\tau L)+O_K(\eta L)+o(L)$.
+First choose $\tau$ small and then $\eta$ small. This proves the
+coupling assertion.
+
+\paragraph{Concentration.}
+Given the ideal cuts, sample independent priorities on the $R_i$
+slots and independent proposal attributes at each slot, using the
+integrated acceptance tests. Changing one priority swaps at most
+one pair across the selection boundary; changing one other variable
+costs at most $2K$. The expected conditional variance is $O_{K,\tau}(L)$.
+The conditional mean is a bounded-difference function of the
+independent cut records: changing one changes only a bounded number
+of free arrows and the restart prefix set by at most a bounded
+number of members. Couple uniform allocations by a bijection fixing
+common members, as above. The conditional means differ by $O(K)$,
+not by a bound proportional to the number of subsequent restarts.
+Applying the same variance inequality and total variance finishes
+the proof.
+\end{proof}
+
+\subsection{Identification and the moving supremum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-window}]
+Fix a positive error tolerance $\epsilon$. Select $K$ by
+Proposition~\ref{prop:open-window}, then $\tau$ by
+Lemma~\ref{lem:erase-window}. By Chebyshev and those comparisons,
+\[
+ \left|P_n(s)/s^{3/2}-z(L)\right|\le 3\epsilon,\qquad
+ z(L)=\E Z_{K,\tau,L}/L ,
+\]
+except on the common chart exception and a conditionally small exception.
+No convergence or regularity of $z$ is assumed. Set
+$e_m=\E\sup_{0\le s\le1}|P_m(s)-p(s)|\to0$ by
+Theorem~\ref{thm:uniform}. Choose $j(L)\to\infty$ so slowly that
+$j(L)^3\sup_{m\ge\lfloor L\rfloor}e_m\to0$. Given a real $L\to\infty$,
+take $n'=\lceil L j(L)^2\rceil$, $h'=\sqrt{n'/L}$ and $s'=L/n'$.
+The same comparison applies to this second system with \emph{exactly}
+the same $z(L)$ since $n's'=L$ and $h'\to\infty$. Yet
+\[
+ \E\frac{|P_{n'}(s')-p(s')|}{(s')^{3/2}}
+ \le (j(L)^2+1/L)^{3/2}\sup_{m\ge\lfloor L\rfloor}e_m\to0 .
+\]
+By Theorem~\ref{thm:coeffmain} the normalized price therefore converges
+in probability to $A_*$. Consequently $|z(L)-A_*|\le4\epsilon$
+eventually, or two events of probabilities tending to one would
+be disjoint along a sequence. This argument requires no quantitative
+rate on the reference problem.
+
+Take a geometric grid of prices of fixed ratio $1+\lambda>1$ covering
+$[b_n^2,c_n^2]$, including at most one additional step at each end.
+The two terms in the conditional failure bound are $(ns)^{-1/2}$
+and $s^{1/4}$. Summing the first from the left and the second from
+the right, the probability of any failure is bounded by
+\[
+ \Pr(U\text{ outside the common chart event})+
+ C_{\epsilon,\lambda}\{(n b_n^2)^{-1/2}+c_n^{1/2}\}=o(1).
+\]
+Here the law of the actual price conditional on $U$ is the same in
+every comparison; auxiliary couplings need not be simultaneous.
+Count the common chart exception only once. In particular there is
+no factor proportional to the number of grid points, however slowly
+$n b_n^2$ diverges. Monotonicity between grid
+points, then arbitrarily small $\epsilon,\lambda$, gives convergence
+in probability uniformly on the price interval and on every fixed
+multiplicative enlargement.
+
+For any optimizing permutation its distance $x$ is a subgradient of
+$P_n$ at $s$. Divide its two bounding secants at $(1\pm t)s$, $0<t<1$,
+by $\sqrt{s}$. The two limiting bounds are
+$A_*[1-(1-t)^{3/2}]/t$ and $A_*[(1+t)^{3/2}-1]/t$;
+letting $t\downarrow0$ gives $B$. Since $R=sx-P_n(s)$ the claimed
+excess follows. The lower endpoint of each enlarged price interval
+exceeds $1/n$ eventually. Proposition~\ref{prop:integrable-window}
+therefore upgrades all three conclusions to $L^r$ for every finite
+$r\ge1$ by uniform integrability.
+
+At the tangent price $s=d^2/B^2$ we have
+$F_n(d)\ge sd-P_n(s)$ and $G_n(d)\ge sd-\E P_n(s)$,
+giving lower coefficient $1/(3B^2)=\kappa$ uniformly.
+At $s=(1+t)^2d^2/B^2$ every optimizer meets the hard quota on
+the uniform good event, and its excess divided by $d^3$ tends
+uniformly in probability to $(1+t)^3\kappa$. This gives the desired
+hard upper bound in probability as $t\downarrow0$. In particular we
+have not substituted the per-instance convex envelope for the hard
+quota, even at a price jump.
+
+Since $b_n>n^{-1/2}$ eventually, each hard ratio is bounded by
+$U_n$ of Proposition~\ref{prop:integrable-window}. Its exponential
+moment gives convergence of the supremum error in $L^r$.
+Finally $G_n(d)\le\E F_n(d)$ gives the other upper bound.
+\end{proof}
+
+\begin{corollary}[Local density only for the mean quota]\label{cor:extra-transfer-window}
+Under \eqref{eq:localclass} the same hard assertion for $cF_n^Y$ holds
+in probability, and in $L^1$ if any positive moment exists. The assertion
+for $cG_n^Y$ holds even without that moment and without a global
+density bound. Here the mean quota concerns expected \emph{excess}.
+\end{corollary}
+\begin{proof}
+Use cost units $cY$. Theorem~\ref{thm:transfer} transfers hard events.
+For the expected supremum, on the censored good event in its proof
+compare the nonnegative integrands by the likelihood bound
+$e^{o(1)}$. On the complement use the endpoint second moment $O(n^2)$
+and probability $O(n^{-30})$, so division by $b_n^3$ costs at most a factor $n^{3/2}$
+eventually. For normalized prices the
+same comparison in mean requires no moment: $0\le P_n(s)\le s$,
+so the bound on the exceptional integrand is $1/b_n=O(\sqrt n)$.
+Thus we have the mean price equivalent on every fixed multiplicative
+enlargement. The tangent lower bound applies as before. At the upper
+price use a measurable optimizer, for example the first in a fixed
+ordering. The expected distance bounds the price secants from the
+appropriate sides by taking expectations of the subgradient
+inequalities, so its ratio to $\sqrt s$ tends uniformly to $B$.
+Hence its expected distance meets the quota eventually, and its
+expected excess is $s\E x-\E P_n(s)$, finite and giving the upper
+coefficient by $t\downarrow0$. This argument does not extend the
+claim to arbitrarily small quotas at fixed $n$.
+\end{proof}

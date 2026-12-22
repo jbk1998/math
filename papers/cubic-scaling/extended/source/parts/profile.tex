@@ -1,0 +1,197 @@
+\section{A deterministic curve, including full disagreement}\label{sec:profile}
+Write $\ell_{ij}=nY_{ij}$ and average lengths over $n$ rows. Define
+$W_n(s)$ as the optimal average with $s$ added to each edge of $\sigma$.
+Thus $P_n(s)=W_n(0)+s-W_n(s)$. We first prove Theorem~\ref{thm:uniform}
+without identifying a solution of any penalized recursion.
+
+\subsection{Uniform repair}
+\begin{lemma}\label{lem:patch}
+With probability tending to one, simultaneously for every partial matching missing
+$un$ pairs and any forbidden permutation, it can be completed by changing the
+prescription on at most $\omega(u)n$ rows, without adding a forbidden edge.
+Existing forbidden edges may be removed.
+The total added length divided by $n$, including arbitrary surcharges in $[0,s]$
+per new edge, is at most $(1+s)\omega(u)$, where
+$\omega(u)=C\int_0^u\log^2(e/v)\,dv$ on $[0,1]$ for an absolute $C$.
+\end{lemma}
+\begin{proof}
+Put $k_0=\lfloor n/4\rfloor+1$ and $t_a=1000\log(en/a)$.
+With high probability for every $1\le a\le k_0$, any $a$ vertices on one side
+have at least $2a$ neighbors within length $t_a$, even after deleting two matchings.
+Failure gives sets of sizes $a,2a$ with at most $2a$ original edges from the first
+to the complement of the second at that threshold. Their binomial mean is at least
+$150a\log(en/a)$ for large $n$, since $1-\eu^{-t_a/n}\ge t_a/(2n)$.
+The lower tail is at most the exponential of minus one eighth the mean.
+Sum against $2(en/a)^{3a}$, splitting at $\sqrt n$.
+
+With $r$ free vertices per side, use the threshold at $a=\min(r,k_0)$.
+Orient allowed cheap edges except the current matching from rows to columns
+and the current matching backwards. Starting from the free rows, if a free column
+has not been found, two steps at least double the reachable row set until size
+$k_0$ is reached. This uses the threshold for the initial set, large enough at
+each later step. From $k_0$ rows one more expansion reaches more than half the
+rows via matched columns. Searching backwards from all free columns also doubles
+until at least $k_0$ columns can be used, then reaches more than half the rows.
+Intersection and loop deletion give an augmenting path of length $O(\log(en/r))$.
+All new edges avoid the forbidden permutation. The event was simultaneous over the
+two deleted matchings, so it applies again at the next step. Summing over decreasing
+$r$ and comparing the decreasing summand with its integral proves both assertions.
+\end{proof}
+
+\subsection{Local optimization at fixed prices}
+For related local methods see Salez and Shah~\cite{SalezShah} on approximate
+assignment decisions and Nguyen and Onak~\cite{NguyenOnak} on local
+improvements. We require an actual partial matching and a separate
+completion argument for the marked problem.
+A local rule uses a bounded radius in the bipartite graph of edges of length at most a fixed
+constant, with both sides distinguished and optional independent random labels on the vertices.
+The radius and threshold may depend on the desired accuracy, never on $n$.
+
+\begin{lemma}\label{lem:local}
+For any fixed radius and cutoff, empirical averages of bounded measurable local outputs
+converge in mean to their expected value on the Poisson weighted infinite tree (PWIT).
+Under the row or column root law, the root has the corresponding type, and each vertex
+has children of the opposite type with lengths given by an independent rate-one
+Poisson process. Only edges within the cutoff are observed.
+On a graph with $n$ vertices per side, degree at most $D$ and benefits in $[0,R]$,
+a local rule can achieve expected matching benefit within $\eta n$ of the maximum,
+for any $\eta>0$.
+\end{lemma}
+\begin{proof}
+For the first assertion ignore vertex names. At cutoff $K$ the edge probability is
+$1-\eu^{-K/n}$. With exploration stopped at a fixed size the probability of any extra
+edge or collision is $O(1/n)$, the new counts converge in total variation to
+$\operatorname{Poi}(K)$ and the conditional length density converges in $L^1$ to
+the uniform density on $[0,K]$. Thus the bounded explorations admit couplings with
+identical observed lengths with probability tending to one. The expected number
+reached through a fixed depth is uniformly bounded by summing expected simple-path
+counts, so remove the size bound. The same argument for two uniformly sampled roots
+gives a product limit and variance tending to zero. This also treats composed rules
+by using the largest threshold and adding radii. Sums of bounded contributions over
+incident edges are allowed by the uniform second moment of the cutoff degree.
+
+For the second assertion begin with the empty matching. In each round enumerate all
+feasible improving toggles on simple alternating paths or cycles of at most $2k+1$ edges.
+Give each a fresh independent continuous priority and accept every one that beats
+all intersecting candidates. This is local. For example assign a candidate to its
+least-labelled vertex and use fresh independent entries of that vertex's random array
+indexed by round and local order of candidates. Each wins with probability at least
+$1/B$, for a finite $B=B(D,k)$ bounding the number of intersecting candidates including itself.
+In the symmetric difference with an optimum, keep short components intact. In a
+long path omit every $k$th optimum edge. In a long cycle of $l$ optimum edges
+omit $\lceil l/k\rceil$ such edges with gaps at most $k$. This loses at most $2Rn/k$
+benefit. The remaining pieces toggle feasibly since no current edge in the
+difference was omitted. Thus the sum of all positive candidate gains is at
+least the current gap minus $2Rn/k$. After $j$ rounds the expected gap divided by $n$
+is at most $R(1-1/B)^j+2R/k$. Choose $k$ and then $j$.
+\end{proof}
+
+\begin{proposition}\label{prop:priceexist}
+For each fixed $s\ge0$, $W_n(s)$ converges in $L^1$ to a deterministic $W(s)$.
+\end{proposition}
+\begin{proof}
+For arbitrary edge marks in $[0,1]$, add $s$ times the mark and allow partial
+matchings with a charge $R$ per missing pair in length units. The relaxed average
+is $R$ minus the maximum average matching benefit with benefits
+$(R-\ell_{ij}-s\,\mathrm{mark}_{ij})_+$. Ignore all edges with zero benefit.
+For fixed $R$, first isolate vertices of degree exceeding $D$ in the cutoff-$R$ graph.
+The loss in expected average benefit is at most
+$2R\Pr(\operatorname{Bin}(n,1-\eu^{-R/n})>D)$, uniformly small for large $D$.
+Apply Lemma~\ref{lem:local} to the remaining graph.
+
+On the repair event and $W_n(0)\le4$, the relaxed optimum misses at most
+$(4+s)/R$ of the pairs. Thus for large $R$ the full value exceeds it by at most
+$(1+s)\omega((4+s)/R)$. Both optima lie between zero and $W_n(0)+s$,
+a uniformly integrable bound by Proposition~\ref{prop:radial}.
+All these estimates hold for arbitrary marks, including data-dependent marks.
+
+In particular, with no marks at price zero this already gives convergence
+in $L^1$: the local values have deterministic limits, with arbitrarily small
+limiting error in $L^1$ by taking $R$, then $D$, then the local accuracy
+large enough. No assertion about the disagreement of optimizers is needed
+for this step.
+
+To mark the true optimum, first run the local rule at zero price.
+For every $\epsilon>0$ one obtains a fixed local partial matching disagreeing
+with $\sigma$ on at most $\epsilon n$ rows in expectation for all large $n$, counting
+unmatched rows as disagreements. Indeed, choose the expected average relaxation error
+below $\eta$. Except with probability $\sqrt\eta$ the output is within $\sqrt\eta$
+of the relaxed optimum. It misses at most $(4+\sqrt\eta)/R$ of the pairs on the stated
+event, so patching changes at most $\omega((4+\sqrt\eta)/R)$ of the rows and leaves
+excess at most $\sqrt\eta+\omega((4+\sqrt\eta)/R)$. Choose $\sqrt\eta<\epsilon/4$
+and this last bound below $10^{-3}(\epsilon/4)^3$ for $0<\epsilon<1$.
+Use the fixed-distance assertion of Theorem~\ref{thm:finite}, whose failure
+probability tends to zero at fixed $\epsilon/4$. This
+forces disagreement below $\epsilon/4$ after patching. The exceptional events
+give the claim by boundedness.
+
+Mark each row's local edge instead. For every candidate the resulting average
+cost changes by at most $s$ times the row error fraction. With these local marks,
+approximate the full value by the relaxation and the bounded-degree rule with new
+random labels. For fixed accuracy its output value is a bounded local average.
+The successive errors in limiting $L^1$ can be made arbitrarily small in the order
+marking, relaxation, degree truncation, optimization. The deterministic approximating
+limits are Cauchy by the triangle inequality. This proves the proposition.
+\end{proof}
+
+\subsection{Removing the convex envelope}
+Put $p(s)=s+W(0)-W(s)$. Since $P_n$ are convex and 1-Lipschitz, so is $p$,
+and a finite grid gives convergence in expected uniform norm on every compact
+price interval. On a fixed matrix, let $J_n(d)$ be the minimum mean excess of
+a mixture of permutations with mean disagreement at least $d$. Finite linear
+programming duality and the two active constraints give
+\[
+ J_n(d)=\sup_{s\ge0}\{sd-P_n(s)\},\qquad
+ \text{an optimal mixture uses at most two permutations.}
+\]
+This includes $d=0,1$ by the supporting lines of the finite polygon. This optimization
+is performed separately on each matrix.
+
+Work on the common repair event and $W_n(0)+F_n(1)\le K'$ with $K'=12$.
+The latter holds with probability tending to one by Proposition~\ref{prop:radial}
+and Lemma~\ref{lem:fallback}. Set $k=\lfloor\sqrt n\rfloor$ and $\eta=n^{-1/8}$.
+Split the two permutations in an optimal mixture into cycles of their relative
+permutation, including common edges as singletons. Leave cycles with at most
+$2k$ rows intact. Divide larger cycles into consecutive blocks of $k$ to $2k$
+rows. Choose one parent independently for each block or intact cycle with
+the mixture probabilities. Before repair the expected average cost is
+$M=W_n(0)+J_n(d)\le K'$, expected disagreement is at least $d$, and
+its variance is at most $2k/n$ by the sum of squared block sizes.
+The chance of cost at most $M+\eta$ is at least $\eta/(K'+\eta)$,
+whereas that of a disagreement shortfall exceeding $\eta$ is at most
+$2k/(n\eta^2)=o(\eta)$. A simultaneous success therefore exists.
+
+Each duplicated column must come from a block boundary, since its two
+potential rows are adjacent on a cycle. Delete one row per duplication, at most
+$n/k$ in all. Delete further agreeing rows until at most $\lfloor n(1-d)\rfloor$
+agreements remain, requiring at most $n\eta+1$ further deletions.
+Complete the partial assignment forbidding the original optimum, using
+Lemma~\ref{lem:patch}. No new agreements are introduced. This proves
+\[
+ 0\le F_n(d)-J_n(d)\le\eta+\omega(1/k+\eta+1/n)
+\]
+uniformly, including $d=1$, for large $n$. The existence argument applies for
+each quota on the same deterministic good event.
+
+At price $S>K'$ the optimizer agrees with the original on at most a fraction
+$F_n(1)/S$ by comparison with full disagreement. Delete those agreements and repair
+as above. Hence $0\le F_n(1)-(S-P_n(S))\le\omega(K'/S)$.
+For $s>S$ the improvement of $sd-P_n(s)$ over the line at $S$ is largest at $d=1$.
+Consequently truncating prices at $S$ changes the transform uniformly by at most
+$\omega(K'/S)$. The same bound holds for the deterministic transform by first
+comparing two fixed caps, passing to their limits and then increasing the higher cap.
+Thus $\mathcal F(d)=\sup_{s\ge0}(sd-p(s))$ is continuous, convex and nondecreasing.
+We have uniform convergence in probability and, by domination by $F_n(1)$
+with bounded second moments, in expected norm. For any randomized assignment,
+$\E R\ge\mathcal F(\E d_n)-\E\|F_n-\mathcal F\|_\infty$ by Jensen.
+The reverse comparison $G_n\le\E F_n$ completes the convergence.
+Since $\mathcal F(0)=0$ and $\mathcal F(d)\ge d^3/34^2$ for $d>0$,
+convexity gives strict increase. This proves Theorem~\ref{thm:uniform}.
+
+\paragraph{Transfer.}
+For the class of Theorem~\ref{thm:transfer}, $cF_n^Y$ converges to the same curve
+uniformly in probability. Under its additional mean hypotheses both deterministic
+mean curves converge uniformly after rescaling. Convergence of the nonnegative
+endpoint in law and expectation gives uniform integrability, hence convergence
+of $cF_n^Y$ in expected uniform norm as well.
+

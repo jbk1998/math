@@ -1,0 +1,11 @@
+2 tree/prefix pairs 3 ordered paths checked 2
+3 tree/prefix pairs 30 ordered paths checked 12
+4 tree/prefix pairs 630 ordered paths checked 60
+5 tree/prefix pairs 22680 ordered paths checked 320
+2 24 matrices 2 permutations each
+3 24 matrices 6 permutations each
+4 24 matrices 24 permutations each
+5 24 matrices 120 permutations each
+6 24 matrices 720 permutations each
+7 24 matrices 5040 permutations each
+PASS including the arithmetic for 3000. Finite examples only.

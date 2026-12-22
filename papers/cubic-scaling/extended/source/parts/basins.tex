@@ -1,0 +1,43 @@
+\paragraph{A distributional form of the probe calculation.}
+For every fixed $b'\in(0,15]$ the preceding proof up to $b'R$ queries
+gives a missed fraction converging to $\exp(-0.30qb')$. The launch count
+divided by $L$ tends to $t=q(4b'+(b')^2/2)$. Replace the stream by
+its first $\lfloor tL\rfloor$ draws before conditioning on the completed
+map. The change in the count is bounded by the absolute difference of
+the two stream lengths plus one. The conditional variance of the
+missed fraction is $O(L/m_0^2)$ by the same replacement bound.
+Consequently the empirical law of $v_j(I)$ has Laplace transform
+converging in probability, for $0<t\le230$, to
+\[
+ \exp\{-0.30q(\sqrt{16+2t/q}-4)\}.
+\]
+The empirical mean is at most $L/m_0$ by disjointness. From any subsequence
+extract a further one with almost sure convergence for rational $t$ in
+this interval and sufficient supply eventually. Tightness and uniqueness
+of the transform give weak convergence in probability. Indeed Laplace
+transforms are analytic on the open right half-plane. By the identity
+theorem the rational arguments in the interval determine the transform
+throughout that half-plane. Its values
+at positive integers determine the law by polynomial approximation on
+$[0,1]$ after the map $v\mapsto e^{-v}$.
+
+For $a=0.30\sqrt q$ and $c=4\sqrt q$, this is the inverse Gaussian law
+with density and distribution function, for $z>0$,
+\[
+ f(z)=\frac{a}{\sqrt{2\pi z^3}}e^{-(a-cz)^2/(2z)},\qquad
+ H_{\rm IG}(z)=\Phi(c\sqrt z-a/\sqrt z)+e^{2ac}\Phi(-c\sqrt z-a/\sqrt z),
+\]
+where $\Phi$ is the standard normal distribution function. Differentiation
+and the endpoint limits verify the density and normalization. Multiplying
+by $e^{-tz}$ replaces $c$ by $\sqrt{c^2+2t}$ in the density and introduces
+the factor $\exp(a(c-\sqrt{c^2+2t}))$, as claimed.
+
+At $z=0.022$ put $x=a/\sqrt z-c\sqrt z>1.65$ and
+$y=a/\sqrt z+c\sqrt z>3.02$. Using $y^2-x^2=4ac$ and the normal tail
+bound obtained by integrating against $u/x\ge1$ for $u\ge x$ gives
+\[
+ H_{\rm IG}(z)\le\frac{e^{-x^2/2}}{\sqrt{2\pi}}(1/x+1/y)
+ <0.4(0.257)(1/1.65+1/3.02)<0.0965 .
+\]
+For the exponential comparison sum the positive series through degree seven.
+

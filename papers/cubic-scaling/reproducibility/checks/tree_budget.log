@@ -1,0 +1,5 @@
+500 quantile lower and upper rounded out 2.995e-05 0.113
+1000 quantile lower and upper rounded out 5.991e-05 0.239
+probability < 0.737 at half-width 0.1
+probability < 0.95 at half-width 0.224
+14904 grid realizations 864 CDF comparisons 838 equal 26 strict

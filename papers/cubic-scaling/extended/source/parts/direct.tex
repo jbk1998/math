@@ -1,0 +1,308 @@
+\section{Additional constructive bounds for square assignment}\label{sec:more}
+This section gives finite estimates and an independent construction
+for shrinking distances. None is used for the exact coefficient.
+\subsection{Direct cycle bounds for finite matrices}\label{sec:direct}
+Use the variables $X_{ij}$ and $Z_j$ of Lemma~\ref{lem:fallback}.
+\paragraph{Smaller constants at finite sizes.}
+For either $(s,C)=(1000,2800)$ or $(1500,3950)$, for each $n\ge2$,
+with probability at least $0.95$, simultaneously for all $0<d\le1$,
+\begin{equation}\label{eq:realistic}
+ 10^{-3}D_n(d)^3\le F_n(d)\le C\max\{D_n(d),1/\sqrt s\}^3 .
+\end{equation}
+Thus the smaller constant applies without an additional floor for
+$n\le s$, or at any size if $d\ge1/\sqrt s$. The two choices have
+separate probability guarantees. Section~\ref{sec:direct} proves this
+by averaging the costs of overlapping path segments before testing
+all their closing edges. This argument alone does not yield a cubic
+bound at arbitrarily small scales as $n$ grows.
+
+\paragraph{A shorter cycle.}
+Take $m=\max(2,\lceil nd\rceil)$ and $m\le l\le n$.
+Start at an independent uniform rank. Repeatedly take the least $X$-cost
+from the last vertex to any unused vertex until the path has $l$ vertices.
+Close a cycle by minimizing $X$ over all arcs from position $i$ to
+position $j$ with $i-j+1\ge m$. There are
+$N_l=(l-m+1)(l-m+2)/2$ such arcs. Every one points backwards, so
+none was queried on the forward path. By deferred sampling the closing
+minimum is $\Exp(N_l)$ even given the entire forward exploration.
+The forward minima are independent exponentials of rates
+$n-1,\ldots,n-l+1$, independent of the uniform ordered list of labels,
+since at each fresh row the minimum and its location are independent.
+Charge all forward minima and the closing minimum, even if only a
+segment of the path is used.
+
+For an even $l$, use the following coefficient list, where $\mathbin{\|}$
+denotes concatenation:
+\[
+ \mathcal B=\bigl(1/(n-i)\bigr)_{1\le i<l}
+       \ \mathbin{\|}\ (1/N_l)\ \mathbin{\|}\ (2/n)_{1\le i\le l/2}.
+\]
+For any $l$ one may instead use $(b_j(l))_{1\le j<n}$ as the final list
+by~\eqref{eq:cutcharges}. With $M=\sum c_i$, $V=\sum c_i^2$ and
+$b=\max c_i$ for either applicable list, for every $x>0$,
+\begin{equation}\label{eq:practical}
+ \E F_n(d)\le M,\qquad
+ \Pr\{F_n(d)> M+\sqrt{2Vx}+b x\}\le \eu^{-x}.
+\end{equation}
+
+To prove the even case, the potential charge along any cycle is half
+the sum of absolute potential differences divided by $n$, by telescoping.
+The charge on a closed segment cannot exceed that on the full path closed
+from its last to its first vertex, by the triangle inequality.
+Define $A_i=\sum_{j=i}^{n-1}Z_j/j$ and
+$B_i=\sum_{j<i}Z_j/(n-j)$. Since $U_i-U_{i+1}=Z_i(1/i+1/(n-i))$,
+$U$ differs from $A-B$ by a constant vector, and $A,B$ are respectively
+decreasing and increasing. Therefore the absolute differences in $U$
+are sums of the absolute differences in $A$ and $B$.
+Each of $A,B$ separately, in uniform random order, is a randomly positioned
+zero and $n-1$ independent unit exponentials, by exponential spacings.
+Split the full cycle into its two alternating perfect matchings.
+For either matching and either vector, the sum of absolute differences
+on its pairs has law $\Gam(l/2,1)$: conditional on the zero position
+the pairs are independent and the absolute difference of two independent
+unit exponentials is unit exponential, as is a difference from zero in
+absolute value. Thus the full charge is the average of four variables
+of law $(2/n)\Gam(l/2,1)$. They may be dependent. Jensen bounds its
+exponential moment by that of one such variable. The full charge is
+independent of the charged $X$ minima by the ordering argument above.
+
+It follows in both cases that the log moment generating function of
+$F_n(d)-M$ is at most $t^2 V/(2(1-bt))$ for $0<t<1/b$ by the logarithm
+series. Take $t=\sqrt{2x/V}/(1+b\sqrt{2x/V})$ for the tail, and use
+the mean of the dominating charges for the expectation.
+This is a pointwise bound.
+
+\paragraph{Averaging overlapping segments.}
+The following improvement uses every closing edge in a rectangular family.
+It does not require that overlapping segment costs be independent.
+Take $m\ge2$ with $m\ge nd$, and positive integers $a,r$ with
+$l=a+m+r-2\le n$. On the same greedy path of $l$ vertices, consider
+all segments starting at positions $1,\ldots,a$ of lengths $m,\ldots,m+r-1$.
+Write $z=m+(r-1)/2$, $H=n-m-r+5/2$, $t=ar$ and
+\[
+ J(v)=1+v/2+v^2/(3(1-v)),\qquad
+ W=\frac zn J\left(\frac{2rz}{n}\right)
+ +\frac{z-1}H J\left(\frac aH\right)J\left(\frac{r(z-1)}{H-a}\right).
+\]
+Whenever all three arguments lie in $[0,1)$, we have
+\begin{equation}\label{eq:rectangle}
+ \Pr(F_n(d)>u)\le\exp\{-t(u-W)\}.
+\end{equation}
+
+Indeed, for each segment let $C_s$ charge its forward minima plus its
+potential cost, including the potential charge on closing it.
+Conditional on the ordered path, forward minima and potentials, the
+$t$ closing $X$-costs are independent unit exponentials, since they
+are distinct unqueried backward arcs. Hence the conditional probability
+that all these charged cycles exceed $u$ is
+$\exp(-\sum_s(u-C_s)_+)\le\exp(-tu+t\overline C)$, where the bar
+denotes the average over segments. This bounds the desired failure
+probability after integration. We bound the two independent parts of
+$\overline C$ using $-\log(1-v)\le vJ(v)$ from the logarithm series.
+
+For the forward part, position $i$ earns weight at most $(z-1)/a$
+since a segment of length $k$ covers a given forward edge for at most
+$k-1$ starts. Its forward cost has rate $n-i\ge H-a$. The mean
+of the forward part is at most
+\[
+ \frac{z-1}a\sum_{j=0}^{a-1}\frac1{H-j-1/2}
+ \le\frac{z-1}H J(a/H).
+\]
+Indeed, at any fixed offset in the segment the rates over its $a$ possible
+starts are bounded below by $H-1/2,H-3/2,\ldots,H-a+1/2$, respectively.
+On each unit interval the integral of the convex function $1/(H-x)$
+dominates its midpoint value. The integral from $0$ to $a$
+is $-\log(1-a/H)$.
+Thus the log moment at $t$, divided by $t$, is at most the second term of $W$.
+
+For potentials, the forward edges split into two matchings. At each
+fixed length the closing edges split into two more, by alternating
+along the chains of stride $k-1$. For each of $A,B$ above use the same
+splitting. In each of the resulting groups the absolute differences
+are independent unit exponentials by the random ordering argument.
+The potential average is a weighted sum of these differences, with
+coefficient equal to the frequency of the edge divided by $2n$.
+The sum of all coefficients is $z/n$. For each vector the two forward
+groups have coefficients bounded by $(z-1)/(2an)$, and the $2r$
+closing groups by $1/(2arn)$. Thus the sum of these group bounds over
+both vectors is $2z/(an)$. Apply H\"older to the exponential moment,
+with reciprocal exponents equal to the group bounds divided by their
+sum (empty groups contribute one). Each scaled coefficient in the
+moment is at most $2rz/n$. This gives the first term of $W$ and
+proves~\eqref{eq:rectangle}. In particular, for $n=1000,m=100,r=1$,
+$a=180$ gives $W+3/t<0.261$ and $a=226$ gives $W+6/t<0.276$.
+
+For these two examples retain the exact logarithms. Write
+$D(v)=-\log(1-v)$ for this calculation. At $m=100,n=1000,r=1$ the
+forward edge at zero-based position $j$ occurs in
+$\min(j+1,99,a,a+98-j)$ segments, and has rate $999-j$.
+The preceding potential estimate uses $D(v)/v$ at $v=1/5$ before
+applying the bound by $J$. Thus \eqref{eq:rectangle} also holds with
+\begin{equation}\label{eq:rectangle-tight}
+ \widetilde W=\tfrac12D(1/5)+
+ \frac1a\sum_{j=0}^{a+97}D\left(\frac{\min(j+1,99,a,a+98-j)}{999-j}\right)
+\end{equation}
+in place of $W$. Bounding $D(v)$ by
+$\sum_{k=1}^{12}v^k/k+v^{13}/(13(1-v))$ gives
+$\widetilde W+3/180<0.250$ for $a=180$, and
+$\widetilde W+6/226<0.264$ for $a=226$. The first failure bound
+is $e^{-3}<0.05$. These are separate tests.
+
+\paragraph{Uniform numerical bounds.}
+We prove~\eqref{eq:realistic}. Fix either pair $(s,C)$ from that display. Define the floor by
+$y_*=\max(1/\sqrt n,1/\sqrt s)$. Since $F_n$ is nondecreasing it
+suffices to check $y_*$ and the intervals to its right. For each
+$m=\lceil ny_*\rceil,\ldots,n$ use the threshold $u=Cy^3$ at
+$y=\max(y_*,(m-1)/n)$ for distance $m/n$. This uses the lower endpoint
+for cost and the upper endpoint for disagreement. In particular
+$m\le ny+1$, $1/n\le y^2$.
+
+For $y<0.04$ take $(r,\alpha)=(2,0.30)$, and for
+$0.04\le y<0.17$ take $(1,0.25)$, always $a=\lfloor\alpha n\rfloor$.
+Then $a\ge1$, $l\le n$ and $H/n\ge D_0=1-y-(r-1)y^2/2$.
+With $v=1+(r+1)y/2$ and $w=v-y$, we have
+\[
+ W/y\le B(y):=vJ(2ryv)
+ +\frac{w}{D_0} J\left(\frac\alpha{D_0}\right)
+ J\left(\frac{ryw}{D_0-\alpha}\right).
+\]
+All arguments are below one even at the respective right endpoints.
+The bounds follow from $z\le nyv$ and $z-1\le nyw$.
+The function $B$ is increasing and convex by nonnegative power series.
+For the first pair $B(0.026)<2.4$ and $B(0.04)<2.54$, so by the
+chord bound we may replace $B(y)$ by $2.4+10(y-0.026)_+$.
+For the second pair $B(0.17)$ is less than $3.25$, so use $3.25$ throughout.
+
+Call the replacements $B_0(y)$. In the two ranges respectively,
+$t\ge kn$ with $k=0.596,0.22$, so the exponent of decay in
+\eqref{eq:rectangle} is at least $kn y(Cy^2-B_0(y))$.
+For the first range this is at least $5.38$ for $s=1500$ and $6.4$
+for $s=1000$. For the second it is at least $16$ and $6.7$,
+respectively. Indeed $ny\ge1/y$ and $k(Cy-B_0(y)/y)$ is increasing,
+so evaluate at $1/\sqrt s$ or $0.04$. Furthermore the displayed
+lower bound on the exponent has slope at least $2.9n$ in the first
+range and $2n$ in the second, by differentiation on each piece.
+In either range the $y$ values advance by $1/n$ except possibly for
+the first step. Thus a starting exponent $b$ and slope $cn$ cost at
+most $\eu^{-b}(2+1/(\eu^c-1))$ by the geometric series.
+
+For $y\ge0.17$ use a single full derangement at threshold
+$u_0=C\max(0.17,1/\sqrt n)^3$. Its dominating sum in
+Lemma~\ref{lem:fallback} has log moment at $n/8$ at most
+$(n/8)(6+9/5)$ by the logarithm series, since $\sum c_i^2\le18/n$.
+Here $n(u_0-7.8)/8>24$, by minimizing separately on either side of
+$n=0.17^{-2}$. Adding $\eu^{-24}$ to the preceding two series gives
+less than $0.01$ for each pair. Together with Theorem~\ref{thm:finite}
+this proves the asserted joint bound.
+
+\paragraph{Closing a single tree path.}
+For a given chart fix $0<d\le1$ and an integer $\max(2,\lceil nd\rceil)\le m\le n$. Let $\mathcal J_m$ consist
+of arcs from a strict ancestor to a descendant at tree distance at least
+$m-1$. Closing the return path along the tree gives, for $t\ge0$,
+\[
+ \Pr(F_n(d)>t\mid U,D,o,T)
+ \le\exp\left(-\sum_{(i,j)\in\mathcal J_m}
+                 (t-(-a_{ij})_+)_+\right).
+\]
+Indeed the candidate jumps are distinct off-tree arcs chosen before their
+residuals, so the probability that every such cycle costs more than $t$
+is the displayed product in exponential form. The bound may be one if
+there are no sufficiently long paths.
+
+\paragraph{A finite example.} At $n=1000$, take $x=0.095$ in the first-change bound.
+Use the sharpened rectangle estimate~\eqref{eq:rectangle-tight}
+at $m=100,r=1,a=226$ with deviation parameter $6$.
+Since $\widetilde W+6/226<0.264$ and
+$0.095/2+0.095^2/8000+\eu^{-6}<0.05$, a union bound gives
+\[
+ \Pr\{0.0000095\le F_{1000}(0.1)\le0.264\}>0.95.
+\]
+The analytic interval is wide. It requires no sampling.
+
+
+\subsection{Certifying a budget from the tree}\label{sec:treebudget}
+The preceding single-path bound may be useless when the required
+change exceeds the height. Here is a finite, simulation-free certificate
+using many disjoint returns. The information available for the
+budget decision is the chart and tree, before the residuals are
+examined. This differs both from a deterministic population forecast
+and from pricing an observed matrix.
+
+Fix a positive mesh $\Delta$, an integer cap $J$, and a target of
+$m$ changed rows. Write $T_v$ for the subtree below $v$, including $v$.
+A return from $v$ to a strict descendant $z$ closes the path from $z$
+to $v$. It moves $l(v,z)=1+\operatorname{dist}_T(v,z)$ rows and has
+cost $s_{vz}+\xi_{vz}$ with $s_{vz}=(-a_{vz})_+$.
+For $1\le k\le m$ and $j=0,\ldots,J$ set
+\[
+ E_v(k,j)=\sum_{\substack{z\in T_v\setminus\{v\}\\l(v,z)\ge k}}
+                      (j\Delta-s_{vz})_+ .
+\]
+The following recursion uses arrays of lower bounds on cost distribution
+functions. Set every array at $k=0$ equal to one at nonnegative $j$,
+and every entry at $j=-1$ equal to zero. The empty forest has entry
+zero for $k>0$. For two disjoint child forests with arrays $A,B$ form
+\[
+ (A\star B)(k,j)=
+ \max_{0\le i\le k}
+ \sum_{t=0}^j[A(i,t)-A(i,t-1)]B(k-i,j-t).
+\]
+Combine all child subtrees of $v$ using this operation in a fixed
+order, calling the output $W_v$. Define for $k>0$
+\[
+ H_v(k,j)=1-e^{-E_v(k,j)}(1-W_v(k,j)).
+\]
+
+\begin{proposition}[Conditional budget certificate]\label{prop:treebudget}
+Conditionally on the structure of Convention~\ref{conv}, for the root $o$,
+\[
+ \Pr\{F_n(m/n)\le j\Delta\mid U,D,o,T\}\ge H_o(m,j).
+\]
+In particular the first grid entry with $H_o(m,j)\ge1-\alpha$
+certifies a conditional $(1-\alpha)$ budget. The mesh, cap, combination
+order and choice among certified entries may depend on the structure.
+A grid need not have a qualifying entry.
+\end{proposition}
+\begin{proof}
+Use only disjoint returns within each forest. Their optimum cost for
+at least $k$ changes is infinity if infeasible. Round that cost up to
+the grid and send overflow to infinity. These rounded costs are
+independent across disjoint child forests since they depend on disjoint
+residual sets. By induction, for a fixed split $i,k-i$ they are
+stochastically bounded above by independent grid variables with
+distribution functions $A(i,\cdot)$ and $B(k-i,\cdot)$, with any
+missing mass at infinity. Their sum bounds the rounded combined cost,
+since rounding up twice cannot save cost. The sum in the display is the
+distribution function of that dominating sum. Each split gives a lower
+bound on the same probability. Their pointwise maximum remains a
+nondecreasing lower bound and defines another grid distribution.
+This does not assume independence between splits.
+
+A return with top $v$ uses a residual from row $v$, independent of
+all returns inside child subtrees. The chance that none of these
+single returns achieves the whole quota at the specified budget is
+$e^{-E_v(k,j)}$. Failure of both strategies therefore has probability
+at most $e^{-E_v(k,j)}(1-W_v(k,j))$. This proves the induction, and
+the constructed cycles are feasible assignments by disjointness.
+\end{proof}
+
+A binary combination costs $O(m^2 J^2)$ arithmetic operations by
+direct evaluation. The bound may miss improvements using several
+jumps on one cycle or a return through $v$ together with disjoint
+returns below it. For a star with only one possible disjoint return
+at a time it cannot certify $m>2$. No performance guarantee at a
+typical chart is claimed. The matrix-specific test of
+Section~\ref{sec:finiteprice} is available after costs are revealed.
+
+\paragraph{A comparison without any chart information.}
+For $n=10{,}000$, substituting $(m,r,a)=(500,1,930)$ and
+$(1000,1,610)$ into \eqref{eq:rectangle} gives
+$W+3/(ar)<0.113$ and $<0.239$, respectively. Since $e^{-3}<0.05$,
+these are sufficient population budgets, separately. Combining with
+Proposition~\ref{prop:strip} brackets the two $95$th percentiles as
+\[
+ 0.00002995<q_{.95}(F_{10000}(.05))\le0.113,\qquad
+ 0.00005991<q_{.95}(F_{10000}(.1))\le0.239 .
+\]
+These analytic bounds are wide. The much smaller budgets in Appendix O
+use an additional statistical inference.

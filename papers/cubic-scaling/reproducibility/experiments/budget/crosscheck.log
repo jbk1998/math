@@ -1,0 +1,9 @@
+one-sided per-edge error in integer units at most 1.0012692607825617
+All 10000 geometric skip thresholds independently verified.
+index 0 row, column and continuous cost check 390528 arcs
+independent penalty optima 14 ties with changed counts 0 best cycles [87057482183, 754036586493] reported [87057482183, 754036586493]
+index 42 row, column and continuous cost check 390893 arcs
+independent penalty optima 15 ties with changed counts 0 best cycles [124455850703, 864399369190] reported [124455850703, 864399369190]
+index 127 row, column and continuous cost check 392234 arcs
+independent penalty optima 13 ties with changed counts 0 best cycles [84353627711, 866199541606] reported [84353627711, 866199541606]
+passed 42 independent price checks

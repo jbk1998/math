@@ -1,0 +1,461 @@
+%======================================================================
+\section{The lower bound}\label{sec:lower}
+%======================================================================
+
+\begin{theorem}[All-distance lower bounds]\label{thm:finite}
+For every $n\ge2$ and $0<a\le10^{-3}$,
+\[
+ \Pr\{\text{some }\pi\ne\sigma\text{ has }R(\pi)<a\max\{d_n(\pi)^3,n^{-3/2}\}\}\le 40a.
+\]
+In particular, with probability at least $0.96$, simultaneously for every $0<d\le1$,
+$F_n(d)\ge10^{-3}d^3$. For deterministic $0<b_n\le1$ with $b_n\sqrt n\to\infty$,
+for every fixed $0<a<1/81$, the probability that $F_n(d)\ge a d^3$
+throughout $[b_n,1]$ tends to one.
+For $0<a<1/9$ the same conclusion holds on $[b_n,d_a]$
+for some fixed $d_a>0$. In particular, when $d=d(n)\to0$ and
+$d\sqrt n\to\infty$,
+\[
+ \liminf_n\frac{\E F_n(d)}{d^3}\ge\liminf_n\frac{G_n(d)}{d^3}
+ \ge\frac1{9}.
+\]
+Moreover, for every $n\ge2$ and $0<d\le1$,
+\[
+  \E F_n(d)\ge G_n(d)\ge d^3/34^2 .
+\]
+\end{theorem}
+
+Section~\ref{sec:finite} proves the theorem.
+
+\subsection{Climbs and jumps}
+Fix an eligible pair $(o,T)$ and a permutation $\pi\ne\mathrm{id}$. Let $M(\pi)=\{i:\pi(i)\ne i\}$, so
+$|M(\pi)|=n\,d_n(\pi)$. An arc $(i,\pi(i))$ with $i\in M(\pi)$ is a \emph{tree step} if it is an arc of $T$, i.e.
+$\pi(i)=\parent(i)$, and a \emph{jump} otherwise. Let $k=k(\pi)$ be the number of jumps.
+
+\begin{lemma}\label{lem:climbs}
+(a) $k\ge1$, and $R(\pi)\ge\sum_{e\in J(\pi)}\xi_e$, where $J(\pi)$ is the set of $k$ jump arcs; these are distinct
+arcs off $T$.
+
+(b) $M(\pi)$ is the disjoint union of $k$ \emph{climbs}: tree paths $v,\parent(v),\dots,\parent^{\ell-1}(v)$,
+$\ell\ge1$, each starting at the head of a jump and ending at the tail of a jump.
+
+(c) For every integer $h\ge1$, $|M(\pi)|\le kh+|V_{\ge h}(T)|$.
+\end{lemma}
+
+\begin{proof}
+(a) Every nontrivial cycle of $\pi$ is a directed cycle of $\vec K_n$, and $T$ contains no directed cycle, so every
+cycle contains a jump. By \eqref{eq:Rpi}, $R(\pi)=\sum_iR_{i,\pi(i)}$; diagonal terms and tree steps contribute zero
+and a jump $e$ contributes $R_e=(-a_e)_++\xi_e\ge\xi_e$ (Proposition~\ref{prop:chart}). Distinct rows give distinct
+arcs.
+
+(b) Cut each nontrivial cycle of $\pi$ just after each of its jumps. Each piece starts at the head of a jump and is
+followed by tree steps until the tail of the next jump, i.e. it is a tree path.
+
+(c) Heights increase strictly along a tree path toward the root, so a climb contains at most $h$ vertices of height less than $h$.
+\end{proof}
+
+\begin{lemma}[Counting]\label{lem:count}
+Given $(o,T)$, for every integer $k\ge1$ and real $B>0$, the permutations with exactly $k$ jumps and
+$|M(\pi)|<2B$ have at most $n^k(2B)^k/k!$ distinct jump sets $J(\pi)$.
+\end{lemma}
+
+\begin{proof}
+Such a $\pi$ is determined by: the set of the $k$ climb starts ($\le\binom nk\le n^k/k!$ choices); the climb lengths,
+listed in increasing order of the starts, which are positive integers with sum $|M(\pi)|\le\lceil2B\rceil-1$ and are
+encoded by their strictly increasing partial sums in $[1,\lceil2B\rceil-1]$ ($\le\binom{\lceil2B\rceil-1}k\le(2B)^k/k!$
+choices; the climbs and their tops are then determined by $T$); and the bijection sending each climb top to the start
+of the next climb ($\le k!$ choices), which determines $J(\pi)$. Codes that do not come from a permutation with
+exactly $k$ jumps are simply not used.
+\end{proof}
+
+
+\subsection{A finite-size lower bound via random starts}\label{sec:finite}
+The proof counts alternatives with disjoint climbs directly in the random
+tree. After prescribing these paths, we contract them and sum the weights
+of the remaining trees. A comparison with sampling without replacement
+then bounds the cost in probability of having no collision. No height
+or image estimate is needed.
+
+\paragraph{Averaging the prefixes.}
+Write $z_r=r(n-r)S_r/n$, $1\le r<n$. By Proposition~\ref{prop:spacings} these are independent
+unit exponentials. Given $U$ alone, the auxiliary map $f$ has independent rows with transition probabilities
+\[
+ Q(x,j)=\E\bigl[\one_{\{k_x\ge j\}}/k_x\mid U\bigr].
+\]
+Put $w_j=\Pr(k_1\ge j\mid U)$, $p_j=Q(j,1)$, $\mu=n^{-1}\sum_j w_j$ and $B=\sum_j p_j$.
+The vectors $w,p$ and each row of $Q$ are nonincreasing in the column index, and
+\begin{equation}\label{eq:annealed}
+    w_j/n\le Q(x,j)\le p_j,\qquad p_j\ge1/n.
+\end{equation}
+Indeed, the conditional laws of $k_x$ increase stochastically with $x$ by the survival
+formula of Proposition~\ref{prop:spacings}(d), which gives the lower bound and the monotonicity of $p$.
+If $x\le j$, the law of $k_x$ given $k_x\ge j$ and $U$ is that of $k_j$ given $U$, by division of the
+survival probabilities. If $x>j$, use $Q(x,j)=p_x\le p_j$.
+
+Let $\mathcal E=\{\mu\ge2/5,\ B\le3\}$. We claim
+\begin{equation}\label{eq:finitegood}
+  \Pr(\mathcal E^c)\le 2\eu^{-n/50}.
+\end{equation}
+In fact $w_j=\exp(-\sum_{r<j}z_r/(n-r))$. By the exponential order-statistic spacing identity,
+$w_2,\dots,w_n$ have the joint law of the decreasing order statistics of $n-1$ independent uniforms
+on $(0,1)$. Hence $n\mu$ has the law of one plus their sum, and Hoeffding gives
+$\Pr(\mu<2/5)\le\eu^{-n/50}$. Also, summation by parts gives
+\[
+ p_j=\frac1n+\sum_{v=j}^{n-1}\frac{\Pr(k_j\le v\mid U)}{v(v+1)}
+ \le\frac1n+\sum_{r=j}^{n-1}\frac{z_r}{n-r}\left(\frac1r-\frac1n\right)
+ =\frac1n\left(1+\sum_{r=j}^{n-1}z_r/r\right).
+\]
+Thus $B\le1+n^{-1}\sum_{r<n}z_r$ and $\Pr(B>3)\le2^{n-1}\eu^{-n}$ by the exponential
+moment at $1/2$. This proves \eqref{eq:finitegood}.
+
+\paragraph{Exact moved counts.}
+For a fixed ordered list of $k$ positive lengths summing to $m$ (in
+vertices), take $k$ independent uniform starting labels with replacement,
+independent of the tree. Follow parents for those lengths. Let $V_0$
+mean that all paths exist and their $m$ vertices are distinct.
+Write $v_{m,k}$ for the maximum probability of $V_0$ over the lists.
+The expected number of permutations moving $m$ rows with $k$ jumps
+and excess at most $b$ is bounded by
+\begin{equation}\label{eq:finitecode}
+ v_{m,k}\frac{n^k}{k!}\binom{m-1}{k-1} k!\frac{b^k}{k!}
+ \le v_{m,k}\frac{k}{m}\frac{(bnm)^k}{(k!)^2}.
+\end{equation}
+Indeed, for each ordered length list, the expected number of ordered
+starts giving disjoint paths is $n^k\Pr(V_0)$. Each permutation is
+represented $k!$ times by ordering its climbs, with lengths carried
+along. There are at most $k!$ wirings. The last factor comes from
+Lemma~\ref{lem:simplex} for each valid wiring given the full chart and
+tree, before averaging. This also proves the bound restricted to any
+event depending only on $U$, with $v_{m,k}$ replaced by the maximum
+joint probability of that event and $V_0$.
+
+\paragraph{Counting only disjoint paths.}
+Put $B_2^*=n\sum_j p_j^2$. For $n\ge70$ we will use
+\begin{equation}\label{eq:prefmom}
+ \left\|\frac{B_2^*+(B_2^*)^2}{\mu}\right\|_2\le150.
+\end{equation}
+Indeed by the arithmetic-geometric mean inequality applied to the $w_j$,
+$\E\mu^{-4}\le(1-4/n)^{-(n-1)}\le\exp(4n/(n-4))<100$.
+The sums $\sum_{r=j}^{n-1}z_r/r$ are distributed jointly as the decreasing
+order statistics of $n-1$ independent unit exponentials, with a zero
+appended. The bound on $np_j$ following~\eqref{eq:finitegood} therefore
+dominates $B_2^*$ by a mean of $n$ independent copies of $V=(1+X)^2$,
+where $X$ is unit exponential (replace the zero by an extra sample).
+By Jensen this mean has eighth moment at most that of the mean of
+64 copies, by taking a uniform subset of 64. For explicit arithmetic,
+let $M_{i,j}$ be the $j$th moment of a sum of $i$ copies divided by 64.
+Starting with $M_{0,j}=\one_{\{j=0\}}$, the binomial recurrence
+\[
+ M_{i+1,j}=\sum_{a=0}^j\binom ja M_{i,j-a}64^{-a}
+              \sum_{b=0}^{2a}\binom{2a}b b!
+\]
+gives $M_{64,8}<6^8$. H\"older gives~\eqref{eq:prefmom}, since
+$100^{1/4}(6+6^2)<150$.
+
+For $n\ge70$ and $m\ge3$ we claim
+\begin{equation}\label{eq:disjoint}
+ v_{m,k}\le500\exp(-2m^2/(9n)).
+\end{equation}
+We give details because the tree rows themselves are dependent.
+
+Given $U$, the probability of a specific eligible rooted tree after averaging
+over the prefixes is $n p_o\prod_{i\ne o}Q(i,\parent(i))$, by
+Propositions~\ref{prop:forest} and~\ref{prop:spacings}. Fix a distinct
+list of labels for our directed paths. Contract each path to its endpoint,
+leaving unused labels as singleton components. Write $L$ for the set of
+endpoints including singletons, and $C_j$ for component $j\in L$. The
+unforced outgoing choices have stochastic matrix
+$P_{ij}=\sum_{v\in C_j}Q(i,v)$ on $L$. Given the labels, summing tree
+weights gives the product of the forced transitions times
+$n\sum_{j\in L}p_j\tau_j$, where $\tau_j$ is the sum of products of
+$P$-entries over trees oriented to $j$. Indeed each intercomponent arc
+can land anywhere in its target component. The root is necessarily an
+endpoint.
+
+Here is a direct bound on the completion factor. Write
+$P=\mu\mathbf1\nu^\top+A$ with
+$\nu_j=\sum_{v\in C_j}w_v/(n\mu)$, so $A\ge0$ has row sums
+$1-\mu$. For a stochastic matrix, the principal cofactor of $I-P$ deleting
+$j$ equals $\tau_j$: expand the determinant of the remaining rows as
+the probability of no directed cycle outside $j$, by inclusion--exclusion
+over disjoint cycles, allowing loops. Equivalently the determinant terms
+are partial permutations with sign $(-1)$ per cycle. Since $P$ is positive,
+the right nullspace of $I-P$ consists of constants by the maximum principle.
+Thus its adjugate is $\mathbf1\tau^\top$ and $\tau^\top P=\tau^\top$.
+The rank-one determinant identity gives
+\[
+ \mu\sum_j\tau_j=\det(I-A)\le1.
+\]
+The last determinant is again the probability of no cycles, with missing
+row mass sent to a cemetery state. This also covers one component.
+Since $P_{ij}\le\sum_{v\in C_j}p_v$, stationarity yields
+\[
+ n\sum_{j\in L}p_j\tau_j
+ \le\frac1\mu\left(B_2^*+
+ n\sum_{j\in L}\sum_{v\in C_j\setminus\{j\}} p_jp_v\right).
+\]
+
+It remains to sum the forced products, including $n^{-k}$ for the starts.
+These are the weights of independent walks using fresh $Q$ draws, with
+uniform restarts at the specified path boundaries. For the first term use
+these draws unchanged. For each cross term, the two marked positions
+(endpoint and earlier vertex) are distinct. At each such position, the
+ordinary draw probability of label $i$, multiplied by $p_i$, is at most
+$p_i^2$. Replace the draw by the distribution proportional to $p_i^2$
+and pull out $B_2^*/n$ per marked position. All draws remain nonincreasing
+in rank. Only at these two positions can the lower bound $w_i/n$ fail.
+
+\paragraph{Comparison with a shuffled deck.}
+Retain $l=m-2$ unmarked draws (omit two arbitrary positions in the
+unweighted case), requiring distinctness just among these draws.
+Conditional on past retained draws and $U$, the next draw has a
+nonincreasing law with masses at least $w_j/n$, by mixing over any
+omitted draws. Generate a new process by normalizing this law at each
+step on the labels still unused. The probability of distinctness in
+the original sequence is the expectation in this process of the product
+of the normalizing masses, by multiplying transition probabilities.
+For successive generated labels $Y_1,\ldots,Y_l$ this product is at most
+\[
+ \exp\left(-\frac1n\sum_{i=1}^l(l-i)w_{Y_i}\right).
+\]
+Couple each rank in the remaining ordered list, by a common uniform
+quantile, to a uniform rank in a second deck sampled without replacement.
+The former rank is always smaller or equal by monotonicity. For every
+initial segment of labels, the first process has taken at least as many
+from it at every time. Indeed the only possible loss of this inequality
+starts from equal counts, when both decks have equally many remaining
+in that segment. Thus every partial sum of weights in the first process
+dominates its counterpart in the second, as $w$ is decreasing. Summing
+these partial sums shows that the distinctness probability is bounded by
+\[
+ g_l(U)=\E\left[\exp\left(-\frac1n\sum_{i=1}^l(l-i)w_{J_i}\right)
+                         \,\middle|\,U\right],
+\]
+where the $J_i$ are the first labels of an independent random permutation.
+
+Averaging this last expression is especially simple. A random reshuffling
+of the $w_j$ gives independent uniforms except for a random position
+occupied by one. Replacing that one by a fresh uniform increases the
+exponential. By conditional Jensen and
+$\E\exp(-t W)\le\exp(-t/2+t^2/24)$ for a uniform $W$ on $[0,1]$,
+\[
+ \E g_l(U)^2\le\exp\left(-\frac{l(l-1)}{2n}
+    +\frac{l(l-1)(2l-1)}{36n^2}\right)
+ \le \exp\left(-\frac{4l(l-1)}{9n}\right).
+\]
+The uniform bound follows by comparing the series of $\sinh(x)/x$
+and $\exp(x^2/6)$ at $x=t/2$, using $(2j+1)!\ge6^j j!$.
+There are at most $m$ cross terms, each with prefactor
+$n(B_2^*/n)^2/\mu$, so the completion bound summed over labels is at most
+$(B_2^*+(B_2^*)^2)g_l(U)/\mu$. Apply Cauchy--Schwarz and
+\eqref{eq:prefmom}, using $m^2-l(l-1)\le5n$ and
+$150\exp(10/9)<500$, to obtain~\eqref{eq:disjoint}.
+
+\paragraph{Summation and expectation.}
+Write $Z_{n,r}$ for the minimum of $R(\pi)/\max\{d_n(\pi)^3,n^{-3/2}\}$
+over permutations moving at least $r$ rows. Use the elementary series
+estimate $\sum_{k\ge1} kx^{2k}/(k!)^2\le x^2\eu^{2x}$, obtained by
+removing one factorial factor $k$ and comparing with a product of
+exponential series. Fix $0<a\le10^{-3}$.
+
+For $m<\sqrt n$, use threshold $a n^{-3/2}$ in~\eqref{eq:finitecode}
+and the trivial path probability one. The sum over $k$ is then at most
+$(a/\sqrt n)\exp(2\sqrt{am/\sqrt n})$. Summing over these $m$ costs
+at most $2a$.
+For $\sqrt n\le m\le\sqrt{70n}$ a violation requires
+$T_n^*<70a/n$, since the price per unit disagreement is then less
+than $a(m/n)^2$. Theorem~\ref{thm:first}, whose proof uses only the chart,
+bounds this probability by
+$(n-1)70a/(2n)+(70a)^2/(8n)\le35a$ for all these $m$ together.
+
+For $m>\sqrt{70n}$ we necessarily have $n>70$. Apply
+\eqref{eq:disjoint} in~\eqref{eq:finitecode} with $b=a(m/n)^3$.
+With $x=\sqrt a\,m^2/n$, $2/9-2\sqrt a>0.158$.
+Thus the remaining contribution is at most
+\begin{equation}\label{eq:finitefail}
+ 500a\sum_{m>\sqrt{70n}}^n\frac{m^3}{n^2}\exp(-0.158 m^2/n)<3a.
+\end{equation}
+Indeed $x^3\exp(-u x^2)$ decreases above $\sqrt{70}$ for $u=0.158$.
+Its integral there plus the boundary term for mesh $1/\sqrt n$,
+multiplied by 500, is at most
+$500\eu^{-70u}((1+70u)/(2u^2)+70)<3$.
+This proves $\Pr(Z_{n,1}<a)\le40a$.
+For $r/\sqrt n\to\infty$ only the last range remains. For every
+fixed $0<a<1/81$ the same final sum starting at $r$ with exponent
+$2/9-2\sqrt a>0$ tends to zero.
+
+Finally $Z=Z_{n,1}>0$ almost surely. Integrating its lower tail gives
+$\E Z^{-1/2}\le32+40\int_{32}^\infty x^{-2}\,dx<34$.
+For any possibly randomized assignment, H\"older's inequality gives
+\[
+ \E d_n(\pi)\le\E[R(\pi)^{1/3}Z^{-1/3}]
+ \le(\E R(\pi))^{1/3}(\E Z^{-1/2})^{2/3}.
+\]
+Taking the infimum and using $G_n(d)\le\E F_n(d)$ proves the expected bound of Theorem~\ref{thm:finite}.
+
+\paragraph{A stronger coefficient at shrinking distances.}
+We prove the following refinement. For each $0<a<1/9$ there is
+$d_a>0$ such that, whenever $b_n\sqrt n\to\infty$, with probability
+tending to one
+\begin{equation}\label{eq:mesolower}
+ F_n(d)\ge a d^3\quad(b_n\le d\le d_a).
+\end{equation}
+We use the stationary frequencies of the fresh transition chain to sharpen
+the cost of avoiding a repeat. The finite bound just proved remains available
+without this refinement.
+
+\paragraph{Stationary law and exceptional positions.}
+By the prefix identity,
+$w_i Q(i,j)=w_{\max(i,j)}p_{\max(i,j)}=w_j Q(j,i)$.
+Thus $\pi_j=w_j/(n\mu)$ is stationary. On the event
+$\mathcal D_{\rm path}$ of Section~\ref{sec:probes} we have
+$\mu\ge.49$ and $B_2^*\le(1+\sqrt{2.1})^2<6$.
+Impose also $\max_j |w_j-(1-j/n)|=o(1)$ with a deterministic tolerance
+tending to zero slowly enough. The order-statistic representation and
+a finite grid show this still has probability tending to one. Consequently
+$\max n\pi_j\le3$ and $q_n=n\sum_j\pi_j^2\to4/3$ on this event.
+
+Fix $2\sqrt a<\rho<2/3$. Consider $b_n n\le m\le\delta n$
+and $k\le\epsilon m$, with positive $\epsilon,\delta$ chosen below.
+Use the preceding completion bound with unchanged starts or at most two
+positions replaced by draws proportional to $p_i^2$. Call all $k$ starts
+and these replacement positions exceptional. The combined prefactors are
+at most $(6+36)/.49$ since at most $n$ cross terms occur. Drop the
+distinctness requirement on the exceptional positions. Generate all
+positions in order, drawing exceptional ones from their given laws and
+ordinary ones by $Q$ from the last actual label, excluding earlier
+\emph{ordinary} labels and renormalizing. The probability of distinctness
+among ordinary labels is the expectation of the product of retained masses
+in this modified process, without conditioning the exceptional draws on success.
+
+\paragraph{Uniform empirical control.}
+Let $Y_i$ be the generated labels, $g(i)=n\sum_jQ(i,j)\pi_j$, so $0\le g\le3$
+and $\pi g=q_n$. For $f$ equal to $g$ or an initial interval indicator,
+$u=\sum_{l\ge0}(Q^lf-\pi f)$ satisfies
+$\|u\|_\infty\le 6/.49$ by \eqref{eq:annealed} and $u-Qu=f-\pi f$.
+Each ordinary transition changes $Q$ by at most $\sqrt{6\delta}$ in total
+variation by Cauchy--Schwarz. Each exceptional transition costs at most one.
+For each prefix of length $i$ sum the Poisson equation up to $i-1$, adding and
+subtracting the actual conditional expectation of $u(Y_{j+1})$. The error
+besides the bounded martingale differences is at most
+$3+2\|u\|_\infty(1+k+2+m\sqrt{6\delta})$. For each prescribed $\eta>0$
+take $\epsilon,\delta$ small enough. By the bounded-difference martingale
+inequality and a union bound over the $n+1$ tests and $i\le m$, except with
+probability $\exp(-c_\eta m)$ we then have
+\[
+ \left|\sum_{l\le i}g(Y_l)-i q_n\right|\le\eta m,\quad
+ \left|\sum_{\substack{l\le i\\l\ {\rm ordinary}}}\one_{\{Y_l\le j\}}
+                  -i\sum_{v\le j}\pi_v\right|\le\eta m
+\]
+for all $i,j$. For the second estimate first target $\eta/2$ and then remove
+at most $k+2$ terms. The polynomial union factor is absorbed since
+$m/\sqrt n\to\infty$. These estimates are uniform bounds for each specified
+list, so no simultaneous event over all lists is required.
+
+\paragraph{Accumulated collision probability.}
+Before an ordinary position $i+1$, truncate its decreasing row $Q(Y_i,j)$ at
+$M/n$. The discarded row mass is at most $6/M$ by its square sum.
+Summation by parts against the second discrepancy gives a lower bound on the
+probability mass excluded at that step of
+\[
+ \frac i n g(Y_i)-(18/M+\eta M)\frac m n .
+\]
+Here the first error uses $\max n\pi_j\le3$. Sum over steps, bounding
+the omitted exceptional terms by $3(k+2)m/n$. Partial summation of the first
+discrepancy gives a total lower bound
+\[
+ \left(q_n/2-18/M-\eta M-2\eta-3\epsilon-O(1/m)\right)m^2/n.
+\]
+Choose $M$ large, then $\eta$ small, then $\epsilon,\delta$ small, so the
+parenthesis exceeds $\rho$ for large $n$. Further require
+$\rho\delta<c_\eta$. On the good event the product of the retained masses
+is at most $\exp(-\rho m^2/n)$, and the exceptional probability is bounded
+by the same expression. This proves the required path estimate with an
+absolute prefactor for $k\le\epsilon m$.
+
+For $k>\epsilon m$, use $v_{m,k}\le1$ in \eqref{eq:finitecode}. With
+$b=a(m/n)^3$ the contribution is at most
+$(\eu^2 a\delta^2/\epsilon^2)^k$. Take $\delta$ even smaller so the base
+is below $1/2$. The double sum tends to zero since $m\ge b_n n\to\infty$.
+For smaller $k$, the series calculation of \eqref{eq:finitefail} now gives
+an upper bound on failure on this chart event of a constant times
+\[
+ \sum_{m\ge b_n n}\frac{m^3}{n^2}\exp\bigl(-(\rho-2\sqrt a)m^2/n\bigr)=o(1).
+\]
+For $m>\delta n$, the preceding all-distance estimate supplies the lower bound
+$10^{-3}\delta^3$ with high probability. Taking
+$d_a=\delta\min(1,(10^{-3}/a)^{1/3})$ proves~\eqref{eq:mesolower}.
+
+Let $d=d(n)\to0$ with $d\sqrt n\to\infty$.
+For the lower limit of $G_n(d)/d^3$ it suffices to consider subsequences
+on which this ratio is bounded. Take assignments of expected disagreement
+at least $d$ and expected excess at most $G_n(d)+d^3/n=O(d^3)$. Write $X$ for their disagreement.
+For any fixed $0<\lambda<1$, the preceding proof with $b_n=\lambda d$
+gives $R\ge aX^3$ simultaneously for $\lambda d\le X\le\delta$
+outside an event of probability $o(1)$. Also $\Pr(X>\delta)=o(1)$
+by the positive high-probability lower bound at $\delta$ and Markov.
+Let $A$ be the union of these two exceptional events. As $Z=Z_{n,1}$
+satisfies $\Pr(Z^{-1/2}>v)\le 40/v^2$ for $v\ge32$,
+$\E[Z^{-1/2}\one_A]=o(1)$ by truncation. H\"older gives
+\[
+ \E[X\one_A]\le(\E R)^{1/3}(\E[Z^{-1/2}\one_A])^{2/3}=o(d).
+\]
+The remaining values $\lambda d\le X\le\delta$ outside $A$ carry
+mean at least $(1-\lambda-o(1))d$. Jensen gives the lower bound
+$a(1-\lambda-o(1))^3d^3$ for expected excess. Letting $\lambda\downarrow0$
+and $a\uparrow1/9$ proves the assertion about expectations.
+
+\subsection{A finite test using overlap penalties}\label{sec:finiteprice}
+The lower bound has a useful interpretation for the penalized problem. For $s>0$ define
+\[
+ P_n(s)=\max_\pi\{s d_n(\pi)-R(\pi)\}.
+\]
+For each matrix this can be computed by adding $s/n$ to each edge of the original optimum
+and solving another assignment problem. The new minimum is $E(\sigma)+s-P_n(s)$.
+With $Z=Z_{n,1}$, maximizing $sx-Zx^3$ over $x\ge0$ gives
+\[
+  P_n(s)\le\frac{2s^{3/2}}{3\sqrt{3Z}},\qquad
+  \E P_n(s)\le\frac{2\cdot34}{3\sqrt3}\,s^{3/2}.
+\]
+For an upper bound on $F_n$ one also needs a witness with enough disagreement.
+The following deterministic criterion illustrates the missing information.
+
+\begin{proposition}\label{prop:fourprices}
+Fix $0<d\le1$ and $s>0$. If $P_n(4s)-P_n(2s)\ge2sd$, then
+\[
+ sd-P_n(s)\le F_n(d)\le P_n(8s)-2P_n(4s).
+\]
+\end{proposition}
+\begin{proof}
+Every feasible permutation has $R(\pi)\ge sd-P_n(s)$. Take an optimizer at $4s$, of
+disagreement $x$ and excess $r$. Evaluating it at $2s$ gives
+$2sx\ge P_n(4s)-P_n(2s)$, so $x\ge d$. Evaluating it at $8s$ gives
+$P_n(8s)\ge8sx-r=2P_n(4s)+r$. Thus $F_n(d)\le r\le P_n(8s)-2P_n(4s)$.
+\end{proof}
+At $s=d^2$ this tests the cubic scale with four ordinary assignment solves after determining
+$\sigma$. A failed test gives no converse. On every shrinking interval in Theorem~\ref{thm:all-window}
+the condition holds simultaneously with probability tending to one.
+Indeed apply its price statement with a fixed enlargement of the interval.
+The increment divided by $d^3$ tends uniformly in probability to
+$(2B/3)(8-2^{3/2})>2$.
+
+\paragraph{An instance-wise test.}
+For a finite set of nonnegative prices $s$ including zero, write $x_s,r_s$ for the
+disagreement and excess of an optimizer at price $s$. For each integer $m\ge1$
+with $m\le n$ and $(m-1)/n<d\le m/n$,
+\[
+  \max_s\{r_s+s(m/n-x_s)\}\le F_n(d)\le
+  \min_{s:\,nx_s\ge m}r_s
+\]
+with an empty minimum interpreted as infinity. This follows by comparing
+each penalized optimum with all feasible permutations, and using each
+feasible optimizer as a witness. Checking the lower inequality against a
+cubic at the right endpoint and the upper inequality at the left endpoint
+certifies an entire interval, clipping the endpoints to the range of interest.
+
+If the entries are perturbed by at most $\delta$ and the original gap exceeds
+$2n\delta$, the optimum remains unchanged and the bounds remain valid after
+subtracting $2n\delta$ on the left and adding it on the right. Indeed every
+fixed excess changes by at most that amount. A sufficient test of the gap
+is that the directed graph of off-diagonal arcs of reduced cost at most
+$2n\delta$ be acyclic: any alternative of excess at most $2n\delta$
+would contain a cycle in this graph.

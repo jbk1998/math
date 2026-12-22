@@ -1,0 +1,79 @@
+\section{Preliminaries}\label{sec:prelim}
+%======================================================================
+
+We use the following classical facts (see, e.g.,~\cite{BoucheronLugosiMassart2013} for concentration inequalities):
+Markov, Chebyshev and Cauchy--Schwarz inequalities; Kolmogorov's maximal
+inequality for sums of independent centered square-integrable variables; Hoeffding's lemma
+($\E\eu^{\lambda(X-\E X)}\le\eu^{\lambda^2(b-a)^2/8}$ for $X\in[a,b]$) and Hoeffding's inequality; Bernstein's
+inequality for independent centered summands bounded above by $b$ with variance sum $V$,
+\[
+  \Pr\Bigl(\sum X_i\ge t\Bigr)\le\exp\Bigl(-\frac{t^2}{2(V+bt/3)}\Bigr);
+\]
+the Efron--Stein inequality $\Var F\le\frac12\sum_i\E(F-F^{(i)})^2$, where $F^{(i)}$ is computed with the $i$-th
+independent coordinate replaced by an independent copy; and McDiarmid's inequality
+$\Pr(F\le\E F-t)\le\exp(-2t^2/\sum_ic_i^2)$ for $F$ of independent coordinates with bounded differences $c_i$.
+We also use the change of variables formula, Fubini--Tonelli, and elementary exponential and Gamma integrals.
+For the limit argument we also use standard compactness and fixed point theorems,
+conditional expectations, the Poisson insertion formula and integrality of bipartite flows.
+
+\begin{lemma}[Adapted Bernoulli lower tail]\label{lem:bernoulli}
+Let $I_1,\dots,I_\ell\in\{0,1\}$ be adapted to a filtration $(\mathcal F_j)$ with $\Pr(I_j=1\mid\mathcal
+F_{j-1})\ge p$ for every $j$. Then $\Pr(\sum_jI_j\le p\ell/2)\le\eu^{-p\ell/8}$.
+\end{lemma}
+
+\begin{proof}
+$\E[2^{-I_j}\mid\mathcal F_{j-1}]=1-\frac12\Pr(I_j=1\mid\mathcal F_{j-1})\le1-p/2\le\eu^{-p/2}$, so by iterated
+conditioning $\E2^{-\sum I_j}\le\eu^{-p\ell/2}$. By Markov,
+$\Pr(\sum I_j\le p\ell/2)\le2^{p\ell/2}\eu^{-p\ell/2}=\exp(-p\ell(1-\log2)/2)\le\eu^{-p\ell/8}$, since
+$(1-\log2)/2>0.15>1/8$.
+\end{proof}
+
+\begin{lemma}[Weighted exponential deviations]\label{lem:wexp}
+Let $\epsilon_1,\dots,\epsilon_N$ be independent $\Exp(1)$ and $c_1,\dots,c_N\ge0$ deterministic, not all zero.
+For $t>0$,
+\[
+  \Pr\Bigl(\Bigl|\sum_sc_s(\epsilon_s-1)\Bigr|\ge t\Bigr)\le2\exp\Bigl[-\min\Bigl(\frac{t^2}{4\sum_sc_s^2},
+  \frac{t}{4\max_sc_s}\Bigr)\Bigr].
+\]
+Each one-sided tail $\Pr(\pm\sum_sc_s(\epsilon_s-1)\ge t)$ is bounded by the same expression without the factor $2$.
+\end{lemma}
+
+\begin{proof}
+For $0\le x\le1/2$, $\log\E\eu^{x(\epsilon-1)}=-x-\log(1-x)=\sum_{k\ge2}x^k/k\le\frac{x^2}{2(1-x)}\le x^2$ and
+$\log\E\eu^{-x(\epsilon-1)}=x-\log(1+x)\le x^2/2$. For $\lambda\ge0$ with $\lambda\max c_s\le1/2$, Markov gives
+$\Pr(\pm\sum c_s(\epsilon_s-1)\ge t)\le\exp(-\lambda t+\lambda^2\sum c_s^2)$. Take
+$\lambda=\min(t/(2\sum c_s^2),1/(2\max c_s))$. If the first term is the minimum the exponent is
+$-t^2/(4\sum c_s^2)$; otherwise $\lambda\sum c_s^2\le t/2$ and the exponent is at most $-\lambda t/2=-t/(4\max
+c_s)$.
+\end{proof}
+
+\begin{lemma}[Simplex bound]\label{lem:simplex}
+If $\epsilon_1,\dots,\epsilon_k$ are independent $\Exp(1)$ then $\Pr(\sum_{i\le k}\epsilon_i\le t)\le t^k/k!$
+for $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+The joint density is at most one on $\R_+^k$ and $\{x\in\R_+^k:\sum x_i\le t\}$ has volume $t^k/k!$.
+\end{proof}
+
+\begin{lemma}[Gamma upper tail]\label{lem:gammatail}
+For every integer $m\ge1$, if $G\sim\Gam(2m-1,1)$ then $\Pr(G>3m)\le\eu^{-0.18m}$.
+\end{lemma}
+
+\begin{proof}
+Let $k=2m-1<3m$ and $\theta=1-k/(3m)\in(0,1)$. By Markov,
+$\Pr(G>3m)\le\eu^{-3m\theta}(1-\theta)^{-k}=\exp(-3m+k+k\log(3m/k))$. Now
+$k\log(3m/k)=k\log\tfrac32+k\log\tfrac{2m}{2m-1}\le k\log\tfrac32+1$ since $\log(1+1/k)\le1/k$. Hence the
+exponent is at most $-m+(2m-1)\log\tfrac32\le-m+2m\cdot0.41=-0.18m$, using $\log\frac32<0.41$
+(use $1+.41+.41^2/2+.41^3/6>1.5$).
+\end{proof}
+
+\begin{lemma}[Stochastic domination]\label{lem:gammadom}
+If $\lambda\ge m>0$ and $G\sim\Gam(k,\lambda)$ (shape $k$, rate $\lambda$), then $G$ is stochastically dominated
+by $\Gam(k,1)/m$. Any mixture of such laws is dominated by $\Gam(k,1)/m$.
+\end{lemma}
+
+\begin{proof}
+$\Gam(k,\lambda)$ is the law of $G_1/\lambda$ with $G_1\sim\Gam(k,1)$, and $G_1/\lambda\le G_1/m$. Mixtures
+preserve the inequality between distribution functions.
+\end{proof}

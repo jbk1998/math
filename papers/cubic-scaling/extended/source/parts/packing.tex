@@ -1,0 +1,245 @@
+\section{How many alternatives fit a budget?}\label{app:packing}
+
+Return to square exponential assignment. Align columns with the
+optimum. Write $c(\pi)$ for the number of nontrivial cycles, $k(\pi)$
+for the jump count of Lemma~\ref{lem:climbs}, and $M(\pi)$ for the set
+of moved rows. Let $\rho$ be normalized Hamming distance and
+$\operatorname{Pack}_u$ the maximum size of a subset with all pairwise
+distances strictly greater than $u$. Set
+\[
+ \mathcal A(t)=\{\pi:R(\pi)\le t\},\qquad a=t^{1/3},\qquad L=na^2.
+\]
+Here the separation shrinks with the budget. For comparison, see the
+fixed-separation result of Chatterjee and Ray~\cite[Proposition~3.5.2]{ChatterjeeRay2024}
+and the fixed-threshold count of Shkrob~\cite{Shkrob2026}.
+
+\begin{theorem}[Separated alternatives and disjoint cycles]\label{thm:pack}
+There are constants $b,C,\delta>0$ such that, with probability tending
+to one, simultaneously for $t_-\le t\le t_+$ whenever the endpoints
+are deterministic, $0<t_-\le t_+\to0$ and $nt_-^{2/3}\to\infty$,
+\begin{align*}
+ bL &\le \log\operatorname{Pack}_{\delta a}
+       \{\pi\in\mathcal A(t):c(\pi)=1\}
+       \le \log|\mathcal A(t)|\le CL,\\
+ bL/\log L &\le \max_{\pi\in\mathcal A(t)}c(\pi)\le CL/\log L,
+ \qquad \max_{\pi\in\mathcal A(t)}k(\pi)\le CL.
+\end{align*}
+\end{theorem}
+
+The middle maximum counts the largest family of disjoint cycles
+for which every subcollection is affordable. Indeed, the full collection
+must fit the budget, and removing cycles can only decrease the cost.
+Such a family gives at most $\exp(O(L/\log L))$ assignments by subset
+selection. Even single cycles give exponentially more choices.
+
+There is a second distinction. For any two affordable assignments,
+\[
+ 0\le n\rho(\pi,\pi')-|M(\pi)\triangle M(\pi')|
+ \le k(\pi)+k(\pi').
+\]
+A common moved row with different partners uses a jump in at least
+one assignment, since a tree step has only one possible destination.
+Thus at scale $a$ the pairwise distances are determined, up to an
+additive $O(a^2)$ in normalized distance, by the sets of changed rows.
+This does not say which sets minimize the cost at a given quota.
+The packing assertion is for a sufficiently small separation constant.
+If the separation exceeds $2\kappa^{-1/3}a$ by a fixed factor, the
+triangle inequality and Theorem~\ref{thm:all-window} at a slightly
+enlarged radius give packing number one for the whole budget with
+probability tending to one.
+
+\begin{proof}
+\emph{One count for three upper bounds.}
+For integer $z\ge1$ let $W_z=\sum_{\pi\in\mathcal A(t)}
+2^{k(\pi)}z^{c(\pi)}$, with the identity contributing one.
+In \eqref{eq:finitecode} the wirings of $k$ ordered climbs are indexed
+by permutations of $k$ labels. For a valid wiring the cycle count is
+preserved, including a fixed label that closes a nonsingleton climb.
+Invalid wirings add only positive weights to the upper bound. Inserting
+the last label after one of the preceding labels or in a cycle of its
+own gives the total wiring weight $z(z+1)\cdots(z+k-1)$. Thus multiply
+the upper bound in \eqref{eq:finitecode} by
+$2^k\binom{z+k-1}{k}\le 2^z4^k$. Each simplex estimate is made for a
+fixed valid wiring before summing.
+
+By \eqref{eq:disjoint} (trivial also for $m=2$ when $n\ge70$) and
+$\sum_{k\ge1}kx^{2k}/(k!)^2\le x^2\eu^{2x}$ with $x^2=4nmt$,
+\begin{align*}
+ \E W_z &\le 1+2000\,2^z nt\sum_{m\ge2}
+   \exp\{-2m^2/(9n)+4\sqrt{nmt}\}\\
+ &\le 1+6000\,2^z L^{3/2}\eu^{7L}.
+\end{align*}
+In the last step reserve $-m^2/(9n)$ for summation, at cost at most
+$3\sqrt n$ by integration. The remaining exponent divided by $L$
+is $4\sqrt y-y^2/9$ at $y=m/(na)$, with maximum $3\sqrt[3]{9}<7$.
+Also $nt\sqrt n=L^{3/2}$. For $z=\lceil L\rceil$, Markov's inequality
+gives $\log W_z\le10L$ except with probability $O(\eu^{-L})$,
+proving all three upper bounds.
+
+\emph{A common directed graph.}
+Put $B_0=32768$ and round $(216000B_0)^{1/3}/a$ up to a multiple
+$h$ of 16. Then $n/h^2\asymp L$. Use Steps 1--4 of the proof of
+Lemma~\ref{lem:sampled}, stopping before any residual draw. They give
+$q=\lceil n/(36h^2)\rceil$ disjoint regions, each with at least
+$h^2/9000$ entrances and $h/24$ exits. Every entrance reaches every
+exit in its region along tree steps, visiting at least $3h/8$ vertices.
+The exit-to-entrance blocks are disjoint sets of eligible off-tree
+arcs, each of size at least $N=h^3/216000$.
+
+For $i\ne j$ draw an arrow $i\to j$ if the minimum residual in that
+block is at most $B_0/(qN)$. Given the regions and structure, absences
+are independent with probabilities at most $\eu^{-B_0/q}$.
+Put $s=\lceil q/128\rceil$. Except with conditional probability at most
+\[
+ 3^q\exp(-B_0s^2/q)\le\exp(-(2-\log 3)q),
+\]
+every ordered pair of disjoint $s$-sets has an arrow from the first set
+to the second. Each region belongs to the first, the second or neither,
+giving the factor $3^q$. Work deterministically on this event.
+
+Every collection of vertex-disjoint directed cycles lifts simultaneously
+by using the minimizing arc of each selected block and joining the
+specified endpoints as in Proposition~\ref{prop:routes}. Fix all rows
+outside these paths. A simple cycle lifts to one nontrivial cycle.
+At most $q$ links are used and $B_0/N\le t$.
+
+\emph{Separated single cycles.}
+For $r=\lfloor q/4\rfloor$ one can choose $\exp(\Omega(q))$ sets of
+size $r$ with pairwise intersections smaller than $r/2$. Indeed if $J$
+is the intersection size of a uniform $r$-set with a fixed one, summing
+over subsets of the latter gives $\E 2^J\le(1+r/q)^r$: the inclusion
+probability for any $j$ specified elements is at most $(r/q)^j$.
+Thus a greedy choice eliminates at most a fraction
+$(1.25/\sqrt2)^r$ of the original family per step.
+
+Run directed depth-first search inside each chosen set. Start anew
+when the stack empties, and pop a vertex only when it has no arrow
+to an unseen vertex. When $s$ vertices have been popped there are
+fewer than $s$ unseen vertices by the cut property. The stack is a
+directed path with more than $r-2s$ vertices. An arrow from the last
+$s$ to the first $s$ closes a cycle on at least $r-4s$ vertices.
+For large $q$ the two end sets are disjoint. Each cycle visits at least
+$r/2-4s\ge r/4$ regions outside any other chosen set. The other lift
+fixes all their rows, giving separation at least $3rh/(32n)$,
+bounded below by a positive constant times $a$.
+
+\emph{Disjoint short cycles.}
+In any remaining set of size at least $q/2$, temporarily prune a
+nonempty group of at most $s$ vertices if it has fewer external
+out-neighbors or fewer external in-neighbors than its size in the
+current set. Assign one failing direction to each removal. At a first
+crossing of $2s$ pruned vertices fewer than $3s$ would have been
+removed. At least $s$ of them share one direction and their union has
+fewer than $3s$ neighbors in that direction among the survivors.
+This leaves at least $q/2-6s\ge s$ survivors with no such adjacency,
+contradicting the cut property in the appropriate direction.
+
+In the remaining core, forward and backward balls from a vertex each
+double in size until larger than $s$. Take $j=\lceil\log_2(s+1)\rceil$
+steps. If the balls intersect away from their center there is a positive
+closed walk of length at most $2j$. Otherwise use an arrow from $s$
+forward to $s$ backward vertices excluding the center. Either way there
+is a simple cycle of length at most $2j+1$. Remove only this cycle
+permanently and restore all temporary prunings. Repeat until fewer than
+$q/2$ vertices remain. This yields at least $q/[2(2j+1)]$ disjoint cycles.
+
+\emph{Uniformity.}
+Use $2^i t_-$ through the first grid point at or above $t_+$.
+Pay $4/n^3$ once for the common chart exception. At each point the
+path supply fails with probability at most $4\exp(-0.09\sqrt{n/h^2})$
+on the good chart. The assumptions of Lemma~\ref{lem:sampled} hold
+eventually throughout. Including the other bounds, the sum is at most
+a constant times $\sum_{i\ge0}\exp(-c\sqrt{nt_-^{2/3}}\,2^{i/3})=o(1)$
+for some $c>0$. Use the lower neighbor for constructions and the upper
+for counts, reducing the separation constant by a factor $2^{1/3}$.
+This uses no independence across scales.
+\end{proof}
+
+\subsection{The cost of limiting the overshoot}
+For an integer $m$ and $0\le r\le n-m$ integer, let
+$Q_n(m,r)$ be the least excess moving between $m$ and $m+r$ rows,
+inclusive. The minimum over an empty set is $+\infty$.
+Thus $Q_n(m,0)$ requires exactly $m$ changes and
+$Q_n(m,n-m)=F_n(m/n)$.
+
+\begin{proposition}[A lower bound for every allowance]\label{prop:allowance}
+Suppose the deterministic integers $m$ satisfy $m/\sqrt n\to\infty$
+and $m/n\to0$. Set $d=m/n$,
+$J=m^2/n$, and $w_r=\max\{0,\log(m/(r+1))\}$. For each fixed
+$0<\epsilon<1$, with probability tending to one, simultaneously for all $r$,
+\[
+ \frac{Q_n(m,r)}{d^3}\ge
+ (1-\epsilon)\left(\frac13+\frac{w_r}{2J}\right)^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to test the exact counts $l=m+j$ at their respective
+thresholds $t_j=(1-\epsilon)d^3(1/3+w_j/(2J))^2$, since the
+thresholds decrease. For $j\ge\zeta m$ with $\zeta>0$ fixed,
+$w_j$ is bounded and \eqref{eq:mesolower} at $d$ suffices, using
+a constant strictly between $(1-\epsilon)/9$ and $1/9$.
+
+For $0\le j<\zeta m$ choose $0<\zeta<1/2$ small and $\rho<2/3$ close
+enough to $2/3$ that for some $c>0$
+\[
+ 2\sqrt{nl t_j}-\rho l^2/n
+ \le 2\sqrt{(1+\zeta)(1-\epsilon)}(J/3+w_j/2)-\rho J
+ \le w_j-c(J+w_j).
+\]
+In the proof of \eqref{eq:mesolower}, the path probability on the
+common good chart is bounded by $C\exp(-\rho l^2/n)$ for
+$k\le\eta l$ and some fixed $\eta>0$. More precisely this bounds
+the joint probability of the chart event and disjointness for each
+specified length list, uniformly for $m\le l\le (1+\zeta)m$.
+The proof of that estimate precedes the sum over jump costs and is
+independent of their threshold. For $k>\eta l$ we may discard the
+path factor in \eqref{eq:finitecode}: the summand is at most
+$(\eu^2 nl t_j/k^2)^k\le 2^{-k}$ eventually, since
+$nl t_j=O((J+\log m)^2)=o(m^2)$. Summing this part costs $o(1)$.
+
+For smaller $k$, sum \eqref{eq:finitecode} as in the preceding proof.
+Since $nt_j\le (J+w_j)^2/m$ and $\eu^{w_j}=m/(j+1)$ in this range,
+the probability on the good chart of any violation is at most
+\[
+ C\sum_{0\le j<\zeta m}
+    \frac{(J+w_j)^2\eu^{-c(J+w_j)}}{j+1}=o(1).
+\]
+Indeed for $a=0,1,\ldots$, $a\le w_j<a+1$ puts $j+1$ between
+$m\eu^{-a-1}$ and $m\eu^{-a}$, with harmonic weight at most two
+by integral comparison. The sum is therefore
+$O_c((1+J)^2\eu^{-cJ})$ even for arbitrarily slow $J\to\infty$.
+The chart exception is paid once.
+\end{proof}
+
+\begin{corollary}\label{cor:overshoot}
+Let $D_n$ denote the number of changes beyond $m$ made by the minimizer
+for $F_n(d)$. In the regime of Proposition~\ref{prop:allowance},
+for every fixed $\epsilon>0$, with probability tending to one,
+\[
+ \log^+\!\frac{m}{D_n+1}
+ \le (2\sqrt\kappa-2/3+\epsilon)J .
+\]
+If $1\ll J\ll\log m$, then $Q_n(m,0)/F_n(d)\to\infty$ in probability,
+and for every fixed $0<\alpha<1$,
+$\Pr(D_n>m^\alpha)\to1$ while $D_n/m\to0$ in probability.
+Here $\log^+ x=\max(0,\log x)$.
+\end{corollary}
+\begin{proof}
+Use the simultaneous bound at $r=D_n$, where $Q_n(m,D_n)=F_n(d)$.
+Apply Theorem~\ref{thm:all-window} and take the loss in the proposition
+sufficiently small. At $r=0$ the lower bound diverges in cubic units
+when $J=o(\log m)$, and the logarithmic inequality gives the stated
+power bounds. The relative overshoot tends to zero by comparing the
+costs at $m$ and $\lceil(1+\eta)m\rceil$ for any fixed $\eta>0$:
+the larger-quota cost divided by the smaller-quota cost tends to
+$(1+\eta)^3>1$, whereas an optimizer attaining both quotas makes
+this ratio one.
+\end{proof}
+
+The divergence and the lower power bounds in this thin regime already
+follow using only Theorem~\ref{thm:finiteupper} for the upper estimate.
+The sharp coefficient enters the displayed logarithmic constant and
+the relative overshoot conclusion. These are asymptotic obstructions.
+They supply neither a matching exact-quota upper bound nor a finite
+forecast for Appendix O.

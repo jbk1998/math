@@ -1,0 +1,5 @@
+PASS independent enumeration and translation 1200 tests on orders 4,6,8
+N=6 reps=8000 survival=0.729625 weighted_void=0.729195 paired_delta=0.000430 se=0.008370 selected=0.438375 unselected=0.364500
+N=10 reps=4000 survival=0.678000 weighted_void=0.684930 paired_delta=-0.006930 se=0.011462 selected=0.442250 unselected=0.432000
+N=14 reps=1200 survival=0.645833 weighted_void=0.671276 paired_delta=-0.025443 se=0.021029 selected=0.462500 unselected=0.455000
+asymptotic survival target 0.6065306597126334 limiting selected and unselected means 0.5; no convergence test
