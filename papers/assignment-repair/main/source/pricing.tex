@@ -1,0 +1,423 @@
+\section{Linear prices and hard budgets}\label{sec:pricing}
+
+In raw money, for a fee $f\ge0$ let
+\[
+ V(f)=\min_{\tau\ {\rm legal}}(E(\tau)+fR(\tau)),\qquad
+ (E_f,R_f)=(E(\tau_f),R(\tau_f))
+\]
+for any minimizer $\tau_f$. Remove failed edges and surcharge each
+changed row in an ordinary assignment. The fee is excluded from the
+real repair bill, which is $D_0+E_f=D_0+V(f)-fR_f$.
+We assess the classical multiplier bounds \cite{Aggarwal,LV}
+relative to the small premium or count, not total assignment cost.
+
+\subsection{The local trade-off}
+Set $a=3/2$, $M=kL$, $u=\log(h/L)$,
+$b=b(L)=ap u^2/L$ and $f_*=b/M$. An interior window means one
+as in Theorem~\ref{thm:interior}.
+
+\begin{proposition}[Every priced minimizer]\label{prop:local}
+Uniformly on any interior window and for $\lambda$ in a fixed
+compact subinterval of $(0,\infty)$, at $f=\lambda f_*$,
+\begin{equation}\label{eq:priced}
+ \frac{R_f}{M}=\frac1{\sqrt\lambda}+\op(1),\qquad
+ \frac{E_f}{b}=\sqrt\lambda+\op(1),\qquad
+ \frac{V(f)}b=2\sqrt\lambda+\op(1).
+\end{equation}
+The errors hold simultaneously for all choices at ties.
+\end{proposition}
+\begin{proof}
+Enlarge the window by fixed endpoint factors. Uniformly for $t$
+in any fixed positive compact interval,
+\[
+ \frac{\Delta(tL)}b=(1+\op(1))\frac{(1-\log(t)/u)^2}{t}
+                    =\frac1t+\op(1).
+\]
+Testing $M$ gives $V(f)/b\le1+\lambda+\op(1)$. Monotonicity of
+$\Delta$ excludes small $t=R_f/M$ and the fee alone excludes large
+$t$, so with high probability all such ratios lie in a fixed
+positive compact interval. At this random $t$ the objective divided
+by $b$ is at least $1/t+\lambda t+\op(1)$; testing the capped
+optimizer at $t=1/\sqrt\lambda$ gives at most $2\sqrt\lambda+\op(1)$.
+Since
+\[
+ 1/t+\lambda t-2\sqrt\lambda
+       =\lambda(t-1/\sqrt\lambda)^2/t ,
+\]
+the count and value claims follow, then the real premium by
+subtraction. We have not differentiated a random staircase.
+\end{proof}
+
+\subsection{The basic certificate}
+On any instance, for $f>0$, an affordable plan $A$ and a plan $Z$
+under the count cap give
+\begin{equation}\label{eq:cert}
+ \begin{aligned}
+ \left\lceil (V(f)-b)/f\right\rceil &\le r(b)\le R_A
+                                  &&(E_A\le b),\\
+ V(f)-f\lfloor M\rfloor &\le\Delta(L)\le E_Z
+                                  &&(R_Z\le\lfloor M\rfloor).
+ \end{aligned}
+\end{equation}
+Test each constrained optimum in the priced problem. Any lower
+bound on $V(f)$ suffices on the left (subtract $C(\sigma)+D_0$
+from a total priced dual bound); the right requires feasible plans.
+
+\begin{corollary}[Relative tightness]\label{cor:cert}
+Uniformly on interior windows $r(b)/M\pto1$. For either constraint
+take the supremum of the lower bounds in \eqref{eq:cert} over $f>0$
+and the minimum over feasible priced witnesses. Each, divided by
+the true constrained optimum, tends to one in probability, as does
+the value of the fractional assignment relaxation with that constraint
+divided by the same optimum.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:interior}, $0<\Delta(L)<\infty$ throughout the
+window with high probability.
+At $f_*$ the lower bounds divided by $M,b$, respectively, tend
+to one by \eqref{eq:priced}. With high probability the priced plan
+is affordable for fixed $0<\lambda<1$ and meets the count cap for
+fixed $\lambda>1$. Let $\lambda$ approach one from each side.
+Rounding is negligible since $\inf M\to\infty$.
+A doubly stochastic matrix on allowed cells is a mixture of legal
+permutations: the positive support satisfies Hall's condition by
+the row and column sums; subtract the minimum weight along a
+perfect matching, renormalize the remainder and iterate. The same
+lower bounds before the ceiling hold for mixtures, and every
+integral witness is feasible in the relaxation.
+\end{proof}
+
+\head{Monotonicity in the fee.}
+For two distinct prices $f_1<f_2$, optimality gives
+\[
+ f_1(R_{f_1}-R_{f_2})\le E_{f_2}-E_{f_1}
+                 \le f_2(R_{f_1}-R_{f_2}).
+\]
+Thus counts decrease weakly and premiums increase weakly, for
+any choices of minimizers at the two fees.
+
+\subsection{Prescribing a premium or a fee}
+These equivalents hold uniformly, even for data-dependent choices
+within deterministic intervals whose endpoints satisfy the indicated
+strict separations.
+\begin{align}
+ r(pw)&\sim \frac{ak}{w}\log^2(wh)
+                    &&(1/h\ll w\ll H), \label{eq:money}\\
+ R_f&\sim \frac{k}{q}\log(qh),\qquad
+ E_f\sim fR_f\sim apq\log(qh)
+                    &&(k/n^2\ll f\ll1/n),\quad q=\sqrt{nf/a}.
+                    \label{eq:fee}
+\end{align}
+For \eqref{eq:money} solve $b(L)=pw$ on $(0,h)$, where the left
+side is strictly decreasing from infinity to zero. Then
+$wh=a u^2e^u\to\infty$ gives $u\sim\log(wh)$, $L/h\to0$ and
+$L=au^2/w$. If $w\le h^{-1/2}$, $L/H\to\infty$ directly; otherwise
+$\log(wh)\ge\frac12\log h$ and $w=o(H)$ suffices. Apply
+Corollary~\ref{cor:cert}. For \eqref{eq:fee} solve $f=f_*(L)$:
+$qL=u$ and $qh=ue^u\to\infty$, so $u\sim\log(qh)$.
+Again $L/h\to0$, and splitting at $q=h^{-1/2}$ gives $L/H\to\infty$
+since $q=o(1)$. Apply Proposition~\ref{prop:local}.
+
+For $1/h\ll\varepsilon\ll H$, including vanishing fractions, take
+$w=\varepsilon\widehat D$ for an allowance $\varepsilon D_0$:
+localize $\widehat D$ to a positive compact interval, apply uniformity
+and remove localization. For fixed $\varepsilon>0$ the nominal
+fee $f_*$ is asymptotic to $8(\varepsilon\widehat D)^2/(3nH^2)$.
+This approximation does not replace the budget check.
+
+\subsection{Policy cutoffs and the automatic fee}\label{sec:automatic}
+\begin{theorem}[Policy cutoffs]\label{thm:cutoffs}
+For every sparse sequence, including bounded $k$, and nonnegative
+allowances and fees possibly chosen from the data,
+\begin{align*}
+ r(\varepsilon D_0)/R_0\pto0 &\quad\Longleftrightarrow\quad
+                                      h\varepsilon\pto\infty,\\
+ R_f/R_0\pto0 &\quad\Longleftrightarrow\quad n^2 f/k\pto\infty,\\
+ E_f/D_0\pto0 &\quad\Longleftrightarrow\quad nH^2 f\pto0 .
+\end{align*}
+Thus for deterministic fees both priced fractions vanish precisely
+when $k/n^2\ll f\ll1/(nH^2)$.
+\end{theorem}
+\begin{proof}
+First consider deterministic policies. For sufficiency in the first
+line decrease the allowance fraction to $\min(\varepsilon,1)$.
+By \eqref{eq:money} the count divided by $kh$ vanishes since
+$\log^2 z/z\to0$ for $z=h\widehat D\min(\varepsilon,1)\pto\infty$.
+For the second line decrease the fee to $\min(f,1/(nh))$.
+Then $qh\to\infty$ and $R_f/(kh)$ at the decreased fee is
+asymptotic to $\log(qh)/(qh)\to0$. Use monotonicity and tightness
+of $1/\widehat R$. Conversely if either right-hand quantity is bounded
+above by $C$ along a subsequence, the corresponding premium is at
+most $C\widehat D p/h$ or $C\widehat R p/h$, respectively, the latter because
+$E_f\le fR_0$. Localize $\widehat R,\widehat D$ above and use the entire band
+\eqref{eq:band} at arbitrarily high fixed confidence. Every such
+repair changes at least a fixed positive fraction of $R_0$ there.
+
+For the third line increase the fee to $\max(f,1/(nh))$ for
+sufficiency. Then $qH\to0$ and $E_f/p\sim aq\log(qh)\to0$ at
+the increased fee. Use tightness of $1/\widehat D$. Conversely at
+$f=c/(nH^2)$, $c>0$ fixed, \eqref{eq:fee} gives
+\[
+ E_f/p\pto\sqrt{3c/8},\qquad
+ R_f/(kH^2)\pto\sqrt{3/(8c)} .
+\]
+A larger fee cannot pay a smaller premium, and $\widehat D$ is tight.
+
+For random policies, divergence in probability gives a deterministic
+diverging lower bound with high probability (take successive integer
+cutoffs with errors $1/j$); similarly use a vanishing upper bound
+for convergence to zero. Halve positive lower bounds or double
+upper ones to avoid ties at a common fee. Monotonicity and the
+deterministic tests give sufficiency. If a required limit fails,
+a fixed wrong-side cutoff occurs with probability bounded below
+on a subsequence. Take localization and band errors together
+below half that bound and intersect events; no independence is needed.
+\end{proof}
+
+For example $f=1/(nh)$ works without knowing the ordinary repair.
+
+\head{What the automatic fee optimizes.}
+To minimize the worse of the two fractions, put
+\[
+ x=E/D_0,\qquad y=R/R_0,\qquad
+ T_{\rm bal}=\min_{\tau\ {\rm legal}}\max\{x(\tau),y(\tau)\}.
+\]
+At $f=D_0/R_0$, the priced solve minimizes their \emph{sum}.
+Consequently, on any instance with $D_0>0$,
+\begin{equation}\label{eq:balance}
+ \frac{x_f+y_f}{2}=\frac{V(f)}{2D_0}
+       \le T_{\rm bal}\le\max\{x_f,y_f\}.
+\end{equation}
+This observed interval always certifies a factor of two.
+A variant of Example~\ref{ex:miss} below shows sharpness.
+
+In the random model $q=\sqrt{\widehat D/(a\widehat R h)}$
+and $\log(qh)/\log h\pto1/2$. Localizing $\widehat R,\widehat D$
+in positive compact intervals in \eqref{eq:fee} yields
+\[
+ T_{\rm bal}\sim x_f\sim y_f\sim
+           \frac{\log h}{\sqrt h}\sqrt{\frac{3}{8\widehat R\widehat D}} .
+\]
+Indeed the two ends of \eqref{eq:balance} have this equivalent.
+Even for any other plan with $\max(x,y)/T_{\rm bal}\pto1$ we have
+$x/T_{\rm bal},y/T_{\rm bal}\pto1$, since $x+y\ge x_f+y_f$. The automatic rule has
+$x_f+y_f\le1$ by comparison with the ordinary repair, so both
+fractions vanish in mean as well. This balance does not enforce
+a fixed percentage budget on a particular array.
+
+\subsection{Switching between policies}\label{sec:switch}
+Let the implemented plan $A$ be the ordinary repair or any minimizer
+at $f=D_0/R_0$. Switch to any $B$ minimizing the count under a fixed
+allowance $\varepsilon D_0$, $\varepsilon>0$. Writing
+$S_P=\{i:P(i)\ne\sigma(i)\}$, we have for all such $A,B$
+\[
+ |S_A\cap S_B|=\op(R_\varepsilon),\qquad
+ \#\{i:A(i)\ne B(i)\}=R(A)+R_\varepsilon-\op(R_\varepsilon).
+\]
+The switch changes partners on $S_A\triangle S_B$ and nowhere
+outside $S_A\cup S_B$, so the first formula implies the second.
+It restores the original partners on all but $\op(R_\varepsilon)$
+of the rows moved by $A$. Almost every row moved by $B$ was untouched by $A$.
+
+Put $L=R_\varepsilon/k$. By \eqref{eq:budget} we can localize
+$L/H^2$ to a positive compact interval at arbitrarily high confidence,
+and $b(L)\sim\varepsilon D_0$. Thus $\Delta(L)\le E(B)\le\varepsilon D_0$
+gives $E(B)\sim\Delta(L)$ by Theorem~\ref{thm:interior}.
+Overlap of at least $\delta R_\varepsilon$, $0<\delta<1$ fixed,
+leaves at most $(1-\delta)kL$ new rows. Under both caps the least
+premium is asymptotic to $b(L)/(1-\delta)$, ruling this out with
+high probability. For the ordinary repair this follows from
+Theorem~\ref{thm:geometry}; for the automatic fee we check the
+reference conditions of Theorem~\ref{thm:exterior}.
+
+Indeed $L_f=R_f/k$ gives $E_f=\Delta(L_f)$ exactly: a cheaper
+plan with no more changes would improve the priced objective.
+By \eqref{eq:fee}, $L_f\sim\log(qh)/q$ with $q=\sqrt{2nf/3}$, so
+\[
+ w=\log(h/L_f)\sim\log(qh)\sim\tfrac12\log h,\qquad
+ u=\log(h/L)\sim\log h .
+\]
+Thus $0\le w\le\rho u$ with high probability for any fixed
+$1/2<\rho<1$.
+
+\subsection{Finite search and the cycle certificate}
+\head{Finding a supporting pair.}
+At zero fee minimize real cost, then count. A fee above the full
+cost range minimizes count, then real cost.
+Stop if these settle the constraint (including an infeasible count
+cap). Otherwise keep low- and high-fee plans $A,Z$ on opposite sides:
+affordable versus unaffordable, or above versus within the cap.
+Monotonicity gives $R_A>R_Z$. Test the crossing price
+$f=(E_Z-E_A)/(R_A-R_Z)$, between the old fees. If the new
+minimum lies strictly below the crossing, its count lies strictly
+between the old counts: equality of counts at one end would
+contradict optimality there. Replace the endpoint on its side.
+Integer counts give termination in at most $n$ crossing tests.
+At equality the endpoints are optimal at a \emph{common} fee,
+irrespective of which minimizer was returned. At a positive price,
+a plan attaining $E_f=b$ for the money test or $R_f=\lfloor M\rfloor$
+for the cap test already certifies optimality by \eqref{eq:cert}.
+
+For fixed $0<\delta<1$, \eqref{eq:priced} puts all optimizers at
+$(1-\delta)f_*$ and $(1+\delta)f_*$ strictly on opposite sides of
+either target with
+high probability. By monotonicity the extremes bracket the target,
+and any common supporting price straddling it lies between the test
+fees. Its ratio to $f_*$ thus tends uniformly to one. Applying
+\eqref{eq:priced} to both endpoints gives relative tightness of the
+returned interval, not guaranteed by widely separated bracketing fees.
+
+\head{One additional solve at fixed tolerance.}
+For budget $b$ try $f=f_*/(1+\delta)^2$, $0<\delta<1$. With high
+probability the optimizer is affordable. Its count and its unrounded
+lower bound, divided by $M$, tend to $1+\delta$ and $1-\delta^2$.
+For any requested ratio $1+\xi>1$ take $1/(1-\delta)<1+\xi$;
+the \emph{observed} interval then certifies this ratio with high
+probability. Check the real bill and lower bound; if either fails,
+use the bracket or report the actual interval. At $f_*$ itself,
+$E_{f_*}/b\pto1$ does not determine which side of the budget the plan falls on.
+
+\begin{example}[A count missed by all fees]\label{ex:miss}
+Take four rows, zero diagonal, zero costs $i\to i+1$ for $i<4$,
+and return costs $4\to1$ of $1$, $2\to1$ of $1.06$, and $3\to1$
+of $1.05$. All other costs are $10$. Ban the first diagonal.
+The identity was uniquely optimal, and the only legal plans below
+$10$ are prefix cycles. A five percent allowance on $D_0=1$
+buys count three. But the point $(3,1.05)$ in count and real
+cost lies above the chord between $(2,1.06)$ and $(4,1)$.
+It is never selected at any fee, even at a tie. Raising its return
+cost to $10$ leaves the entire priced minimum and its optimizers
+unchanged while raising the affordable count to four.
+\end{example}
+
+For sharpness of the factor two in \eqref{eq:balance}, instead set
+the two- and three-row return costs to $1.5+\eta$ and $10$,
+$0<\eta<1/2$. The automatic fee $1/4$ selects four changes with
+$\max\{x,y\}=1$, whereas two changes attain $T_{\rm bal}=1/2+\eta$.
+
+\head{A stronger certificate from cycle costs.}
+The priced matrix can reveal what $V$ misses. In
+Example~\ref{ex:miss} the missing count between two and four is
+\emph{odd}; no cycle changing the count by an even number can
+supply it alone, however cheap.
+
+\begin{proposition}[Cycle certificate]\label{prop:cyclecert}
+At a common supporting price $f>0$ let $A,Z$ be priced optima
+with $d=R_A-R_Z>0$. Use optimal dual slacks $s_{ij}$ in coordinates
+where arc $i\to j$ assigns column $A(j)$ to row $i$. Ignore forbidden
+arcs and give the remaining arcs labels
+\[
+  \ell_{ij}=\1_{\{A(j)\ne\sigma(i)\}}-\1_{\{A(i)\ne\sigma(i)\}}
+             \pmod d .
+\]
+Let $g$ be the least total slack of a directed cycle with nonzero
+label sum modulo $d$, or infinity if none exists. Then
+\begin{align*}
+ r(b)&\ge\min\{R_A,\lceil(V(f)+g-b)/f\rceil\}
+      &&(E_A\le b<E_Z),\\
+ \Delta(L)&\ge\min\{E_Z,V(f)+g-f\lfloor M\rfloor\}
+      &&(R_Z\le\lfloor M\rfloor<R_A).
+\end{align*}
+No assumption on ties is required.
+\end{proposition}
+\begin{proof}
+An affordable plan improving the count of $A$ must have $R>R_Z$,
+since otherwise $E\ge V(f)-fR\ge E_Z$. A capped plan improving
+the premium of $Z$ likewise has $R>R_Z$. Either improvement thus
+has $R_Z<R<R_A$. Its permutation relative to $A$ decomposes into
+cycles whose label sums add to $R-R_A\not\equiv0\pmod d$.
+At least one such cycle has nonzero sum. The total slack is
+$E+fR-V(f)$ by dual optimality, so it is at least $g$ by
+nonnegativity. Rearrange and include the feasible endpoint.
+If $g=\infty$ read both bounds as the endpoint itself.
+\end{proof}
+
+Equivalently $g$ is the gap from $V(f)$ to the best priced plan
+whose count differs from $R_A$ modulo $d$: a single qualifying
+cycle can be used on its own, keeping the other rows as in $A$.
+This is an application of the shortest nonzero directed cycle
+problem \cite[Theorem~3.4 and Appendix~A]{HIMOS}. Minimize over
+starting vertices the cost of a closed walk returning with nonzero
+residue. Such a walk splits into cycles, at least one of which
+qualifies and costs no more.
+For each start run Dijkstra's algorithm from residue zero, adding
+the arc label to the residue at each step. It suffices to settle and
+expand the first two distinct residues at each vertex. Indeed for
+any walk prefix of cost $x$, its vertex settles either the prefix
+residue or two distinct residues at costs at most $x$. This follows
+by induction: expanding along the next edge preserves distinctness,
+and the priority queue discards a proposed label only if the same
+residue or two distinct ones have already been settled no dearer.
+At the starting vertex at most one residue can be zero. This takes
+at most two expansions per vertex per start; include every allowed
+arc or certify the omitted slacks separately.
+
+In Example~\ref{ex:miss}, $f=0.03$ gives $V=0.12$ and $d=2$.
+Initially $g=0.02$; raising the three-row return to $10$ makes
+every odd-count repair cost at least $10$. The certificate gives
+the exact affordable counts three and four and the exact cap-three
+premiums $0.05$ and $0.06$.
+Even adding the cheap arc $1\to4$ at $0.061$ changes none of these
+answers: the new two-cycle costs just $0.001$ above the priced
+minimum but has zero residue. This refinement need not improve
+every bound and is not used in the numerical table below.
+
+\subsection{A finite comparison at five percent}\label{sec:finite}
+In each of $32$ simulated instances with $n=16{,}384$ and $k=128$,
+a certified lower count $L_i$ and an affordable count $U_i$ bound
+the saving on the represented array:
+\[
+ 1-\frac{U_i}{R_{0,i}}\le 1-\frac{R_{.05,i}}{R_{0,i}}
+                         \le 1-\frac{L_i}{R_{0,i}} .
+\]
+We average these fractions, not the counts. The first row uses
+the affordable supporting endpoint and \eqref{eq:cert} with rounding.
+The next two add whole-cycle exchanges and then bounded branching
+on whether to keep an old match. No case was replaced.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Feasible saving & Upper bound on saving\\
+\midrule
+Supporting price & $29.48\%$ & $30.31\%$\\
+With cycle exchanges & $29.88\%$ & $30.31\%$\\
+With bounded branching & $30.00\%$ & $30.31\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are sample means, rounded to the nearest hundredth, not
+confidence limits. The final feasible savings range from $24.62\%$
+to $35.58\%$; their mean is $29.999451\ldots\%$, just below $30\%$.
+Rounding hides a lower-count improvement from 1303 to 1304 on
+instance 4206.
+
+Here $h/H=1.93\ldots$, so the asymptotic separations are absent.
+At the automatic fee the real bill exceeded the five percent budget
+on all 32 inputs. The mean of $E_f/D_0$ was $14.28\%$, whereas
+substituting the observed $\widehat R,\widehat D$ in the leading
+term of Section~\ref{sec:automatic} gives $30.71\%$ on average.
+The returned automatic plan moved at least $186$ \emph{fewer} rows
+than any affordable repair on each input:
+$\min_i(L_i-R_{f,i})=186$. This reverses the asymptotic ordering
+of the two counts in Section~\ref{sec:switch}.
+
+For the final affordable plan $B$, the mean of $|S_0\cap S_B|/R(B)$
+was $87.71\%$. These are returned plans, not necessarily count
+minimizers. In the two cases with matching count bounds, 4206 and
+4207, the returned minimizers had overlaps $1122/1304$ and
+$1212/1338$, respectively. They changed $10.19$ and $10.45$ rows
+per failure, close to $h=11.31$ (rounded). Neither the automatic-fee
+equivalent nor the vanishing overlap in Section~\ref{sec:switch}
+is a finite-size prediction.
+Appendix~\ref{app:computation} gives the protocol and replay.
+
+\subsection{Scope and open questions}
+The coefficient or limiting law of $R_0/\sqrt{nk}$ remains open.
+Long-climb averaging in \eqref{eq:elig} does not justify extrapolation
+to bounded $L/H$, nor do we resolve the response to fees at fixed
+multiples of $k/n^2$. The certificates apply to deterministic assignments.
+The probability results do not cover correlated costs, targeted
+failures or repeated repair.

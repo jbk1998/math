@@ -1,0 +1,8 @@
+I: [2.836171021628893863, 2.836171021628893864]
+I - zeta(2): [1.191236954780667426, 1.191236954780667427]
+exponential tour coefficient: [1.836171021628893863, 1.836171021628893864]
+uniform tour coefficient: [-0.567942784690294708, -0.567942784690294707]
+length-two contribution: [0.442877163688632151, 0.442877163688632152]
+NumPy 2.4.6 PCG64 default_rng, seed 6 per law
+exponential n=6: 300 arrays, 900 clause identities, 300 tour checks, 29 new-loop cases after singleton repair
+uniform n=6: 300 arrays, 900 clause identities, 300 tour checks, 36 new-loop cases after singleton repair

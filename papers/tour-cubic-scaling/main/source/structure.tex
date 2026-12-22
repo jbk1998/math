@@ -1,0 +1,158 @@
+\section{The unlabelled problem and the remaining order}\label{sec:structure}
+
+The rest of the proof needs to resolve costs much smaller than the
+unrestricted cost of making a tour. We first set out the information
+that can be used without looking at the order of the remaining cities.
+
+\subsection{Clauses and ordinary assignments}
+Draw the exponential matrix without city names on its columns, let
+$M$ be its minimizing assignment, and name column $M(i)$ by $\pi(i)$,
+where $\pi$ is an independent uniform permutation of the rows. This
+is the original labelled model by column exchangeability. An
+assignment $N$ now has labelled map $\pi M^{-1}N$; right multiplication
+always permutes rows. For a cutoff $r$, expose the cycles of $\pi$
+of length strictly less than $r$. On each such row set require at
+least one omission of the corresponding matches of $M$. Call this
+requirement a \emph{clause}. Let $U_r$ be the union of the row sets,
+$Q_r$ their constrained optimum, $A_r=E(Q_r)$, and $Z=E(\tau_*)$.
+The integer subscript on $A_r$ here denotes a clause cost, whereas
+$A_n(x)$ always denotes the tour excess at quota $x$. We use only
+cutoffs $r<n$, so every tour satisfies the clauses and $A_r\le Z$.
+Order clauses by length, breaking ties uniformly. Prefixes may end
+inside a tie.
+
+A \emph{witness} is an omitted match. Banning one witness of a
+feasible assignment in each clause gives an ordinary assignment
+problem still containing that assignment and enforcing every clause.
+In particular a constrained winner is an ordinary winner for its
+own witnesses. The converse for arbitrary witnesses is false.
+
+Use the cutoffs, rounded down,
+\[
+ r_0=\sqrt n/L^{20},\qquad r_b=\sqrt n/L^{12},\qquad
+ r_1=\sqrt n/L^{1.23}.
+\]
+In the sequel $A=A_{r_1}$ and $Q=Q_{r_1}$. Unlike the two exposures
+in \cite[\S5]{D}, all the clauses above use the \emph{original}
+permutation. For the number $C_j$ of cycles of length $j$,
+$\E\prod_j(C_j)_{k_j}\le\prod_j j^{-k_j}$, with falling factorials:
+count ordered disjoint cycles, getting equality if they fit. In
+particular
+\[
+ \E |U_r|\le r,\qquad \E |U_r|^2\le 2r^2,\qquad
+ \E \exp\Big(\sum_{j\in I}C_j\Big)
+ \le \exp\Big((e-1)\sum_{j\in I}1/j\Big).
+\]
+Given lengths, the sets are uniform disjoint sets independent of
+the matrix. Only lengths below the current cutoff need be revealed.
+
+\subsection{Erasure}
+If a permutation $\lambda$ is restricted by erasing vertices outside
+$V$ from its cycles, write $\lambda[V]$ for the resulting first-return
+map. Then $(\lambda\gamma)[V]=\lambda[V]\gamma$ for a right factor
+supported in $V$; a cycle entirely outside $V$ is unaffected. The
+remaining order on $V=[n]\setminus U_r$, given the exposed cycles, is
+uniform conditional on minimum cycle length at least $r$. Call this
+law $\nu_{N,r}$, $N=|V|$. For an assignment chosen using only the
+unlabelled data and the exposure, its projection is this remaining
+order times a known multiplier supported on at most $\Delta(M,N')$
+points, where $N'$ is the chosen assignment. Indeed factor out the
+remaining order on the left, extended by the identity. Each unchanged
+row of $V$ is fixed in the other factor before erasure.
+
+We record two estimates from \cite[\S5 and p.~31]{D}. For $j\ge r$
+the probability $p_j$ of minimum length at least $r$ on $j$ points
+lies between $1/(2r)$ and $1/r$: use $jp_j=\sum_{i=0}^{j-r}p_i$
+with $p_0=1$ and $p_i=0$ for $0<i<r$, and induct. For $\lambda$
+of law $\nu_{N,r}$ and fixed $\xi$,
+\begin{equation}\label{eq:erase}
+ d_{\TV}(\mathcal L(\lambda\xi),\nu_{N,r})
+ \le 2r\,|\supp\xi|/(N-1).
+\end{equation}
+For one transposition the distance is the probability of leaving
+the conditioning event, as both measures are uniform on equal-sized
+sets. A violation requires splitting a cycle at points less than
+$r$ steps apart in one direction. Use symmetry, then telescope a
+transposition factorization. We apply this \emph{per selected rule},
+never as a simultaneous coupling over all possible assignments.
+
+\subsection{Rectangular tree inputs}\label{sub:tree}
+Here and below a fresh array has the full product exponential law.
+We state the specific facts used from \cite[\S\S3, 7.1]{D}. Delete
+a specified row. Rank the columns by increasing potentials
+$0=d_1<\cdots<d_n$, the costs of the corresponding rectangular
+optima leaving one column free, minus the least such cost. The gaps
+are independent with rates $i(n-i)$. A tree on columns has its edges
+labelled bijectively by the remaining rows. Restoring the deleted row
+selects a root $J$ by minimizing that row's price plus potential.
+Orient towards $J$: each edge row takes its child, the restored row
+takes $J$. Changing just the root reverses only the path joining the
+two roots.
+
+Write $f(u)=\exp(-\sum_i(u-d_i)_+)$, $a_j=\int_{d_j}^\infty f(u)\,du$,
+$w_{ij}=a_{\max(i,j)}$ for $i\ne j$, $D_i=\sum_{j\ne i}w_{ij}$.
+Given potentials, the root has law $a_j$. For root $j$ use
+independent successors at all other vertices with probabilities
+$\Pi_{ik}=w_{ik}/D_i$ off the diagonal, zero on it, conditioned on
+reaching $j$. Denote the conditioning probability by $q_j$. The row
+labels may be assigned uniformly to the nonroot vertices first.
+In the actual tree the row heights $u_i$ have the property that
+$Y_{ik}+d_k-u_i$ is zero on the matching and the tree steps to
+parents. All other cells, called \emph{jumps}, have conditionally
+independent slacks $(d_k-u_i)_++\Exp(1)$ given the tree, labels,
+potentials, root and heights. Slacks sum to the assignment excess.
+Deleting the jumps of a competitor leaves disjoint paths up the
+tree on its moved vertices, including singleton paths.
+
+Let $m=\lfloor n/2\rfloor$. Use the good-potential event of
+\cite[\S3.3]{D}, $\sum_{i<m}i(d_{i+1}-d_i)\le1$. It fails with
+probability $e^{-\Omega(n)}$; also
+$\Pr(d_n>h)\le\exp(-nh/4+O(L))$. On this event
+\[
+ \sum_j a_j/q_j\le5n,\qquad
+ \Pi_{ik}\ge 1/(3n)\quad(k\le m,\ k\ne i).
+\]
+For the walk allowing steps also at the root, the reversible law
+has maximum mass $O(1/n)$ and masses $\Omega(1/n)$ in the lower half
+when $d_n\le n^{-4/5}$; then $\operatorname{tr}\Pi^k=O(1)$ for
+$k\ge2$ by \cite[\S7.1]{D}. In the independent experiment, prescribed
+starts and lengths totalling $h$ steps give simple mutually disjoint
+paths with probability at most $2e^{-h^2/(1600n)}$. This collision
+bound holds also for one unrestricted walk before repetition: expose
+the uniform component on the lower half until the first collision.
+For the tree with a specified deleted row, the diameter tail at
+$2h$ is at most $e^{-cn}+2n^2 e^{-h^2/(1600n)}$
+\cite[pp.~11--12]{D}. Throughout, conditional jump densities are
+used on \emph{actual trees}; only then may a structural estimate drop
+the conditioning, paying the root factor once.
+
+\begin{lemma}\label{lem:cheap}
+Put $D_*=C\sqrt n\,L$ and $b=10^6 L^2/n$. Use independent fillers
+$b+\Exp(1)$ on banned cells. Except with probability $O(n^{-12})$,
+simultaneously through $5L+2$ bans, one further deletion changes
+at most $D_*$ rows of the optimum. Even avoiding $5L+4$ prescribed
+cells, a cycle exchange through any specified row of any matching
+costs at most $b/2$ in new entries.
+\end{lemma}
+\begin{proof}
+Use the doubling argument of \cite[p.~13]{D} at $2000L/n$.
+Off the stated exception, on either side each set of size
+$k\le n/4$ has more than $2k$ neighbors after the deletions:
+the mean outside any proposed $2k$-set is at least $500 kL$,
+and a binomial lower tail pays for $2n^{3k}$ choices.
+Every rectangle with both sides $\lfloor n/4\rfloor$ also retains
+an edge, by the same bound. Contract on any matching. Forward and
+backward balls reach size $n/4$ in at most $L$ steps, so a nonloop
+arc followed by a shortest return gives the required cycle.
+In particular no optimum uses a filler. For fixed bans the filled
+law has density at most $\exp((5L+2)b)$ against the fresh law.
+The diameter tail with a sufficiently large constant pays for
+all rows and $\exp(O(L^2))$ choices of bans. Rerooting proves the
+claim.
+\end{proof}
+
+The same cycle test shows that assignments within $u$ of a filled
+minimum have every entry at most $b/2+u$. In particular they avoid
+fillers if $u<b/2$. For a larger allowance one may instead take
+fillers of height $1+\Exp(1)$; below we distinguish explicitly
+between these two uses.

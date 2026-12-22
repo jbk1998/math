@@ -1,0 +1,223 @@
+\section{A supply of disjoint tree paths}\label{app:regions}
+
+The following version of the path sampling argument of \cite{Kenter}
+uses probes of a fixed maximum length. This lets us control collisions
+by counting exposed labels, without tracking their scores.
+
+Write $J=[\lfloor n/3\rfloor]$ and $J'=[\lfloor 2n/3\rfloor]\setminus J$.
+Call a label an exit candidate if its prefix has length at least
+$\lceil n/3\rceil$. Define the event of good potentials by
+\[
+ \mathcal D=\left\{\max_j |w_j-(1-j/n)|\le 1/20,\qquad
+                         n\sum_j s_j^2\le 10\right\}.
+\]
+Then $\Pp(\mathcal D^c)=O(n^{-3})$. Indeed, the uniform order statistics
+in Appendix~\ref{app:chart} give the first condition except with
+probability $O(ne^{-cn})$, by binomial concentration at the two
+thresholds for each rank. For the second, the sum of $(ns_j-1)^2$
+is dominated by a sum of $n-1$ independent squared unit exponentials.
+Truncate each square at $16\log^2 n$, at exceptional cost at most
+$n^{-3}$. The truncated variables have means at most two and second
+moments at most $24$, so Bernstein's inequality bounds the probability
+that their sum exceeds $3n$ by $\exp(-cn/\log^2 n)$. Now use
+$(ns_j)^2\le 2+2(ns_j-1)^2$.
+On $\mathcal D$ we have $\sum_j s_j\le\sqrt{10}$,
+$\sum_{j\in J}w_j,\sum_{j\in J'}w_j\ge cn$ and $\mu\ge c$.
+In fact, for large $n$ a draw from any row of $K$ hits $J$ with
+probability at least $1/6$, by the lower bound $K(i,j)\ge w_j/n$.
+Each fresh row, whatever its index, is an exit candidate with
+probability at least $w_{\lceil n/3\rceil}\ge1/2$.
+
+\begin{lemma}[Disjoint regions]\label{lem:regions}
+Let $s\ge64$ be a multiple of $16$ and $M=n/s^2$ be sufficiently large.
+Conditionally on any $U$ in $\mathcal D$, except with probability
+at most $C\exp(-cM)$, the tree contains at least $cM$ pairwise
+vertex-disjoint regions. Each has at least $cs^2$ entrances in $J$
+and at least $cs$ exits that are exit candidates. From every entrance
+the tree leads to every exit of its region along a path inside that
+region. The regions can be chosen before revealing any residual clocks.
+\end{lemma}
+
+\begin{proof}
+Fix $U$ as stated. Initially work in the independent map of
+Appendix~\ref{app:chart}, denoted by $f$. Reveal a row's prefix
+and image together at its first query. An unrestricted walk instead
+uses a fresh row packet even at a repeat. The two explorations agree
+up to the first repeated or previously exposed label.
+
+\paragraph{Walk bounds.}
+For an unrestricted walk $(V_i)_{i\ge0}$ starting uniformly on $[n]$
+or on $J$, uniformly in times $i<j$ and ranks $v$,
+\begin{equation}\label{r:walk}
+ \Pp(V_i=v)\le C/n,\qquad \Pp(V_i=V_j)\le C/n,\qquad
+ \Pp(V_0,\ldots,V_{m-1}\text{ distinct})\le C e^{-cm^2/n}.
+\end{equation}
+Indeed $K(u,v)\le\min(s_u,s_v)$ gives the first-step bound from
+$\sum_u s_u\le C$, and $(K^2)(u,v)\le\sum_a s_a^2\le C/n$
+handles every subsequent step and every lag at least two.
+At lag one average $K(u,u)\le s_u$ against the marginal.
+For distinctness, except at cost $Ce^{-cm}$ the first half has at
+least $cm$ visits to $J$ by the conditional binomial lower tail.
+If distinct, these labels then have total weight at least $cm$,
+so each remaining step hits them with probability at least $cm/n$.
+This proves the last bound for $m\le n$; it is automatic for $m>n$.
+The distinctness proof works even from an arbitrary starting law
+by ignoring the first label in the visit count.
+Here and below conditional binomial tails follow by iterating the
+one-step exponential moment bound for indicators with conditional
+success probabilities bounded below or above.
+
+In particular, starting afresh with either uniform law, the chance of
+visiting a given set of $a$ labels or repeating a label in at most
+$s$ transitions is bounded by
+\begin{equation}\label{r:collision}
+ C(sa+s^2)/n.
+\end{equation}
+This holds also with the set fixed by the history before the walk.
+
+\paragraph{Sampling paths.}
+Fix a sufficiently small absolute $\delta>0$. Make
+$N=\lfloor\delta M\rfloor$ attempts, each starting independently and
+uniformly on $[n]$. Follow the map for $s$ vertices numbered
+$0,\ldots,s-1$, stopping on any previously seen vertex, including
+one seen in this attempt. Freeze all visited labels, even on failed
+attempts and including unqueried terminals. Let $D$ denote the
+resulting frozen set after all attempts. At each attempt the probability
+of a collision is at most $C(\delta+1/M)$ by \eqref{r:collision},
+since at most $Ns$ labels were previously frozen.
+
+Keep a completed path if its first $s/2$ vertices, called targets,
+include at least $s/48$ labels in $J$, and the vertices at indices
+$s/2,\ldots,3s/4-1$ include at least $s/32$ exit candidates.
+In the unrestricted walk the two shortages have combined probability
+at most
+\[
+ \exp\{-9s/(32\cdot12)\}+\exp\{-9s/(32\cdot8)\}<1/2 .
+\]
+Indeed each count is tested at a quarter of its lower mean bound;
+for the first test reveal packets jointly and for the second test
+reveal the prefix before its image. These are separate estimates
+before imposing collision avoidance. Thus the conditional probability
+of keeping a path is at least $1/4$ for small $\delta$ and large $M$.
+Except at cost $Ce^{-cM}$ we obtain at least $m=\lfloor N/8\rfloor$
+kept paths. Use the first $m$. Each target set has total $w$-weight
+at least $cs$.
+
+\paragraph{Feeding the paths.}
+The basin of a selected path is the set of starts in $J\setminus D$
+whose first visit to $D$ under $f$ is in that path's target set.
+These basins are disjoint. Given the sampling history, but not the
+remaining map, launch $N$ further independent uniform starts in $J$.
+Follow each for at most $s$ transitions, stopping on $D$, any label
+visited by an earlier probe, or a repeat. Again count unqueried
+terminals as visited. A hit counts only if the probe reaches a target
+of a selected path not yet hit, directly from outside $D$.
+
+Until $m/2$ paths have been hit, each probe has conditional probability
+at least $c m s^2/n$ of a new hit. Indeed there are at most
+$Ns+N(s+1)$ excluded labels at launch. By \eqref{r:collision}, reducing
+$\delta$ if necessary, each of the $s$ transitions is attempted with
+probability at least $1/2$ given the pre-launch history. Given the
+history just before any attempted transition, its fresh row has
+probability at least $cms/n$ of hitting the remaining targets.
+Sum over the disjoint possible hit times. Since $m/M$ is bounded
+below by a positive constant, the conditional binomial lower tail
+(padding with successes after the stopping threshold) gives at least
+$\beta M$ distinct paths hit except at cost $Ce^{-cM}$, for some
+absolute $\beta>0$ chosen with $\beta M<m/2$.
+
+Now condition instead on the whole map and the sampling history,
+not on the probe outcomes. Call a basin small if it contains fewer
+than $\epsilon s^2$ labels. The number of launches in small basins
+is binomial with parameter at most $m\epsilon s^2/|J|\le C\epsilon$.
+For sufficiently small fixed $\epsilon$ its probability of reaching
+$\beta M/2$ is at most $Ce^{-cM}$. Each counted hit certifies basin
+membership of its launch. Averaging this second bound and taking a
+union bound with the first shows that at least $\beta M/2$ paths
+have nonsmall basins, outside the stated errors. No conditional
+independence of the basin sizes is needed.
+
+\paragraph{Passing to the tree.}
+Use the map-to-tree coupling at \eqref{a:ferrers}, which
+cuts or changes one outgoing arrow per cycle and preserves the prefixes.
+Discard a path if a changed arrow has tail at one of its indices
+$0,\ldots,3s/4-1$, or is traversed from one of its basin starts
+up to and including the step into $D$. In the first case the cycle
+contains the remaining distinct vertices of the sampled path, and
+in the second it reaches a target and then follows that path.
+Thus in both cases its length is at least $s/4$. Each cut discards
+at most one path: inside $D$ use disjointness, and outside $D$ use
+uniqueness of the first visit to $D$ along the forward orbit.
+
+We bound the number of such long cycles given $U$ alone, without
+conditioning on either sampling stage. Put $B=\sum_j s_j$.
+The expected number of cycles of length $\ell$ is at most
+\[
+ \frac B\ell\,\Pp_{s_\cdot/B}(V_0,\ldots,V_{\ell-1}
+                         \text{ distinct})
+ \le \frac C\ell e^{-c\ell^2/n}.
+\]
+Indeed, sum the transition products over ordered distinct labels,
+bound the closing transition to $v$ by $s_v$, and divide by the
+number of starting positions. The subscript denotes the initial
+law of the unrestricted walk. Summing over $\ell\ge s/4$ gives
+at most $C(1+\log M)$ by splitting at $\sqrt n$ and integrating
+the decreasing tail. Distinct cycles in a map must be disjoint,
+and specified disjoint cycles use independent rows. Consequently
+the expected number of unordered collections of $q$ long cycles
+is at most $[C(1+\log M)]^q/q!$, by dropping the disjointness
+restriction in the sum of products. For $q=\lceil\beta M/4\rceil$
+this is at most $Ce^{-cM}$. A union bound therefore leaves at least
+$\beta M/4$ surviving paths with nonsmall basins.
+
+Take the basin labels as entrances and the indicated exit candidates
+as exits. Include in each region the routes up to the first visit to
+$D$ and the sampled segment through its last exit. Two such routes
+cannot meet outside $D$ for different paths, since they would share
+their first frozen label. Inside $D$ the sampled segments are disjoint.
+All required arrows survive, proving the claimed reachability.
+The map, auxiliary starts and coupling can all be sampled before the
+residuals; alternatively, once existence is established, choose the
+first admissible collection in a fixed ordering from the tree and
+prefixes alone.
+\end{proof}
+
+\head{Eligibility on actual tree paths.}
+Here is a check on \eqref{eq:elig} that is not needed for the
+selection argument. Start at a uniform rank, take $t$ tree steps
+and try an independent uniform destination from the endpoint.
+Count a path ending before step $t$ as a failure. Given the chart,
+the success probability is
+\[
+ A_t=\frac1{n^2}\sum_{i:\,\operatorname{depth}_T(i)\ge t}
+                         \kappa_{T^t(i)} .
+\]
+For deterministic $1\ll t\ll\sqrt n$, we have $A_t\pto 2/3$.
+The uniform start matters; this is not a statement about a path
+selected by an optimizer.
+
+Indeed fix $U\in\mathcal D$. Couple a fresh walk to the independent
+map up to its first repeat. A vertex among the first $t+1$ positions
+can be cyclic only if the first repeat returns to one of those
+positions. Put $M=(\sqrt n/(t+1))^{1/2}$. On this event either
+there is no repeat in the first $\lceil M\sqrt n\rceil$ steps,
+or two positions in that range agree, the earlier at most $t$.
+By \eqref{r:walk} the sum of these probabilities is at most
+$Ce^{-cM^2}+CM(t+1)/\sqrt n=o(1)$. Only cyclic vertices can have
+their arrows changed or removed in the map-to-tree bijection.
+Consequently, except with probability $o(1)$, the first $t$
+steps and the endpoint prefix agree with the fresh experiment.
+We bound the probability of disagreement, not the law of a
+packet conditional on agreement.
+
+For two independent starts in the same chart couple to two fresh
+walks, independent given $U$, up to their first common label or
+repeat through position $t$. The extra intersection probability is
+$O((t+1)^2/n)$ by the marginal bound in \eqref{r:walk}. Apply the
+cyclic-vertex estimate to each map path separately. Hence the first
+two conditional moments of $A_t$ differ by $o(1)$ from the first
+two powers of the fresh success probability. By \eqref{eq:walk}
+this probability differs from the stationary mean in
+\eqref{eq:elig} by at most $(1-\mu)^t$. That mean tends in
+probability to $2/3$ by \eqref{a:good} with arbitrarily small
+tolerance. Boundedness and $\Pp(\mathcal D^c)=o(1)$ give the claim.

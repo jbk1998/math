@@ -1,0 +1,284 @@
+\section{Selection costs and the common baseline}\label{sec:selection}
+
+Proposition~\ref{prop:refresh} forgets the old row sets. To keep them
+for the graph estimates, first bound the sum of prices, then integrate
+backwards. This also permits different witnesses for different competitors.
+
+\subsection{A price budget for the entire list}
+Write $\delta_j$ for the increment at a step of the algorithm of
+Section~\ref{sec:refresh}, $m_j$ for the current cycle length and
+$Y_j=nm_j\delta_j$. In calculations of the step law take $\delta_j$
+to be the selected deletion price. This equals the increment on the
+simultaneous good event. The following event $\mathcal G$ can be
+taken to have probability tending to one:
+\begin{align}
+ &\#\{\text{steps}\}\le4L,\quad
+ \#\{j:m_j<L^2\}=O(w),\quad |U_{r_1}|\le Cwr_1,\nonumber\\
+ &\sum_{j:m_j\ge L^2} Y_j\le 10^4 L,\qquad
+ 0\le \delta_j\le b/2 . \label{eq:budget}
+\end{align}
+Here include the simultaneous conclusions of Proposition~\ref{prop:refresh}
+and Lemma~\ref{lem:cheap}. For every deterministic integer
+$L^2\le a\le r_1$ we also have
+\begin{equation}\label{eq:budgettail}
+ \E[\ind_{\mathcal G}(A-A_a)]\le C/(na).
+\end{equation}
+
+To prove this, impose the length bounds from the cycle moments,
+including $O(w)$ lengths in $[r_0,r_1)$. For $m=m_j\ge L^2$,
+test the matrix before this step at $s=k/(nm)$ for dyadic integers
+$1\le k\le m$. For a fresh matrix, except with probability
+\[
+ O\big(m^2/(nk^2)+mD_*/(nk)\big),
+\]
+at least a fraction $k/(32m)$ of rows have deletion price below $s$.
+Indeed $p(s)\ge ns/8$ for large $n$ by averaging the ranks
+$\ge n/2$ in \eqref{rf:haz}'s proof
+($1-e^{-ns/2}\ge(1-e^{-1/2})ns$), and use \eqref{eq:gapvar}.
+These test errors summed over dyadic $k$ and steps are $o(1)$:
+use $m\le r_b$ for the early group and $m\le r_1$ for the $O(w)$
+late steps. Transfer the tests to the actual process by the
+discarded-kernel comparison of Section~\ref{sec:refresh}; replace
+independent samples by disjoint ones at a single $o(1)$ cost.
+Include all successful tests in $\mathcal G$.
+
+Conditional on lengths, prices and earlier sets, before revealing the
+new set, the previous rows remove at most $Cwr_1=o(n/r_1)$ positions.
+Hence on the current tests the conditional probability of $Y_j>u$
+for $1\le u\le m$ is at most $e^{-u/128}$ by sampling at the
+preceding dyadic integer. This is a conditional bound given the
+past, not given $\mathcal G$. Exclude the negligible overshoots of $m$ from $\mathcal G$.
+Use $Y_j\wedge m$, zeroed if the tests fail or previous sets cover
+more than $Cwr_1$ rows. The conditional exponential moment of this variable at $1/1000$
+is at most two by integrating the tail. Successive conditioning gives
+the sum bound in \eqref{eq:budget}, since $2^{4L}e^{-10L}=o(1)$.
+The conditional first moments are bounded as well. For
+\eqref{eq:budgettail} sum the truncated means divided by $nm_j$,
+then average the lengths using $\E C_j=1/j$. This explains why a
+single event works for all the cutoffs, even though the expectation
+bound is marginal.
+
+\subsection{Reverse integration}
+For the rest of the proof use a second array of independent
+$1+\Exp(1)$ fillers, implementing the very same bans, so that every
+$o(1)$ cost window at a filled minimum is visible in the original
+matrix. All the statements about ordinary minima used below hold
+simultaneously for both choices of fillers by Lemma~\ref{lem:cheap}
+and the fixed-list density argument there. Fix lengths and row sets.
+A step of a path deletes a selected cell in a specified set of $m$
+rows, with exact exclusion increment $\delta$ before filling.
+On the event that the new minimum avoids the filler, the old price
+lies $\delta$ below the break-even price determined by the other
+coordinates. Integrating that old price costs density at most one.
+The replacement density relative to fresh is at most $e$.
+Thus summing over all $nm$ possible cells gives the following factors
+against the fresh law, for any nonnegative test of the new array:
+\begin{equation}\label{eq:reverse}
+ \begin{array}{c|c}
+ \text{weight or restriction per step}&\text{upper factor}\\\hline
+ \exp(-nm\delta/1000)&1000e\\
+ 0\le\delta\le h& enmh .
+ \end{array}
+\end{equation}
+Indeed integrate over $\delta\ge0$ in the first line. Other source
+restrictions may be dropped. The bounds iterate by domination of
+measures, also for a sum over paths; no conditioning on the identity
+of the last cell is involved. One can attach independent fillers
+when needed, since on every one of these paths the cells banned
+are distinct.
+
+Apply the first line at lengths $\ge L^2$ and the second with
+$h=b/2$ at the $O(w)$ smaller lengths of a greedy prefix. On
+\eqref{eq:budget} removing the weights costs at most $e^{10L}$.
+The factor, including the small lengths, is bounded by
+\begin{equation}\label{eq:prefixcharge}
+ e^{10L}(1000e)^{4L}\exp(O(w^2))\le n^{100}
+\end{equation}
+for large $n$. Thus even keeping all exposed sets fixed, the
+submeasure of the filled endpoint on these restrictions is dominated
+by $n^{100}$ times fresh. More precisely one may retain every path
+satisfying the numerical step restrictions and current selection
+tests, irrespective of whether it was chosen greedily. When a
+cutoff is used, restrictions referring to the unexposed cycles need
+not be imposed in this bound. In applications $\mathcal G^c$ is
+paid for separately.
+
+\subsection{Two cutoffs around the price of one cycle}\label{sub:band}
+
+At distance $x$ use
+\[
+ T=nx^2=Lz,\quad D_x=nx,\quad t_x=x^3,\quad
+ R_x=\frac{1}{nt_x}=\frac{\sqrt n}{T^{3/2}}.
+\]
+There are two applications. For the moving window use a geometric
+grid of fixed ratio $>1$ in $x$, with $z_{\min}\to\infty$ and
+$T\le n^{0.34}$, and set $g=z^{1/4}$. For the local result use
+the single point $x=d_0$, so $T=L$, and any $1\ll g\le w$. Take
+\[
+ a=\max(1,\lfloor R_x/g\rfloor),\qquad
+ b'=\lfloor gR_x\rfloor .
+\]
+Here the prime distinguishes the length from the filler threshold.
+In both applications $L^2\ll b'\le r_1$ eventually. For any fixed
+$C>0$, the following statements hold with high probability
+simultaneously at the required points:
+\begin{align}
+ A-A_{b'}&\le g^{-1/2}t_x,\qquad A-A_a\le g^2t_x;
+ \label{eq:bandprice}\\
+ \#\{\text{clauses of lengths in }[a,b')\}&\le k,
+ \qquad k=\lceil C_1(1+\log g)\rceil. \label{eq:bandsize}
+\end{align}
+Moreover, every assignment satisfying the clauses of length $<b'$
+and costing at most $A+Ct_x$ agrees with $Q_{b'}$ on $U_a$.
+
+For the first two price bounds use \eqref{eq:budgettail} and Markov,
+with errors $O(g^{-1/2})$ and $O(g^{-1})$ on $\mathcal G$.
+If $a<L^2$, then $R_x\le 2gL^2$ and $g\gg L^5$ in this range:
+indeed $\sqrt n\le 2g L^2 (Lg^4)^{3/2}$. Now
+$A-E(M)\le 2Lb=O(L^3/n)=o(g^2t_x)$.
+The length ratio is at most $2g^2$, so the cycle moments give
+\eqref{eq:bandsize} except with probability $O(g^{-2})$ by increasing
+$C_1$. For agreement, work through $A_{b'}+(C+1)t_x$ by
+\eqref{eq:bandprice}. Given the independent row sets, apply the two-interval
+argument of \cite[\S12.2]{D}: on each price fiber the original
+optimum has at most two intervals of
+constancy. On each interval the clauses are fixed; any cell not in
+the winner but present in an assignment within the allowance costs
+at most $(C+1)t_x$ in interval length by the two slopes. Sum over
+$n|U_a|$ cells and average. This costs $O(1/g)$ for $a>1$ and
+nothing for $a=1$. Each error is summable to $o(1)$ on the grid
+since $g$ increases geometrically.
+
+\paragraph{The ordinary problems to test.}
+Start from the greedy bans through lengths $<a$. All assignments
+just described respect these bans by agreement and
+Proposition~\ref{prop:refresh}. At the current ordinary optimum
+stop if all the band clauses in $[a,b')$ hold. Otherwise choose
+the first violated clause and branch on the deletion of one of
+its current matches. Recheck all band clauses after each step.
+Each deletion enforces a new clause permanently; there are at most
+$k$ steps. An assignment under consideration can be followed by
+choosing a match it omits at each step. Every increment on its path
+is at most $(g^2+C)t_x$ by \eqref{eq:bandprice}. A terminal ordinary
+minimum costs at least $A_{b'}$, because it enforces all the required
+clauses. This argument does not replace a competitor's witnesses by
+the globally preferred ones in the band.
+
+For estimates retain all endpoints, including intermediate nodes,
+using the above numerical length bounds, prefix restrictions of
+\eqref{eq:prefixcharge}, and step ceiling $(g^2+C)t_x$. These tests
+can be made before seeing the remaining city order. For each
+nonnegative test $J$ of a filled matrix, the expected sum over
+these nodes given the exposed lists is bounded by
+\begin{equation}\label{eq:bandcharge}
+ n^{100}\sum_{i=0}^k
+  \big[e k b'n(g^2+C)t_x\big]^i\,\E J(Y)
+ \ \le\ n^{100}\exp\{O_C((1+\log g)^2)\}\,\E J(Y)
+\end{equation}
+by \eqref{eq:reverse}; $Y$ on the right is fresh. Use the
+restrictions at the nodes, not a conditioning of the fresh law on
+their success. No later length information is needed in this
+bound. In particular, on the moving grid the log cost of selection
+is $o(T)$ and $o(L^3)$, while in the local application the factor
+is below $n^{300}$.
+
+\paragraph{Distances on the moving grid.}
+With high probability every followed endpoint has its center
+(ordinary optimum) within $o(D_x)$ rows of $Q_a$, simultaneously
+on the grid. Test each parent's rectangular diameters for every
+row at
+\[
+ C_2\sqrt{n\{L+(1+\log g)^2\}}
+\]
+using Section~\ref{sub:tree} and \eqref{eq:bandcharge}. The error
+is $O(n^{-5})$ per point for sufficiently large $C_2$. The sum
+of $k$ such displacement bounds is $o(D_x)$ since
+$(1+\log z)^2/\sqrt z\to0$. Also, at all these endpoints the fresh
+quota conclusions in Proposition~\ref{prop:rate} of the appendix
+hold for any fixed list of test multiples of $x$ and fixed positive
+tolerances. Indeed \eqref{eq:bandcharge} times the failure in
+\eqref{rate:tail} is summable over $O(L)$ points, by the two
+little-oh bounds on the log charge. These comparisons hold for all
+the tested centers, not just for a center chosen before seeing the
+city order.
+
+\subsection{A fixed ceiling and the local exposure}
+
+\begin{lemma}\label{lem:ceiling}
+For an absolute constant $C_*$, with high probability
+\[
+ A\le Z\le A+C_*t .
+\]
+\end{lemma}
+\begin{proof}
+The lower bound is immediate. For the upper bound we use the
+\emph{last-stage construction} of \cite[\S10, pp.~37--39]{D},
+not its bound relative to a different, two-list minimum. Here is
+the match of hypotheses. Condition on the original exposed cycles
+below $r_1$. In a fresh array with the prescribed set $U_{r_1}$
+of at most $\sqrt n/L^{1.1}$ rows, the two structures used there
+exist except with probability at most $n^{-1000}$. These are the
+two parity graphs at scale $10^{25}L$ and the auxiliary disjoint
+switches of \cite[\S7.6]{D} avoiding their $O(L)$ paths on $O(D)$
+vertices. Both avoid the prescribed rows. Existence transfers to
+the filled endpoint of the greedy prefix by \eqref{eq:prefixcharge}.
+All their costs relative to $Q$ are genuine in the original array.
+
+With high probability no cell of price at most $b$ joins $U_{r_1}$
+to $M(U_{r_1})$ off $M$. Indeed the original graph has maximum
+degree $O(L^2)$ with high probability; given the matrix and size
+of the set, its rows are uniform. The expected number on the
+degree event is $O(L^2 r_1^2/n)=o(1)$. A cycle of the labelled $Q$
+confined to the exposed rows would therefore be an unchanged
+original cycle, contrary to a clause. Its projection has law
+within $o(1)$ of $\nu_{n-|U_{r_1}|,r_1}$ by \eqref{eq:erase} and
+Proposition~\ref{prop:refresh} whenever the displacement bound holds.
+The graph and displacement checks here use no residual order.
+
+For clarity, the conclusion used from \cite[\S10]{D} on this
+remaining uniform order is as follows. Auxiliary switches hit the
+cycles below $\lfloor\sqrt n/L^{0.3}\rfloor$ one at a time at cost
+$o(t)$. After their removal only $o(L)$ main reservoirs are lost.
+The remaining main masks of both parities give the hypotheses of the
+joining lemma \cite[(12)]{D} on a final projected set of size
+$\asymp D$; a successful trial has cost at most $10^{80}t$.
+The stated failure is $o(1)$ for this one construction. Right
+multiplication and erasure give a tour in the original problem.
+We can take $C_*=10^{81}$. None of these switches is required to
+preserve a distance competitor; that separate task is treated next.
+\end{proof}
+
+\begin{proposition}\label{prop:expose}
+For each deterministic $0<u=o(t)$ there is an exposure of original
+cycles with union $U$, $D_2=[n]\setminus U$, $|D_2|\sim n$ with
+high probability. With high probability all tours through $Z+u$
+agree on $U$ and are assignments within $t_0=C_0t$ of the
+\emph{same} filled ordinary minimum, $C_0=C_*+2$.
+The collection of eligible endpoints can be formed before revealing
+the residual order, with expected sum of any nonnegative matrix test
+$J$ at most $n^{300}\E J(Y)$ for fresh $Y$. Given the exposure and
+cost data, the residual order is uniform with the cutoff as minimum
+length restriction. For any fixed tuple agreeing on $U$ its projected
+base is this order times a known permutation; the others are obtained
+by right multipliers fixing $U$.
+\end{proposition}
+\begin{proof}
+In the local application of Section~\ref{sub:band} take
+$g=\min(w,\sqrt{t/u})$, so $g\to\infty$ and $gu/t\to0$. Expose the list below
+$b'$, $U=U_{b'}$. Keep the endpoints from \eqref{eq:bandcharge};
+take an empty collection when a required exposed length bound fails.
+By Lemma~\ref{lem:ceiling} and \eqref{eq:bandprice} the stated tours
+can be followed to terminal nodes at the stated allowance.
+
+For agreement on \emph{all} of $U$, generate the full original
+permutation $\pi$ independently of the unnamed prices. With $\pi$
+fixed, on each of the two intervals of a cell price on which $M$
+is constant, the naming of the columns is fixed. Thus the family
+of tours in unnamed coordinates is fixed. The two-slope bound for
+new cells on $U$ costs at most $2n\E|U|u=O(gu/t)=o(1)$.
+Consequently any branch followed by the winner is also respected by
+every such tour. They avoid its fillers and have the same costs.
+The last statements follow by erasure. The common endpoint itself
+may depend on the residual order. We use agreement and the ceiling
+as events of high probability, never as conditions on that order.
+\end{proof}

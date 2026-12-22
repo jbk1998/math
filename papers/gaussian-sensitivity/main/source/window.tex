@@ -1,0 +1,288 @@
+\section{Uniformity in the shrinking window}\label{sec:window}
+
+The comparison in Lemma~\ref{lem:transport} controls scores, not
+optimizers. We first show that a fixed accuracy in score suffices to
+locate the displacement at a reference size. We will need this fact
+only with probability tending to one, at no prescribed rate.
+
+\subsection{A diameter bound by quantile extrapolation}
+
+For an array $A$ put $R_A(\pi)=\langle A,\pi\rangle-C(A)$ and
+write $W=Y+\eta G$.
+\begin{lemma}\label{lem:diameter}
+For every $e>0$ there is $\gamma>0$ such that, as $h,L\to\infty$,
+with probability tending to one,
+\[
+ R_W(\pi),R_W(\pi')\le\gamma t^2
+ \quad\Longrightarrow\quad d(\pi,\pi')<eb
+ \qquad\text{for all }\pi,\pi'.
+\]
+\end{lemma}
+
+\begin{proof}
+Before aligning any rows or columns, write $W=\psi(V)$ entrywise by
+increasing quantiles, with $V$ an array of independent unit exponentials.
+Set $a=\eta^2/2$ and $D(v)=v+a-\psi(v)$. For a scalar entry, the survival
+probability at $w$ is $\E\min(1,\exp(\eta G-w))\le\exp(a-w)$;
+the density is at most this survival probability by conditioning on $G$.
+Thus $D\ge0$ and $\psi'\ge1$, so $D$ is nonincreasing. With $D=D(V)$
+in scalar expectations,
+\begin{equation}\label{eq:discount}
+ \E D=a,\qquad \E D^2=O(\eta^3),\qquad 2\E[VD]=\E D^2-a^2 .
+\end{equation}
+The first and last relations follow by matching the first two moments
+of $W=V+a-D$. For the middle one, $\Pr(W\le0)\le\eta/\sqrt{2\pi}$,
+so $\psi^{-1}(0)=O(\eta)$ for $\eta\le1$. On $W\ge0$ monotonicity
+gives $D\le C\eta$, hence a contribution at most $C\eta\E D$.
+On $W<0$ use $D\le C\eta+W_-$ and
+$\E W_-^2\le\eta^3\E(G_-)^3/3$ by integrating against the exponential
+density bounded by one.
+
+Extrapolate past $W$ after dropping the common shift. For $j=0,1,2$ put
+$A_j=V-jD(V)$, $C_j=C(A_j)$, and let $B_j=\langle D(V),\pi_j\rangle$
+for an optimizer $\pi_j$ of $A_j$. Concavity and testing both endpoint
+optimizers at the midpoint give
+\[
+ 0\le\Gamma:=2C_1-C_0-C_2\le B_2-B_0,\qquad
+ R_V(\pi)+R_{A_2}(\pi)=2R_W(\pi)+\Gamma .
+\]
+We need $\Gamma=o_{\Pr}(t^2)$. The total expected discount on the
+array is $n^2a=t^2/2$, so $\E R_V(\pi_2)\le2\E B_2\le t^2$.
+By the expected-quota bound of \cite[Theorem~4.1]{PaperI},
+$\E d(\pi_2,\pi_0)\le 34^{2/3}t^{2/3}$.
+
+For $j=0,2$ let $T_j$ be the inclusion threshold for entry $(1,1)$
+in $A_j$ and $Q_j(x)=\Pr(nT_j>x)$. The threshold is independent of
+$V_{11}$. Given the other rows it is a minimum of $n-1$ translates of
+the other first-row entries, whose densities are at most one since
+$v\mapsto v-jD(v)$ expands distances. A union bound makes $Q_j$
+$1$-Lipschitz. Thus for $0<z\le1$,
+\begin{align*}
+ \Pr(V_{1,\pi_j(1)}\le z/n)
+ &=n\int_0^{z/n}e^{-v}Q_j(n(v-jD(v)))\,dv\\
+ &=n(1-e^{-z/n})Q_j(0)+O(z^2+t^2).
+\end{align*}
+Indeed the discount term in the error is at most $2n^2\E D$.
+By row symmetry the two left sides differ by $O(b)$, so taking
+$z=\sqrt b$ gives $|Q_2(0)-Q_0(0)|=O(\sqrt b)$. Now
+\[
+ \E B_j=n^2\E[D Q_j(n(V-jD))]=(t^2/2)Q_j(0)+O(t^3),
+\]
+since the error is bounded by $n^3\E[DV+2D^2]$ by Lipschitz continuity
+(with $D$ here the scalar random variable). By \eqref{eq:discount}
+this proves $\E\Gamma=o(t^2)$.
+
+Finally $(eb/2)\sqrt n\to\infty$, so \cite[Theorem~4.1]{PaperI}
+applied to $V$ gives, with high probability, $R_V(\pi)\ge
+(e/2)^3t^2/100$ whenever $d(\pi,\pi_0)\ge eb/2$.
+Choose $3\gamma<(e/2)^3/100$. On this event and $\Gamma\le\gamma t^2$,
+every indicated near optimizer lies within $eb/2$ of $\pi_0$.
+\end{proof}
+
+\subsection{Reference sizes and concentration of records}
+
+For each real $L$ tending to infinity we construct a reference system
+(denoted by primes) with exactly this $L$ and
+$m'_{\sigma'_{\eta'}}/H'\to c_{\rm G}$ in probability.
+For each positive integer $j$ set $\bar t_j=j^{-3/2}$.
+By Theorem~\ref{thm:tree} choose strictly increasing integers $N_j$
+such that at every size $m\ge N_j$ and noise $\bar t_j/m$,
+\[
+ \Pr\bigl(\big|j d_{\sigma_{\bar t_j/m}}-j q(\bar t_j)\big|>1/j\bigr)<1/j .
+\]
+Take the largest $j$ with $N_j\le L$, and put
+\[
+ n'=\lceil Lj^2\rceil,\qquad h'=\sqrt{n'/L},\qquad
+ t'=(h')^{-3/2},\qquad \eta'=t'/n'.
+\]
+At size $n'$ the displacement multiplied by $j$ at noise $\bar t_j/n'$
+therefore tends to $c_{\rm G}$ by the iterated limit.
+The multiplier $t'/\bar t_j$ tends to one. At the old scale
+($h=j$, $n'/j^2\to\infty$), Lemma~\ref{lem:bounded} bounds the slopes
+of both winning score lines by $200$ with high probability. Testing
+each at the other point puts every new winner within
+$400|t'/\bar t_j-1|$ of the old maximum in old score units.
+Lemma~\ref{lem:diameter} at that scale and $h'/j\to1$ prove the claim.
+
+\begin{lemma}\label{lem:records}
+For fixed record parameters and fixed $p,\omega>0$, if a compact set
+$\mathcal D$ of ideal records has probability at least $p$, then
+\[
+ \Pr\{\operatorname{dist}_{\rm edit}(\mathcal I,\mathcal D)>\omega L\}
+ =O_{K,\tau,p,\omega}(L^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+The distance $F$ is lower semicontinuous by compactness and lower
+semicontinuity of edit distance, and changes by at most one per edit.
+Given the cuts, generate the fixed-size slot subsets by independent
+uniform priorities, and attach independent sending bins, costs and
+permissions to the slots. Changing one priority swaps at most two slots
+across the threshold; changing one attribute replaces at most one link.
+The bounded differences variance inequality \cite[Chapter~3]{BLM} over $O_K(L)$ variables
+gives conditional variance $O_K(L)$.
+
+Changing one cut variable inserts or removes at most one restart name,
+or leaves the list unchanged. The prescribed prefix, padded with
+distinct null names, thus changes by at most a bounded number of names.
+Pair the common names and complete to a bijection, sharing priorities
+and attributes along the pairing. Only the changed cut and links on
+unmatched names can differ. Hence the conditional mean has bounded
+differences over the $O_{K,\tau}(L)$ independent cut variables.
+Total variance gives $\Var F=O_{K,\tau}(L)$. Since
+$p(\E F)^2\le\Var F$, the result follows by the second moment bound.
+\end{proof}
+
+\subsection{From positive probability to a conditional gap}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Fix $0<e<1/10$, take $0<\gamma<e$ as in Lemma~\ref{lem:diameter},
+and set $D=200$, $0<\rho<\gamma/16$. Use Lemma~\ref{lem:transport}
+at budget $D+1$ and accuracy $\rho$. In the reference system, with
+probability tending to one the structural event $\mathcal A'$ holds,
+a winner belongs to $\mathcal B'_D$, the maximum $V'=M_{\eta'}'/(t')^2$
+lies in $[0,D]$, and
+\begin{equation}\label{eq:referencegap}
+ S'_{\pi'}(1)\ge V'-\gamma
+ \quad\Longrightarrow\quad |m'_{\pi'}/H'-c_{\rm G}|\le2e
+ \qquad\text{for every }\pi'.
+\end{equation}
+Indeed use \eqref{eq:transportbad}, Lemma~\ref{lem:bounded}, and the
+reference convergence just proved with Lemma~\ref{lem:diameter}.
+
+Cover $[0,D]$ by finitely many closed intervals of length at most $e$.
+For each sufficiently large real $L$, for some deterministic member $I_L$
+all preceding tests hold together with $V'\in I_L$ with
+probability at least a fixed $p_0>0$. Thus with probability at least
+$p_0/2$ a reference structure (all data except the Gaussian array)
+is good and gives conditional probability at least $p_0/2$ to the
+remaining tests including $V'\in I_L$.
+There is a compact set $\mathcal D_L$ of ideal records of probability
+at least $p_0/4$, each admitting such a structure. Indeed keep the
+record as a separate coordinate in the joint structural experiment.
+The variables can be realized in a product of Polish spaces, using
+sequences for point lists. The tests, including consistency of the
+coordinates, are Borel; the conditional test integrates a Borel
+indicator against the fresh Gaussian law. Take a compact subset of the
+successful structural event by inner regularity and project it onto the
+record coordinate.
+
+Fix a good target structure whose record is within $\omega L$ of
+$\mathcal D_L$, with $\omega$ from Lemma~\ref{lem:transport}.
+Fix any qualifying reference structure at a nearest record.
+Under the Gaussian coupling the reference tests and \eqref{eq:transport}
+hold together with probability at least $p_0/2-C\exp(-cL)\ge p_0/3$.
+Consider on the target
+\[
+ A=\max_{\pi\in\mathcal B_{D+1}} S_\pi(1),\qquad
+ B=\max_{\substack{\pi\in\mathcal B_{D+1}\\ |m_\pi/H-c_{\rm G}|>3e}}
+ S_\pi(1),
+\]
+omitting all gap tests if the second set is empty.
+On the intersection,
+\[
+ |A-V'|\le\rho,\qquad B\le V'-\gamma+\rho .
+\]
+Indeed the reference winner transfers into $\mathcal B_{D+1}$ since
+both normalized size and cost increase by at most $\rho$. Conversely
+all target witnesses transfer to full reference assignments, and
+those contributing to $B$ still violate the distance conclusion of
+\eqref{eq:referencegap}. It matters here that \eqref{eq:referencegap}
+has no budget restriction.
+
+Consequently in the target Gaussian marginal alone,
+$\operatorname{dist}(A,I_L)\le\rho$ and $A-B\ge\gamma-2\rho$
+together have probability at least $p_0/3$. Both maxima are
+$\sqrt{2(D+1)/L}$-Lipschitz in the target standard normals:
+each linear part has squared norm $2m_\pi/(hL^2)$.
+The gap has at most twice this Lipschitz constant.
+By Gaussian concentration \cite[Chapter~5]{BLM}, a function of Lipschitz constant $r$
+deviates from its mean by more than $u$ with probability at most
+$2\exp(-u^2/(2r^2))$. Thus for large $L$ the conditional mean of
+$A$ lies within $2\rho$ of $I_L$ and that of the gap is at least
+$\gamma-3\rho$, or the positive probability just obtained would be
+impossible. Applying concentration once more gives
+\begin{equation}\label{eq:targetgap}
+ \operatorname{dist}(A,I_L)\le3\rho,\qquad A-B\ge\gamma/2
+\end{equation}
+except with conditional probability $C_e\exp(-c_eL)$ or less.
+This argument is pointwise in the target structure; no measurable
+choice of reference depending on the target is needed.
+
+Let $E_h$ be failure of \eqref{eq:targetgap} or of the bounds
+$m_\pi\le DH$, $C_\pi^*\le DL$, $0\le B_\pi^*\le DL$ for any candidate
+nonnegative somewhere on $[1/2,2]$. These bounds involve no jump count.
+By Lemma~\ref{lem:bounded} and Markov's inequality, the latter failure
+has conditional probability at most $C\exp(-cL/2)$ outside a set of
+matrices of probability at most $C\exp(-cL/2)$. Therefore
+\begin{equation}\label{eq:windowexception}
+ \Pr_{Y,U}\{\mathcal U_n,\ \Pr_G(E_h\mid Y)>C_e\exp(-c_e L)\}
+ \le C'_e(L^{-1/2}+h^{-1/2}).
+\end{equation}
+Indeed $E_h$ depends only on $Y,G$. Outside the Markov exception,
+any realization good in \eqref{eq:transportbad} and close to
+$\mathcal D_L$ certifies the conditional bound for that matrix.
+Apply Lemma~\ref{lem:records} and \eqref{eq:transportbad} to the
+complement. We have not assumed the chart to be determined by $Y$.
+
+On $E_h^c$, $A=M_\eta/t^2$. To locate $I_L$, use the reference sizes
+themselves as targets in \eqref{eq:windowexception}. Then
+$\operatorname{dist}(V',I_L)\le3\rho$ with high probability.
+Lemma~\ref{lem:bounded} gives uniform integrability, while
+Proposition~\ref{prop:energy} gives $\E V'\to1/4$. By convexity of
+distance to an interval, $\operatorname{dist}(1/4,I_L)\le3\rho+o(1)$
+as real $L\to\infty$. Thus eventually $|M_\eta/t^2-1/4|\le2e$
+on $E_h^c$, by the width of $I_L$.
+
+\medskip
+\noindent\emph{Interpolation and original cost.}
+Use grid points $\eta_-(1+\lambda)^j\le\eta_+$, $j\ge0$, with
+$0<\lambda<\min(e,\gamma/(8D))$. At a successful grid point $\eta$,
+every winner at $v\eta$, $1\le v\le1+\lambda$, lies in $\mathcal B_D$
+and scores at least $A-2D\lambda$ at multiplier one, by testing the
+two winners and using their slope bounds. Hence \eqref{eq:targetgap}
+forces $|m_\pi/H-c_{\rm G}|\le3e$ for each such winner. Also
+$|M_{v\eta}-M_\eta|\le D\lambda t^2$. Multiplying the old normalized
+displacement by $v^{-2/3}$ and the old normalized gain at $v\eta$ by
+$v^{-2}$ gives errors $O(e)$ throughout each step, including ties.
+
+Put $L_{\min}=n(n\eta_-)^{4/3}$ and $h_{\min}=(n\eta_+)^{-2/3}$.
+In \eqref{eq:windowexception} the marginal law of $(Y,U)$ and event
+$\mathcal U_n$ are common to all scales. Summing the two geometric
+series from opposite ends bounds the probability of exceptional
+matrices by
+\[
+ \Pr(\mathcal U_n^c)+C_{e,\lambda}
+ (L_{\min}^{-1/2}+h_{\min}^{-1/2})=o(1).
+\]
+On the other matrices the conditional failure probabilities for the
+same $G$ sum to at most $C_{e,\lambda}\exp(-c_e L_{\min})$ since $L$
+increases geometrically. No joint coupling of the ideal records at
+different scales is required.
+
+Apply the gain conclusion on $[\eta_-/2,2\eta_+]$. For each original
+$\eta$ set $F(v)=M_{v\eta}/t^2$. We can thus require
+$\sup_{1/2\le v\le2}|F(v)-v^2/4|\le\delta$ simultaneously, for any
+fixed $\delta>0$. Each winner $\pi$ at $1$ supplies a supporting
+slope $s=B_\pi^*/L$ of $F$. The secants to $1\pm a$, $0<a<1/2$, give
+\[
+ |s-1/2|\le a/4+2\delta/a,\qquad R_\pi/t^2=s-F(1).
+\]
+Choose $a$ small and then $\delta$ sufficiently small for the given
+tolerance. Enlargement changes $L_{\min}$ by only a constant factor,
+so the conditional failure bound is at most $\exp(-c L_{\min})$
+eventually, with $c>0$ depending on the tolerance.
+
+Finally, use Lemma~\ref{lem:bounded} alone on a ratio-two grid.
+At cutoff $x$ it bounds all three normalized quantities by $2x$
+throughout each successful step, for every winner. The joint probability
+that any step fails is at most
+\[
+ C\sum_{j\ge0}\exp(-c x L_{\min}2^{4j/3})
+\]
+for all large $x$. This yields uniform integrability of every fixed
+power of the supremum, hence the asserted $L^p$ convergence.
+Measurability follows since the active set of each of finitely many
+affine score lines is a closed interval, possibly empty or a singleton,
+with endpoints determined by finitely many linear inequalities.
+\end{proof}

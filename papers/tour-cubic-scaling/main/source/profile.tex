@@ -1,0 +1,448 @@
+\section{From selected assignments to the full tour profile}\label{sec:profile}
+
+Patching a quota optimizer can lose distance in two ways: the patch
+changes rows, and the reference permutation moves from $\sigma$ to
+$\tau_*$. At distance one there is no room to increase the original
+quota. We handle that endpoint by removing the last agreements one by one.
+
+\begin{proposition}\label{prop:coarse}
+For an absolute constant $C$, with probability tending to one,
+\[
+ 0\le E(\tau_*)-E(\sigma)\le C(\log n)^3/n,\qquad
+ d(\tau_*,\sigma)\le C n^{-1/3}\log n .
+\]
+For every deterministic $0<b_n\le c_n\to0$ with
+$n^{-1/3}\log n=o(b_n)$,
+\[
+ \sup_{b_n\le x\le c_n}
+ \left|A_n(x)/x^3-\kappa\right|\xrightarrow{\Pr}0 .
+\]
+Moreover $\sup_{0\le x\le1}|A_n(x)-\mathcal F(x)|\xrightarrow{\Pr}0$.
+\end{proposition}
+
+Throughout this section put $h=\log n$ and $H=\log h$. We use
+\cite[Theorems 1.1--1.3]{K}: the corresponding cubic estimate for $F_n$
+holds if $nb_n^2\to\infty$, and $F_n$ converges uniformly in probability
+on $[0,1]$ to the continuous increasing function $\mathcal F$, with
+$\mathcal F(x)\sim\kappa x^3$ at zero.
+
+\subsection{Patching a selected assignment}
+
+
+Set $X_{ij}=Y_{i,\sigma(j)}$. An \emph{aligned rule} is $\pi=\sigma\circ f(X)$ for any
+specified measurable permutation-valued function, possibly depending on $n$. This includes
+$\sigma$ and an assignment attaining $F_n(x)$ for each deterministic $x$, by optimizing in
+$X$ relative to the identity. Products act rightmost
+first.
+
+\begin{lemma}\label{prof:patch} For each such rule, except with probability $O(h^{-5})$,
+some tour $T$ differs from $\pi$ in at most $30h^2/H$ rows,
+with
+\[
+E(T)\le E(\pi)+e_n,\qquad e_n=C_0 h^3/n,\qquad C_0=30\cdot10^9 .
+\]
+All inserted edges have cost at most $r=10^9 hH/n$. Constants and failure bounds do not
+depend on the rule. This is not a single event for all rules and the cost bound is
+one-sided.
+\end{lemma}
+\begin{proof}
+As in \cite[Section 3.1]{K}, permuting columns preserves the density; on the unique-optimum
+set, $Y\leftrightarrow(\sigma,X)$ is bijective and each value of $\sigma$ gives the same
+density on the chamber where the identity wins. Thus given $X$, $\sigma$ and hence $\pi$ are
+uniform. In particular $\pi$ is independent
+of
+\[
+Z_{ij}=Y_{i,\pi(j)}=X_{i,f(X)(j)}.
+\]
+No independence of the entries of $Z$, or equality of its law for different rules, is
+asserted. A directed arc $i\to j$ in the aligned graph means $Z_{ij}\le r$. A simple
+directed cycle $\gamma$ of length $\ell$ provides a change $\pi\mapsto\pi\gamma$ costing at
+most $\ell r$ extra: on its support the new entries are $Z_{i,\gamma(i)}$. This remains true
+on disjoint successive
+supports.
+
+For a related separation of labels from a second assignment and the use of switch families
+see \cite[Section 5]{D}. Here we need a uniform error bound for arbitrary aligned
+selections.
+
+\paragraph{A single test.}
+
+Take one vertex $v$ of one cycle and $\ell-1$ vertices of a second. For a specified cycle
+$\gamma=(v,u_2,\ldots,u_\ell)$, if the second cycle induces a uniform cyclic order on the
+marked $u$'s, the chance of merging the two into one by right multiplication is $2/\ell$ for
+even $\ell$, zero for odd
+$\ell$.
+
+Indeed, on the marked points the first-return permutation after the change is $\beta\gamma$,
+with $\beta$ the old first return. From $i$ one follows the old path out of $\gamma(i)$
+until the next mark. Every piece of both cycles is accounted for. Now $\beta$ fixes $v$ and
+is a uniform $m$-cycle on the other marks, $m=\ell-1$. The conjugate
+$\gamma\beta=(v\,u_2)(u_2\,\cdots\,u_\ell)\beta$ inserts $v$ into one cycle of the product
+on those $m$
+marks.
+
+The full-cycle product formula is classical \cite[Application 3]{Zagier}. We give a
+derivation; see also \cite[Section 8]{D} for the scalar argument. On the coordinate-sum-zero
+subspace $V$ of $\mathbb R^m$ a permutation $P$ has $\det(I-P|_V)=m$ if it is one cycle,
+zero otherwise: a full cycle gives $\det(I-zP|_V)=1+z+\cdots+z^{m-1}$, and additional cycles
+give fixed vectors. The coefficient of $(-z)^j$ is the trace on $\bigwedge^j V$, by the
+principal-minor expansion. Thus that trace for a full cycle is
+$(-1)^j$.
+
+The average action of a uniform full cycle on $\bigwedge^j V$ is scalar. To see this for
+$1\le j<m$, on $\bigwedge^j\mathbb R^m$ any matrix commuting with all permutations has at
+most two free entries in the oriented subset basis. For subsets $A,B$ with $|A\setminus
+B|\ge2$, a transposition in $A\setminus B$ negates the basis vector for $A$ and fixes the
+one for $B$, forcing that entry to vanish. The pairs with $|A\setminus B|=0$ or 1 each form
+one orbit for their given difference size; in each orbit one entry determines all the others
+up to sign. The two nonzero invariant summands $\bigwedge^j V$ and
+$\mathbf1\wedge\bigwedge^{j-1}V$, with $\mathbf1$ the all-ones vector, already give two
+independent commuting projections. The conjugacy average on the full exterior power
+commutes, hence is a linear combination of these projections and restricts to a scalar on
+$\bigwedge^j V$; $j=0$ is trivial. Its scalar is $(-1)^j/\binom{m-1}j$. Expanding the
+determinant for the fixed cycle times the random one and taking traces gives the
+probability
+\[
+\frac1m\sum_{j=0}^{m-1}\frac{(-1)^j}{\binom{m-1}j}
+=\int_0^1\sum_{j=0}^{m-1}(-x)^j(1-x)^{m-1-j}\,dx
+=\int_0^1((1-x)^m-(-x)^m)\,dx .
+\]
+This gives the claimed values, including $\ell=2$.
+
+\paragraph{Obtaining enough neighbors.}
+
+The uniform permutation $\pi$ has at most $10h$ cycles and its largest cycle $G$ has size at
+least $n/(20H)$, except with probability $o(h^{-6})$. Indeed independent insertions start
+cycles with probabilities $1/j$; exponential Markov at $\log 10$ bounds the first failure by
+$\exp((9-10\log 10)h+O(1))$. On exposing the cycle of the least remaining point with $R$
+points left, the remainder is uniform from 0 to $R-1$, hence can be taken as $\lfloor
+RU\rfloor$ with fresh uniform $U$. If all cycles are too short, after $k=\lfloor10H\rfloor$
+steps more than half remain. The sum of $k$ independent $-\log U$'s is then below $\log2$,
+of probability at most
+$(\log2)^k/k!$.
+
+Break size ties independently and uniformly. Using independent randomness split the vertex
+set of $G$ uniformly into four labeled parts $P_+,Q_+,P_-,Q_-$ as equal as possible. Given
+just the sizes and $Z$, each is marginally a uniform subset of size at least $n/(100H)$ on
+the size event.
+For
+\[
+s=\left\lceil\frac{n}{10^6 h}\right\rceil,\qquad U_0=\frac{n}{20000H},
+\]
+we claim, apart from $O(n^{-8})$ additional failure, that:
+
+\begin{enumerate}
+\item Every two aligned sets of size $s$ have an arc from the first to the second.
+\item For every nonempty $A\subset[n]$, $|A|\le s$, in either direction and for each of the
+four parts
+$S$,
+   \begin{equation}
+   |N^\pm(A)\cap S|\ge \min(1000h|A|,U_0). \label{prof:eq1}
+   \end{equation}
+\end{enumerate}
+Here we count the full bipartite neighborhoods, possibly including self-labels. All uses
+below are between disjoint sets or explicitly discard used
+vertices.
+
+For the proof first work in the original bipartite array. All the bipartite graph properties
+proved in this paragraph are invariant under column permutations. The empty-rectangle bound
+for 1 is $\exp(2s\log(en/s)-rs^2)$, since $rs\ge1000H$ and $\log(en/s)=H+O(1)$. All degrees
+are at least $nr/2$ except with superpolynomially small probability. On this event the
+neighborhood of each $a$-set on either side has size at least $\min(anr/100,n/100)$ except
+for a further such error. Indeed if confined to $b=\lfloor\min(anr/100,n/100)\rfloor$
+vertices, there must be at least $anr/2$ edges in this rectangle. Since $p=1-e^{-r}\le r$,
+the union bound at size $a$ is at
+most
+\[
+2(en/a)^a(en/b)^b(2eb/n)^{anr/2}.
+\]
+Writing $z=\log(n/b)\ge\log100$, its log is at most $\log
+2+a(1+h)+anr[(1+z)/100-(z-\log(2e))/2]\le -anr$ eventually. Sum over
+$a$.
+
+Now condition on $Z$ satisfying these invariant properties and on the cycle sizes. For each
+fixed $A$ of size $a$, the intersection in \eqref{prof:eq1} is hypergeometric with mean at
+least $\min(10^5ha,n/(10000H))$. The chance of falling below half the mean is at most the
+exponential of minus one eighth the mean. In the linear range sum against $n^a$; in the
+capped range the log of the total number of sets of size at most $s$ is
+$O(s\log(en/s))=o(n/H)$. This proves \eqref{prof:eq1}, with no assumption of independence
+between
+parts.
+
+\paragraph{Reserving all trials before looking at the order.}
+
+Expose $Z$, the vertex sets, split, and all cycles other than the order of $G$. Choose one
+representative of each other cycle by its labels. The following deterministic construction
+uses only these data, resolving all choices by labels.
+Put
+\[
+t=\lceil h/H\rceil,\quad \ell=2t+6,\quad K=\lceil3\ell H\rceil,\quad q=\lceil20h\rceil .
+\]
+Eventually $\ell\le3h/H$, $K\le10h$. We build $K$ cheap $\ell$-cycles through each
+representative. The obstacle is that earlier paths can already occupy order $h^3$ vertices,
+more than the guaranteed degree of one representative. Reserving two steps gives order $h^2$
+starting points per side; their joint neighborhood can outgrow all earlier paths. All other
+vertices are in $G$ and will be \emph{globally disjoint across all trials}, successful or
+not.
+
+\paragraph{Reserve two steps.} For each representative $v$, assign $q$ distinct
+out-neighbors in $P_+$ and to each of these assign $q$ distinct out-neighbors in $Q_+$. All
+vertices assigned at each level are distinct across all parents. Indeed \eqref{prof:eq1}
+gives Hall's condition after replacing each parent by $q$ copies: at most $10hq$ parents
+occur and the cap does not bind. Do the same in reverse with $P_-,Q_-$. Protect every
+assigned vertex. Their total number is at most $2(10h)q(1+q)<10^4h^3$ eventually. Distinct
+first steps will be used for different trials at the same
+representative.
+
+\paragraph{Connect the two sides.} Process all trials in a fixed order. On each side at $v$,
+at least $q-K\ge10h$ first steps remain unused. Start at layer zero with all their assigned
+second-level vertices, at least $200h^2$ and at most $q^2<s$. Grow forward in $Q_+$ for $t$
+further steps, backward in $Q_-$ for $t+1$. On each side form the next layer from neighbors
+of the current one, excluding every protected vertex, every vertex on previously selected
+trial paths, and all layers so far. Keep a parent and trim to $s$ whenever possible. The
+starting vertices are protected but allowed as seeds
+only.
+
+There are at most $10hK\ell$ previous path vertices, so the first two exclusions together
+cost less than $2\cdot10^4h^3$ vertices. For a current layer of size $a$ before the first
+cap hit, all layers so far have total size at most $2a$ by induction. Since $a\ge200h^2$,
+\eqref{prof:eq1} supplies at least $\min(ha,s)$ vertices after exclusions: $1000ha$ more
+than suffices, and $U_0\gg s+h^3$. After hitting $s$ the supply is at least
+$\min(1000hs,U_0)$, which exceeds $(t+3)s+2\cdot10^4h^3$ eventually, since $U_0/(ts)\to50$.
+Thus each later layer can again have size $s$. Both terminal layers reach $s$ because
+$h^t\ge
+n$.
+
+Join them by the rectangle property. Following parents and the reserved two steps at both ends gives a
+simple directed cycle of length $2+t+1+(t+1)+2=\ell$. Distinct parts and disjoint layers
+ensure simplicity. Retire the selected first step on each side for $v$ and all internal
+vertices of this path. Protected vertices never occur in a connecting path beyond its
+starting seeds. Consequently this procedure constructs all claimed supports without knowing
+the cyclic order of
+$G$.
+
+\paragraph{Testing on the growing cycle.}
+
+Take the other cycles in a fixed order. Test the designated family against the
+\emph{current} large cycle and apply only the first successful patch. Stop if a stage fails.
+Record only test outcomes, not the whole updated order. Conditional on all construction data
+the original order on $G$ was uniform. For any possible successful history up to the present
+stage, let $W_i$ denote the internal sets of its upcoming $K$
+trials.
+
+The product of the permutation groups on the $W_i$ acts on the original large cycle by
+conjugation, keeping the graph data and the split fixed as data. This is a change of the
+hidden order only. It fixes pointwise the support of \emph{every earlier test}, including
+failures, so it commutes with all earlier patches. Inductively it conjugates every
+intermediate permutation and preserves all test outcomes and first-success choices. The
+conditional law is therefore invariant. On the tuple of induced orders in the current large
+cycle this action is transitive on the Cartesian product of cyclic orders. All the $W_i$
+still lie in that cycle. Hence these orders are independent and uniform.
+
+By the single-test calculation, the conditional chance of all tests failing is
+$(1-2/\ell)^K\le h^{-6}$. Summing over at most $10h$ stages gives $O(h^{-5})$ failure
+including the construction errors. Each success absorbs exactly one cycle, and only the
+applied patches cost anything. They change at most $10h\ell\le30h^2/H$ rows, adding at most
+$10h\ell r\le C_0h^3/n$ with $C_0=30\cdot10^9$. A successful randomized construction
+witnesses existence, so this also bounds failure of existence over $Y$
+alone.
+\end{proof}
+
+\subsection{Transfer on shrinking windows and in the interior}
+
+Put $h_n=30h^2/(nH)$ and $\delta_n=(2e_n/\kappa)^{1/3}$. Applying Lemma~\ref{prof:patch} to
+$\sigma$ gives the gap bound. At the deterministic distance $\delta_n$, \cite[Theorem
+1.1]{K} gives $F_n(\delta_n)>e_n$ with probability tending to one since
+$n\delta_n^2\to\infty$. Hence on the intersection
+$d(\tau_*,\sigma)<\delta_n$.
+
+On this event, simultaneously for all $x$ by the triangle inequality,
+\begin{equation}
+A_n(x)\ge F_n((x-\delta_n)_+)-e_n. \label{prof:eq2}
+\end{equation}
+Conversely, for a deterministic quota $y$ apply the lemma to an assignment attaining
+$F_n(y)$. Its tour has distance at least $y-\delta_n-h_n$ from $\tau_*$ and excess above
+$\tau_*$ at most $F_n(y)+e_n$.
+Thus
+\begin{equation}
+A_n(x)\le F_n(y)+e_n\quad\text{when } x\le y-\delta_n-h_n . \label{prof:eq3}
+\end{equation}
+These upper comparisons hold jointly for any deterministic list of $O(h)$ quotas with
+probability tending to one, by a union bound, not
+independence.
+
+For $0<\eta<1/4$ fixed, take $x_j=(1+\eta)^j b_n$ from $j=0$ through the first point at
+least $c_n$. There are $O_\eta(h)$ points. Use $y_j=(1+\eta)x_j$ in \eqref{prof:eq3}. For
+$b_n\le x\le c_n$, rounding up gives $x\le x_j\le(1+\eta)x$ and $y_j-x\ge\eta
+b_n>\delta_n+h_n$ eventually. Also $x-\delta_n\ge(1-\eta)x$. Apply \cite[Theorem 1.1]{K} on
+$[(1-\eta)b_n,(1+\eta)^2 c_n]$; the end errors $e_n/b_n^3$ vanish.
+Uniformly,
+\[
+(1-\eta)^3\kappa-o_P(1)
+\le A_n(x)/x^3\le (1+\eta)^6\kappa+o_P(1).
+\]
+Choose $\eta$ sufficiently small for each tolerance before taking $n\to\infty$. This proves the cubic estimate.
+
+For fixed $\epsilon>0$ below one, take a deterministic $O(h)$-point mesh of $[0,1-\epsilon]$ including
+both ends with gaps at most $1/h$. At each point use \eqref{prof:eq3} with
+$y=x_j+\delta_n+h_n\le1$ eventually. Round up and use \eqref{prof:eq2} for the lower bound.
+The error is bounded by $\|F_n-\mathcal F\|_\infty+e_n$ plus the modulus of continuity of
+$\mathcal F$ at $1/h+\delta_n+h_n$. This proves uniform interior convergence, and
+\eqref{prof:eq2} already gives the lower comparison at
+one.
+
+\subsection{Removing the last agreements}
+
+Patch an assignment attaining $F_n(1)$. Its tour costs at most $E(\sigma)+F_n(1)+e_n$ and
+agrees with $\tau_*$ on at most $n(h_n+\delta_n)$ rows, since any agreement requires a
+changed row of the patch or a difference between $\sigma$ and $\tau_*$. It suffices to find
+\emph{one} such tour that can be made disjoint from $\tau_*$ at cost $o_P(1)$. Repair of
+every forbidden permutation simultaneously is not needed. The following argument selects
+both tours from cheap entries before exposing additional independent
+edges.
+
+\paragraph{Determining the two tours from low costs.}
+
+Reveal the array censored at $b=h^4/n$: retain the exact values up to $b$ and a common
+symbol above. Write $\mathcal B$ for this information. The following localization uses the
+assignment repair of \cite[Section 6.3]{K}, not a claim that assignment repair preserves
+tours.
+
+At threshold $r_0=500h/n$, with probability tending to one, after deleting any two
+matchings, all sets of size $a\le\lfloor n/4\rfloor+1$ on either side have at least $2a$
+neighbors. Indeed, for fixed such vertices and $2a$ opposite vertices, the number of edges
+going outside the latter has mean at least $100ah$ for large $n$; the probability of at most
+$2a$ is at most $\exp(-100ah/8)$. Sum against $2n^{3a}$. Given any permutation $\rho$,
+delete it and any forbidden permutation, and label columns by $\rho$. In this loopless
+digraph the sets reachable forwards and backwards from any vertex exceed half the vertices
+in $J=\lceil\log_2 n\rceil+1$ steps, by doubling up to the stated threshold. Intersecting a forward ball with a
+backward ball gives directed paths of length at most $2J$ between any two vertices. One outgoing
+arc and a shortest return therefore give a simple cycle through any specified row of length
+at most $2J+1$.
+
+Rotating $\rho$ along it gives an assignment using only allowed new edges at total new cost
+at most $a_n=(2J+1)r_0$.
+Thus:
+
+\begin{itemize}
+\item An assignment attaining $F_n(1)$ has no edge above $a_n$: forbid $\sigma$ and
+otherwise strictly improve. The same holds for $\sigma$ itself by unrestricted
+optimality.
+\item No row of $\tau_*$ costs more than $a_n+e_n$ on the gap event. Otherwise the rotation
+would give an \emph{assignment} strictly cheaper than
+$\sigma$.
+\end{itemize}
+Eventually $b>\max(r,a_n+e_n)$. Among tours using only revealed edges select a cheapest one
+$B$. Among such tours agreeing with $B$ on at most $k_n=\lceil n(h_n+\delta_n)\rceil$ rows
+select a cheapest one $T$. Use fixed defaults if either set is empty. With probability
+tending to one, $B=\tau_*$ and $E(T)\le E(\sigma)+F_n(1)+e_n$: the patched assignment above
+is an eligible witness, since all retained and inserted edges are revealed. Although this
+justification uses events involving $Y$, \emph{the selection rules use only $\mathcal B$}.
+We will not condition the residual costs on the correctness of these
+selections.
+
+\subsubsection*{An ordered five-edge repair}
+
+\begin{lemma}\label{prof:repair} Let $T$ be a tour and $B$ a forbidden permutation, both
+measurable functions of $\mathcal B$. Let $k$ count their agreements. With probability
+tending to one, if $k\le k_n=O(n^{2/3}h)$ then there exists a tour avoiding $B$ of cost at
+most
+\[
+E(T)+5k(b+u),\qquad u=n^{-7/10}.
+\]
+This is an $o(1)$ increase.
+\end{lemma}
+\begin{proof}
+The exchange must keep a single tour and avoid $B$. The bound on conditional failure will be
+uniform for each selected pair on a good censored array; it is not a simultaneous assertion
+over pairs chosen after looking at higher
+costs.
+
+With probability tending to one every rectangle of at least $n/20$ rows and $n/20$ columns
+contains more than $n$ revealed entries. Indeed the binomial mean is $\Omega(nh^4)$, so a
+lower tail bound beats $4^n$. This $\mathcal B$-measurable event leaves a revealed edge in
+every such rectangle even after removing
+$B$.
+
+Fix any censored array satisfying this property, and any selected pair with the stated
+bound. Conditional on $\mathcal B$, put a mark on each unrevealed cell if its cost is at
+most $b+u$. By memorylessness the marks are independent Bernoulli with parameter
+$p=1-e^{-u}$. On revealed cells put independent artificial marks with the same parameter.
+Thus \emph{every mark guarantees cost at most $b+u$}, and all mark bits are independent
+conditional on $\mathcal
+B$.
+
+Reserve all initial agreement rows permanently, including after processing, and process them
+in label order. No helper may be reserved or previously retired. All available helpers and
+unprocessed agreements still have their original $T$-successors. Write $i\to j$ for the cell
+$(i,T(j))$, and disregard it if $T(j)=B(i)$. This excludes at most one cell per row and per
+column. All unprocessed agreement rows and eligible helpers thus use a fixed indexing of
+cells even as the cyclic order changes. In a step for agreement $v$, do the
+following.
+
+\begin{enumerate}
+\item Starting just after $v$ in the \emph{current} tour, take four successive blocks
+$D_1,D_2,D_3,D_4$ of available helpers, each of size $\lfloor n/6\rfloor$, skipping
+unavailable vertices. Between $D_2$ and $D_3$ fix a matching of at least $\lfloor
+n/12\rfloor$ allowed revealed arcs $y\to z$. Greedy selection works by the rectangle
+property applied to the remaining rows and their opposite
+$T$-columns.
+\item Query the marks $v\to x$ for $x\in D_1$ and $a\to v$ for $a\in D_4$ on allowed cells.
+Retain $q_0=\lfloor n^{3/10}/100\rfloor$ marked choices on each side in label order, giving
+sets $I,J'$ respectively. Failure to find enough has probability at most $2\exp(-c
+n^{3/10})$ for an absolute $c>0$ by
+Chernoff.
+\item For a matched pair $y\to z$, seek marked allowed arcs $x\to y$ and $z\to a$ with $x\in
+I$, $a\in J'$. Each pair succeeds with probability at
+least
+   \[
+   [1-(1-p)^{q_0-1}]^2\ge c' n^{-4/5}.
+   \]
+   Indeed $(q_0-1)u$ is of order $n^{-2/5}$. Distinct matched pairs use disjoint cells, so
+all fail with probability at most $\exp(-c''n^{1/5})$. Take the first success in label order
+and retire all of $I,J'$ and the selected
+$y,z$.
+\item Right multiply the current tour by $\gamma=(v\,x\,y\,z\,a)$. These five vertices occur
+in exactly this order along the tour, so the new first return on them is $\gamma^2$, still
+one cycle. All five new edges are precisely the allowed cells just witnessed. Thus the tour
+loses the agreement at $v$, creates none and adds at most $5(b+u)$ in
+cost.
+\end{enumerate}
+\paragraph{Why the queries are fresh.} Start the transcript with $\mathcal B$; append each
+queried cell and its mark, taking all decisions by fixed rules from the transcript so far.
+In coordinates $(i,j)$ for the cell $(i,T(j))$, the queries have forms
+$(v,x),(a,v),(x,y),(z,a)$. Every queried bit in this step has first or second coordinate in
+$\{v\}\cup I\cup J'$: this includes all rejected tests and every failed middle pair. These
+indices are permanently unavailable. Given the past, the middle matching is chosen using
+only $\mathcal B$ and the current blocks, without probing any new marks. At subsequent steps
+both indices of every query avoid these old indices. Within a step the two rounds of mark
+queries are disjoint, and the second round is specified by the first and the censored data
+and past. Conditioning on the transcript of previously queried bits therefore leaves
+precisely product marks on unqueried cells, by induction. This justifies the conditional
+tails even though the current order is
+adaptive.
+
+The total unavailable count is at most $k_n(1+2q_0+2)=O(n^{29/30}h)=o(n)$, so the blocks
+always fit. Summing the tails over at most $k_n$ steps proves the lemma. Random auxiliary
+marks can be discarded for the existence
+assertion.
+\end{proof}
+
+\paragraph{Endpoint and uniformity.}
+
+Apply Lemma~\ref{prof:repair} on the censored arrays with a selected pair meeting the
+agreement bound and the rectangle property. Its unconditional failure there tends to zero.
+Separately intersect with the high-probability witness and localization events above. There
+is no inference that the optimal tour was independent of all costs. As
+$k_n(b+u)=O(n^{-1/3}h^5+n^{-1/30}h)=o(1)$, with probability tending to
+one
+\[
+F_n(1-\delta_n)-e_n\ \le\ A_n(1)
+\le F_n(1)+e_n+5k_n(b+u).
+\]
+\cite[Theorem 1.2]{K} and continuity give $A_n(1)\to\mathcal F(1)$ in probability. For
+$1-\epsilon\le x\le1$, bracket $A_n(x)$ by $A_n(1-\epsilon)$ and $A_n(1)$. Its absolute
+error is at most the larger endpoint error plus $\mathcal F(1)-\mathcal F(1-\epsilon)$. Use
+interior convergence for fixed $\epsilon$ and then send $\epsilon$ down to zero. This
+completes the proof of
+Proposition~\ref{prop:coarse}.

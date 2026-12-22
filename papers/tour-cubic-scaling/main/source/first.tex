@@ -1,0 +1,207 @@
+\section{The first slope and the runner-up}\label{sec:first}
+We now work in the original labelled model, with no new
+conditioning on the unlabelled assignment. Put
+\[
+ d_P=\Delta(P,\tau_*),\quad
+ Z_n=n^2\min_{P\ne\tau_*}\frac{r(P)}{d_P},
+ \qquad B_n=\min_{P\ne\tau_*}r(P),
+\]
+where both minima are over tours. Thus $Z_n$ is a price, distinct
+from the total tour cost $Z$. Write $P_1,P_2$ for the two minimizers
+in this order. They are unique almost surely: for a fixed incumbent
+the distinct sets of nonincumbent cells preclude an identical
+linear form even after division by distance.
+
+For any fixed $H_0>0$ let $\mathcal S_n$ be the unordered list with
+multiplicities of
+\[
+ \left(d_P/D,\ \frac{r(P)-Z_n d_P/n^2}{v}\right),
+ \qquad P\ne\tau_*,\qquad r(P)-Z_n d_P/n^2\le H_0t .
+\]
+The mark $d_{P_1}/D$ occurs at residual cost zero. Subtracting
+the line uses the actual distance of each tour, not its quota.
+
+\begin{theorem}\label{thm:marked}
+For every fixed $C,H_0>0$,
+\[
+ \sup_{0\le z\le CL}\ \sup_{\mathcal B}
+ \left|e^{z/2}\Pr\{Z_n>z,\ (Z_n-z,\mathcal S_n)\in\mathcal B\}
+       -\Pr\{(Z_n,\mathcal S_n)\in\mathcal B\}\right|\to0 ,
+\]
+where the second supremum is over measurable sets in the space of
+a real number and a finite list. In particular the relative survival
+estimate is uniform even for probabilities that are inverse powers
+of $n$.
+\end{theorem}
+
+\subsection{Two scales of small winning prices}
+Write $m=\Delta(\sigma,\tau_*)$. First we check that
+\begin{equation}\label{eq:super}
+ \Pr(m>n^{0.9})=o(n^{-B})\qquad\text{for every fixed }B .
+\end{equation}
+The high-probability estimate in Proposition~\ref{prop:coarse}
+alone would not give this. With failure smaller than every inverse
+polynomial, the uniform permutation $\sigma$ has at most $L^2$
+cycles by its cycle-count moment. Split the largest cycle's vertex
+set into three uniform nearly equal parts without reading its order,
+breaking size ties independently of vertex names. At threshold
+$n^{-1/3}$ every row and column has degree at least $n^{2/3}/2$
+and every rectangle with both sides $s=\lceil\sqrt n\rceil$
+contains an edge, with the same reliability, by Chernoff and
+$\binom ns^2 e^{-s^2 n^{-1/3}}$. These events survive alignment.
+Uniformity of the parts given sizes and hypergeometric concentration
+give every vertex at least $2s$ out-neighbors in the first part and
+$2s$ in-neighbors in the third.
+
+For one representative $i$ of each smaller cycle reserve $L^2$
+four-cycles $i,x,w',y,i$ with interiors in the respective three
+parts, globally disjoint internally. At most $3L^4$ vertices are
+excluded. Take $s$ available choices for each of $x,y$. Fewer than
+$s$ middle vertices have no incoming edge from the first set and
+fewer than $s$ have no outgoing edge to the last. This supplies the
+next cycle. The reserved tests of Section~\ref{sec:profile} fail
+at each stage with conditional probability $2^{-L^2}$. Thus except
+with superpolynomially small probability
+$E(\tau_*)-E(\sigma)\le h=4L^2 n^{-1/3}$.
+
+Apply the fresh path count of Section~\ref{sec:local}, now at
+allowance $h$. For $k\ge n^{0.9}$ moved rows and $j$ jumps the
+bound, apart from a common factor $10n$ and the potential exception,
+is
+\[
+ e^{-c(k-j)^2/n}(knh)^j/(j!)^2.
+\]
+For $j\le k/2$ the sum is at most
+$\exp(-ck^2/(4n)+2\sqrt{knh})$, superpolynomially small since
+$n^3h/k^3=o(1)$. For $j>k/2$ use $(Cnh/k)^j$. Summing proves
+\eqref{eq:super}.
+
+Let $K(l)$ count prices below $l$ on $\tau_*$. We need
+\begin{align}
+ K(l_+)/(n^2l_+)&\ge 1/2-O(L^{-2}),\quad l_+=n^{-1.05},
+         \quad\text{off a superpolynomial exception},\label{eq:plus}\\
+ K(l_-)/(n^2l_-)&=1/2+o_{\Pr}(1/L),\qquad l_-=n^{-7/4}.
+ \label{eq:minus}
+\end{align}
+For the assignment use the ranked potentials $V_i$ of
+\cite[Proposition~3.10]{K} as in Section~\ref{sec:refresh}.
+At $b'=nl$ the conditional indicators are independent with
+probabilities $1-e^{-\rho_i}$, where $0\le\rho_i\le b'$ and
+\[
+ \sum_i\rho_i=(n+1)b'/2+
+       n^{-1}\sum_{i<j}(b'-|V_i-V_j|)_+ .
+\]
+The expected second term is at most $n(b')^2/8$ by the spacing
+estimate in \cite[proof of Theorem~3.13]{K}.
+The linearization error is at most $n(b')^2/2$, and the conditional
+variance is at most $nb'$. For $l_+$ use only the deterministic
+lower bound on the mean and conditional Chernoff at relative
+tolerance $L^{-2}$. The loss $n^{0.9}$ from \eqref{eq:super} is
+negligible, proving \eqref{eq:plus}. For $l_-$ the variance and
+mean estimates give \eqref{eq:minus} for the assignment.
+
+To transfer the latter estimate fix a cell $e=(i,j)$. In either
+problem membership of $e$ in the optimizer is a threshold test
+at price $\theta_e=\min_{k\ne j}(Y_{ik}+c_k)-c_j$, where $c_k$
+is the minimum completion cost omitting row $i$ upon forcing
+column $k$. Ignore impossible choices. Given the other rows,
+the chance a finite threshold lies in an interval of length $l$
+is at most $nl$ by a union bound. Thus the probability $p_e(x)$
+that the two tests disagree at price $x$ varies by at most
+$2n|x-y|$ between $x,y$. Averaging over a fresh price conditioned
+to be at most $\eta/n$, for $0\le x\le\eta/n$,
+\[
+ n^{-2}\sum_e p_e(x)
+ \le 2\eta+\frac{2\E m}{n^2(1-e^{-\eta/n})}.
+\]
+Take $\eta=n^{-0.05}$ and integrate up to $l_-$.
+By \eqref{eq:super} the expected count discrepancy divided by
+$n^2l_-$ is $O(n^{-0.05})$, proving \eqref{eq:minus}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:marked}]
+Put $\delta=z/n^2$. On $Z_n>z$ raise each price of the winning
+tour by $\delta\min(x/l_+,1)$ at price $x$. The winner stays
+strictly best, so the map is injective by inverting the winning
+entries. The density loses at most $z/n$ in log. On
+\eqref{eq:plus} its log Jacobian is at least
+\[
+ (1/2-O(L^{-2}))n^2l_+\log(1+\delta/l_+)
+ \ge z/2-o(1)
+\]
+uniformly for $z\le CL$. Integrate over the image. The exception
+is negligible even after multiplication by $e^{CL/2}$, so
+\begin{equation}\label{eq:mass}
+ e^{z/2}\Pr(Z_n>z)\le1+o(1)
+\end{equation}
+uniformly. In particular $Z_n$ is tight.
+
+On a common set of sources of probability tending to one, every
+tour with
+\begin{equation}\label{eq:list}
+ r(P)\le H_0t+(Z_n+CL)d_P/n^2
+\end{equation}
+agrees with $\tau_*$ on membership of all cells below $l_-$.
+Indeed the maximal $d_P/D$ here is tight. If not, one can choose
+a deterministic slowly diverging $b_n\le n^{1/8}$ with a nonvanishing
+probability of exceeding $b_n$ along a subsequence. First all
+distances are below $n^{-1/4}$ in fraction with high probability
+since the right side is $O_{\Pr}(L/n)=o_{\Pr}(n^{-3/4})$.
+Use the already proved cubic window from $b_n d_0$ to $n^{-1/4}$
+to get, at $y=d_P/D\ge b_n$,
+\[
+ (\kappa/2)y^3\le H_0+(C+Z_n/L)y,
+\]
+a contradiction to tightness of $Z_n$. Hence all these excesses
+are $O_{\Pr}(t)$. Through allowance $Lt$ the threshold test above
+shows that the probability of any small-cell disagreement is at most
+$n^2 l_- n(l_-+2Lt)=o(1)$: a small-cell price is independent of
+the threshold, which would have to lie in $[-Lt,l_-+Lt]$.
+
+On these sources \emph{lower} winning prices by
+$\delta\min(x/l_-,1)$. The winner is preserved and the map is
+injective. Restrict to deterministic tolerances $o(1/L)$ in
+\eqref{eq:minus} holding with high probability. The log Jacobian
+is $-z/2+o(1)$ uniformly, since $z^2/(n^2l_-)=o(1)$, and the
+density only increases. For every tour in \eqref{eq:list} the new
+excess is exactly $r(P)+z d_P/n^2$. All others have nondecreasing
+excess and were already above the residual cutoff even at the
+proposed new first slope $Z_n+z$. Thus the new slope is $Z_n+z$
+and the residual list is unchanged. Integrate over the good sources
+in any specified $\mathcal B$ to get the claimed lower inequality,
+with a uniform $o(1)$ after scaling. Apply it to the complement and
+use \eqref{eq:mass} for the reverse direction.
+\end{proof}
+
+\subsection{Consequences for the hard curve}
+Theorem~\ref{thm:marked} gives $Z_n\Rightarrow\Exp(1/2)$ in the
+rate convention. The tour $P_1$ satisfies \eqref{eq:list}; hence
+$d_{P_1}=O_{\Pr}(D)$. Now $B_n\le Z_n d_{P_1}/n^2=O_{\Pr}(v)$.
+Both $P_1$ and $P_2$ cost at most $\sqrt L\,v=o(t)$ above the
+winner with high probability. Proposition~\ref{prop:local} therefore
+puts both outside the $aD$ ball with high probability, and
+\[
+ a Z_n\le Z_n d_{P_2}/D\le B_n/v\le Z_n d_{P_1}/D.
+\]
+Also $d_{P_2}\le d_{P_1}$ by minimizing the ratio. This proves
+the claimed orders and the runner-up plateau of
+Theorem~\ref{thm:first}. All these comparisons concern the actual
+winner, without a change of reference at the near-tie scale.
+
+For the converse in Theorem~\ref{thm:window} intersect
+$[b_n,c_n]$ with $(0,a d_0]$ when $b_n/d_0\to0$ and
+$c_n/b_n\to\infty$. The resulting endpoints still have diverging
+ratio. The same positive number $B_n$ cannot lie between any two
+fixed positive multiples of the cube at both endpoints. This gives
+the claimed failure with probability tending to one.
+
+Finally, for $0<\epsilon<1$ put
+\[
+ R_n(\epsilon)=\sup\big(\{0\}\cup
+ \{0<x\le1:|A_n(x)/\mathcal F(x)-1|>\epsilon\}\big).
+\]
+Then $R_n(\epsilon)=\Theta_{\Pr}(d_0)$. The upper bound follows
+from the relative window by testing any slowly diverging multiple
+of $d_0$. For the lower bound even $x=a d_0$ has ratio tending to
+zero since $v/t=1/L$. In particular these results do not require
+or give a limiting law for $R_n(\epsilon)/d_0$ or the whole curve
+at fixed multiples of $d_0$.

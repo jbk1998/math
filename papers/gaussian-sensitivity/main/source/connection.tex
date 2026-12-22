@@ -1,0 +1,51 @@
+\section{Where the two limits meet}\label{sec:connection}
+
+At a fixed critical amplitude there is positive probability that no
+row changes. Nevertheless the large-amplitude behavior of that same
+random path recovers all three deterministic equivalents.
+
+\begin{corollary}\label{cor:join}
+For one realization of the marked CRT,
+\[
+ \sup_{|y|\ge A}
+ \left\{\left|\frac{X(y)}{|y|^{2/3}}-c_{\rm G}\right|
+ +\left|\frac{Z(y)}{y^2}-\frac14\right|
+ +\left|\frac{F(y)}{y^2}-\frac14\right|\right\}
+ \longrightarrow0
+\]
+almost surely and in $L^p$ for every fixed $1\le p<\infty$ as
+$A\to\infty$.
+\end{corollary}
+\begin{proof}
+Consider the positive half-line. If convergence of the $p$th moment
+fails, choose $A_j\to\infty$ and deterministic $B_j\ge A_j$ finite
+so that the moments over $[A_j,B_j]$ stay bounded away from zero,
+by monotone convergence. For each fixed $j$ the corresponding
+finite-matrix moments converge to these moments by
+Theorem~\ref{thm:critical}. Indeed, a time change uniformly close to
+the identity changes the continuous normalizing factors by $o(1)$
+on this fixed compact interval, and all powers of the suprema are
+uniformly integrable. Choose increasing $n_j$ so large that the
+moment errors are at most $1/j$ and $B_j/n_j^{3/4}\le1/j$.
+At $\eta=yn_j^{-7/4}$ we have
+\[
+ \frac{X_{n_j}(y)}{y^{2/3}}=\frac{d_{\sigma_\eta}}{t^{2/3}},
+ \qquad
+ \frac{Z_{n_j}(y)}{y^2}=\frac{R_{\sigma_\eta}}{t^2},
+ \qquad
+ \frac{F_{n_j}(y)}{y^2}=\frac{M_\eta}{t^2}.
+\]
+Theorem~\ref{thm:window} on this subsequence contradicts the lower
+bound. Use $-G$ on the other side (both optimizers are covered at
+ties). The tail suprema are nonincreasing, so convergence in
+probability also gives almost sure convergence.
+\end{proof}
+
+The roles of the two trees are quite different. The continuum tree
+describes the joint competition of finitely many relevant alternatives
+on each bounded interval. The infinite tree identifies a local
+disagreement probability. Their agreement here uses a finite-matrix
+comparison; neither tree has been substituted for the other.
+A natural question is which parts survive for a different error
+distribution. A central limit theorem for a fixed long cycle alone
+would not control the best among all the cycles.

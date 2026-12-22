@@ -1,0 +1,169 @@
+\section{Centering the repair cost by translation}\label{sec:shift}
+
+Until Section~\ref{sec:pricing} we do probability calculations in
+\emph{scaled} units: the price of a repair is $nD$. Align the
+winning columns by $X_{ij}=Y_{i,\sigma(j)}$. The original optimum
+is now the diagonal. Directed arc $i\to j$, $i\ne j$, has length
+$n(X_{ij}-X_{ii})$. All simple cycles have positive length almost
+surely. Choose a uniform independent physical root. Take $U_i$
+to be minus the shortest distance from $i$ to this root, centered
+by subtracting the average. Then
+\[
+ c_{ij}=n(X_{ij}-X_{ii})+U_i-U_j\ge0 .
+\]
+Cycle sums do not change. Let $d(i,j)$ be shortest distance for
+these reduced costs with $d(i,i)=0$. Let $G_i$ be the minimum
+cost of a \emph{nonempty} return through $i$ using off-diagonal
+arcs. Deleting loops elsewhere shows that $G_i$ is the extra scaled
+cost of forbidding winner $i$ alone. Neither $G_i$ nor a permutation
+cost depends on the root. The directed distances can depend on it.
+
+\subsection{Comparison with individual exclusion prices}
+Put $Q_F=\sum_{i\in F}G_i$. On two copies of $F$ put weight
+$(G_j-d(i,j))_+$ on pair $(i,j)$ when $i\ne j$, zero otherwise.
+Let $W$ be the maximum weight of a partial matching: tails must be
+distinct and heads must be distinct, but a head may be a tail.
+Cutting every moved cycle of a legal repair at its failed labels gives
+one piece ending at each $j\in F$. From a different $i$ it costs at
+least $d(i,j)$; a return from $j$ costs at least $G_j$. Uncut cycles
+have nonnegative cost. Thus
+\begin{equation}\label{eq:lowerbill}
+                  nD\ge Q_F-W .
+\end{equation}
+
+\begin{proposition}[Comparison with separate quotes]\label{prop:center}
+For every $\eta>0$ there is a constant $C$ such that the event
+\begin{equation}\label{eq:loc}
+ \mathcal A_C=\{Q_F\le Ck,\quad W+(nD_0-Q_F)_+\le Ck/h\}
+\end{equation}
+has limiting lower probability at least $1-\eta$. If $k\to\infty$ a
+fixed $C$ suffices with high probability. Moreover $\widehat D$ and $1/\widehat D$
+are tight and $\widehat D\pto\pi^2/6$ for $k\to\infty$.
+\end{proposition}
+
+Appendices~\ref{app:regions}--\ref{app:dynamic} prove this proposition
+independently of Theorems~\ref{thm:ordinary} and~\ref{thm:interior}.
+Given the proposition, their proofs in
+Sections~\ref{sec:selection}--\ref{sec:build} need only Appendix~\ref{app:chart}.
+The estimates have different origins. A directed discount is rare
+because a price translation forces its target onto a shortest path.
+For fixed constants we control matchings of such discounts rather than
+all pairwise discounts. To bound the opposite sign we compare the two
+costs while individual prices expire, then pass from lost prices to
+lost cells. An $o_{\Pp}(k)$ bound alone would be insufficient.
+
+\subsection{A deterministic assignment on failed labels}
+The sum of individual quotes need not be safe. In the raw square
+with rows $(1,2),(2,1)$, banning either diagonal costs two and
+banning both still costs two. Raising both winning costs by two
+would make the swap preferable.
+
+Call a nonnegative vector $(t_i)_{i\in F}$ \emph{safe} if increasing
+the corresponding scaled diagonal costs by $t_i$ leaves the diagonal
+optimal, allowing equality. Consider the $k$ by $k$ matrix
+\[
+ M_{ij}=\begin{cases}d(i,j),&i\ne j,\\G_i,&i=j,\end{cases}
+ \qquad i,j\in F .
+\]
+Its diagonal is not zero.
+\begin{lemma}[Safe increase]\label{lem:safe}
+If $S$ is the minimum assignment value in $M$, then
+\[
+ Q_F-W\le S=\max_{\text{safe }t}\sum_{i\in F}t_i
+              \le \min(Q_F,nD_0).
+\]
+A maximizing vector can be chosen measurably.
+\end{lemma}
+\begin{proof}
+Relative to the diagonal of $M$ the savings of any assignment are
+at most $W$. Safety is equivalent to requiring every physical simple
+cycle of length at least two to cover the raises at its failed
+vertices. Decompose a closed walk of off-diagonal arcs into simple
+cycles and sum: this counts departures with multiplicity.
+Expand a minimizing assignment of $M$
+into closed walks by concatenating shortest routes, including
+nontrivial returns for fixed points. Each failed label contributes
+at least one departure. A route passing through another failed label
+can only add to the charge, since all raises are nonnegative.
+Thus every safe total is at most $S$.
+Also $S\le Q_F$ by the diagonal test.
+
+For a minimizing bijection $\gamma$ choose assignment duals
+$a_i+b_j\le M_{ij}$, tight on $(i,\gamma(i))$. For an explicit
+choice take the lexicographically first minimizer and shortest
+labels $b_j$ from a new source with zero arcs to all columns, with
+arcs $\gamma(i)\to j$ of length $M_{ij}-M_{i,\gamma(i)}$.
+No negative cycle is possible by optimality. Put
+$a_i=M_{i,\gamma(i)}-b_{\gamma(i)}$. These are measurable.
+Set $T_i=(a_i+b_i)_+$. Cut a physical cycle only at its strictly
+positive raises. One cut costs at least $G_i\ge T_i$; with several,
+each segment $i\to j$ costs at least $a_i+b_j$. Summing proves safety.
+The total is at least $\sum_i(a_i+b_i)=S$, hence equals $S$.
+Every legal repair covers all the increases, so $S\le nD_0$.
+\end{proof}
+
+\begin{example}[A shared intermediate row]\label{ex:shared}
+In scaled units let the physical price array and failed set be
+\[
+ nX=\begin{pmatrix}0&m&1\\m&0&1\\1&1&0\end{pmatrix},
+ \qquad m>2,\qquad F=\{1,2\}.
+\]
+Each failed row can return for two via row three. The two distances
+between failed labels sum to four as well, so the auxiliary
+assignment has value four. A legal repair costs at least
+$\min(2m,m+2)=m+2$, attained by a three-cycle. The third row cannot
+serve twice. Thus the auxiliary assignment computes the safe increase,
+not a collection of compatible routes.
+\end{example}
+
+\subsection{An integral comparison for the shifted array}
+Fix $0<\delta\le1$. On $\mathcal A_C$ use the product set
+\begin{equation}\label{eq:box}
+ t_i\in(T_i-\delta,T_i)\ \ (T_i>\delta),\qquad
+ t_i=0\ \ (T_i\le\delta).
+\end{equation}
+Every such translation preserves the old optimizer strictly: cycles
+meeting a positive actual raise have strict slack, and the others
+are unchanged. Legal permutations use none of the translated
+coordinates. Their raw totals are unchanged and their scaled
+\emph{excesses} all fall by $\sum_i t_i$. In particular the ordinary
+repair and all premium differences are unchanged, and its image
+excess satisfies
+\begin{equation}\label{eq:imagebill}
+ nD'_0=nD_0-\sum_i t_i\le Ck/h+k\delta .
+\end{equation}
+
+\begin{lemma}[Translation bound]\label{lem:translate}
+Let $\mathcal B$ be any event of the original array, sample and old
+auxiliary root. Suppose that on $\mathcal B\cap\mathcal A_C$ every
+translation in \eqref{eq:box} implies a physical test $\mathcal I$
+on the image array and the same sampled rows. Then
+\begin{equation}\label{eq:translate}
+ \Pp(\mathcal B\cap\mathcal A_C)
+       \le (C'/\delta)^k\,\Pp_{\iid}(\mathcal I),
+\end{equation}
+where $C'$ depends on $C$ only. On the right the array is a new
+independent exponential square and the sample is independent of it.
+\end{lemma}
+\begin{proof}
+At each coordinate use the measure $\delta_0+dt/\delta$ on
+$[0,\infty)$, with $\delta_0$ unit mass at zero and Lebesgue part
+on $(0,\infty)$. The box has product mass one, even if some
+coordinates are zero. It lies in $\sum_i t_i\le Ck$, of product
+mass at most $e^{Ck}(1+1/\delta)^k$ by integrating $e^{-\sum_i t_i}$.
+Insert the box integral and use Tonelli. Index $t$ by physical rows,
+not by ranks, which may change. For \emph{fixed} $F$, old root and
+$t$, translate on each winning chamber by adding $t_i/n$ to
+$(i,\sigma(i))$. The Jacobian is one and the ratio of old to new densities is
+$\exp(\sum_i t_i/n)\le e^{Ck/n}$. The images of different chambers
+are disjoint since the image winner still identifies the chamber.
+Discard all inverse restrictions after extracting the density bound.
+Integrate out the old root, then the sample and simplex. This gives
+\eqref{eq:translate}.
+\end{proof}
+
+This is not a statement about the conditional law of a shifted
+matrix. The new independent root used below is drawn only in the
+experiment on the right of \eqref{eq:translate}. The price of the
+comparison, $(C'/\delta)^k$, would be prohibitive without the
+probability that a candidate covers every sampled row.

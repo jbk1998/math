@@ -1,0 +1,397 @@
+\section{Completing a distance competitor}\label{sec:switches}
+
+The cheapest tour under a distance constraint need not come from
+the cheapest assignment under the clauses. We must be able to
+complete a \emph{second} assignment without spending its excess
+again. The following construction uses short pieces of a long path
+of reservoirs. Different groups will have disjoint supports.
+Within a group it suffices to control the second moment up to a
+constant, so the correlations need not be evaluated exactly.
+
+Use the moving grid of Section~\ref{sub:band} and set
+\[
+ r=\min\{r_1,\lfloor\sqrt{n/T}\,z^{-1/8}\rfloor\},\qquad F=U_r .
+\]
+In particular $b'\le r$ eventually. Use the ordinary problem at
+$Q_r$ with its greedy bans and height-one shifted fillers.
+A \emph{switch} at an assignment is a cyclic permutation of its
+rows, acting on the right. Switch sizes below count vertices.
+
+\begin{proposition}\label{prop:complete}
+At each grid point let $N$ be an assignment in this ordinary
+problem chosen using only the prices, fillers and exposed cycles
+below $r$. On the bounds
+\[
+ E(N)-A_r\le C_1t_x,\qquad \Delta(N,Q_r)\le C_1 D_x,
+\]
+with $N$ avoiding the bans, a tour $N^+$ exists with
+\[
+ E(N^+)\le E(N)+o(t_x),\qquad \Delta(N^+,N)=o(D_x).
+\]
+Here the probability of any failure on the grid tends to zero
+for each fixed $C_1$ and each fixed number of such rules per point.
+\end{proposition}
+
+\subsection{Reservoirs away from a prescribed path record}\label{sub:reservoir}
+We work first in a fresh array, with $F$ prescribed of size at most
+$\sqrt n$. The needed variations of \cite[\S7]{D} concern the
+range of scales and the exclusion of a selected competitor. We
+give the details because the original polylogarithmic range does not
+cover this grid.
+
+Take an integer scale $P$ with $L\le P\le n^{0.49}$ and let
+$H_P=\lfloor c_0\sqrt{n/P}\rfloor$ for a sufficiently small absolute
+$c_0>0$. Work on the good potentials of Section~\ref{sub:tree},
+with $d_n\le n^{-4/5}$. In the independent successor experiment
+at a fixed root, preassign the row labels and open a specified
+list of upward paths by starting vertices and lengths, querying
+only their steps, reusing already read successors. Ignore unrealizable
+specifications. Forbid their full vertex union, the root and $F$ in
+these coordinates. Suppose their combined size is $o(PH_P)$.
+Unqueried successors are still independent.
+
+Except with probability $e^{-\Omega(P)}$ there are at least $c_1P$
+disjoint regions, called reservoirs, with the following data:
+\begin{itemize}
+\item $\Omega(n/P)$ entries of rank at most $\lfloor n/4\rfloor$
+and $\Omega(H_P)$ exits of each of two colors, of ranks between
+$\lfloor n/4\rfloor+1$ and $\lfloor n/2\rfloor$;
+\item an upward path from each entry to each exit in its reservoir,
+with a common interval of $H_P$ vertices. Its number of vertices
+is between $H_P$ and $4H_P$ and has the parity specified by the exit.
+\end{itemize}
+All these paths avoid the forbidden set.
+
+Indeed start $10P$ spine tests, then $P$ entry tests, independently
+sampling starting ranks uniformly in the first quarter. An
+unrestricted walk from this law has point masses at most $C/n$
+at every time by domination by stationarity. A hit to the initial
+exclusion within $4H_P$ steps therefore costs $o(1)$ per test.
+Hitting the sites of earlier tests costs $O(PH_P^2/n)$ per test,
+retaining all sites queried. Repeats during a test cost
+$O(H_P^2/n)$ by summing $C\operatorname{tr}(\Pi^k)/n$ over pairs
+of times at separation $k$. Until the first hit or repeat the
+unrestricted walk and the revealed path agree. By minorization,
+except with probability $O(e^{-cH_P})$ per unrestricted walk,
+a positive fraction of the first $H_P$ positions have middle rank,
+as do positive fractions of both parities of positions in
+$[2H_P,3H_P)$, numbering from zero. Thus the conditional chance
+of a good disjoint spine of $4H_P$ vertices is at least $1/2$.
+A binomial lower tail gives $P$ successes with the claimed reliability.
+
+Credit a previously uncredited spine on a first hit to its initial
+$H_P$ positions within $H_P$ steps in an entry test, avoiding all
+previous sites up to that hit. Until half are credited there are
+$\Omega(PH_P)$ available middle ranks. Survival to each attempted
+step has probability bounded below as above, then the transition
+to each available rank has probability at least $1/(3n)$.
+The disjoint first-hit events give conditional probability
+$\Omega(PH_P^2/n)$ of a credit. A fixed $\delta P$ spines therefore
+get credits except with exponentially small probability.
+Separately, given the successor graph and the spine stage, the
+entry starts are independent. Define each basin by first hit to
+the spine union in the required initial portion and time, avoiding
+the initial exclusions. Basins smaller than $\delta n/(100P)$ occupy
+at most $\delta n/100$ sites. A binomial upper tail bounds the
+chance of $\delta P/2$ starts there by $e^{-\Omega(P)}$, without
+conditioning on the credits. Each credit certifies membership.
+Paths from different basins are disjoint up to their first hits.
+Exclude starts already on spines if making the first-hit test at
+time zero; credits counted above start off the spines. Retain
+the larger parity class of the entry distances to position $2H_P$.
+Positions $H_P$ through $2H_P-1$ form the common interval, and
+middle ranks in $[2H_P,3H_P)$ give both exit colors.
+
+On the actual tree a chord from an exit to an entry of a different
+reservoir is nontight and has unshifted exponential slack: the
+target potential is lower than the exit potential, and the parent
+continues on the same spine. The chord cell families for different
+ordered pairs and departure colors are disjoint. Conditional on
+the structure and heights they are independent. We use these facts
+only after tree conditioning; the preceding uniform exploratory
+bound is integrated before division by the tree probabilities.
+
+\subsection{Grouping the paths}\label{sub:groups}
+Use
+\[
+ \begin{gathered}
+ f=1+\log z,\qquad R=\lceil Tz^{1/5}\rceil,\qquad
+ G=\lceil z^{3/5}/f\rceil,\\
+ M'=\lfloor c_2 R/G^2\rfloor\asymp L f^2,\qquad
+ H=H_R,\qquad a_0=C_2/(nH)
+ \end{gathered}
+\]
+with small $c_2$ and large $C_2$. In particular $M'/L\to\infty$
+but $M'=O(L^3)$ even at the high end. First reserve the paths of a
+candidate $N$ relative to the ordinary minimum in the fresh tree.
+They occupy at most $C_1D_x=o(RH)$ vertices. Apply
+Section~\ref{sub:reservoir} at $P=R$ and split the entries of each
+retained reservoir into two halves.
+
+\paragraph{A long path.}
+For every ordered pair of different reservoirs test chords leaving
+even exits and arriving at first-half entries, at threshold $a_0$.
+Arc probabilities are at least $1-e^{-cC_2/R}$. Except with probability
+$e^{-\Omega(R)}$, every two disjoint sets of $\lfloor m/100\rfloor$
+reservoirs among the $m=\lfloor c_1R\rfloor$ retained ones are joined
+in the specified direction. Use $4^m$ times the empty rectangle
+bound and choose $C_2$ large. Depth-first search gives a simple
+directed path of at least $m/2$ reservoirs: when the finished set
+first reaches $\lfloor m/100\rfloor$, no arc runs from it to the
+unvisited set, so the search stack has the required size.
+Fix the path and one chord per step using only these tests.
+
+\paragraph{Strings and closing arcs.}
+Break the path into strings of $G$ consecutive reservoirs; allocate
+$M'$ strings to each of $G$ groups, discarding surplus. In a string
+enter in its first third, follow the fixed path and leave in its last
+third. The traversal has $\Theta(GH)$ vertices. Its last departure
+determines parity since every intermediate departure is even.
+For two different strings of the same group, test closing chords from
+the first string's last-third exits of a prescribed color to the
+second string's first-third \emph{second-half} entries, at threshold
+$Ga_0$. The disjoint test sets have at least $c G^2 Hn/R$ cells
+each. Thus absence of an arc has probability at most
+$\exp(-c C_2G^3/R)\le\exp(-c'G/M')$, independently for the two
+colors and ordered pairs given the first tests and structure.
+Here $M'\ge c_2R/(2G^2)$ eventually. Keep one chord per retained arc.
+
+If $G\le M'$, thin independently to probability $c_3G/M'$ with
+small fixed $c_3>0$; otherwise use all arcs. A group is good when
+both colors join every two disjoint ordered sets of
+$\lfloor M'/100\rfloor$ strings and in total there are at most
+$C_3GM'$ arcs. The error is $e^{-\Omega(GM')}$ by the rectangle
+bound and a binomial upper tail; for $G>M'$ use the unthinned
+absence bound and $2(M')^2\le2GM'$. With probability at least
+$1-2^G e^{-\Omega(G^2M')}$ at least half the groups are good.
+This is why the closing threshold is $G$ times the internal one.
+It buys exponential accuracy in $R$, although a trial uses only
+one group.
+
+Discard all bad groups. Include in $W$ the surviving spines and
+entry paths for both within-string and closing chords. The cap gives
+$O(G^2M')=O(R)$
+upward paths on $O(RH)$ vertices. The portions belonging to distinct
+strings are disjoint. Auxiliary randomness above proves existence;
+we can fix a witness by finite deterministic order.
+
+\paragraph{The selection of $N$.}
+The failure bound for the main construction for \emph{any} candidate
+meeting the two bounds in Proposition~\ref{prop:complete}, on the
+good potentials, is
+\begin{equation}\label{eq:mainfail}
+ C n e^{-cR}\sum_{j\ge0}\frac{(C nD_xt_x)^j}{(j!)^2}
+ \ \le\ Cn\exp(-cR+C'T).
+\end{equation}
+In fact $j$ jumps leave $j$ disjoint paths, with at most
+$n^j\binom{\lfloor C_1D_x\rfloor}{j}$ ordered specifications of
+starts and positive vertex lengths. At most $j!$ wirings cancel
+the $j!$ orderings. For each genuine list of jumps, conditional on
+the actual tree and heights, the cost test contributes at most
+$(C_1t_x)^j/j!$ by the simplex volume. This multiplies the chord
+failure bound since all chord tests are off the candidate rows.
+It also multiplies the structural failure bound: first use the
+uniform cost bound on actual trees, then discard tree conditioning
+in the structural sum at cost $5n$, using the exposed record
+argument above. Include the empty record, and use $nD_xt_x=T^2$.
+The same sum without the failure factor, above $j>C_4T$, gives
+an error $e^{-C_5T}$ for arbitrarily large fixed $C_5$ by increasing
+$C_4$.
+
+\paragraph{A second, disjoint supply.}
+Put $P=\lceil L^{2.62}z^{1.4}\rceil$ and $v_0=\log T$.
+Here $R,P\le n^{0.49}$ eventually, $P/(RL)\to\infty$ and
+$\log P\asymp v_0$. We require switches avoiding $F$, the candidate
+paths and $W$. Use Section~\ref{sub:reservoir} at scale $P$:
+the additional exclusion has $O(\sqrt{nR})=o(PH_P)$ vertices.
+For any fixed specification of $O(R)$ upward paths of this size,
+use even exits at threshold $C/(nH_P)$ and thin to independent arc
+probability $D_0/m_0$ on $m_0\asymp P$ reservoirs for a sufficiently
+large fixed $D_0$. The disjoint-cycle argument of
+\cite[\S7.5]{D} gives $\Theta(P/\log P)$ disjoint directed cycles
+of lengths $\asymp\log P$ outside error $e^{-\Omega(P)}$. To recall
+the estimate, the same rectangle property implies by pruning and
+doubling a cycle of length $O(\log m_0)$ in every induced half.
+For $h=\lfloor\log m_0/(10\log(D_0+1))\rfloor$ and
+$k=\lceil m_0/(4h)\rceil$, the expected number of disjoint families
+of $k$ cycles shorter than $h$ is at most $(m_0^{1/5})^k/k!$.
+Thus in greedy removal through half the vertices a positive
+fraction lies in cycles of logarithmic length.
+
+Now union over at most $\exp(O(RL))$ specifications by starts
+and lengths, allowing intersections, paying the $5n$ structural
+factor. This gives the supply simultaneously even for paths chosen
+using chord values, as in \cite[\S7.6]{D}. The auxiliary switches
+have size $O(v_0\sqrt{n/P})$, individual cost $O(v_0\sqrt P/n^{3/2})$
+and common intervals of total size $\Omega(\sqrt{nP})$.
+
+Including the potential exception $O(e^{-c n^{1/10}})$, all the
+preceding fresh errors pay for \eqref{eq:prefixcharge} and the grid.
+Here $F$ was fixed by the exposed sets. The witness at $Q_r$ is
+therefore valid in the filled problem, and all switches have the
+same increments at $Q_r$ and at $N$ in original prices: they avoid
+$F$ and every row on which those assignments differ.
+
+\subsection{Two projections}
+Every entry of $N$ is at most $C(L^2/n+t_x)$ by the cheap-cycle
+bound. In the original matrix the maximum degree at this threshold
+is $O(L^2+nt_x)$ except with probability $e^{-\Omega(L^2)}$.
+As in Lemma~\ref{lem:ceiling}, the probability on the degree event
+of any off-matching edge at this threshold from $F$ to $M(F)$ is
+\[
+ O\big((L^2/n+t_x)r^2\big)
+ =O\big(\min(L^{-0.46},Lz^{-5/4})+\sqrt{T/n}\,z^{-1/4}\big).
+\]
+This is summable to $o(1)$: split the minimum at $z=L^2$ and use
+$T\le n^{0.34}$. Since the ordinary bans enforce all clauses below
+$r$, no cycle of $N$ is confined to $F$.
+Erase $F$ and use \eqref{eq:erase} with
+Proposition~\ref{prop:refresh}. For the one chosen rule the error
+in replacing the projection by a fresh order of minimum length $r$ is
+\[
+ O\left(\min\{L^{-0.23}\sqrt w,\ L^{1/2}\sqrt w\,z^{-5/8}\}
+                  +z^{-1/8}\right).
+\]
+This too is summable by the same split. The comparison uses only
+the checks available before the remaining order; all exceptional
+events involving more information are paid for separately.
+
+Let $s_2=\lfloor\sqrt n/L^{0.3}\rfloor$. Expose cycles below $s_2$
+of this fresh order and write $U'$ for their union. There are at most
+$C v_0$ except with probability $O(T^{-3})$: for
+$k=\lceil C v_0\rceil$, the factorial-moment bound before
+division by $k!$ is $2(\sum_{r\le i<s_2}1/i)^k$, since $k s_2=o(n)$
+and the probability ratio for the remaining girth condition is at
+most two. Given lengths the sets are uniform disjoint. Each such
+cycle has mean number of hits on the auxiliary intervals at least
+\[
+ c r\sqrt{P/n}\ \ge\
+ c'\min\{L^{0.08}z^{0.7},L^{0.81}z^{0.075}\}.
+\]
+With summable error every hit count is at least half its mean by
+hypergeometric concentration. Given a particular vertex on this
+cycle, the probability that another vertex of its switch is anywhere
+in $U'$ is $O(v_0^2s_2/\sqrt{nP})$. Sum over possible hits in the
+cycle and use Markov at half its mean. Summing also over cycles
+costs $O(v_0^3 L^{-1.61}z^{-0.7})$. Hence we can choose one switch
+per cycle with just its one hit in the entire union, necessarily
+distinct. Their product costs $O(v_0^2\sqrt P/n^{3/2})=o(t_x)$
+and moves $O(v_0^2\sqrt{n/P})=o(D_x)$ rows. These limits use
+$v_0=w+\log z$.
+
+Discard every string whose portion of $W$ meets $U'$. The expected
+number of vertices in $W\cap U'$ given the lengths is
+$O(v_0\sqrt R/L^{0.3})=o(GM')$, since $v_0/f=O(1+w)$.
+A hypergeometric upper tail bounds the probability of losing over
+$GM'/1000$ strings by $e^{-\Omega(GM')}$. Discard groups losing
+more than $M'/100$ strings. There remain $J\ge G/3$ good groups
+with the rectangle property at its original size. A retained
+traversal never uses an erased row.
+
+Each exposed cycle has one departure and none can remain inside
+$U'$. After erasure the unexposed order of minimum length $s_2$
+factors out on the left; the other factor fixes every remaining
+point outside the selected auxiliary switches. By \eqref{eq:erase}
+replace the projection by the fresh order $\rho$ at cost
+$O(v_0^2 L^{-1.61}z^{-0.7})$. Every error above sums to $o(1)$
+because $z$ grows geometrically and $v_0=w+\log z$.
+
+\subsection{A second moment on groups}\label{sub:moment}
+In each retained group choose $K=n^2$ subsets of its surviving
+strings, called masks. In each mask take one directed cycle
+traversing at least $M'/4$ strings for each parity, with all
+departures even except possibly the last. We can ensure that
+each other mask misses at least $M'/16$ of the traversed strings
+for either choice. Indeed independent fair masks contain at least
+$M'/3$ survivors except with error $e^{-cM'}$. Depth-first search
+as above gives a long path with even departures; join its last
+$\lfloor M'/100\rfloor$ vertices to its first as in
+\cite[\S7.4]{D}, at either color. A different independent mask
+misses the required number except with error $e^{-cM'}$.
+Since $M'/L\to\infty$ the union bound gives deterministic choices
+before seeing $\rho$. Each resulting trial $\gamma_i$ is one
+cycle on $m_i$ rows and has the requested permutation sign by
+choosing the appropriate traversal parity. The bounds are
+\[
+ m_i\asymp M'GH\asymp D f,\qquad
+ m_i/D_x=O(f/\sqrt z),\qquad
+ O(M'G a_0)/t_x=O(f z^{-3/10}).
+\]
+The last numerator bounds the cost including all closing chords.
+
+Write $N'$ for the number of remaining points,
+$p_e=\Pr(\sgn(\rho)e=(-1)^{N'-1})$ for $e=\pm1$, and
+\[
+ X=\frac1{JK}\sum_i\frac{m_i}2
+           \ind_{\{\rho\gamma_i\ \mathrm{is\ one\ cycle}\}} .
+\]
+There are $JK$ terms of each sign and $p_++p_-=1$.
+The chance that some cycle misses a fixed trial support is at most
+\[
+ \sum_{j\ge s_2}2e^{-jm_i/N'}/j
+     =O(e^{-cL^{0.2}f}).
+\]
+Use the cycle formula with the girth probability ratio; a full
+cycle cannot miss the support. For any fixed multiplier $\xi$
+the chance that $\rho\xi$ has more than $L^2$ cycles is at most
+$2s_2(N'+1)2^{-L^2}$ by dropping the restriction and using the
+unrestricted moment of two to the cycle count. This is an
+unconditional exception per term, small even after polynomial
+weighting.
+
+For a single trial independently conjugate on its support.
+This does not change the integrated success probability by
+invariance of $\rho$. Given $\rho$, if every cycle meets the
+support, project to the support. On sign compatibility, the
+conditional chance of a single cycle after the random conjugation
+is $(2+O(n^{-c}))/m_i$ outside the cycle-count exception.
+Indeed \cite[\S8]{D} with no anchors gives the result, including
+the power error from its summation on p.~29: the small-degree
+base is $O((1+L^2)^2/\sqrt{m_i})$ and the middle range is
+exponentially small in $\sqrt{m_i}$ up to a polylogarithmic term
+in the exponent. Erasing one vertex changes sign and target parity
+together. Thus
+$\E X=1+O(e^{-cL^{0.2}f}+n^{-c})$.
+
+Opposite signs cannot both work. For two trials of the same sign
+$e$ in different groups, independently conjugate on their disjoint
+supports. This is a simultaneous conjugation as far as the joint
+test is concerned. Given $\rho$, only independent conjugators
+remain, with a missed cycle giving probability zero. Their expected
+product including both weights is at most
+$p_e(1+O(n^{-c}))+O(n^{-8})$. The sign test is shared, not squared.
+
+For different masks of the same sign in a single group use only an
+$O(1)$ bound on this weighted product. In each trial mark as private
+\emph{only} the whole traversals of strings missed by the other mask.
+This leaves $\Omega(m_i)$ private vertices in at most $M'$ intervals,
+even when the number of reservoirs per string is polynomial.
+Close each maximal private interval with its predecessor as marker;
+if the whole cycle is private use that cycle without markers. The
+resulting permutation $\beta_i$ on private points and markers gives
+$\gamma_i=\xi_i\beta_i$ with $\xi_i$ fixing the private points
+pointwise, by comparing preimages. All markers belong to that
+trial's support. A uniform conjugator on its private points commutes
+with $\xi_i$ and the other trial, and fixes the other markers.
+Thus independent private conjugations preserve the integrated
+joint test by simultaneous conjugation. Given $\rho$, for each
+trial project $\rho\xi_i$ onto its private points and markers,
+taking success as impossible if any cycle misses them.
+The anchored bound \cite[\S8]{D} applies: every marker maps under
+$\beta_i$ to a private point, both cycle counts and the number of
+markers are polylogarithmic off the unconditional exception, and
+the private size is $\Omega(m_i)\ge n^{0.4}$. Hence each test
+has probability $O(1/m_i)$; multiply before integrating. These
+arguments do not condition on either product lacking small cycles.
+
+The same-group proportion is $1/J$, and the identical terms
+contribute $O(n^2/(JK))=O(1/J)$ even by the trivial weight bound.
+We obtain
+\[
+ \Pr(X=0)\le \E(X-1)^2
+ \le C\left(G^{-1}+e^{-cL^{0.2}f}+n^{-c}\right).
+\]
+This is summable on the grid since $G^{-1}\le fz^{-3/5}$.
+Lifting a successful trial through the two projections, with the
+auxiliary switches, proves Proposition~\ref{prop:complete}.
+\hfill$\square$

@@ -1,0 +1,387 @@
+\section{Insertion gains and cancellation of the two price sums}\label{app:poisson}
+
+Work in scaled units. In each physical cell put an independent Poisson
+process of prices on $(0,\infty)$ with intensity $\lambda\,dz/n$.
+In this and the next appendix $\mu$ denotes the measure giving
+$dz/n$ in each cell, not the minorization constant of the chart.
+Write $\eta$ for the whole process and $C=C(\eta)$ for the minimum
+assignment cost. At $\lambda=1$ the cell minima have the required law.
+Deleting a winning \emph{atom} leaves the next price available;
+deleting a winning \emph{cell} does not.
+
+For an atom $x$ of price $z_x$ write $\eta+x$ for insertion and put
+\[
+ D_x Z=Z(\eta+x)-Z(\eta),\qquad q_x=-D_x C,\qquad
+ J_{xy}=D_y q_x=D_x q_y.
+\]
+The two sums to be compared with the cost are
+\[
+ A=\sum_{x\in\eta}q_x(\eta-x),\qquad B=\int q_x(\eta)\,d\mu_x .
+\]
+Thus $A$ sums atom exclusion quotes and $B$ integrates insertion
+gains; $B$ is not the joint bill $B_F$. Ties can be discarded almost
+surely, also for almost every choice of insertion prices.
+
+\begin{proposition}\label{prop:static}
+For all sufficiently large $n$, uniformly for $1/2\le\lambda\le1$,
+$\E A=\lambda\E B=\E C$ and $\E\int q_x^r\,d\mu_x=O_r(n)$
+for each fixed $r\ge1$. For $b\ge n^{-1/2}$,
+\begin{align}
+ \E\iint |J_{xy}|\min(2b,|J_{xy}|)\,d\mu_xd\mu_y
+   &\le C_* n\log(2+b\sqrt n),\label{c:clip}\\
+ \E|A+\lambda B-2C|&\le C_*\sqrt n.\label{c:cancel}
+\end{align}
+Also, with $G_i$ the whole-cell quotes,
+\[
+ \Var C=O(n),\qquad \E\Big(\sum_i G_i-C\Big)^2=O(n\log(2n)).
+\]
+\end{proposition}
+
+We prove the proposition in stages. It suffices to work at $\lambda=1$:
+multiplying all prices by $\lambda$ restores unit intensity parameter.
+Under this map $C,A,G_i,q_x,J_{xy}$ acquire a factor $\lambda$,
+$B$ a factor $\lambda^2$ (one factor from the integration variable),
+and the cutoff becomes $\lambda b\le b$, so monotonicity suffices in
+\eqref{c:clip}.
+
+\subsection{Exclusion quotes and a two-row identity}
+
+We use the Mecke identity \cite{LastPenrose}: for intensity $\nu$,
+\[
+ \E\sum_{x\in\eta}u_x(\eta-x)=\E\int u_x(\eta)\,d\nu_x
+\]
+for nonnegative or integrable fields, with the iterated form for
+ordered distinct atoms. Only winning atoms contribute to $A$.
+Given the minima, the next gaps $\zeta_i$ in the winning cells are
+independent exponentials of mean $n$. The quote of the winning atom
+in row $i$ is $a_i=\min(G_i,\zeta_i)$. For a uniform row,
+Lemma~\ref{lem:quote} gives
+\[
+ \Pp(a_i>t)=e^{-t/n}\Pp(G_i>t)=\Pp(P_i>t),\qquad t\ge0,
+\]
+and uniform exponential tails for $a_i,G_i,P_i$. Consequently
+$\E A=\E C$, and Mecke gives
+$\E\int q_x^r\,d\mu_x=\E\sum_i a_i^r=O_r(n)$, including
+$\E B=\E A$.
+
+\begin{lemma}[The two-row correction]\label{lem:pairarea}
+Index the rows by their physical labels. For $i\ne j$ let $B_{ij}$
+be the scaled cost increase on banning both winning \emph{cells}.
+At $\lambda=1$,
+\begin{equation}\label{c:pairarea}
+ \E(A-C)^2=\E\sum_i P_i^2+
+             \sum_{i<j}\E(a_i+a_j-B_{ij})_+^2 .
+\end{equation}
+In particular $\E(A-C)^2=O(n\log(2n))$.
+\end{lemma}
+\begin{proof}
+Fix $i\ne j$. In the matrix of minima the safe raises $x,y\ge0$
+at these two winners are precisely
+\[
+ x\le G_i,\qquad y\le G_j,\qquad x+y\le B_{ij}.
+\]
+For necessity, if a cheapest repair for $i$ alone keeps $j$, it
+forces $x\le G_i$; if it also avoids $j$, it forces the stronger
+$x+y\le G_i$. Argue symmetrically for $j$ and test the joint
+repair. Conversely, classify competitors by which winners they avoid.
+Intersect with $x\le\zeta_i,\ y\le\zeta_j$ and call the resulting
+region $K$. It is the rectangle $[0,a_i]\times[0,a_j]$ with one
+corner cut off. Since $B_{ij}\ge\max(G_i,G_j)$, the missing area
+is exactly $(a_i+a_j-B_{ij})_+^2/2$.
+
+For fixed $x,y$, first integrate out the next gaps. They supply
+$e^{-(x+y)/n}$ independently of the minima. This is exactly the
+density factor for translating the two minima by $x,y$ in scaled
+units. The safe chambers map bijectively, up to null ties, onto
+$\{P_i>x,P_j>y\}$: lowering those winning cells back can only
+help the winner. Thus
+\[
+ \Pp((x,y)\in K)=\Pp(P_i>x,P_j>y),\qquad
+ \E|K|=\E[P_iP_j].
+\]
+Here $|K|$ denotes area. Translating just row $i$ leaves $P_j$
+unchanged and raises $P_i$ by $x$, giving
+\[
+ \Pp(a_i>x,P_j>y)=\Pp(P_i>x,P_j>y),\qquad
+ \Pp(a_i>x,P_i>y)=\Pp(P_i>x+y).
+\]
+Integrating gives $\E[a_iP_j]=\E[P_iP_j]$ and
+$\E[a_iP_i]=\E[P_i^2]/2$. Since $a_i$ and $P_i$ have the same
+law, the diagonal terms in the square sum to $\sum_i\E P_i^2$.
+Each off-diagonal product has expectation
+$\E[(a_i-P_i)(a_j-P_j)]=\E[a_i a_j-|K|]$, the expected missing
+area. Counting both orders proves \eqref{c:pairarea}.
+
+Cut a cheapest two-ban repair at its failures as in \eqref{eq:lowerbill}.
+Then $(a_i+a_j-B_{ij})_+$ is at most
+$(G_j-d(i,j))_++(G_i-d(j,i))_+$. For a uniform distinct pair,
+each summand has second moment $O(\log(2n)/n)$ by integrating
+\eqref{b:direction} against $2x\,dx$, splitting at $n^{-1/2}$ and
+$1$. Sum over pairs and use the uniform payment moments.
+\end{proof}
+
+To pass to whole-cell quotes, independence of the gaps from the
+minima gives
+\[
+ \E\Big(\sum_i G_i-A\Big)^2
+ \le n\sum_i\E[G_i^2\mathbf1_{\{\zeta_i<G_i\}}]
+ \le \sum_i\E G_i^3=O(n).
+\]
+Together with \eqref{c:pairarea} this bounds the cell sum in
+Proposition~\ref{prop:static}. For the variance of $C$,
+the Efron--Stein inequality bounds it by the sum over cells of
+the expected squared positive increments under independent
+resampling, by exchangeability of old and new. Only a winning
+cell can cause an increase, and it costs at most $G_i$. Thus
+$\Var C\le\E\sum_iG_i^2=O(n)$.
+
+\subsection{The two signs of the second difference}
+We shall show that for $s>0$,
+\begin{equation}\label{c:tail}
+ \E\iint \mathbf1_{\{|J_{xy}|>s\}}\,d\mu_xd\mu_y
+ \le C_* e^{-cs}\min(n^2,n/s^2).
+\end{equation}
+The two signs correspond to different experiments.
+
+\paragraph{A gain increases.}
+If $J_{xy}>s$, both insertions win in $\eta+x+y$, since
+each has positive gain in the presence of the other. In that
+configuration $J_{xy}$ equals the sum of their removal quotes minus
+the joint removal cost increase. Double Mecke thus counts ordered
+pairs of winners with discount above $s$. Align with this optimum
+and draw an independent uniform physical root. If the two exclusions
+are served in separate cycles (including a replacement in the same
+cell as a one-row cycle), each cycle costs at least its own quote.
+A common cycle through distinct rows $i,j$ costs at least
+$d(i,j)+d(j,i)$. Hence one of $G_j-d(i,j),G_i-d(j,i)$ exceeds
+$s/2$. Lemma~\ref{lem:direction} applied to the ordered pairs gives
+the $n/s^2$ bound, decreasing $c$ for $s>1$. The $n^2$ bound
+with exponential decay follows from the quote tails alone.
+
+\paragraph{A gain decreases.}
+Apply Mecke only in $x$. We now count losses above $s$ in existing
+atom quotes after inserting $y$; only a winner can lose. Choose a
+uniform winning row $j$ and write $y$ as price $z$ in row $v$ and
+column $\sigma(w)$. Summing over the physical cells of $y$ lets us
+take $j,v,w$ independent uniform row labels given the minima,
+\emph{before} ranking. Root the chart at physical row $v$ and set
+\[
+ \alpha=P_v+U_w-U_v,\qquad r=z-\alpha .
+\]
+Since $w$ reaches $v$ for free, the optimum changes by $\min(0,r)$,
+including when $w=v$. A plan using $y$ and avoiding the old winning
+atom of $j$ costs at least
+\[
+ C+r+\min\{a_j,d(w,j)\}.
+\]
+Indeed, either its cycle using $y$ visits $j$ on the return from
+$w$ to $v$, or a separate cycle pays for the exclusion. For $j=v$
+the distance is zero. A plan avoiding both atoms costs at least
+$C+a_j$. Subtracting the new optimum shows that the loss in quote
+is at most $(a_j-d(w,j)-r_+)_+$. Thus $G_j-d(w,j)>s$ is necessary
+and $z<\alpha_++G_j$. The negative-sign count is bounded by
+\begin{equation}\label{c:negative}
+ n^2\E\big[(\alpha_++G_j)\mathbf1_{\{G_j-d(w,j)>s\}}\big],
+\end{equation}
+since there are $n$ winners and total insertion intensity $n\,dz$.
+
+Integrating the insertion test $q_y>t$ and applying Mecke gives
+$\E(\alpha-t)_+=\Pp(a_j>t)$ for $t\ge0$. In particular $\alpha_+$
+has a uniform exponential tail (test at $t-1$ for $t\ge1$).
+Condition separately on $j=v$ and on $j=w$. Each leaves the marginal
+laws of $\alpha_+$ and $G_j$ unchanged. Summing the two bounds costs
+$O(n e^{-cs})$ in \eqref{c:negative} by Cauchy--Schwarz and $G_j>s$.
+The same reasoning without the coincidences gives the crude
+$O(n^2 e^{-cs})$ bound.
+
+For the sharper estimate we must carry the weight through the
+translation in the proof of Lemma~\ref{lem:direction}, with tip $w$,
+target $j$, root $v$ and threshold $s$. For $j\notin\{v,w\}$ raise
+$P_j$ by $t\in[G_j-s/2,G_j-s/4]$ in the \emph{matrix of minima};
+the other atoms have already been eliminated. As there, the winner
+persists, $j$ lies on the new shortest path from $w$ to $v$,
+$G'_j\ge s/4$ and $P'_j\ge t\ge G_j/2$. Also $\alpha'\ge\alpha$:
+the threshold is $P_v$ minus the shortest \emph{unreduced}
+difference cost from $w$ to $v$, and no such arc cost increased.
+
+Average over this interval of length $s/4$ and invert at fixed $t$
+in physical labels, with density ratio $e^{t/n}$. Using $t\le P'_j$
+and $G_j\le 2P'_j$, dropping primes and averaging the uniform $j$,
+the off-coincidence expectation in \eqref{c:negative} before its
+factor $n^2$ is at most
+\[
+ \frac4{ns}\E\sum_{j\in\mathrm{path}(w,v)\setminus\{v\}}
+ P_j e^{P_j/n}(\alpha_++2P_j)
+ \mathbf1_{\{P_j\ge s/2,\ G_j\ge s/4\}} .
+\]
+By \eqref{b:weighted} with $Z=\alpha_+$ the expected sum is
+$O(e^{-cs}/\min(s,1))$; only the unconditional fourth moment of $Z$ is
+needed. This proves \eqref{c:tail} after decreasing $c$ if necessary.
+
+Integrate \eqref{c:tail} against the derivative of
+$s\min(2b,s)$, namely $2s$ below $2b$ and $2b$ above it.
+Splitting at $n^{-1/2}$ and $2b$ gives \eqref{c:clip}.
+
+\subsection{Poisson duality and price thresholds}
+
+For a Poisson process of intensity $\nu$ define
+\[
+ \delta u=\sum_{x\in\eta}u_x(\eta-x)-\int u_x(\eta)\,d\nu_x .
+\]
+Mecke gives the two identities
+\begin{equation}\label{c:duality}
+ \begin{aligned}
+ \E[Z\delta u]&=\E\int u_xD_x Z\,d\nu_x,\\
+ \E[\delta u\,\delta v]&=\E\int u_xv_x\,d\nu_x+
+   \E\iint D_yu_x\,D_xv_y\,d\nu_xd\nu_y .
+ \end{aligned}
+\end{equation}
+For the first, insert $x$ in $Z$ in the sum term. For the second,
+equal atoms give the first integral; inserting both distinct atoms
+in the product of sums and one atom in each mixed term gives the
+expanded product of differences. Independent extra randomness may
+be held fixed. All these applications are integrable: for fixed $n$
+the largest third price over the cells bounds the cell minima even
+after two removals and has all moments. An insertion above that
+bound cannot help: replacing it with its cell minimum is cheaper.
+The number of points below the bound also has
+all moments, by splitting the bound into unit intervals and using
+Cauchy--Schwarz with its exponential tail and Poisson count moments.
+
+For aligned cell $(i,j)$ let $M_{ij}$ be the minimum cost of the
+minor deleting row $i$ and column $j$. Put
+\begin{equation}\label{c:threshold}
+ R_{ij}=C-M_{ij},\qquad q_x=(R_{ij}-z_x)_+,\qquad
+ j_x=z_x\mathbf1_{\{q_x>0\}} .
+\end{equation}
+The gain formula compares the old optimum with using $x$ and the
+minor. Integrating on $0<z_x<(R_{ij})_+$ gives
+$\int j_x\,d\mu_x=B$ and $\int j_x^2\,d\mu_x=\int q_x^2\,d\mu_x$.
+The removal sum for $j$ equals $C$, whence at any intensity
+$\nu=\lambda\mu$,
+\begin{equation}\label{c:price}
+ A-C=\delta(q-j).
+\end{equation}
+
+\subsection{Minor comparison and sharp cancellation}
+
+Return to $\lambda=1$. The triangle inequality using
+Lemma~\ref{lem:pairarea} alone would lose a square root of a
+logarithm, too much for arbitrarily slow growth of $k$. We will
+use its error only in a quadratic remainder. For the combined sum
+$A+B-2C$, whose mean is zero, it suffices to bound the expected
+positive part.
+Use $\operatorname{av}$ for uniform finite averages and put
+$\phi(t)=t_+^2/2$. By \eqref{c:threshold},
+\[
+ B/n=\operatorname{av}_{ij}\phi(R_{ij}).
+\]
+Write $m_i=\operatorname{av}_j R_{ij}$, $m=\operatorname{av}_i m_i$.
+In any chart a minor consists of a path from $j$ to $i$ and
+possibly cycles, which never improve it: the missing column gives
+the start and the missing row the end. The empty path applies for
+$i=j$. Telescoping gives
+\[
+ R_{ij}=P_i-U_i+U_j-d(j,i),\qquad
+ m=\frac{C-\sum_iG_i}{n}+\operatorname{av}_{ij}(G_i-d(j,i)).
+\]
+With an auxiliary uniform root use the upper bound
+\[
+ m\le m'=\frac{C-\sum_iG_i}{n}+D_*,
+ \qquad D_*=\operatorname{av}_{ij}(G_i-d(j,i))_+ .
+\]
+By Lemma~\ref{lem:direction}, $\E D_*=O(n^{-1/2})$ and
+$\E D_*^2=O(\log(2n)/n)$: use Jensen for the second moment and
+integrate the directional tail splitting at $n^{-1/2}$ and $1$.
+Hence $\E[(m')^2]=O(\log(2n)/n)$ by the cell sum bound above.
+
+Now root at $i$ instead. All $d(j,i)$ vanish, so
+$R_{ij}=m_i+U_j^{(i)}$ with centered potentials in that chart.
+Apply the same identity to the transpose rooted at column $\ell$:
+$R_{i\ell}=\operatorname{av}_a R_{a\ell}+V_i^{(\ell)}$ with
+centered row potentials $V^{(\ell)}$. Thus
+$m_i=m+\operatorname{av}_\ell V_i^{(\ell)}$.
+By monotonicity and convexity,
+\begin{equation}\label{c:minor}
+ B/n\le\operatorname{av}_{ij\ell}
+  \phi\big(m'+V_i^{(\ell)}+U_j^{(i)}\big).
+\end{equation}
+
+\paragraph{Replacing ranked lists.}
+We record the accuracy needed for this step. For a uniform physical
+root the decreasing list of centered potentials has law
+(Proposition~\ref{prop:chart})
+\[
+ U_{(r)}=\sum_{a=r}^{n-1}z_a/a-\sum_{a<r}z_a/(n-a)
+\]
+with independent rate-one exponentials $z_a$. Take $t$ independent
+uniform on $(0,1)$, $r=\lceil nt\rceil$ and
+$L=\log((1-t)/t)$, a standard logistic variable. Then
+\begin{equation}\label{c:lists}
+ \|U_{(r)}-L\|_{3/2}=O(n^{-1/2}),\qquad
+ \|U_{(r)}-L\|_2=O\big(\sqrt{\log(2n)/n}\big),\qquad
+ \|U_{(r)}\|_3=O(1).
+\end{equation}
+Indeed with $u=\min(r,n+1-r)$, the variance at rank $r$ is
+$O(1/u)$ by summing squared coefficients. Its mean is
+$\mathrm{har}(n-r)-\mathrm{har}(r-1)$, where
+$\mathrm{har}(a)=\sum_{i=1}^a i^{-1}$.
+Using $\mathrm{har}(a)=\log(a+1)+\gamma+O(1/(a+1))$ gives a difference
+from $L$ of $O(1/u)$ in conditional second norm on that bucket:
+on interior buckets compare the two logarithms at their endpoints;
+on the outer buckets use $\int_0^1\log^2 x\,dx=2$ after rescaling.
+Average $O(u^{-q/2})$ for $q=3/2,2$. The centered fluctuations
+have uniformly bounded exponential moments at both signs of a
+small fixed parameter, since the coefficients have modulus at most
+one and bounded sum of squares (expand the log moment generating
+function). The means have bounded average absolute third moment
+by the same logarithm comparison, proving \eqref{c:lists}.
+
+In \eqref{c:minor} the averaging indices $i,j,\ell$ are independent
+uniforms conditional on the physical matrix and auxiliary root.
+In particular the transpose root is the physical column
+$\sigma(\ell)$, uniform under this conditioning. First average
+over $j$ for fixed $i,\ell$ and matrix, using a fresh $t$ to index
+the sorted $U^{(i)}$ list. Replace that entry by $L$. The dependence on $i$
+inside the average is only through $V_i^{(\ell)}$. Use another
+independent uniform variable to index that list, replacing the entry
+by a logistic $L'$ independent of $L$ and the matrix. Each replacement
+costs $O(n^{-1/2})$ in expected absolute error. Indeed, in
+$|\phi(a)-\phi(b)|\le |a-b|(|a|+|b|)$, use H\"older with exponents
+$3/2,3$ for every potential or logistic weight, and Cauchy--Schwarz
+for $m'$, whose second norm is $O(\sqrt{\log(2n)/n})$. These bounds are on
+the entire averaging space: $i$ is a uniform root for the first list,
+$\ell$ for the second; $i$ also samples the second list uniformly
+when bounding its third moment. Transposition merely permutes labels
+after alignment. No two charts, nor their errors and weights, have
+been assumed independent.
+
+Write $W_{\rm mat}$ for the right side of \eqref{c:minor} and
+$f(y)=\E_{L,L'}\phi(y+L+L')$. By Jensen applied to the two
+successive conditional averages just described,
+$\E|W_{\rm mat}-f(m')|=O(n^{-1/2})$. This absolute error bound
+permits taking a positive part below. By symmetry $f(0)=\pi^2/6$,
+since the logistic variance is $\pi^2/3$ (integrate the squared
+log odds, or differentiate
+$\E e^{tL}=\Gamma(1-t)\Gamma(1+t)=\pi t/\sin(\pi t)$ at zero).
+For the logistic distribution function $F$,
+\[
+ f'(0)=\E(L-L')_+=\int_{\mathbb R}F(t)(1-F(t))\,dt=1,
+\]
+as $F'=F(1-F)$. Since $\phi'$ is $1$-Lipschitz,
+$f(m')\le\pi^2/6+m'+(m')^2/2$. In particular the coefficient
+of $m'$ is exactly what is needed to cancel the removal quotes.
+Using $A\le\sum_iG_i$ in \eqref{c:minor} gives pointwise
+\[
+ A+B-2C\le n\pi^2/6-C+nD_*+\tfrac n2(m')^2+n|W_{\rm mat}-f(m')|.
+\]
+The quadratic term costs only $O(\log(2n))$ in expectation. Hence
+\[
+ \E(A+B-2C)_+
+ \le \E(n\pi^2/6-C)_++n\E D_*+\tfrac n2\E[(m')^2]+O(\sqrt n)
+ =O(\sqrt n).
+\]
+Here the classical finite mean formula \cite{NPS} gives
+$\E C=n\sum_{i=1}^n i^{-2}=n\pi^2/6+O(1)$, and we used
+$\Var C=O(n)$. Doubling the positive-part bound proves
+\eqref{c:cancel} and completes Proposition~\ref{prop:static}.

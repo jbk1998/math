@@ -1,0 +1,313 @@
+\begin{abstract}
+How many partners change when every entry of a random cost matrix
+is perturbed? For an $n$ by $n$ matrix of independent rate-one exponential
+costs, add independent centered Gaussian errors of standard deviation
+$\eta$. Throughout $n^{-7/4}\ll\eta\ll n^{-1}$ the changed fraction is
+asymptotic to $c_{\rm G}(n\eta)^{2/3}$, where
+$c_{\rm G}=0.4434308507\ldots$ is an integral of a classical diffusion
+flame profile. For one noise direction the relative error tends to zero
+uniformly on moving intervals, in probability and in every finite
+$L^p$. At $\eta=yn^{-7/4}$ the rescaled costs and mutual distances
+of successive winners converge on compact $y$-intervals. Their
+limit comes from an envelope of lines on a Brownian continuum
+random tree with one shared Gaussian noise. Recentering at any
+deterministic $y$ preserves the joint law of relative costs, slopes
+and mutual distances. The switches are stationary but not Poisson:
+we compute the first two terms of the probability of at least one
+switch in a short interval. Below this scale a change is rare, but
+when it occurs it still involves order $\sqrt n$ rows.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{When does the cheapest assignment change?}\label{sec:intro}
+
+A cost estimate changes a little. The cheapest assignment may not
+change at all. If it does, one alternating cycle can give many rows
+new partners. How large is the error that first makes this likely?
+Once many alternatives are competitive, how accurately can we predict
+the number of rows that change?
+
+\subsection{One matrix, one direction}
+Let $Y$ have independent rate-one exponential entries and $G$ independent
+standard normal entries, independently of $Y$. Identify a permutation
+of $[n]$, $n\ge2$, with its incidence matrix. For a cost array $A$ write
+\[
+ C(A)=\min_\pi\langle A,\pi\rangle,\qquad
+ \langle A,\pi\rangle=\sum_i A_{i,\pi(i)},\qquad
+ d(\pi,\tau)=n^{-1}\#\{i:\pi(i)\ne\tau(i)\}.
+\]
+For $W_\eta=Y+\eta G$ let $\sigma_\eta$ be a minimizer and
+$\sigma=\sigma_0$. The minimizer is unique almost surely at each
+fixed amplitude. We keep $G$ fixed as $\eta$ varies. Put
+\[
+ m_\pi=nd_\pi=nd(\pi,\sigma),\qquad
+ R_\pi=\langle Y,\pi\rangle-C(Y),\qquad
+ M_\eta=\langle W_\eta,\sigma\rangle-C(W_\eta).
+\]
+These are counts and \emph{total} costs. The regret $R_{\sigma_\eta}$
+is measured on the original matrix; the saving $M_\eta$ is measured
+on the perturbed matrix. The identity
+\begin{equation}\label{eq:lines}
+ M_\eta=\max_\pi\{\eta\langle G,\sigma-\pi\rangle-R_\pi\}
+\end{equation}
+separates the two sources of randomness. Each competitor offers
+a line with an entry cost and a random slope. The winning slope is
+nondecreasing. The number of changed partners need not be.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{.40\linewidth}
+\centering\small
+$W_\eta$ minus a common $1$\\[4pt]
+$\begin{pmatrix}
+0 & 1/4-\eta & 20\\
+11/4-\eta & 0 & 1/4\\
+1/2&20&0
+\end{pmatrix}$
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+\centering
+\begin{tikzpicture}[x=2.10cm,y=.67cm,font=\footnotesize]
+\draw[gray!60,->] (0,-.78)--(0,3.36) node[above,ink]{score};
+\draw[gray!65,->] (0,0)--(3.36,0) node[right,ink]{$\eta$};
+\draw[gray!65,densely dashed] (1,-.13)--(1,2.73) (2,-.13)--(2,2.73);
+\draw[teal!65,dashed] (.4,-.6)--(1,0) (2,1)--(3.05,2.05);
+\draw[clay!70,dashed] (1.2,-.60)--(2,1);
+\draw[ink,very thick] (0,0)--(1,0);
+\draw[teal,very thick] (1,0)--(2,1);
+\draw[clay,very thick] (2,1)--(3.03,3.06);
+\fill[ink] (1,0) circle (1.6pt) (2,1) circle (1.6pt);
+\node[below] at (1,-.1) {$1$};
+\node[below] at (2,-.1) {$2$};
+\node[teal,above left,inner sep=2pt] at (1.64,.64) {$\eta-1$};
+\node[clay,above left,inner sep=2pt] at (2.83,2.66) {$2\eta-3$};
+\node[ink] at (.50,-1.3) {0 rows};
+\node[teal] at (1.5,-1.3) {3 rows};
+\node[clay] at (2.57,-1.3) {2 rows};
+\end{tikzpicture}
+\end{minipage}
+\caption{A decrease in displacement. The identity wins first,
+then $(123)$, then $(12)$. The two alternatives share the entry
+$(1,2)$. Replacing the illustrated direction by one shared array of
+independent standard normals gives their slopes covariance three:
+this entry and the two old diagonal entries they both drop.}\label{fig:lines}
+\end{figure}
+
+\subsection{The three regimes}
+Use two measures of noise,
+\[
+ t=n\eta,\qquad y=n^{7/4}\eta .
+\]
+The first compares the error with the order of a typical selected
+entry. The second compares it with the gap between competing assignments.
+For a fixed competitor given $Y$, the standard deviation of its noise
+reward is $\eta\sqrt{2m_\pi}$. A typical low-cost rearrangement in
+the square-root regime of \cite[\S12]{PaperI} moves order $\sqrt n$
+rows at cost of order $n^{-3/2}$. Equating the two scales suggests
+$\eta\asymp n^{-7/4}$. This calculation says nothing about an
+optimum chosen \emph{after} seeing the noise.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Amplitude & Probability of change & Rows changed, given change\\
+\midrule
+$0<y\to0$ & $\sim\alpha y$ & random on scale $\sqrt n$\\
+$y\to y_0\in(0,\infty)$ & $\to 1-p(y_0)$ & random on scale $\sqrt n$\\
+$y\to\infty,\ t\to0$ & $\to1$ & $\sim c_{\rm G}\,n t^{2/3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here and below $\ll$ denotes little-oh. The last row holds on an
+entire interval at once. To specify its constant, set $H=-M'$ for
+the nonnegative solution on the half-line of
+\begin{equation}\label{eq:front}
+ M''=\tfrac23 M(z)(z+M(z)),\qquad M'(0)=-\tfrac12,\qquad
+ M(+\infty)=0 .
+\end{equation}
+The function $M$ without a subscript is a deterministic profile,
+distinct from the saving $M_\eta$. Appendix~\ref{sec:front} gives
+uniqueness and the numerical enclosure
+\begin{equation}\label{eq:constant}
+ c_{\rm G}:=\int_0^\infty H(z)(1-H(z))\,dz
+ \ \in [0.443430850719555556,\,0.443430850719555557].
+\end{equation}
+
+\begin{samepage}
+\begin{theorem}[Uniform response]\label{thm:window}
+Let $n^{-7/4}\ll\eta_-\le\eta_+\ll n^{-1}$ be deterministic.
+With $t=n\eta$, put
+\[
+ \Delta_n=\sup_{\eta_-\le\eta\le\eta_+}\,
+ \sup_{\pi:\langle W_\eta,\pi\rangle=C(W_\eta)}
+ \left(\left|\frac{d_\pi}{t^{2/3}}-c_{\rm G}\right|
+ +\left|\frac{R_\pi}{t^2}-\frac14\right|
+ +\left|\frac{M_\eta}{t^2}-\frac14\right|\right).
+\]
+Then $\Delta_n\to0$ in probability and in $L^p$ for every fixed
+$1\le p<\infty$. For every $\delta>0$ there exists $c_\delta>0$
+such that with probability tending to one over $Y$,
+\[
+ \PP_G\{\Delta_n>\delta\mid Y\}
+ \le \exp\{-c_\delta n(n\eta_-)^{4/3}\}.
+\]
+\end{theorem}
+\end{samepage}
+
+The conditional estimate gives no such exponential rate for exceptional
+cost matrices. The supremum includes both choices at a switch.
+For example, a doubling of noise in this regime multiplies the
+number of changed rows by $2^{2/3}$ to first order and the regret
+by four. The fraction changed nevertheless vanishes.
+
+
+\subsection{What replaces a deterministic equivalent at the boundary?}
+At $\eta=yn^{-7/4}$ multiply the number of changed rows by $n^{-1/2}$
+and both costs by $n^{3/2}$. The limit of \eqref{eq:lines} is again an
+envelope. A competitor $\gamma$ on a Brownian continuum random tree
+(CRT) has a cost $Z_\gamma$ and occupies a union of paths $A_\gamma$.
+Draw \emph{one} white noise $W$ on tree length $\ell$ and use the lines
+\[
+ y\sqrt2\, W(A_\gamma)-Z_\gamma ,
+\]
+including the zero line. The maximizing path length, cost and score
+are denoted by $X(y),Z(y),F(y)$. Length in the intersection of two
+competitors contributes noise to both. Independent draws for different
+competitors would already give the wrong covariance in
+Figure~\ref{fig:lines}.
+
+The following summary is made precise in
+Theorems~\ref{thm:critical}, \ref{thm:stationary}, \ref{thm:rare},
+\ref{thm:switches} and~\ref{thm:persistence}.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Critical path.} The scaled triple converges jointly on
+compact amplitude intervals to $(X,Z,F)$, with the switch times
+and the pairwise distances between all winners. The conditional
+law over $G$, viewed as a random measure as $Y$ varies, also
+converges in distribution.
+\item \emph{Stationarity.} Move the origin to any deterministic
+amplitude and measure costs and slopes relative to the winner there.
+Even the list of losing alternatives, with all mutual distances,
+has its original law. The switch times form a stationary point
+process of intensity
+$\alpha=\Gamma(3/4)(3/2)^{3/4}/(3\sqrt\pi)=0.31236\ldots$.
+\item \emph{Dependence.} The probability $p(y)=\PP\{X(y)=0\}$ of no
+switch between zero and $y>0$ lies strictly between zero and one.
+As $y\downarrow0$,
+\[
+ p(y)=1-\alpha y+\frac{11}{96}\sqrt{\frac{\pi}{24}}\,y^2+O(y^3).
+\]
+For adjacent intervals of length $y$, the probability of a switch in
+each, divided by the independent prediction, tends to
+\[
+ \lim_{y\downarrow0}\frac{1-2p(y)+p(2y)}{(1-p(y))^2}
+ =\frac{11}{48\alpha^2}\sqrt{\frac{\pi}{24}}=0.84978\ldots .
+\]
+\item \emph{Rare changes.} On finite matrices the linear term for
+the change probability holds for \emph{every} sequence $y_n\downarrow0$
+through positive values. Given change, $2m_{\sigma_\eta}^2/(3n)$
+converges to a gamma variable of shape $3/4$ and rate one.
+This needs a separate argument: a vanishing error in weak convergence
+can be large compared with $y_n$.
+\end{itemize}
+There is a further consistency test. On a single realization of the
+continuum experiment $X(y)/y^{2/3}$ tends almost surely to the
+constant in \eqref{eq:constant} as $y\to\infty$
+(Corollary~\ref{cor:join}).
+
+\subsection{Related work and proof strategy}
+The first switch depends on the gaps to individual rivals and on
+how their random scores depend on each other.
+To count the rows that change at larger amplitudes we need control
+of many near optimizers at once.
+
+\smallskip\noindent\emph{Forcing a change versus perturbing costs.}
+Aldous and Percus~\cite{AP} and Pagnani, Parisi and
+Rati\'eville~\cite{PPR} studied the cost of moving away from an
+optimum by penalizing its edges. See also
+\cite[\S7.6]{AB}. The hard-quota curve gives the least excess cost
+when at least a prescribed fraction of partners must change on the
+given instance. For exponential costs, D'Ambrosio
+\cite[Theorems~2, A and~B]{DA} and the author in Paper~I
+\cite[Theorems~1.2, 1.3 and~17.1]{PaperI} independently obtained
+the limiting quota curve and its cubic coefficient (size limit first)
+for both square assignment and matching on the nonbipartite complete
+graph. Both works also give cubic-order bounds for square assignment
+above the square-root scale \cite[Theorem~1]{DA}, \cite[Theorem~5.1]{PaperI}.
+As recorded in \cite[\S14]{PaperI}, we learned of D'Ambrosio's
+preprint during final preparation of Paper~I.
+
+D'Ambrosio proves almost sure uniform convergence in absolute error
+of the hard-quota curve in both models \cite[Theorem~A]{DA}. For square assignment,
+Paper~I gives a uniform relative equivalent when the required number
+$k$ of changes satisfies $\sqrt n\ll k\ll n$, and a random limit at
+the square-root scale \cite[Theorems~1.1 and~12.1]{PaperI}.
+
+
+The Gaussian proofs here build on Paper~I. We use \cite{DA} for
+comparison of results and methods, particularly the parallel tree
+arguments in Section~\ref{sec:tree}, not as a proof input.
+For a common surcharge on the original edges the first switch
+has an exponential limit \cite[Theorem~3.13]{PaperI}.
+Its slopes are proportional to displacement, unlike the centered
+Gaussian slopes here. A quota retains only the lower cost envelope.
+An assignment discarded by this operation can win \eqref{eq:lines}; knowing the cubic coefficient
+does not identify $c_{\rm G}$.
+
+Chatterjee and Ray~\cite[\S3.5]{CR} study packing and perturbations
+in single-entry blocks. Friedlander~\cite[Corollaries~4.1--4.2]{Fried}
+studies the smallest adversarial perturbation of a smoothed objective,
+with an exponential limit under neutrality or near neutrality.
+Here all coordinates change along one random direction from an
+exponential matrix. We study the small loss of overlap, not
+decorrelation in the sense of disorder chaos in spin glasses
+\cite{Chatterjee}. Houdayer and Martin \cite[p.~4]{HM} observed
+square-root sizes numerically for low-energy changes in random-link
+matching. The comparison of a random perturbation with an excitation
+gap also has a precedent in spin glasses \cite[pp.~2--3]{KB}.
+
+\smallskip\noindent\emph{A random tree for the critical process.}
+Section~\ref{sec:finite} computes the mean saving from the chance
+of using a row minimum and bounds a weighted count of competitors.
+Section~\ref{sec:critical} uses the \emph{proof} of Paper~I's
+bounded-cost list convergence, retaining the shared paths needed
+for the finite Gaussian metric \cite[(1)--(2)]{MS}. A stationary
+reflected motion of the entries lets us change the origin. Its
+correction is of critical order, but is identical on every relevant
+assignment. This yields a marked invariance related to the competing
+particle systems of \cite{AA} and to \cite[Theorem~1]{Panchenko};
+we do not assume spin-glass overlap identities.
+Section~\ref{sec:switches} obtains the switch law. Its positive
+slope bias has a direct precedent in the spin-glass formula
+of \cite[(69)--(72)]{LDMW}. Nonexponential waiting occurs also
+in other envelopes, for example the Smith model in
+\cite[Example~6]{DRS} and the Burgers void law in
+\cite[(101)--(103)]{Valageas}. Here the second coefficient includes
+a cycle made from two proposals, missed by counting pairs of
+one-proposal competitors alone.
+
+\smallskip\noindent\emph{A different tree for the coefficient.}
+The argument for Theorem~\ref{thm:window} starts afresh in
+Section~\ref{sec:tree}. At fixed $t$ we couple two matchings on a
+Poisson weighted infinite tree. The perturbed edge lengths can be
+negative. The two recursive fields have different marginals, but
+a projection of their difference selects a classical diffusion
+flame profile \cite{Linan,Rasmussen,Koza}. The identification of
+this profile with the response is the point of the calculation.
+A fixed-$t$ limit supplies no rate as $t$ decreases. To remove the
+order of limits, Sections~\ref{sec:transport} and~\ref{sec:window}
+compare sizes at equal $L=nt^{4/3}$, the scale of collisions
+between explored paths. We transport full competitors and couple
+their Gaussian scores, then show that close scores force close
+displacements near the optimum. The comparison uses intermediate
+estimates in the proof of Paper~I, Lemma~11.5, not only its
+conclusion about maximal values.
+
+Thus the critical results through Section~\ref{sec:switches} require
+neither the infinite-tree calculation nor the comparison at equal
+$L$. The two arguments meet in Section~\ref{sec:connection}.
+Throughout, numbered references to Paper~I use its extended first
+edition. For other references with more than one version, equation
+and page locators refer to the linked preprints unless indicated.

@@ -1,0 +1,312 @@
+\section{From expiring prices to forbidden cells}\label{app:dynamic}
+
+We prove Proposition~\ref{prop:center}. All costs in this appendix are
+multiplied by \(n\). The main task is to show that the joint bill
+\(B_F=nD_0\) rarely exceeds the sum \(Q_F\) of the original cell quotes
+by much. We first control a process in which individual \emph{prices}
+expire. We then wait a short random time after the required number
+of expiries to obtain a legal repair for the \emph{cell} bans.
+
+\subsection{Coupled configurations and a clipped energy}
+
+Use the notation of Proposition~\ref{prop:static}. Give each atom of the
+initial process \(\eta_0\) of intensity \(\mu\) an independent rate-one
+exponential lifetime. At deterministic time \(s\), write \(\eta_1\) for
+the living process, \(\lambda=e^{-s}\), and use subscripts \(0,1\) on
+\(C,A,B,q,J,j\) to indicate the configuration. In particular \(B_i\)
+is an insertion integral, not a repair bill. The living atoms and the
+expired atoms are independent Poisson processes with intensities
+\(\lambda\mu\) and \((1-\lambda)\mu\). Let \(D^c,\delta_c\) be the
+operators of \eqref{c:duality} on the living process, keeping the
+expired process fixed: adding a living point adds it to \emph{both}
+configurations. In contrast, an expiry removes a point from \(\eta_1\)
+only. Throughout,
+\[
+  0\le s\le s_*=-\log(1-2p),\qquad
+  \lambda\ge\tfrac12,\qquad s_*=O(p)
+\]
+for all sufficiently large \(n\).
+
+Write \(b=k^2/\sqrt n\), \(\Lambda_k=\log(2k)\), and set
+\[
+ d_x=q_{1x}-q_{0x},\qquad g_x=\psi'(d_x),\qquad
+ \psi(t)=\int_0^t\max(-b,\min(b,u))\,du .
+\]
+Here \(d_x\) is a difference of insertion gains, unrelated to reduced
+distance. We claim that
+\begin{equation}\label{d:energy}
+ \mathcal E(s):=\E\int\psi(d_x)\,d\mu_x=O(k\Lambda_k).
+\end{equation}
+The point of clipping is that \eqref{c:clip} costs only
+\(O(n\Lambda_k)\), since \(b\sqrt n=k^2\), even for very slow growth of
+\(k\) or for \(k=1\).
+
+At expiry of \(y\), the increment of \(d_x\) is
+\(-J_{xy}(\eta_1-y)\), with \(\eta_1\) taken just before expiry.
+The Taylor remainder for \(\psi\) at a step \(t\) is bounded by
+\(|t|\min(2b,|t|)\), since its derivative is bounded by \(b\) and
+is 1-Lipschitz. Summing the remainders at unit rate over living
+points, applying Mecke in \(y\), then integrating in \(x\), costs
+\(O(n\Lambda_k)\) in expectation per unit time by \eqref{c:clip}.
+
+To justify differentiation, the maximum of the cell minima among
+survivors at \(s_*\) bounds every cell minimum throughout the interval.
+An offer above the current minimum of its own cell cannot improve
+any assignment, and its expiry changes no cell minimum. Thus the
+same bound applies to every insertion or expiry affecting the
+integrated energy. It has all moments for fixed \(n\); conditional
+on these final survivors, the number of
+expiries below this bound is Poisson with mean at most \(n\) times the
+bound. The energy itself is bounded by a polynomial in this bound
+for fixed \(n,k\). Thus the absolute jump sum is integrable.
+Mecke on the lifetime-marked process inserts one expiry at
+\(e^{-s}\,ds\,d\mu_y\), in the initial and pre-expiry living
+configurations alike. This gives absolute continuity of
+\(\mathcal E\) and, by Mecke on the living process, its derivative
+almost everywhere as the expected unit-rate sum of increments.
+This argument uses the final survivors only for integrability.
+
+Differencing the definition of \(A_1\) gives
+\[
+ \sum_{y\in\eta_1}\bigl(q_x(\eta_1-y)-q_{1x}\bigr)
+   =q_{1x}-D_x^c A_1 :
+\]
+the added point contributes \(q_{1x}\) and each old point contributes
+the opposite of the corresponding summand to \(D_x^c A_1\).
+Since \(|g_x|\le q_{1x}+q_{0x}\), the integrated term with
+\(g_xq_{1x}\) costs \(O(n)\) by the second moments. Hence
+\begin{equation}\label{d:derivative}
+ \begin{aligned}
+ \mathcal E'(s)
+ &=-\E\int g_xD_x^c A_1\,d\mu_x+O(n\Lambda_k)\\
+ &=-\lambda^{-1}\E[A_1\delta_c g]+O(n\Lambda_k)
+ \end{aligned}
+\end{equation}
+by \eqref{c:duality}.
+
+\paragraph{The cross term.}
+Use \(A_1=C_1+\delta_c(q_1-j_1)\) from \eqref{c:price}.
+Pairing \(C_1\) with \(\delta_c g\) costs \(O(n)\), since
+\(D_x^c C_1=-q_{1x}\). The diagonal term of the second identity in
+\eqref{c:duality} costs \(O(n)\) as well, by the second moments and
+\(\int j_1^2\,d\mu=\int q_1^2\,d\mu\). In its double integral use
+\[
+ |D_x^c g_y|\le\sum_{\ell=0,1}\min(2b,|J_{\ell,xy}|).
+\]
+For the factor \(D_y^c q_{1x}=J_{1,xy}\), \eqref{c:clip} applies:
+for \(u,v,c\ge0\),
+\(u\min(c,v)\le u\min(c,u)+v\min(c,v)\) by ordering \(u,v\).
+
+The price test \(j\) is discontinuous, so we integrate in price
+first. Fix the configurations, \(y\), and the physical cell of \(x\).
+In configuration \(i\) take the positive part of the threshold
+\eqref{c:threshold} for that cell before and after adding \(y\).
+Let \(M_i\) be the larger of these values and \(a_i'\) their absolute
+difference. For price \(z\) of \(x\), up to endpoints,
+\[
+ |J_{i,xy}|=\min(a_i',(M_i-z)_+),\qquad
+ |D_y^c j_{ix}|=z\,\mathbf 1_{\{M_i-a_i'<z<M_i\}} .
+\]
+For \(\ell\in\{0,1\}\) set \(f(z)=|J_{1,xy}|\) and
+\(w(z)=\min(2b,|J_{\ell,xy}|)\). Both are nonincreasing,
+continuous piecewise linear functions of bounded support, and
+\(|D_y^c j_{1x}|=-zf'(z)\) almost everywhere. Integration by
+parts gives
+\[
+ \int_0^\infty |D_y^c j_{1x}|w\,dz
+   =\int_0^\infty f(w+zw')\,dz\le\int_0^\infty fw\,dz .
+\]
+The same product bound as for \(q\) now applies. Restore \(1/n\),
+sum over cells and integrate in \(y\) to get \(O(n\Lambda_k)\) in
+expectation by \eqref{c:clip}.
+Thus \(|\mathcal E'(s)|=O(n\Lambda_k)\) by \eqref{d:derivative}.
+Since \(\mathcal E(0)=0\) and \(s_*=O(k/n)\), this proves
+\eqref{d:energy}.
+
+\subsection{Drift and a stopped absolute error}
+
+From \(g_x^2\le2\psi(d_x)\) and
+\(|d_x-g_x|\le\psi(d_x)/b\) we have
+\begin{equation}\label{d:clip}
+ \E\int g_x^2\,d\mu_x=O(k\Lambda_k),\qquad
+ \E\int|d_x-g_x|\,d\mu_x=O(\sqrt n\,\Lambda_k/k).
+\end{equation}
+In \eqref{c:duality} for \(\E(\delta_c g)^2\), both differences
+in the double integral are bounded by the same sum of clipped
+\(|J|\)'s. Its square integrates in expectation to \(O(n\Lambda_k)\)
+by \eqref{c:clip}. Mecke also gives
+\(\E|\delta_c(d-g)|\le2\lambda\E\int|d_x-g_x|\,d\mu_x\).
+It follows that \(\E|\delta_c d|=O(\sqrt{n\Lambda_k})\), using
+\(\sqrt{\Lambda_k}/k=O(1)\).
+
+Let \(L_s\) denote the sum over expired points of their
+\emph{initial atom} removal quotes \(q_x(\eta_0-x)\).
+Only initial winners contribute, so
+\(\E L_s=(1-\lambda)\E A_0=O(k)\). Exactly,
+\[
+ \delta_c d=A_1-\lambda B_1-A_0+\lambda B_0+L_s .
+\]
+Indeed the living-point sum of initial quotes is \(A_0-L_s\).
+Add to this identity the difference of the two static errors
+\(A_1+\lambda B_1-2C_1\) and \(A_0+B_0-2C_0\). The sum is
+\(2(A_1-A_0)-(1-\lambda)B_0+L_s-2(C_1-C_0)\).
+By monotonicity and scaling,
+\(\E|C_1-C_0|=(\lambda^{-1}-1)\E C_0=O(k)\), and
+\((1-\lambda)\E B_0=O(k)\). Hence \eqref{c:cancel} yields
+\begin{equation}\label{d:drift}
+ \E|A_1-A_0|=O(\sqrt{n\Lambda_k}+k).
+\end{equation}
+
+Reveal all initial prices at time zero and lifetimes only as they
+expire. Independent randomization at time zero is allowed. We claim
+that for any stopping time \(\sigma\le s_*\) in this filtration,
+with \(X_s=C(\eta_1)-C(\eta_0)-L_s\),
+\begin{equation}\label{d:stop}
+ \E|X_\sigma|=O\bigl(k\sqrt{\Lambda_k/n}+k^2/n\bigr).
+\end{equation}
+At the death of a living point \(x\), the jump \(v_x\) of \(X\)
+is \(d_x\) on the two pre-event configurations \emph{both with
+\(x\) removed}. Indeed the jump is the current removal quote
+minus the initial one. Summing \(v_x\) over living points gives
+\(A_1-A_0+L_{s-}\) at pre-event values.
+
+We use the same clipping function a second time, now to approximate
+absolute value. Write \(\psi_b=\psi\) to indicate its threshold,
+put \(a=k\sqrt{\Lambda_k/n}\le b\), and set \(\chi_a=\psi_a/a\).
+Then \(|u|\le \chi_a(u)+a/2\), \(|\chi_a'|\le1\) and
+\[
+ \chi_a(u+v)-\chi_a(u)\le \chi_a'(u)v+4\psi_b(v)/a .
+\]
+For \(|v|\le b\) the remainder is at most \(v^2/(2a)\) by the
+Lipschitz bound on the derivative. Otherwise use \(2|v|\) and
+\(\psi_b(v)\ge b|v|/2\).
+
+Sum over deaths through \(\sigma\). In expectation a pre-event
+charge at death equals its time integral while the point lives,
+since the hazard is one. Indeed, fixing initial prices, initial
+randomization and all other lifetimes, the charge at \(s\) and
+\(\mathbf1_{\{s\le\sigma\}}\) are determined if the point survives
+up to \(s\); both its death density and survival probability are
+\(e^{-s}\). Absolute integrability follows from
+\(\sum_{x\ {\rm living}}|v_x|\le A_1+A_0\) and the bounded slope.
+Only finitely many deaths affect \(X\) on this interval almost
+surely, by the final-survivor bound above and the \(n\) initial winners.
+
+For the linear term use \eqref{d:drift}. For the nonnegative
+remainder drop the stopping indicator \emph{before} applying
+Mecke at deterministic times. Adding a living point inserts it
+in both configurations, so removing it in \(v_x\) gives exactly
+the energy in \eqref{d:energy}. Since \(X_0=0\),
+\[
+ \E|X_\sigma|\le a/2+O\bigl(p(\sqrt{n\Lambda_k}+k)\bigr)
+       +\frac4a\int_0^{s_*}\lambda\mathcal E(s)\,ds
+     =O(a+k^2/n).
+\]
+This proves \eqref{d:stop} without assuming a Poisson law at the
+stopping time.
+
+\subsection{A random delay for whole-cell exclusion}
+
+Use fraction time \(t=1-e^{-s}\), so expiry marks are independent
+uniforms on \([0,1]\), and the horizon is \(2p\). Write
+\(C(t),L(t),X(t)\) for the corresponding processes. For deterministic
+\(t\), let \(E_t\) be the event that some cell of the current optimum
+contains a cheaper expired atom. Given the surviving processes, the
+expired processes have intensity \(t\mu\) independently. Thus
+\begin{equation}\label{d:reuse}
+ \Pp(E_t)=\E[1-\exp(-t C(t)/n)]
+ \le t\,\E C(t)/n=O(t),\qquad t\le2p,
+\end{equation}
+by scaling and the bounded mean raw optimum. This conditioning need
+not hold at a time chosen from the deaths.
+
+Let \(T_k\) be the \(k\)th expiry among the \(n\) original winning
+atoms, and \(F\) the first \(k\) winning labels in expiry order.
+Draw \(V\) uniformly on \([0,w]\) independently at time zero, where
+\(w=p/h^{3/2}\). Define
+\[
+ S=\min(T_k+V,2p),\qquad \mathcal A=\{T_k+V\le2p\}.
+\]
+Then \(S\) is a stopping time in fraction time: before the cap, the event
+\(S\le t\) asks whether \(T_k\le t-V\), with \(V\) already known.
+Thus \eqref{d:stop} applies to \(-\log(1-S)\).
+Condition instead on the entire marked point process except \(V\).
+The length of delays giving \(\mathcal A\cap E_S\) is at most the
+total length of bad times in \([0,2p]\). By \eqref{d:reuse},
+\begin{equation}\label{d:delay}
+ \Pp(\mathcal A\cap E_S)\le
+ w^{-1}\int_0^{2p}\Pp(E_t)\,dt=O(p^2/w)=O(h^{-1/2}).
+\end{equation}
+The atom of the capped stop on \(\mathcal A^c\) is not included.
+
+On \(\mathcal A\), let \(Q_{\rm extra}\) sum the original whole-cell
+quotes of the original winners expiring in \((T_k,S]\), and put it
+equal to zero otherwise. Given the initial prices, \(T_k=u\le2p\)
+and the first \(k\) identities, the remaining original winning
+marks are independent uniforms on \((u,1)\). Each contributes with
+probability at most \(w/(1-2p)\). Hence Lemma~\ref{lem:quote} gives
+\[
+ \E Q_{\rm extra}\le \frac{w}{1-2p}\E\sum_i G_i
+     =O(nw)=O(k/h^{3/2}).
+\]
+No minimum number of extra expiries is necessary.
+
+On \(\mathcal A\setminus E_S\), the current optimum avoids all
+the banned cells: any reuse would have a cheaper expired initial
+winner in that cell. Evaluating this permutation at initial minima
+only reduces its cost. Since atom quotes are at most cell quotes,
+\[
+ B_F-Q_F\le C(S)-C_0-Q_F\le |X(S)|+Q_{\rm extra}.
+\]
+Conditional on the initial prices, the order of the winning labels
+is uniform and independent of the ordered mark values, whose law
+does not depend on the prices. Consequently \(F\) has the required
+law, and \(\mathcal A\) is independent of \(B_F-Q_F\), though not
+necessarily of the upper bound. Eventually \(\mathcal A\) contains
+\(\{T_k\le 3p/2\}\), of probability at least \(1-e^{-k/12}\) by the
+binomial lower-tail bound with mean \(3k/2\). In particular its
+probability stays bounded away from zero even at \(k=1\).
+For \(z>0\), Markov's inequality, \eqref{d:stop} and \eqref{d:delay}
+now give an absolute constant \(c_*\) such that
+\[
+ \Pp(B_F-Q_F>zk/h)\Pp(\mathcal A)
+ \le c_* h^{-1/2}
+   +\frac{c_*}{z}\left(\sqrt{\frac{\Lambda_k}{k}}+\sqrt p+h^{-1/2}\right).
+\]
+Thus \((B_F-Q_F)_+=\Op(k/h)\), and it is \(\op(k/h)\) when
+\(k\to\infty\). The delay gives a probability comparison, not a
+first-moment estimate on the exceptional event.
+
+\subsection{Completing the bill comparison}
+
+By \eqref{eq:lowerbill} applied to the ordinary repair, \(B_F\ge Q_F-W\).
+Proposition~\ref{prop:discount} and the preceding upper bound give
+\[
+ |B_F-Q_F|=\Op(k/h),\qquad
+ W+(B_F-Q_F)_+=\Op(k/h),
+\]
+and for growing \(k\) fixed multiples of \(k/h\) bound both
+left sides with probability tending to one.
+
+By Lemma~\ref{lem:quote}, \(\E Q_F=O(k)\). For \(k\to\infty\),
+conditional sampling without replacement gives
+\[
+ \E\left(\frac{Q_F}{k}-\frac1n\sum_iG_i\right)^2
+ \le \frac{1}{kn}\E\sum_iG_i^2=O(1/k).
+\]
+Proposition~\ref{prop:static} gives
+\(\E(\sum_iG_i-C_0)^2=O(n\log(2n))\) and \(\Var C_0=O(n)\);
+the exponential assignment formula \cite[Theorem~1.1]{LW} gives
+\(\E C_0/n=\sum_{j=1}^n j^{-2}\).
+Thus \(Q_F/k\) converges in probability to \(\pi^2/6\), giving
+the fixed upper constant for \(Q_F\) as well, and
+\(\widehat D=D_0/p=B_F/k\) has the same limit.
+
+Finally, for arbitrary sparse sequences \(\widehat D-Q_F/k=\op(1)\), so
+\(\widehat D\) is tight. If \(Q_F/k\le x\), at least half the sampled
+quotes are at most \(2x\). By the one-quote lower-tail bound of
+Lemma~\ref{lem:quote} and Markov's inequality on their fraction,
+\(\Pp(Q_F/k\le x)\le4x\). Hence
+\(\limsup_n\Pp(\widehat D\le x)\le8x\) for fixed \(x>0\).
+Letting \(x\downarrow0\) proves tightness of \(1/\widehat D\) and completes
+Proposition~\ref{prop:center}.

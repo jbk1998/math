@@ -1,0 +1,461 @@
+\section{Which rows must change?}\label{app:exterior}
+
+Take two repairs that nearly minimize the premium, one under a tight
+cap and one under a much looser cap. Almost all the rows changed
+by the first are left alone by the second. This holds even if we
+choose the second plan after seeing the first.
+
+For any repair $A$ write $S_A$ for its moved set. Use $A$ as a
+reference and write $R^{\rm out}_A(B)=|S_B\setminus S_A|$. For
+$0<x\le1$ put
+\[
+ \Delta_{A,x}(L)=\min\{E(B): B\text{ legal},\ R(B)\le kL,\
+                                     R^{\rm out}_A(B)\le xkL\}.
+\]
+These are two simultaneous caps. An exterior cap alone would
+permit the ordinary repair itself when used as reference.
+
+Fix $a_0\ge0$, $0<\rho<1$ and deterministic $\epsilon_n\downarrow0$.
+Write $u=\log(h/L)$. Allow as references all legal $A$ with
+$E(A)\le a_0p^{3/2}$, and also those with
+\begin{equation}\label{eq:looser}
+ R(A)\le kL_A,\qquad E(A)\le(1+\epsilon_n)\Delta(L_A),
+ \qquad 0\le w=\log(h/L_A)\le\rho u
+\end{equation}
+for \emph{some} $L_A$. Thus $L_A/L\ge(h/L)^{1-\rho}$. We make no
+claim for a fixed ratio of the two caps.
+
+\begin{theorem}[Price of reusing rows]\label{thm:exterior}
+Fix $0<x\le1$. Uniformly on the interior windows of
+Theorem~\ref{thm:interior} and over all the references above,
+\begin{equation}\label{eq:outside}
+                 \Delta_{A,x}(L)\sim b(L)/x .
+\end{equation}
+Thus for fixed $\epsilon>0$ and $z<1/(1+\epsilon)$, with high
+probability every repair under the total cap with premium at most
+$(1+\epsilon)\Delta(L)$ changes more than $zkL$ rows outside
+every such $S_A$. In particular a plan attaining
+$(1+o_{\Pp}(1))\Delta(L)$ under the cap uses $(1-o_{\Pp}(1))kL$
+exterior rows and at most $o_{\Pp}(kL)$ rows of any such reference.
+
+For fixed $c>0$ let $N_{c,x}(L)$ count legal $B$ with $E(B)\le c\,b(L)$
+meeting both caps for \emph{at least one} such reference. Then
+uniformly on the same windows,
+\begin{equation}\label{eq:outcount}
+ \frac{\log(1+N_{c,x}(L))}{k\log(h/L)}
+            \ \pto\ 2(\sqrt{cx}-1)_+ .
+\end{equation}
+The rate is unchanged if the caps must hold for \emph{every}
+reference, even counting only the largest family whose projections
+$S_B\setminus S_A$ are pairwise distinct for every such $A$.
+\end{theorem}
+
+Section~\ref{sec:switch} applies the overlap bound to a switch
+from the ordinary repair or the automatic fee to a fixed budget.
+
+\head{Typical choices.}
+For $c>1$ and $0<\eta<1$, \eqref{eq:outcount} has strictly smaller
+rate at $1-\eta$ than at $1$. Thus with high probability all but
+an exponentially small fraction of the plans in Appendix~\ref{app:many}
+use more than $(1-\eta)kL$ exterior rows for \emph{every} reference.
+
+Only the positive lower rate in \eqref{eq:outcount} needs
+Appendix~\ref{app:many}. For the converse we count both permutations
+jointly, without conditioning on either winner. There are many
+possible references. Two costs offset this freedom: having to cover
+all the failures in the shared rows and having to reconnect almost
+as many shared pieces as there are failures.
+
+\subsection{Runs of shared edges}
+Fix $b_0>3/2$, $b_1>3c/2$. Localize once to $\mathcal A_C$.
+At arbitrarily high fixed confidence, for some large fixed $w_*$,
+\[
+ (1+\epsilon_n)\Delta(L_A)\le b'_0 p w^2/L_A
+ \quad (vH\le L_A\le he^{-w_*}),\qquad 3/2<b'_0<b_0 .
+\]
+Indeed if this failed for arbitrarily large $w_*$ along subsequences,
+a diagonal choice $w_*\to\infty$ would contradict
+Theorem~\ref{thm:interior}. For $w<w_*$ use monotonicity at $he^{-w_*}$
+to bound the reference premium by a fixed multiple of $p^{3/2}$.
+By \eqref{eq:band} localize all such references and the original
+band to $R(A)\le C_0kh$ with $C_0\ge1$.
+
+Fix $L$ and a reference cap $L_A$ with $w_*\le w\le\rho u$; cover the
+localized band by one additional test at $L_A=C_0h$, $w=-\log C_0$.
+Use translation width $1/L_A$. All qualifying pairs in the test
+have image bounds
+\[
+ m=|S_A|\le kL_A,\qquad nD'_A\le b_0 k(w+C_*)^2/L_A,\qquad
+ nD'_B\le b_1ku^2/L
+\]
+eventually, by \eqref{eq:imagebill}, taking $C_*$ sufficiently
+large with $w+C_*\ge1$. If at least $D_*$ plans pass this test, the
+physical image test asks for $D_*$ distinct plans $B$, each
+with a witness $A$ satisfying these relaxed bounds and the two
+caps. Select $D_*$ such pairs before rooting; references may repeat.
+Average \eqref{eq:root} over their \emph{references}, so the
+conditional mean is one and we pay the spacing exception once.
+On good spacings split this average according to whether the
+placement of marks on $A$ is exceptional, using one independent
+random order of the marks. A single exceptional reference occurs
+at most $D_*$ times, so charge its weight just once. For the
+nonexceptional pairs sum over all $(A,B)$ and divide by $D_*$.
+Neither sum retains the selection rule.
+
+Fix the positional code of $A$ with $j$ jumps, hence at most $j$
+cycles. Flag a mark if on a cycle of size at most
+$t=\lfloor\sqrt{L_A L}\rfloor$ or within cyclic distance $t$ in
+either direction of an earlier mark. Take $0<\delta<1/4$.
+Including coverage, the probability of the exception of at least
+$l=\lceil\delta k\rceil$ flags is at most
+\[
+ \binom kl \frac{((j+2k)t)^l(kL_A)^{k-l}}{(n)_k}
+ \ \le\ (kL_A/n)^k\exp\{C_\xi k+\xi j-\delta k(u-w)/2\}
+\]
+for any fixed $\xi>0$, where $(n)_k=n(n-1)\cdots(n-k+1)$.
+Prescribe $l$ flagged draws in the ordered sample. Each has at
+most $(j+2k)t$ choices; the rest need only fall in $S_A$. Use
+$(1+j/k)^k\le e^{C_\xi k+\xi j}$. This positional bound will
+be summed below.
+
+On $S_A\cap S_B$ keep the directed edges common to the two
+permutations. The components are whole common cycles and $d$
+runs, that is, paths including isolated vertices. All marks must
+occur on these components. An unflagged mark is on a cycle longer
+than $t$ and unflagged marks are pairwise more than $t$ apart
+on each cycle. Thus a run of $l$ vertices contains at most $1+l/t$
+of them and a whole common cycle at most $l/t$, even with a single
+mark. Off the exception $m>t$ and, since $u-w\to\infty$,
+\[
+                  d\ge (1-\delta)k-kL/t\ge(1-2\delta)k .
+\]
+Each run end connects to a run start through zero or more vertices
+outside $S_A$. The remaining cycles of $B$ lie entirely outside
+$S_A$. For a fixed choice of whole cycles and runs, the new coverage
+factor is at most $(kL/n)^k$, since their union contains at most
+$kL$ positions. This \emph{replaces} $(m/n)^k$; do not condition
+on passing the flag test.
+
+\subsection{Summing connections without conditioning on the reference}
+Fix $a>2/3$, set $\theta=\sqrt{ab_1/x}\,u/L$, $\lambda=a/\theta$
+and $q=e^{-\theta}$. For $B$ pay
+\begin{equation}\label{eq:outtilt}
+   \exp(\theta xkL+\lambda b_1ku^2/L)=\exp(2\sqrt{ab_1x}\,ku)
+\end{equation}
+to give each exterior vertex weight $q$ and each new edge of
+$B$ the exponential weight of minus $\lambda$ times its reduced
+price. Ignore prices on shared edges in this test. For $A$ take
+\[
+ \phi=\sqrt{ab_0}\,(w+C_*)/L_A,\qquad \lambda_A=a/\phi .
+\]
+Pay $\exp(2\sqrt{ab_0}\,k(w+C_*))$ for weight $e^{-\phi}$ per
+vertex and tilt $\lambda_A$ on its entire bill, including shared
+edges. Both $\phi$ and $\theta$ tend uniformly to zero.
+
+\begin{lemma}[Completion for two repairs]\label{lem:union}
+Fix $U$, the labels of both permutations and which of their
+moved edges are free. Put $V=S_A\cup S_B$, $m=|S_A|$ and let
+$\mathcal E_A$ be the $j$ jump tails of $A$. Charge each shared
+edge only to $A$. At a run end omit the eligibility penalties
+on \emph{both} outgoing edges, keeping every residual charge.
+After extracting the residual factors, the retained mean eligibility
+factors and the packet probabilities $K(i,v)$ of the distinct
+free arrows, the remaining mass with root weight \eqref{eq:root}
+for $A$ is at most
+\begin{equation}\label{eq:union}
+ \frac1{m\mu}\left(\sum_{i\in\mathcal E_A}y_i\right)
+               \left(\sum_{v\in V}y_v\right),\qquad y_v=ns_v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Two different successors at a shared row occur exactly at a run
+end. At most one can be free. In particular a free first edge
+of a connection requires an $A$ jump there. Even two paid edges
+there share a payment, which is why we omit both penalties.
+Elsewhere each used row has one outgoing edge in the union.
+Thus retained tilts use distinct rows with no prescribed arrow:
+they are the $A$ jumps away from run ends (parameter $\lambda_A$)
+and the $B$ jumps with exterior tails (parameter $\lambda$).
+The residuals are independent across distinct paid cells. Extract
+their factors on genuine jumps before dropping the restrictions
+that these cells are off the tree.
+
+Normalize each retained payment tilt as in
+Section~\ref{sec:count}. Prescribed rows are untilted, giving
+exactly the indicated $K$ factors. A prescribed cycle has zero
+mass. Otherwise contract the free arrows, with terminal set $\mathcal D_*$
+and components $C_b$, $b\in\mathcal D_*$, including unused singletons.
+The terminal kernels $\widetilde K$ may have different tilts,
+but every row still lies between $w_v/n$ and $s_v$ at $v$,
+and the integrated root factor is at most $ns_i$ at $i$.
+For $\bar K(i,b)=\sum_{v\in C_b}\widetilde K(i,v)$ the common
+mass is therefore still at least $\mu$. The argument of
+\eqref{eq:regeneration} gives
+$\tau_i\le\mu^{-1}\sum_{v\in C_i}s_v$ for the probability of
+completion to $i$. Only $i\in\mathcal D_*\cap\mathcal E_A$ can be the
+weighted root. Its component is contained in $V$, though it may
+include several climbs of $A$. The remaining mass is at most
+\[
+ \frac nm\sum_{i\in\mathcal D_*\cap\mathcal E_A}ns_i\,\tau_i
+ \le \frac{1}{m\mu}\sum_{i\in\mathcal D_*\cap\mathcal E_A}
+                           y_i\sum_{v\in C_i} y_v .
+\]
+Enlarging each component sum to all of $V$ proves \eqref{eq:union}.
+\end{proof}
+
+We may now sum over unrestricted paths, retaining distinctness
+at run starts.
+
+\head{Path sums.}
+All matrices below are conditional on good spacings. With $a_{iv}$
+from Section~\ref{sec:count} put
+\[
+ \mathsf{J}(i,v)=a_{iv}/n,\qquad \mathsf{P}=K+\mathsf{J}/\lambda,\qquad
+ \mathsf{G}_0=\sum_{t\ge0}q^t K^t,\qquad \mathsf{G}=\sum_{t\ge0}q^t \mathsf{P}^t .
+\]
+Thus $\mathsf{P}$ adds the weights for a free and a paid step. With the
+maximum row-sum norm,
+\[
+ \|q\mathsf{G}_0\mathsf{J}/\lambda\|_\infty
+ \le \frac q\lambda
+     \left(\frac{b_*}{1-q}+\frac1\mu\right)<1-c_a,
+ \qquad b_*=\frac1n\sum_{i,v}\pi_i a_{iv}.
+\]
+Indeed by \eqref{eq:walk} each row sum of $K^t\mathsf{J}$ differs
+from $b_*$ by at most $(1-\mu)^t$, and
+$b_*=2/3+O(\eta_0+n^{-1}+\lambda^{-1})$ by \eqref{eq:elig}.
+Thus each row sum of $q\mathsf{G}_0\mathsf{J}/\lambda$ is
+$2/(3a)+O_a(\eta_0+n^{-1}+\theta)$. This explains the threshold:
+for fixed $0<a<2/3$ the minimum row sum would exceed one, forcing
+divergence of the comparison series below. We use $a>2/3$,
+taking the tolerance small, then $n$ large.
+Expanding by successive paid steps gives
+$\mathsf{G}=\sum_{j'\ge0}(q\mathsf{G}_0\mathsf{J}/\lambda)^{j'}\mathsf{G}_0$, so
+$\|\mathsf{G}\|_\infty=O_a(1/\theta)$.
+
+For a run end $i$ use the first-edge row
+\[
+ \mathsf{F}_i(v)=\frac1{n\lambda}+\1_{\{i\in\mathcal E_A\}}K(i,v),
+ \qquad w'_i=1+\1_{\{i\in\mathcal E_A\}}/\theta .
+\]
+The total connection weight to a specified start $v$ is bounded by
+$(\mathsf{F}_i\mathsf{G})_v$, including a direct edge: the number of steps after
+the first equals the number of exterior vertices. Since
+$\mathsf{P}(z,v)\le 2s_v$ and $\mathsf{G}=I+q\mathsf{G}\mathsf{P}$, we have
+\[
+ (\mathsf{G}\mathsf{P})_{zv}\le C s_v/\theta,\qquad (\mathsf{F}_i\mathsf{G})_v\le C w'_i s_v.
+\]
+To insert the sum of the interior scores in \eqref{eq:union},
+split at the scored position. As $\mathsf{P}\mathsf{G}=\mathsf{G}\mathsf{P}$, the weighted sum is at most
+\[
+ q\sum_z(\mathsf{F}_i\mathsf{G})_z y_z(\mathsf{P}\mathsf{G})_{zv}
+   \le C w'_i s_v H_2/\theta,\qquad H_2=n^{-1}\sum_z y_z^2 .
+\]
+
+An entirely exterior moved cycle has a jump. Start there, ignore
+its eligibility penalty and use the same connection back to its
+tail $i$ with first row $1/(n\lambda)$, paying an extra $q$ for $i$.
+Summing over $i$ costs at most $C\sum_i s_i=O(1)$ by \eqref{a:good}.
+With one score inserted it costs $O(H_2/\theta)$, including the
+starting score since $\sum_i y_i s_i=H_2$. For $l$ such cycles
+divide by $l!$ for their orders before relaxing distinctness;
+choosing a first jump only overcounts. Summing the exponential
+series costs $O(1)$, or $O(H_2/\theta)$ with one marked position.
+
+\head{Averaging the scores.}
+Fix the $j$ climb lengths $\ell_r$ and wiring of $A$. Put
+$B_l=2/3+\eta+(2/3)^{l-1}$ with $\eta>0$ small. We need only
+$d\ge1$, by the unflagged-mark bound. Fix $d$ end positions $I$,
+$d$ start positions $U_0$ and one bijection $I\to U_0$. We sum
+over the $d!$ bijections in the next subsection. The total factor
+from connections, exterior cycles, completion and the retained
+eligibility factors of $A$, averaged on $\good$, is at most
+\begin{equation}\label{eq:connection}
+ C^{d+1}j\left(1+\frac{d}{m\theta}\right)n^{-d}
+                      \prod_{i\in I}w'_i\prod_{r=1}^j B_{\ell_r}.
+\end{equation}
+Here $w'_i$ depends only on whether the position is a jump tail.
+To see this, let $Y_t$ be the score at position $t$ on the
+unrestricted comparison climbs of $A$. In \eqref{eq:union} a score
+on $A$ contributes to $\sum_{t=1}^mY_t$. A score outside $A$ lies
+in one of $d$ links or on a separate cycle. The insertion bounds
+above therefore give at most $C(d+1)H_2/\theta$ in place of
+that sum. Each link also contributes $C w'_i/n$ times the score
+of its destination. Thus, apart from retained eligibility factors
+and $C^{d+1}n^{-d}\prod_{i\in I}w'_i$, we must average the product
+\[
+ \1_{\{\text{distinct labels on }U_0\}}\prod_{t\in U_0} Y_t,
+ \qquad
+ \frac{\sum_{t\in\mathcal E_A}Y_t}{m}
+    \left(\sum_{t=1}^m Y_t+\frac{d+1}{\theta} H_2\right)
+\]
+on good spacings. Here $\mathcal E_A$ denotes the corresponding
+positions. Expand the second factor into terms. In each, set aside
+the climbs containing positions in $U_0$ and the at most two
+other scored positions. Drop every remaining eligibility factor
+incident to a set-aside climb, at most $2d+4$ more omissions.
+Conditional on spacings the remaining factors involve only
+independent comparison climbs disjoint from the scores. As in
+Lemma~\ref{lem:two}, mix at each end given its start, then
+average the distinct destination positions. Each retained factor
+costs at most $B_{\ell_r}$ by \eqref{eq:elig} for sufficiently
+small spacing tolerance and large $n$. There were also at most
+$d$ original omissions at run ends of $A$. Restoring all omissions
+costs at most $(3/2)^{3d+4}$ since $B_l\ge2/3$.
+
+Recombine the score terms. Each $Y_t$ has bounded fourth norm by
+the draw estimate in Lemma~\ref{lem:completion}, and so does $H_2$
+by \eqref{a:moments}. Minkowski followed by H\"older bounds the
+second factor in $L^2$ by
+$C(j/m)(m+(d+1)/\theta)\le C'j(1+d/(m\theta))$.
+For the first factor the distinctness restriction is crucial:
+its second moment is at most
+\[
+ n^{-d}\E\sum_{v_1,\ldots,v_d\ {\rm distinct}}\prod_i y_{v_i}^3
+        \le \frac{(n)_d}{n^d}\,16^d .
+\]
+Indeed, in generation order each specified position has conditional
+label mass at most $s_v$ at $v$, even on skipping other positions.
+The sum over distinct indices is symmetric and increasing, so use
+the sorted domination in Appendix~\ref{app:chart} and then unsort
+the independent exponentials. In this \emph{unsorted} sum there are
+$(n)_d$ terms of mean $(\E[(1+\mathrm{Exp}(1))^3])^d=16^d$.
+Cauchy--Schwarz proves
+\eqref{eq:connection}. No moment of growing order of an empirical
+average was used.
+
+\subsection{The two costs of overlap}
+Each cycle of the wiring of $A$ can be either taken whole or
+not. Averaged over the $j!$ wirings, the factor
+$2^{\#\text{cycles}}$ is just $j+1$: color the cycles in two
+colors and sum $\binom jr r!(j-r)!$ over the size $r$ of the
+first color. This averaging matters when $j$ is large. Summed over
+$d$ unordered end positions, $\prod_{i\in I}w'_i$ costs at most
+$(m+j/\theta)^d/d!$. In a fixed order of these ends choose the
+positive lengths of the runs backwards along $A$, with sum at
+most $\lfloor kL\rfloor$. There are at most $(kL)^d/d!$ choices.
+This determines their starts. There are $d!$ wirings; impossible
+choices contribute nothing. Off the flag exception,
+$m\theta>t\theta\to\infty$. Thus apart from the climb factors
+$\prod B_{\ell_r}$, \eqref{eq:connection} costs at most
+\[
+ Cj(j+1)\!\!\sum_{d\ge(1-2\delta)k}
+ (1+d)\frac{[C kL(kL_A+j/\theta)/n]^d}{d!}
+ \le \exp\{O_\xi(k)+\xi j-(1-2\delta)k(u+w)\}
+\]
+for any fixed $\xi>0$, eventually. Indeed the bracket is
+$Ce^{-u-w}(k+j/(L_A\theta))$, with $L_A\theta\to\infty$.
+Extract the indicated power of $e^{-u-w}$, then sum the
+exponential series.
+
+\head{Reference cost.}
+The exceptional test uses only $A$, so the fixed-length estimate
+in Lemma~\ref{lem:two} gives the same $\prod B_{\ell_r}$ up to
+a constant. In both tests the residual factor per jump of $A$
+after summing starting labels is at most $1/\lambda_A$. The
+positional factors above are uniform in the lengths. Now extend
+the length sums to infinity. As in Section~\ref{sec:count},
+\[
+ \frac{e^\xi}{\lambda_A}\sum_{l\ge1}e^{-\phi l} B_l
+       =\frac{e^\xi}a(2/3+\eta+O(\phi))<1-c_a
+\]
+for $\xi,\eta$ small given $a$. Thus the remaining series over
+$j$ is bounded, including the factor $e^{\xi j}$.
+
+Write $\alpha=\sqrt{ab_0}-1$ for the reference tilt excess.
+For the flag exception, translation times coverage costs
+$(C'L_A)^k(kL_A/n)^k=(C')^k e^{-2kw}$.
+For the other pairs it costs $(C'L_A)^k(kL/n)^k=(C')^k e^{-k(u+w)}$.
+Reconnecting the runs costs nearly as much again.
+
+\head{Exponents in the four tests.}
+The table gives upper bounds for the log contributions on good
+spacings, divided by $k$, up to additive $O(1)$. Add the two
+columns. In the first row $A$ denotes the error exponent in
+\eqref{eq:uppererr}; in the second we count all plans as in
+Appendix~\ref{app:many}, before division by a target count.
+\begin{center}
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Test & Translation and coverage & Remaining terms\\
+\midrule
+Failed construction (\S\ref{sec:build}) & $0$ &
+ $-Au/2+k^{-1}\log(1+h/r)$\\
+One cap (\ref{app:many}) & $-2u$ & $2\sqrt{ab_1}\,u$\\
+Flagged reference & $-2w$ & $2(1+\alpha)w-\delta(u-w)/2$\\
+Other pairs & $-(u+w)$ & $2(1+\alpha)w+2\sqrt{ab_1x}\,u$\\
+& & $\quad -(1-2\delta)(u+w)-k^{-1}\log D_*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the flag exponent per failure is $2\alpha w-\delta(u-w)/2$;
+for the other pairs it is
+\[
+ [2\sqrt{ab_1x}-2]u+2\alpha w+2\delta(u+w)-k^{-1}\log D_* .
+\]
+There is also a spacing error $h^2e^{-\Omega(n/h)}$ as in
+Section~\ref{sec:selection}, since $L_A\le C_0h$.
+
+For $cx<1$ take $D_*=1$; for the upper rate at any $cx$ take
+$D_*=\lceil\exp\{[2(\sqrt{cx}-1)_++\zeta]ku\}\rceil$ with
+arbitrary $\zeta>0$. Fix $\rho<\rho'<1$ and allow $w\le\rho'u$.
+Choose $\delta$ small for the second exponent, then $a,b_0,b_1$
+sufficiently close to $2/3,3/2,3c/2$ from above. In particular
+$2\alpha<\delta(1-\rho')/4$. Both errors are $e^{-\Omega(ku)}$.
+At $cx=1$ the upper rate does not assert existence. The assumption
+$\epsilon_n\to0$ in \eqref{eq:looser} permits $b_0\downarrow3/2$.
+With a fixed slack $\epsilon>0$ we would need
+$b_0>(1+\epsilon)3/2$; the loss $2\alpha kw$ could then be of
+leading order when $w$ is proportional to $u$.
+
+\head{Uniformity.}
+Round both $L,L_A$ upwards on fine geometric grids, leaving the
+extra band test unchanged. All three row caps relax. It is the
+smooth price envelope that we round, not the optimizer or the
+staircase $\Delta$. Use a little of the slack in $b_1$ and between
+$b'_0$ and $b_0$ as in Section~\ref{sec:sum}. We can take $w_*$
+large and include $he^{-w_*}$ as the last regular grid point.
+The rounded logarithms still satisfy $w\le\rho'u$. For each $L$
+there are $O(1+u)$ tests in $L_A$; sum their counts for the union
+over references. The extra logarithm is $o(ku)$, and the errors
+sum to $o(1)$ as geometric tails times $O(1+u)$, even at $k=1$.
+Remove the common localization error. This proves the upper rate
+and, by taking $c\uparrow1/x$, the lower price bound. For the
+reverse price bound all repairs at total cap $kxL$ meet both caps,
+and $\Delta(xL)\sim b(xL)\sim b(L)/x$ by Theorem~\ref{thm:interior}.
+
+\head{A common family.}
+First take $x=1$, $c>1$, and put $M=kL$, $\Lambda_L=ku$ and
+$\nu=2(\sqrt c-1)$. Fix $0<z<\nu$. Choose $\theta>0$ so small that
+$z<\nu(1-\theta+\theta\log\theta)$, then $0<\eta<\theta$.
+By the upper rate just proved, for some $\gamma>0$ the plans
+having at most $(1-\eta)M$ exterior rows for \emph{some} reference
+number at most $e^{(\nu-\gamma)\Lambda_L}$ with high probability, uniformly.
+Discard them. Corollary~\ref{cor:packing} still allows us to choose
+$\lceil e^{z\Lambda_L}\rceil$ plans successively. Indeed, list the full
+moved sets of those already chosen. At each step the corollary
+supplies at least $e^{(\nu-\gamma/2)\Lambda_L}$ distinct choices of exterior
+set relative to the ordinary repair, escaping this list. Discarding
+cannot eliminate them all. Each new plan differs from each earlier
+one in at least $\theta M$ new rows, and at most $\eta M$ of these
+are lost on removing \emph{any} $S_A$. The exterior sets are
+therefore simultaneously distinct.
+
+For $cx>1$ use this argument at $xL$ with any $1<c'<cx$ in place
+of $c$. Eventually $c'b(xL)\le c\,b(L)$ and $\log(h/(xL))\sim u$.
+The reference class can only grow on passing from $L$ to $xL$.
+All these plans meet both caps at $L$ for every reference there.
+Let $c'$ increase to $cx$ and take the rates up to the limit. This proves
+Theorem~\ref{thm:exterior}.
+
+\head{Fixed slack in the reference.}
+If $\epsilon_n$ in \eqref{eq:looser} is replaced by a fixed
+$\epsilon>0$, the same conclusions hold on the narrower range
+$0\le w\le\rho_n u$ for deterministic $\rho_n\downarrow0$.
+Indeed choose $b_0>b'_0>(1+\epsilon)3/2$ fixed. Now
+$2\alpha kw=o(ku)$ uniformly, also after rounding since
+$w\le\rho_n u+O(1)$. The flag loss is still of order $ku$,
+the reference length sum is unchanged, and passing to $xL$
+still enlarges the reference class. No such removal of the loss
+is claimed for fixed $\rho>0$.

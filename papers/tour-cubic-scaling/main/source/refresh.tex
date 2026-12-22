@@ -1,0 +1,442 @@
+\section{Forgetting the short-cycle repairs}\label{sec:refresh}
+
+The clauses choose their witnesses using the very prices we need again.
+We show that one may keep the modified array and forget the witnesses.
+
+Order the original cycles of length less than $r_1$ by increasing length,
+breaking ties by independent random order. A prefix may end inside a tie.
+Start with the unnamed array and perform the following \emph{refresh}
+for each successive row set. In the current array compute, for each
+sampled row, the cost increase on prohibiting its current match. Choose
+a row of smallest increase (break ties by row index), and overwrite its
+matched entry with an independent $b+\operatorname{Exp}(1)$ price.
+Keep earlier replacements in place. Write $\mu$ for the fresh product law.
+
+\begin{proposition}\label{prop:refresh}
+With probability tending to one the following hold for every prefix.
+\begin{enumerate}
+\item The ordinary optimum of the current array is the optimum under
+the original clauses in that prefix, with the same cost. Before each
+refresh the current optimum agrees with $M$ throughout the next set.
+Each prefix optimum omits exactly the selected original match in each
+processed set and no other original match there.
+\item The number of rows changed from $M$ is at most
+$C\sqrt n\,L\sqrt w=o(n/r_1)$.
+\end{enumerate}
+For any prefix specified by the ordered lengths alone, the joint law
+of the current array and the lengths is within $o(1)$ in total variation
+of $\mu$ times the law of the lengths. The remaining sets in the list
+can be included in this comparison as uniform disjoint sets of their
+prescribed sizes on all rows, independent of the fresh array given the
+lengths. This does not assert independence of the array and the past
+sets, or joint freshness of arrays at different times.
+\end{proposition}
+
+\subsection{Deletion prices in a fresh array}
+
+Let $c_i$ be the selected price in row $i$, and $g_i$ the increase on
+deleting that match. Put $p(s)=\Pr(g_i<s)$ and
+$U(s)=\#\{i:g_i<s\}$, distinct from the row union $U_r$.
+For $s,x\ge0$,
+\begin{equation}\label{rf:haz}
+ 1-p(s)=e^s\Pr(c_i>s),\qquad
+ p(s)\le ns,\qquad \Pr(nc_i>x)\le C e^{-x/2}.
+\end{equation}
+Also $p(s)\ge cns$ for $s\le 1/n$ and $n$ sufficiently large.
+Indeed, raising the winning entry by $s$ on $g_i>s$ is a bijection
+up to null sets onto arrays with winning price greater than $s$:
+the inverse lowers that winner. The original density is $e^s$ times
+the image density.
+
+Use \cite[Proposition~3.10]{K}, writing $V_1>\cdots>V_n$ for the
+ranked potentials there. The spacings at $a$ are independent exponentials
+of rates $a(n-a)/n$. Given these potentials the scaled selected prices
+in rank order are independent, with cumulative hazard at rank $j$
+\[
+ H_j(x)=\frac1n\sum_k\big[(x+V_k-V_j)_+-(V_k-V_j)_+\big].
+\]
+A uniform row averages uniformly over ranks. Since
+$jx/n\le H_j(x)\le x$, the survival identity gives the upper bound
+on $p$ and, using $j\ge n/2$ for the lower bound, also
+$p(s)\ge cns$ in the indicated range. For $m=\lceil n/2\rceil$ the
+first $m$ terms give $H_j(x)\ge (x-(V_j-V_m)_+)_+/2$. For $j<m$,
+\[
+ \log\mathbb E e^{(V_j-V_m)/2}
+ =\sum_{a=j}^{m-1}-\log\left(1-\frac{n}{2a(n-a)}\right)
+ \le \tfrac12\log(n/j)+O(1).
+\]
+Indeed $n/[a(n-a)]=1/a+1/(n-a)$, with summable squares and bounded
+sum of the second terms over this range. Averaging $C\sqrt{n/j}$
+proves the last bound of \eqref{rf:haz}.
+
+Uniformly for deterministic $0\le s\le 2b$,
+\begin{equation}\label{eq:gapvar}
+ \operatorname{Var} U(s)\le C\big(n+np(s)D_*\big).
+\end{equation}
+First, the count of selected prices in any fixed interval has variance
+$O(n)$. Its conditional variance given the potentials is at most $n$.
+Changing spacing $a$ by $h$ changes the conditional mean by at most
+$4a(n-a)|h|/n$: only ordered pairs across the spacing contribute,
+each hazard summand before division by $n$ is one-Lipschitz in the
+difference, and there are two endpoints. Efron--Stein and the spacing
+variances $n^2/[a(n-a)]^2$ bound the variance of the mean by $O(n)$.
+
+Take distinct uniformly sampled rows $i,j$. Translate the winner in
+$i$ on survival as above. The gap in $j$ cannot increase, since its
+avoiding optimum gains at most $s$ in cost. A lost survival requires
+that in the image $g_j\le s$ and deleting the match of $j$ changes
+row $i$: otherwise lowering back preserves both optima. Dropping the
+image restrictions and using Lemma~\ref{lem:cheap}, the probability
+cost is at most $e^s(p(s)D_* /(n-1)+O(n^{-12}))$. Translating $j$
+on its image survival preserves $c_i$. Thus the joint survival differs
+from $e^{2s}\Pr(c_i>s,c_j>s)$ by at most this error. Subtract the
+product of the marginals by \eqref{rf:haz} and sum over pairs, using the
+interval variance bound and $O(n)$ for diagonal terms. This proves
+\eqref{eq:gapvar}.
+
+For a cell $e$, write $U_e(s)$ for the count in the minor deleting
+its row and column. Then
+\begin{equation}\label{rf:minor}
+ \mathbb E\left|\frac{U_e(s)}{n-1}-p(s)\right|
+ \le C\left(n^{-1/2}+\sqrt{p(s)D_*/n}+D_*/n\right).
+\end{equation}
+Forcing $e$ gives the minor optimum on the remaining rows. Rerooting
+the rectangular tree changes at most $O(D_*)$ rows outside the diameter
+exception. Compare the fractions of selected prices above $s$ and apply
+\eqref{rf:haz} in both dimensions: the two gap probabilities differ by
+$O(D_*/n)$. Apply \eqref{eq:gapvar} in dimension $n-1$ with this
+difference absorbed into the last term of \eqref{rf:minor}.
+
+\subsection{The density after one refresh}
+
+Let $\theta_e$ be the best avoiding cost minus the best forced cost
+with $e$ priced at zero. It does not depend on the price of $e$.
+For a fresh array put
+\[
+ T(s)=n^{-2}\sum_e e^{-(\theta_e-s)}\mathbf1_{\{\theta_e>s\}} .
+\]
+Uniformly for $0\le s\le b$,
+\begin{equation}\label{rf:density}
+ \mathbb E T(s)=p'(s)/n,\qquad
+ \mathbb E|T(s)-\mathbb ET(s)|=O(n^{-1/10}).
+\end{equation}
+Indeed a selected $e$ has gap $\theta_e-Y_e$; integrate the price
+$Y_e$ conditional on the others and sum over the $n$ cells of a row.
+The threshold has density bounded by $n$: given the array outside its
+row, it is a minimum of $n-1$ independently shifted exponentials.
+This also justifies differentiation (from the right at zero).
+
+Set $\lambda=n^{-11/10}$ and let $X_e$ indicate that $e$ is selected
+with price in $[s,s+\lambda]$. Write $E_e$ for integration in coordinate
+$e$ and $D_e=I-E_e$. Then $E_eX_e/\lambda$ approximates
+$\mathbf1_{\{\theta_e>s\}}$ in mean absolute error $O(n\lambda+s+\lambda)$,
+by separating thresholds inside the interval. Dropping the exponential
+in $T$ costs $O(b+n^{-12})$ by Lemma~\ref{lem:cheap}. We have
+$\operatorname{Var}\sum_e X_e=O(n)$ by the interval bound. Moreover,
+\[
+ \left\|\sum_e D_e X_e\right\|_2^2
+ \le \sum_{e,f}\|D_f X_e\|_2^2=O(nD_*).
+\]
+In each inner product project both factors by the commuting orthogonal
+projection $D_eD_f$, then bound twice the product by the sum of squares.
+For fixed $f$ the sum over $e$ on the right is half the expected number
+of changed indicators on resampling $f$. Changes require selection of
+$f$ before or after, of probability at most $2/n$. The two optima are
+either equal or the forced and avoiding optima at $f$, so at most
+$2D_*+1$ indicators change off the diameter exception (even on it at
+most $2n$ change). Dividing the norm bound by $n^2\lambda$ gives
+$O(n^{-3/20}\sqrt L)$. Apply these estimates to
+$\sum_e E_e X_e=\sum_e X_e-\sum_e D_e X_e$ to get \eqref{rf:density}.
+
+Sample $m$ distinct uniform rows independently of the array. Write
+$K_m$ for the refresh kernel, with neither the rows nor the selected
+cell retained, and put $\ell=H/(nm)$. Both the total variation distance
+between $\mu K_m$ and $\mu$ and the probability that the minimum gap
+exceeds $\ell/2$ satisfy the following uniform bounds:
+\begin{equation}\label{rf:step}
+ \begin{array}{c|c|c}
+ \text{range}&H&\text{bound}\\ \hline
+ 1\le m\le r_b & L^2 & o(L^{-2})\\
+ r_0\le m\le r_1 & w^2 & o(w^{-a})\text{ for every fixed }a>0 .
+ \end{array}
+\end{equation}
+For $m\ge H$, Chebyshev's inequality using \eqref{rf:haz} and
+\eqref{eq:gapvar} gives a fraction at least $cH/m$ of qualifying rows
+except with probability
+\begin{equation}\label{rf:cap}
+ O\left(\frac{m^2}{nH^2}+\frac{mD_*}{nH}\right).
+\end{equation}
+The conditional miss probability is then at most $e^{-cH}$.
+For $\sqrt H\le m<H$ test at $1/(2n)$ instead, giving
+$O(D_*/n)+e^{-c\sqrt H}$. For $m<\sqrt H$ use just the first row
+and \eqref{rf:haz}. This proves the cap assertion.
+
+Bound the output subdensity on minimum at most $\ell$ relative to
+$\mu$. For an overwritten cell $e$, integrate the original price
+$\theta_e-s$ with $0<s\le\ell$ and $\theta_e>s$. Its row is sampled
+with probability $m/n$. No other sampled row can have minor gap less
+than $s$: a cheaper change retaining $e$ would then be available.
+This necessary condition, sampling without replacement and the filler
+density ratio bounded by $e^b$ give the upper bound
+\begin{equation}\label{rf:majorant}
+ e^b\frac mn\sum_e\int_0^\ell
+ e^{-(\theta_e-s)}\mathbf1_{\{\theta_e>s\}}
+ \left(1-\frac{U_e(s)}{n-1}\right)^{m-1}\,ds ,
+\end{equation}
+where the power is one for $m=1$. The thresholds and minors are
+computed in the output; neither sees the replacement price at $e$.
+
+Replacing the fraction by $p(s)$ in \eqref{rf:majorant} costs in
+$L^1(\mu)$ at most
+\[
+ CHm\left(n^{-1/2}+\sqrt{(H/m)D_*/n}+D_*/n\right)
+\]
+by \eqref{rf:minor} and $p(s)\le ns$. The middle contribution is
+$O(L^{-5/2})$ in the first range and $O(w^3 L^{-0.115})$ in the second.
+Replacing $T$ by its mean costs $O(Hn^{-1/10})$ by \eqref{rf:density}.
+The resulting deterministic bound is
+\[
+ e^b m\int_0^\ell (1-p(s))^{m-1}\,dp(s)\le e^b .
+\]
+Integrate the positive part above one and add the discarded mass.
+This gives \eqref{rf:step}; control of the mean of the majorant alone
+would not suffice.
+
+\subsection{Displacement and iteration}
+
+For a uniform cell $e$ independent of a fresh array, write $M^e$ for
+the optimum forced to use it. We claim that for $z\ge0$,
+\begin{equation}\label{eq:force}
+ \Pr\{\Delta(M,M^e)>z+1\}
+ \le C L^2 e^{-c z^2/n}+O(n^{-12}).
+\end{equation}
+Remove the row of $e$ and use the rectangular representation of
+\cite[pp.~10--12]{D}. Given the good ordered potentials
+$d_n\le 100L^2/n$, use the reversible successor matrix $\Pi$, root
+law $a_j$ and tree probabilities $q_j$ there. In particular
+$\max_j a_j/q_j\le C L^2$ by the bounds of \cite[p.~11]{D}
+($q_j\ge b_j/n$ in the lower half in that paper's notation,
+$q_j\ge j a_j/n$ above). The stationary law $\pi$ has maximum mass
+$O(1/n)$ since the degrees are at most one and bounded below in the
+lower half.
+
+For a simple path of $k$ steps from the prescribed column to $j$,
+with vertex set $S$, its probability given root $j$ equals its
+independent successor weight times
+\[
+ \frac{\det(I-\Pi_{S^c,S^c})}{q_j}.
+\]
+Indeed the remaining arrows must have no directed cycle; inclusion
+and exclusion over disjoint directed cycles gives the determinant.
+This determinant is at most $C|S|/n$. For $\pi(S)\le1/2$, test the
+killed operator $I-\Pi_{S^c,S^c}$ on the constant function in the
+stationary inner product. Its least eigenvalue is at most
+$\pi(S)/\pi(S^c)$ by reversibility. All eigenvalues are nonnegative,
+and the product of the others is at most $e$ by $\log x\le x-1$,
+since the trace equals the dimension. For $\pi(S)>1/2$ use the
+probability bound one.
+
+Average over $j$, extracting $\max_j a_j/q_j$. The remaining simple
+path weights \emph{summed over endpoints} are bounded by
+$2e^{-ck^2/n}$ by the unrestricted walk bound of
+Section~\ref{sub:tree} (from \cite[pp.~11--12]{D}). Thus the probability of length $k$ is at most
+$CL^2(k+1)e^{-ck^2/n}/n$. Rerooting changes at most $k+1$ rows.
+Sum over $k>z$ and pay the exceptional potential probability to obtain
+\eqref{eq:force}.
+
+In \eqref{rf:majorant} the old winner is precisely the optimum forced
+to use $e$ in the output. Restrict to displacement greater than $z+1$
+and bound the integral by $\ell$ times the corresponding forcing
+indicator. The probability is therefore at most the cap miss plus
+$e^b H$ times the right side of \eqref{eq:force}. At $z=C\sqrt{nw}$
+with $C$ sufficiently large this costs $o(L^{-2})$ in the first range
+and $o(w^{-a})$ for each fixed $a$ in the second.
+
+With independent successive samples the errors in \eqref{rf:step}
+add by contraction. More generally, discard paths failing a specified
+test at each step. The resulting substochastic kernels are contractions
+in the variation norm, and each fresh-input error increases by at most
+the fresh discarded mass in that norm. Telescoping against $\mu$ thus
+controls failure anywhere, without conditioning on previous successes.
+Only the current array is state. Independent samples of total size $u$
+may be replaced by uniform disjoint samples at total cost $O(u^2/n)$,
+by conditioning on no cross-collision.
+
+\subsection{One batch: why the greedy choices are simultaneous optima}
+
+Consider a fresh initial array and $q$ uniform disjoint sets of fixed
+sizes, independent of the array. Take either $q\le5L$ and all sizes
+at most $r_b$, or $q\le Cw$ and all sizes in $[r_0,r_1]$. Use $H$
+from the corresponding line of \eqref{rf:step}, and let $u$ be the
+total size. Anchor all clauses at the initial optimum of this batch.
+We prove that, with probability tending to one, every prefix optimum
+omits exactly one initial match in each included set, at the unique
+row minimizing the \emph{initial} deletion price there. Before adding
+a set the preceding optimum agrees with the initial winner on that set.
+
+Fix a set $S$ of size $m$ in a prefix and denote the other clauses by
+$\mathcal R$. The optimum under $\mathcal R$ is an ordinary optimum
+after prohibiting one omitted witness per clause: this restricts the
+feasible family while retaining its minimizer. It therefore differs
+from the initial optimum in at most $qD_*$ rows by Lemma~\ref{lem:cheap}.
+Conditional on the array and other sets, $S$ is uniform on the remaining
+rows. The probability it meets these changes is at most
+$O(mqD_*/n)+O(n^{-12})$.
+
+Let $g_i^{\mathcal R}$ be the increase under $\mathcal R$ on additionally
+prohibiting the initial match of $i\in S$, possibly zero. On the grid
+of multiples of $h=1/(H^2nm)$ in $[0,\ell]$, $\ell=H/(nm)$, compare
+\[
+             g_i>x\qquad\text{and}\qquad g_i^{\mathcal R}>x .
+\]
+The probability of any disagreement for this set and prefix is at most
+\begin{equation}\label{rf:mesh}
+ O\left(HuD_*/n+(H^3+1)mqD_*/n\right)+O(n^{-9}).
+\end{equation}
+To see this, raise the price of the initial match of $i$ by $x$.
+The unrestricted winner can switch only once, to its deletion optimum.
+Over the entire grid, the chance of disturbing another clause's anchor
+is at most $m p(\ell)O(uD_*/n)+O(n^{-9})$: for each sampled $i$,
+sample the other sets outside $i$ and use the diameter bound on the
+single switch. Off this exception, reconstruct $\mathcal R$ from the
+unrestricted \emph{image} optimum on the other sets. The two tests
+ask whether the unrestricted and constrained image optima, respectively,
+still use the translated cell. This follows by comparing the best costs
+using and avoiding it, of slopes one and zero. Fixed positive test prices
+give no ties almost surely, and at zero use original uniqueness.
+
+For a disagreement the image optima differ at $i$, and in the sum over
+possible translated columns only their two columns at $i$ can contribute.
+After reconstruction both optima are functions of the image and the
+other sets alone. Dropping the remaining image restrictions costs a
+density factor $e^x$. Averaging $i$ uniformly outside those sets now
+costs $O(qD_*/n)+O(n^{-12})$ by the witness bound in the image.
+Summing over $m$ rows and the grid gives \eqref{rf:mesh}.
+
+The minimum initial price in $S$ is at most $\ell/2$ except for the
+error in \eqref{rf:step}. Also, except with probability
+$O(HmD_*/n)+O(n^{-9})$, no deletion in $S$ of price at most $\ell$
+changes another row of $S$: use the same sampling argument with
+$m p(\ell)\le H$. On these events, if the second price is within $3h$
+of the minimum, its deletion optimum retains the minimizing row's
+original cell $e$. In the problem with just the clause for $S$, the
+best assignment avoiding $e$ then beats the best using it by between
+zero and $3h$. Hold all prices except that of $e$ fixed. On the interval
+where $e$ is initially selected the entire initial winner, hence the
+clause, is fixed. The two costs have slopes zero and one, so the price
+interval in question has length at most $3h$. The exponential density
+is bounded by one; summing over $nm$ possible cells costs at most
+$3/H^2$ per set, paid only once, and singletons need no comparison.
+This argument includes ties: a shared deletion changing both rows
+was already excluded.
+
+The grid tests now identify the same unique minimizing row under
+$\mathcal R$: two gaps separated by more than $3h$ with the smaller
+below $\ell/2$ are separated by a grid point. Each omission in $S$
+by the prefix optimum must attain the minimum restricted increase,
+since the clause is a union of the single prohibitions. This proves
+the asserted pattern. All errors vanish on summing: the grid term
+over at most $q^2$ comparisons is $O(L^2 L^6 L L^{-11})$ in the
+first range and $O((1+w)^9 L^{-0.23})$ in the second; the separation
+cost is $O(q/H^2)$.
+
+In particular the next prefix optimum respects every previously
+selected prohibition. Minimizing under these prohibitions and the
+next clause therefore gives that optimum. The current winner agrees
+with the initial one on the next set, so this minimization is exactly
+a refresh: its minimizing row is unique by the omission pattern.
+Fillers implement these prohibitions by Lemma~\ref{lem:cheap}.
+This proves the claim by induction for the one trajectory, not by
+choosing new witnesses separately for different prefixes.
+
+\subsection{Two overlapping batches and the locked prefix}
+
+\begin{proof}[Proof of Proposition~\ref{prop:refresh}]
+For lengths in a range $I$, the cycle count $N_I$ satisfies
+$\mathbb E e^{N_I}\le\exp((e-1)\sum_{j\in I}1/j)$ by expanding in
+factorial moments (disjoint prescribed cycles give the Poisson factorial
+moments up to total length $n$, and zero beyond). Thus with probability
+tending to one there are at most $4L$ cycles in all and at most $Cw$
+in $[r_0,r_1)$ for a sufficiently large constant $C$. In particular
+\[
+ |U_{r_1}|\le4Lr_0+Cwr_1=o(\sqrt n).
+\]
+Condition on any such ordered lengths. The sets are uniform disjoint
+and independent of the unnamed array. All following errors are uniform
+over these lengths.
+
+Run the trajectory through lengths less than $r_0$, obtaining $Y_0$.
+By the first range of \eqref{rf:step} and the iteration argument,
+$Y_0$ is within $o(1)$ of fresh in total variation and the cumulative
+number of changed rows is at most $C\sqrt n L\sqrt w$ with high
+probability. Apply the first one-batch result through lengths less
+than $r_b$, including the overlap $[r_0,r_b)$. This gives the correct
+optima for every prefix up to that point, using precisely the same
+early choices, since the algorithm does not depend on its horizon.
+
+For the second batch start at $Y_0$ and process $[r_0,r_1)$.
+Given the earlier sets, prices and fillers, these sets are uniform
+disjoint on the complement of the earlier sets. Replace them by disjoint
+uniform sets on all rows independently of this history. The coupling
+cost is $O(|U_{r_1}|^2/n)=o(1)$. Their chance of hitting a row changed
+by the early winner is at most
+\[
+ O(wr_1\sqrt n L\sqrt w/n)+o(1)=o(1).
+\]
+Thus their anchors agree with those of the initial winner of $Y_0$.
+For events involving only $Y_0$, these new sets and future randomness,
+forget the early history and replace $Y_0$ by a fresh array at a single
+$o(1)$ cost. In particular the second one-batch result applies, as
+do the step and displacement estimates. No conditioning on successful
+anchor agreement is used.
+
+For each prefix after the first batch let $B$ denote the optimum cost
+with the early prohibitions held fixed and the subsequent original
+clauses in that prefix imposed. Write $B_r$ at a length cutoff $r$.
+The second batch implements these restricted optima. Indeed, even
+under the later clauses no optimum can use a filler: choose one omitted
+witness per later clause and use the cheap cycle of Lemma~\ref{lem:cheap}
+avoiding those witnesses and all filler positions to remove the filler
+profitably. Thus the costs agree with those at the original prices
+subject to the early prohibitions. At the overlap endpoint
+$B_{r_b}=A_{r_b}$ by the first batch comparison. The additional
+cumulative displacement is at most $C\sqrt n\,w^{3/2}$ with high
+probability by the discarded-kernel argument over $O(w)$ steps.
+Likewise all increments at lengths $m\ge r_b$ are at most $w^2/(nm)$
+with high probability: the deletion gap is the actual increase since
+the replacement implements a prohibition. Consequently for every
+prefix beyond the overlap, writing $A$ for its original constrained cost,
+\[
+ A_{r_b}\le A\le B\le B_{r_1}
+ \le A_{r_b}+O(w^3/(nr_b)).
+\]
+
+It remains to show that the early prohibitions do not exclude a better
+solution. In fact, with high probability every assignment satisfying
+the clauses through $r_b$ within $\eta=L^{14}/n^{3/2}$ of $A_{r_b}$
+agrees with $Q_{r_b}$ throughout $U_{r_0}$. Fix the independent sets
+and vary a single price in those rows. As in \cite[\S12.2]{D}, the initial optimum $M$ has at
+most two intervals of constancy, according as it uses or avoids that
+cell. On each interval the clauses are fixed. If the cell is absent
+from $Q_{r_b}$ but present in a competitor within $\eta$, the best
+using cost lies between the best avoiding cost and that cost plus
+$\eta$. The slopes give length at most $\eta$ per interval. Summing
+over cells costs at most $2n|U_{r_0}|\eta=o(1)$ since
+$|U_{r_0}|\le4Lr_0$. This proves the agreement claim, even allowing
+cost $B_{r_1}+C't$ for any fixed $C'$, since the excess bound above
+plus $C't$ is $o(\eta)$.
+
+Every later original prefix optimum therefore respects the early
+prohibitions. Conversely every restricted assignment enforces those
+early clauses. Hence $A=B$ and uniqueness identifies the optima.
+Agreement on $U_{r_0}$ preserves the early omission pattern, and
+the second batch gives the pattern on all subsequent sets.
+
+Finally, at any length-specified prefix the marginal array comparison
+follows by telescoping \eqref{rf:step} with independent samples, paying
+$O(|U_{r_1}|^2/n)$ once for disjointness. For the joint comparison
+one may first resample all future sets on all rows, independently of
+the past given lengths, at the same order of cost, then forget the
+past sets. The same displacement estimate bounds the chance of hitting
+a changed anchor by $o(1)$. Averaging over lengths proves the result.
+\end{proof}

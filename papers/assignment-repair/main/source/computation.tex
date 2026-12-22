@@ -1,0 +1,79 @@
+\section{Computational details}\label{app:computation}
+
+This appendix describes the 32 instances in Section~\ref{sec:finite}
+and the bounds computed on each. The calculations use the represented
+finite costs and do not enter the probability proofs.
+
+\head{Instances.}
+For $n=16{,}384$ and $k=128$ use \texttt{mt19937\_64} with GNU
+libstdc++ 13, with seed $73154350991+1000003n+i$ for instance
+$i=4200,\ldots,4231$. In each row generate rate-one Poisson arrivals
+up to time $45$ in units of $n$ times cost. Mark each arrival with an
+independent uniform column, retaining the first arrival per column.
+For each row start at zero, draw a waiting time with
+\texttt{exponential\_distribution<double>} and add it to the clock.
+If the clock has reached 45, end the row. Otherwise draw a column
+in $[0,n-1]$ with \texttt{uniform\_int\_distribution<int>} and repeat,
+including after a duplicate. Both distributions use the same engine.
+Splitting gives the exponential model up to the cutoff. After the
+last row, apply \texttt{std::shuffle} to $0,\ldots,n-1$ with that engine and
+ban the winning cells of the rows ranked below $k$. There is no
+group surcharge (group 0).
+
+\head{Arithmetic and omitted cells.}
+Each retained binary64 arrival time was checked to be an exact
+integer multiple of $2^{-82}$ and stored in these units. The original
+matching uses only stored cells. The solver checks dual feasibility
+also on omitted cells using the scaled lower bound $45$, without
+assigning them that value. Each omitted cell incurs the change fee
+in a priced repair.
+
+Write $D^{\rm I}=2^{82}nD$ and $D_0^{\rm I}=2^{82}nD_0$.
+Minimizing $(n+1)D^{\rm I}+R$ breaks ordinary cost ties toward
+fewer changes. The integer premium budget is
+$\lfloor D_0^{\rm I}/20\rfloor$, so the exact affordability test
+is $20D^{\rm I}\le21D_0^{\rm I}$.
+
+\head{Search and certificates.}
+The initial trial fees, in units of $n$ times cost per changed row,
+are $nD_0/(20R_0)$, $nD_0/(4R_0)$, $nD_0/R_0$ and $6k/n$.
+Multiply by $2^{82}$ for the solver's units. The supporting
+search gives a lower count by \eqref{eq:cert} and an affordable
+endpoint. To improve the feasible count, use whole alternating
+cycles between pairs of plans, including the trial plans.
+After each cycle keep the cheapest partial choice at each count.
+This recombination does not use Proposition~\ref{prop:cyclecert}.
+
+For branching, let $U$ be the best affordable count found so far.
+In raw units at fee $f$, a plan with $E\le b=D_0/20$ and $R<U$
+has total slack against an optimal dual of at most
+\[
+                  b+f(U-1)-V(f).
+\]
+A cell with larger slack cannot participate. If this test cannot
+exclude the omitted cells, retain the root lower bound rather than
+branch on a restricted graph. Otherwise branch on keeping or
+changing an original match and retain lower bounds on unfinished
+branches. Allow at most 40 additional solves per instance. Skip
+branching if the interval already decides whether a $25\%$ saving
+is possible and has width at most half a percentage point.
+The reported means use the original runs without substitutions.
+For the overlap calculation use the ordinary and final permutations
+from each such run, counting failed rows in both moved sets.
+The bounds hold for every completion above the cutoff with the
+stored costs fixed. Indeed the floor is itself on the integer grid,
+so the lower bounds and tie break hold even at the floor. Increasing
+omitted costs cannot improve a competitor and changes none of the
+displayed plans. This argument does not replace the retained
+binary64 costs by ideal real-valued draws.
+
+\head{Reproducibility.}
+The accompanying \texttt{reproducibility.zip} contains the 32 records,
+the generator and solver, and a separate integer certificate checker.
+Run \mbox{\texttt{python3 -B verify.py}} in the extracted directory to
+recompute the table from the records. Add \texttt{--full} to regenerate
+the instances and check the plans and bounds. See \texttt{README.md}
+for software requirements.
+\begin{center}
+\small Archive SHA-256: \texttt{9b340dd7d4de9c164928d0aa50e5d0dc507e4cda8b2935851b7cef3337077eef}
+\end{center}

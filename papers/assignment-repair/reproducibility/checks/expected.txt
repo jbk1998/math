@@ -1,0 +1,13 @@
+{'arrays': 528, 'double': 1552, 'insertions': 14016, 'loss_tests': 41856, 'shells': 5488, 'strict_double_discount': 1432, 'strict_loss': 12703}
+{'arrays': 528, 'prefix_vectors': 48, 'rooted_samples': 10848, 'unsafe_full_quotes': 1924, 'weighted_completions': 8, 'zeroed': 5868}
+{'matrices': 4624, 'negative_arc': 107, 'sets': 65072, 'strict_gap': 1286, 'tied': 314, 'unsafe_quote_sum': 43664}
+mean saving inc 29.999451%
+mean saving lb 30.307492%
+5% leading term (not a prediction here): 19986.459
+tilt: 4 ranks, 233 patterns, 3 cycle coefficients
+4 {'early_stop': 122, 'forced_cycle': 550, 'histories': 719, 'positive': 169, 'rooted_trees': 630}
+5 {'early_stop': 1532, 'forced_cycle': 29924, 'histories': 36282, 'positive': 6358, 'rooted_trees': 22680}
+lists: 2190351 wirings, 461310 run-vector pairs
+support: {'caps': 5120, 'crossings': 4612, 'equal': 3936, 'money': 7168}
+cycles: instances=67687 gaps=30671 caps=25721 budgets=26881 minimax=33024 examples=4
+{'free': 8946, 'missed': 25520, 'orders_times_t': 4948970, 'pairs': 14640, 'sets': 166980, 'trees': 26486, 'wirings': 46233}

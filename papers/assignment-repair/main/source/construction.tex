@@ -1,0 +1,635 @@
+\section{Construction of a repair under both constraints}\label{sec:build}
+
+Cut a candidate repair at its failed rows. We leave short intervals
+alone. In a long interval we retain a prefix and a suffix and replace
+the middle. The key freedom is that a prefix need not reconnect to
+\emph{its own} suffix. We can split even a single long interval into
+several lists, keep the edges between lists, and join the outgoing
+ends to the incoming ends by any bijection (Figure~\ref{fig:assembly}).
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small,
+  site/.style={circle,draw=ink,minimum size=19pt,inner sep=1pt},
+  endpt/.style={site,fill=ink,text=white},
+  old/.style={->,draw=ink,line width=.75pt},
+  new/.style={->,draw=sea,line width=1.05pt},
+  tag/.style={font=\footnotesize,text=muted,inner sep=2pt}]
+  \node[endpt] (A) at (0,2) {$i$};
+  \node[site] (S1) at (3.5,2) {$s_1$};
+  \node[site] (T1) at (8.4,2) {$t_1$};
+  \node[site] (B1) at (11.9,2) {$b$};
+  \node[site] (B2) at (11.9,0) {$a$};
+  \node[site] (S2) at (8.4,0) {$s_2$};
+  \node[site] (T2) at (3.5,0) {$t_2$};
+  \node[endpt] (Z) at (0,0) {$j$};
+  \draw[old] (A) -- node[tag,above]{prefix 1} (S1);
+  \draw[old] (T1) -- node[tag,above]{suffix 1} (B1);
+  \draw[old] (B2) -- node[tag,below]{prefix 2} (S2);
+  \draw[old] (T2) -- node[tag,below]{suffix 2} (Z);
+  \draw[old] (Z) -- node[tag,right]{intact} (A);
+  \draw[old] (B1) -- node[tag,left]{kept} (B2);
+  \draw[->,draw=muted,densely dashed] (S1) -- node[tag,above]{discarded} (T1);
+  \draw[->,draw=muted,densely dashed] (S2) -- node[tag,below]{discarded} (T2);
+  \draw[new] (S1) -- node[tag,right,text=sea]{route 1} (T2);
+  \draw[new] (S2) -- node[tag,left,text=sea]{route 2} (T1);
+\end{tikzpicture}
+\caption{A cycle with failures $i,j$. Split the long interval from
+$i$ to $j$ at the edge $b\to a$ and keep that edge. The new routes
+$s_1\to t_2$ and $s_2\to t_1$ replace the dashed segments. The result
+has two cycles, one containing no failure. Both are legal.}
+\label{fig:assembly}
+\end{figure}
+
+Each outgoing end will have many possible exits, and each incoming
+end many possible entrances. We grow the exits by a stopped search.
+Entrance sets depend on the whole tree, so we test their size
+indirectly using independent starting points. Only then do we open
+the prices linking exits to entrances and solve one square assignment.
+
+\subsection{The bad-candidate estimate}
+Fix $\epsilon>0$. For now take one cap with $u=\log(h/L)\to\infty$
+and $L/H\to\infty$. By Theorem~\ref{thm:ordinary} we can localize
+to $\mathcal A_C$ and $c_*kh\le R_0\le C_0kh$ at arbitrarily high
+fixed confidence. In particular $R_0>kL$ eventually on this event.
+Use translation width $1/h$. A violation of the desired upper bound
+produces, for every admissible shift, a candidate in the image with
+\begin{equation}\label{eq:candidate}
+ S\supseteq F,\quad kL<m=|S|\le M_0=C_0kh,\quad
+ nD'\le B_*=(C+1)k/h ,
+\end{equation}
+every moved cycle meeting $F$, and admitting \emph{no} legal
+permutation with at most $\lfloor kL\rfloor$ changes costing at most
+its own scaled price plus $(3/2+\epsilon)ku^2/L$. Indeed the ordinary
+repair has no removable cycle, and all legal price differences are
+invariant. We test for such a bad candidate without requiring it to
+minimize anything. In particular the comparison is against the
+candidate's \emph{actual} price, not the upper cutoff $B_*$.
+
+The following estimate is the main constructive step. A contribution
+at $(m,j)$ means the corresponding part of the good-spacing,
+root-weighted first moment of Section~\ref{sec:selection}.
+
+\begin{proposition}[Reconnection estimate]\label{prop:reconnect}
+For fixed $A>0$ and $r=\lfloor L/u\rfloor$, the contribution of bad
+candidates with $kL<m\le M_0$ moved rows and $j$ jumps is at most
+\begin{equation}\label{eq:reconnect}
+ C_A\left(\frac mn\right)^k\binom{m-1}{j-1}\frac{B_*^j}{j!}
+               j\left(1+\frac{n}{rm}\right)e^{-Aku/2}
+\end{equation}
+for sufficiently large $u,L/H$ and small fixed spacing tolerance.
+The thresholds and constants may depend on $A,\epsilon,C,C_0$.
+No optimality restriction is placed on the candidates.
+\end{proposition}
+
+We prove Proposition~\ref{prop:reconnect} in the following subsections,
+finishing in Section~\ref{sec:sum}, then sum over sizes and caps.
+Fix a positional code as in Section~\ref{sec:selection}.
+Use independent Poisson processes on ordered cells, with rates
+$(1-\rho)/n,\rho/(2n),\rho/(2n)$, called growth, launch and closing
+colors. The first point of their superposition realizes the original
+residual. Include dummy clocks on diagonal and tree cells.
+Only distinct-label eligible links are used; a tree offer can
+only overpay zero. The following separation
+is important:
+\begin{itemize}
+\item The candidate uses the full minimum on its jumps, all in
+$S\times S$. We never test these clocks again.
+\item Launches have heads outside $S$; growth has tails outside
+$S$. The trial rules use the indicated color only, never checking
+whether a proposed link is a tree edge.
+\item Closing cells have both labels outside $S$. We choose the
+source and target sets without opening any of their closing clocks.
+\end{itemize}
+Any unused color can only improve the price actually paid. Thus
+no thinning penalty is charged to the retained candidate bill.
+
+More explicitly, fix the labelled code and condition on the full
+structure $\mathcal H=(U,P,o,T)$, but not on any price test.
+Let $\mathcal V$ be structural validity (including distinctness
+and genuine jumps), and $\mathcal F$ failure of the construction
+below. Its decisions and its two sufficient budget tests use
+only $\mathcal H$, outside clocks and auxiliary randomness; they
+do not read the candidate's bill. Write $J_0$ for the $j$ jump
+cells. On $\mathcal V$, badness implies both $\mathcal F$ and
+$\sum_{e\in J_0}\xi_e\le B_*$. Hence
+\[
+ \Pp(\mathcal V,\ \text{bad}\mid\mathcal H)
+ \le \1_{\mathcal V}\,\frac{(B_*/n)^j}{j!}
+                         \Pp(\mathcal F\mid\mathcal H).
+\]
+It is the two \emph{necessary events on the right} that use disjoint
+clock sets. Badness itself can depend on every entry. We integrate
+over structure using Lemma~\ref{lem:completion}, not the conditional
+law given badness.
+
+Fix an integer $q_0\ge5$ (five suffices here). It sets the minimum
+number of blocks in a list. Choose fixed positive constants with
+\begin{equation}\label{eq:slack}
+ \alpha+2q_0\tau<1,\quad \beta<3/2+\epsilon/4,\quad
+ (1-\rho)(2/3-3\eta)\alpha\beta>1,\quad
+ 0<\delta_0<\min(\eta,1/8).
+\end{equation}
+This is possible by taking $\alpha$ near one and $\beta$ just
+above $3/2$. Take the spacing tolerance sufficiently small in
+terms of $\eta$. Put
+\[
+ r=\lfloor L/u\rfloor,\qquad \ell=\lfloor\tau L\rfloor,\qquad
+ d=\lceil u^{3/2}e^{2u}\rceil .
+\]
+Here $r$ is a path scale, distinct from the budget function $r(b)$.
+Both $r,u\to\infty$ and $\ell/r\sim\tau u$.
+\head{Order of choices.}
+Fix the localization constants, $\epsilon$ and the desired error
+exponent $A$ first. Choose $q_0$, then $\alpha,\beta$, then
+$\rho,\eta,\tau,\delta_0$ and the spacing tolerance to give
+\eqref{eq:slack}. Fix the burn-in, the batch depth $J$ and then
+the truncation $K_*$ in Lemma~\ref{lem:batch}. Next choose the
+restart budget $M_A$ and finally the feeder fraction $\eta'$.
+Only then take the matrix limit. Shrinking $\eta'$ worsens the
+closing-price constant, but its tail exponent has order $ku^{3/2}$,
+more than the required $Aku$. Unless stated otherwise the target
+$C_Ae^{-Aku}$ is under the comparison law on $\good$, before
+paying for completion.
+
+\subsection{Collision and rank estimates}
+Call ranks at least $\lceil n/3\rceil$ high and ranks at most
+$\lfloor n/3\rfloor$ low. Since $U$ decreases with rank and
+$\kappa_i\ge i$, high-to-low links are eligible without any
+payment test.
+For a uniform start or a start uniform on low ranks, an unrestricted
+fresh walk of $b$ steps hits a specified set of size $a_0$, a
+previous label of that walk, or a heavy label ($ns_i>10\log(eh)$)
+with probability at most
+\begin{equation}\label{eq:collision}
+ C\left(\frac{b+1}{h}+\frac{(b+1)a_0}{n}
+                         +\frac{(b+1)^2}{n}\right)
+ \qquad\text{on }\good .
+\end{equation}
+Indeed every step hits a heavy label with probability at most $1/h$
+by \eqref{eq:walk} and \eqref{a:good}, up to a constant for the
+start. Killed upon encountering one, each marginal is at most
+$C/n$ per label: for step one use $K(i,j)\le s_i$ and
+$\sum_i s_i=O(1)$, and for subsequent steps use the two-step
+bound $\sum_{\rm light} s_i^2\le C/n$. This bound also controls
+repeat pairs of lag at least two. For consecutive repeats average
+$K(i,i)\le s_i$ against the marginal. Union bounds give
+\eqref{eq:collision}. The same estimate, with a changed constant,
+holds from a prescribed unqueried label of rank at least
+$\delta_0 n$ exempt from the initial forbidden-set test. Its first
+transition is bounded by $1/(\delta_0 n)$ since $\kappa_i\ge i$;
+this handles also its self-hit. Killing is for this estimate only,
+not a modification of the first-hit law.
+
+Each uniform start and each fresh transition has conditional
+probability bounded below of being high, and likewise of having
+$w_i\ge1/4$, by the common part in \eqref{eq:walk}. For example
+one can test ranks in $[n/3,n/2]$. Thus a prescribed list of $t$
+such positions has fewer than $ct$ successes with probability
+at most $e^{-c't}$ for small $c$. Throughout, these conditional
+lower tails follow by iteration of
+$\E(e^{-x I}\mid\mathcal F)\le\exp[-(1-e^{-x})a]$ for an indicator
+of conditional mean at least $a$. Positional tests are made on the
+unrestricted code, never conditional on distinctness.
+
+\subsection{Making enough long lists}\label{sec:lists}
+A repeated code contributes zero to the failure count. Prepare
+routes only on distinct codes passing the positional tests below.
+To bound failures of those tests, drop the distinctness indicator
+and count positions with multiplicity on the unrestricted walks.
+
+Cut the moved cycles at all failures. There are $k$ intervals,
+each from one failure to the next, possibly back to the same one.
+Their disjoint interiors have sizes $m_i$ with $\sum_i m_i=m-k$.
+The intervals may be very uneven: a single one could hold almost
+all the rows. We need a closing assignment of order $k$, even then.
+
+Give interval $i$ capacity $q_i=\lfloor m_i/(q_0\ell)\rfloor$.
+Since $m>kL$ and $2q_0\tau<1$, eventually
+\[
+ \sum_i q_i\ge\frac{m-k}{q_0\ell}-k>k .
+\]
+Keep zero-capacity intervals intact. Give each other interval one
+list and distribute the remaining lists up to capacity in code
+order, making exactly $k$ lists. In each such interior use
+$q_0\ell$ consecutive vertices per list except the last, which
+takes the rest. Keep every edge between lists. This partition uses
+positions alone, before seeing any labels.
+
+Divide each list into full blocks of $\ell$ vertices and a final
+remainder shorter than $\ell$. A good source block has at least
+$c\ell$ high labels. Use the first such block in each list that
+has one. In the comparison count the total length, in blocks,
+of the initial runs of bad blocks is less than $k$ except at cost
+$e^{-\Omega(k\ell)}$. Otherwise prescribe $k$ bad blocks from those
+runs. There are at most $\binom{2k}{k}$ allocations among $k$
+lists. For each, the preceding indicator bound applies to the
+$k\ell$ fixed positions. Similarly, outside the same order of error,
+every union of $k$ full blocks prescribed in \emph{final} runs
+has total $w$-weight at least $c_0 k\ell$ for small fixed $c_0>0$.
+This second test is on weights, not yet on the ability to land.
+
+Prepare a search for \emph{every} source so obtained, at most $k$,
+before deciding which lists to open.
+
+\subsection{Growth at the sharp price}
+A seed is a reserved label outside $S$ of rank at least
+$\lceil\delta_0 n\rceil$, with its packet still unopened.
+The past below is the history of this search. Outside $S$ we
+inspect a row's outgoing growth clocks only after opening its
+packet. Under the comparison law both are therefore fresh at each
+seed. This need not hold for arbitrary histories allowed by
+Lemma~\ref{lem:completion}: learning that no growth point with tail
+outside $S$ occurs by price $\beta J/r$ would force zero output.
+
+\begin{lemma}[Bounded batch]\label{lem:batch}
+Suppose the past is this search's own history, with $o(n/r)$ labels
+frozen, including reservations.
+There are fixed integers $J,K_*$ such that, with $g=\lceil e^{2J}\rceil$,
+a batch from any seed yields $Y_*$ fresh distinct seeds satisfying,
+under the comparison law on $\good$ for all sufficiently large $r,u$,
+\[
+ 0\le Y_*\le K_*,\qquad
+ \E(Y_*\mid U,\text{past})\ge2g .
+\]
+Each has a route from the given seed of at most $\alpha Jr$ edges
+and scaled cost at most $\beta J/r$. A batch uses at most $C_J r$
+label draws including abandoned branches (with $K_*$ fixed).
+\end{lemma}
+\begin{proof}
+First unfold with new independent packets and growth clocks even
+on repeated rows. At a node generate one free walk with up to
+$\lfloor\alpha Jr\rfloor$ departure positions, drawing payment
+and parent jointly. At position $t$ one can follow $t-1$ free
+arrows and take a jump. Generate all growth points priced at most
+$\beta J/r$ there. Given the Poisson count, draw independent
+uniform head labels with replacement and independent uniform prices
+on $[0,\beta J/r]$, before filtering. Use only heads in
+the departure prefix with rank at least $\lceil\delta_0 n\rceil$.
+Give each accepted child a fresh continuation up to a total of
+$J$ jumps. Count at depth $J$ only routes meeting both total caps.
+A single walk at a node serves all its departure positions; we add
+expectations, not independent success probabilities.
+
+For an unfolded walk starting at $x$, the mean number of eligible
+proposals to $y$ at departure $t$ per unit price is
+\begin{equation}\label{eq:onejump}
+ M_t(x,y)=\frac{1-\rho}{n}\1_{\{y\ge\lceil\delta_0 n\rceil\}}
+ \sum_i K^{t-1}(x,i)\Pp(\kappa_i\ge y\mid U).
+\end{equation}
+The payment at the departure is fresh given its rank. After a fixed
+burn-in $t\ge t_0$ every row sum is at least $(1-\rho)(2/3-2\eta)$:
+use \eqref{eq:elig}, the mixing error $(1-\mu)^{t-1}$, and the
+loss of at most $\delta_0$ in eligible fraction from the rank cutoff.
+For prescribed $t_1,\ldots,t_J$, the mean route count per unit
+$J$-dimensional price volume is
+$(M_{t_1}\cdots M_{t_J}\mathbf1)(x)$. This follows by conditioning
+on each generation and adding the child expectations, without
+requiring independent siblings. Sum over $t_i\ge t_0$ with
+$\sum_i t_i\le\lfloor\alpha Jr\rfloor$ and integrate prices over
+their simplex. The expected output is at least
+\begin{equation}\label{eq:batchmean}
+ \binom{\lfloor\alpha Jr\rfloor-J(t_0-1)}{J}
+       [(1-\rho)(2/3-2\eta)]^J\frac{(\beta J/r)^J}{J!}.
+\end{equation}
+For fixed $J$ this tends to
+$[(1-\rho)(2/3-2\eta)\alpha\beta]^J J^{2J}/(J!)^2$.
+By \eqref{eq:slack} and $\log J!=J\log J-J+O(\log J)$ choose
+$J$ so the limit exceeds $4g$. The two factorials, for lengths
+and for prices, are both essential.
+
+At each node the number of all proposals is dominated by a Poisson
+variable of mean $\alpha\beta J^2$. Iterating at fixed depth gives
+a uniformly bounded second moment for the total count, including
+rejected proposals. Abort with zero output on exceeding a fixed
+total $K_*$, stopping before drawing excess heads. By the second
+moment the loss in expectation is less than $g/2$ for large $K_*$.
+
+To implement this experiment, couple each new row to the next
+fresh packet and its independent growth clocks on first use.
+Generate its walk before testing proposals; reserve new heads
+before expanding any of them. Freeze even rejected draws and
+truncated ends. Apart from beginning at a designated seed, abort
+on the first contact with a reserved or previously seen label.
+Up to that contact every queried row is new, and no clock from
+that row was previously used for growth. Thus the truncated
+unfolding and the stopped search agree up to the abort. For each
+of the bounded number of walks, \eqref{eq:collision} bounds the
+loss probability by $O_J(r/h+r^2/n+r|\mathrm{frozen}|/n)=o(1)$
+uniformly. Each uniform proposal collides with probability $o(1)$
+as well. Apply these
+bounds to unrestricted draws up to first collision, not after
+conditioning on passing the count cutoff. The bounded output
+therefore loses $o(1)$ in mean. This proves the claim. On success
+routes may share initial segments within one search only.
+\end{proof}
+
+\subsection{Shortages, restarts and the launch bill}
+Launch from a source by taking the least launch-color point from
+its high labels to still available ranks in
+$[\lceil\delta_0 n\rceil,\lfloor n/3\rfloor]$. Reserve the resulting
+seed. Open only the minimizing cell and price.
+
+Start each search with one launch. Prescribe the frontier sizes
+\[
+ j_t=\min\{\lceil e^{2Jt}\rceil,2d\},\quad 0\le t\le b_*,
+ \qquad b_*=\left\lceil\frac{\log(2d)}{2J}\right\rceil .
+\]
+In particular $Jb_*=u+\tfrac34\log u+O_J(1)$; we round the
+frontier sizes, not the base of the exponential.
+At each transition $0\le t<b_*$ run one batch per seed in the
+frontier of size $j_t$, in succession. Keep up to $j_{t+1}\le g j_t$
+outputs in discovery order, filling any deficit by direct launches
+from the \emph{original} source. Freeze unused branches too.
+At the final frontier of $2d$ seeds, try from each a free walk
+of $r$ vertices, looking for a collision-free walk with at least
+$cr$ high exits. If fewer than $d$ succeed, launch directly and
+retry until there are $d$ successes, giving at least $cdr$ distinct
+high exits per source, subject to the following stop.
+
+\head{Deterministic budget.}
+Charge one unit for each initial launch and $gj_t$ whenever a
+frontier of size $j_t$ falls short, even by one. For a shortage
+of final walks charge $d$ and then one per extra attempt. Stop
+before any charge would exceed the remaining global budget of
+$\lceil M_Aku\rceil$ units. This bounds all actual launches.
+
+For any fixed $M_A$, the number frozen through this phase is at most
+\[
+ m+O_{A,J}(kdr+kur)=o(n/r).
+\]
+Indeed the frontier sizes through $2d$ sum to $O_J(d)$ per source,
+with $O_J(r)$ draws per batch and at most $r$ per final walk or
+retry. Here $kdr^2/n\sim u^{-1/2}$, $kur^2/n\sim e^{-2u}/u$ and
+$mr/n=O(e^{-u}/u)$. Thus Lemma~\ref{lem:batch} applies up to the
+stop, without conditioning on survival. By \eqref{eq:collision}
+and the rank bound on the $r-1$ new positions, each final walk
+also succeeds conditionally with probability at least $3/4$.
+
+\head{Probability of stopping.}
+Since $e^{-y/K_*}\le1-(1-e^{-1})y/K_*$ for $0\le y\le K_*$,
+iteration of Lemma~\ref{lem:batch} bounds the shortage probability
+by $\exp[-(1-2/e)gj_t/K_*]$. Thus the charge has a uniformly
+bounded conditional exponential moment at some fixed $t'>0$.
+
+Among $2d$ final walks a shortage has probability at most $e^{-cd}$
+by binomial domination. Given a shortage, the extra attempts are
+dominated by a sum of $d$ geometric waiting
+times with success probability $3/4$ (counting the success).
+Thus the conditional exponential moment of this charge is at most
+$1+e^{-cd}(e^{t'}\E e^{t'\mathrm{Geom}(3/4)})^d=O(1)$ for small $t'$.
+
+Count the triggering charge in the tail estimate, padding later
+stages by zeros and an interrupted retry sequence by successes.
+There are $O_J(ku)$ stages since
+$Jb_*=u+O_J(\log u)$. Iteration of the conditional moment bounds
+and Markov's inequality make the stop probability at most $e^{-Aku}$
+for large fixed $M_A$.
+
+\head{Price of launches.}
+For each source the candidate sets only shrink and the previous
+minimizer leaves the set. Other sources use disjoint tails; no
+other test uses the unopened launch prices. There are still order
+$n$ allowed heads. By memorylessness the head is uniform among
+them and the new minimum \emph{increment} over the previous minimum
+at that source (initially zero) is conditionally exponential of
+rate at least $c_\rho\ell$.
+Only one branch per used source will survive, so its launch price
+is at most the sum of \emph{all} increments at that source.
+With unused increments set to zero, the total exceeds
+$\epsilon ku^2/(8L)$ with probability at most
+\[
+ 2^{\lceil M_Aku\rceil}
+       \exp[-c_\rho\ell\epsilon ku^2/(16L)]\le e^{-Aku}
+\]
+eventually, by the exponential moment at $c_\rho\ell/2$.
+For any selected exit the route after its launch has length and
+scaled cost bounded respectively by
+\begin{equation}\label{eq:forward}
+           \alpha Jr b_*+r,\qquad \beta Jb_*/r.
+\end{equation}
+A late direct seed only shortens this route. The many unselected
+alternatives consume discoveries but no edges of the final repair.
+
+\subsection{Finding large, disjoint sets of entrances}
+Let $D_f$ contain exactly the labels frozen thus far, including
+$S$ and the entire forward search. In the
+actual tree, for a block $I\subset D_f$ its basin consists of low
+labels outside $D_f$ whose first hit of $D_f$ along free arrows
+is in $I$ within $b'=\lfloor\eta' r\rfloor$ steps. The small
+constant $\eta'>0$ is chosen below. Call a full block good for
+landing if it has at least $c_1 b'\ell$ such
+starts. The basins of disjoint blocks are disjoint. More strongly,
+feeders to different blocks cannot meet before landing: after a
+meeting their first frozen hit would be the same.
+
+\begin{lemma}[First-hit test]\label{lem:basin}
+On $\good$, consider successful forward preparation and a union
+$I$ of $k$ designated disjoint blocks with
+$\sum_{i\in I}w_i\ge c_0|I|$, $|I|=k\ell$. The mass of these
+histories with a basin of size less than $c_1 b'|I|$ costs at most
+\[
+ C_{\eta'}j(1+n/(rm))\exp(-c|I|/b')
+\]
+in the count after \eqref{eq:code}. Here $c,c_1>0$ can be fixed
+independently of small $\eta'$. The designation is measurable at
+the end of the forward search in the filtration of
+Section~\ref{sec:selection}; it cannot use unexposed tree arrows,
+basin sizes or the probes below.
+\end{lemma}
+\begin{proof}
+For this test alone take $N_0=\lfloor c_2 n/(b')^2\rfloor$
+independent uniform-low starts, with small fixed $c_2>0$.
+Reject starts already frozen. Stop a probe on $D_f$, an earlier
+probe, a repeat, or after $b'$ transitions, freezing all new labels
+including truncated ends. A first hit on $I$ wins, even if an
+earlier probe ended at the same target. The temporary probe
+freezes do not redefine the basin.
+
+In the comparison experiment the avoidance set at a launch has
+size at most $|D_f|+2c_2n/b'$. By \eqref{eq:collision}, for
+sufficiently small $c_2$, conditional on the history before that
+launch the chance to reach each step still active is at least
+$1/2$. Here $b'/h+(b')^2/n+b'|D_f|/n=o(1)$. At each active
+transition the hazard into $I$ is at least $c_0|I|/n$ by
+\eqref{eq:walk}, including any heavy targets. Summing disjoint
+first hits gives conditional success probability at least
+$c b'|I|/n$. Therefore fewer than $c_3|I|/b'$ successes costs
+$e^{-c|I|/b'}$ by the indicator bound. There are
+$O_{\eta'}(n/r)$ extra draws. Apply Lemma~\ref{lem:completion}
+to the joint event of successful forward preparation, adequate
+weight and low probe count, changing $c$ for the square root.
+
+For the reverse comparison fix the \emph{whole true tree} and
+forward history, before sampling the probe starts. Every success
+must start in the true basin, even if many probes are rejected.
+For a small basin the expected number starting there is at most
+$C c_2 c_1 |I|/b'$. Choose $c_1$ small relative to $c_3/c_2$.
+By Markov's inequality the low-count event then has probability
+at least $1/2$. Hence the mass to be bounded is at most twice
+the low-count mass already estimated. This last conditional
+argument uses independent starts only, not fresh tree arrows.
+\end{proof}
+
+If the sum of terminal runs of bad landing blocks is at least
+$k$, some allocation of $k$ blocks to list ends gives only bad
+blocks. Enumerate all $\binom{2k-1}{k}$ weak compositions in
+advance, omitting impossible ones. For each fixed allocation the
+positional test gives adequate total weight. Basins add on disjoint
+blocks, so its union has a small basin if all those blocks are bad.
+Apply Lemma~\ref{lem:basin} to each union separately, with one probe
+batch per summand, not all batches in one forest.
+Since $\ell/b'\sim\tau u/\eta'$, take $\eta'$ small enough that even
+after the union bound the exponential factor beats $e^{-Aku}$.
+The probes bound the mass of a property of the tree; their auxiliary
+freezes play no role in the eventual routes.
+
+\subsection{The closing assignment and the degree constraints}
+Open a list if and only if its first good source block strictly
+precedes its last good landing block. Otherwise keep it whole.
+If the initial and terminal bad runs have lengths $a_i,b_i$
+in a list of $q$ full blocks, not opening implies
+$a_i+b_i\ge q-1\ge q_0-1$, even if one kind of good block is
+absent. Thus the number $k'$ of open lists satisfies
+\begin{equation}\label{eq:openlists}
+ (q_0-1)(k-k')\le\sum_i(a_i+b_i)<2k,\qquad k'>k/2 .
+\end{equation}
+For an open list keep the prefix through the chosen launch tail
+and the suffix from the chosen landing. In either case we retain
+at most $(a_i+b_i+3)\ell$ vertices, allowing two good blocks and
+a remainder. All lists together cost at most $5k\ell$ vertices;
+the untouched short interiors cost less than $q_0 k\ell$. Add $k$
+for the failed labels.
+
+The $k'$ sources and $k'$ destinations are now fixed given the tree
+and preparation, before opening any closing clocks. For each ordered
+pair take the cheapest closing-color point from the source's at least
+$cdr$ high exits to the destination's at least $c_1 b'\ell$ low starts.
+Every cell is eligible and off-diagonal, since the exits are frozen
+and the starts are not. The rectangles are disjoint: different
+sources have disjoint exits and different destinations disjoint
+basins. This holds also for pairing a list to itself.
+
+Conditional on structure and preparation, without imposing any
+failure of the competitor test, these minima are independent
+exponentials of rates at least $c_{\epsilon,A} d\ell r^2/n$:
+the constant includes the chosen $\eta'$ in $b'$. No corresponding
+closing point was tested, even on tree arcs where a dummy offer
+suffices. Solve the full minimum-cost bijection on this square.
+By entrywise coupling its price is stochastically bounded by
+\begin{equation}\label{eq:closing}
+    C_{\epsilon,A}\frac{n}{d\ell r^2}\mathsf C_{k'}
+        \le C'_{\epsilon,A}\frac{k\sqrt u}{L}\mathsf C_{k'} ,
+\end{equation}
+where $\mathsf C_{k'}$ is the raw optimum of a fresh rate-one
+square of size $k'$. By Lemma~\ref{lem:radial}, $k'\mathsf C_{k'}$
+is dominated by $\mathrm{Gamma}(2k'-1,1)$. Using its exponential
+moment at $1/2$, the probability of exceeding $\epsilon ku^2/(8L)$
+in \eqref{eq:closing} is at most
+$2^{2k'-1}e^{-c_{\epsilon,A} k'u^{3/2}}
+ =e^{-\Omega_{\epsilon,A}(ku^{3/2})}$
+by \eqref{eq:openlists}, also when $k=1$. For each fixed $A$ this
+is at most $e^{-Aku}$ eventually. Conditional on the completed
+tree and preparation this estimate is uniform. Multiply it by
+the total mass of preparations, at most the unrestricted code
+mass with $N=0$ in \eqref{eq:Znorm}.
+
+\head{Degree check.}
+Keep the edges of every intact interval and every unopened list.
+On an open list replace the outgoing edge of the launch tail and
+the incoming edge of the landing vertex. Retain the preceding
+prefix edges and the following suffix edges. Strict block order
+keeps the two parts disjoint, and the first and last vertices both
+survive. Thus every inter-list edge survives even at two adjacent
+openings. Each failure keeps its incoming and outgoing edges,
+including consecutive failures and a one-failure return.
+
+From each launch keep the branch to the assigned exit, its closing
+edge and the feeder to the assigned landing. Search interiors are
+disjoint across sources; within a search only one branch is used.
+Feeders avoid all search vertices and $S$ until the first hit, and
+feeders to different destinations are disjoint. Every used label
+therefore has one predecessor and one successor. Fix every unused
+label. This gives one legal permutation even when the new wiring
+creates cycles without failures.
+
+\head{Simultaneous budgets.}
+By \eqref{eq:forward} the number of changed rows is at most
+\[
+  (q_0+5)k\ell+k+k(\alpha Jr b_*+r+b'+O(1))
+            \le (2q_0\tau+\alpha+o(1))kL .
+\]
+The launch and closing endpoints account for only a bounded
+rounding allowance per route. Since $2q_0\tau+\alpha<1$, this
+integer count is within $\lfloor kL\rfloor$ eventually. Retained
+reduced prices sum to at most the candidate bill by nonnegativity,
+and feeder tree edges are free. On the very same event,
+the additional scaled price is at most
+\[
+ k\beta J b_*/r+\epsilon ku^2/(4L)
+      \le(\beta+\epsilon/4+o(1))ku^2/L
+      <(3/2+\epsilon)ku^2/L .
+\]
+The second term pays both all selected launches and the closing
+assignment. This contradicts badness of the candidate.
+
+\subsection{Selection cost and uniformity over caps}\label{sec:sum}
+Here is the accounting for Lemma~\ref{lem:completion}. Fix the
+lengths, wiring and marks. Every outside row queried in preparation
+or in a probe has already appeared as one of the following draws:
+\begin{itemize}
+\item a probe start or a growth proposal, uniform on low ranks or on
+all ranks, respectively, before filtering;
+\item a launch head, uniform on the remaining allowed set of size
+at least $cn$ given the minima and choices revealed so far;
+\item a parent, with mass at $v$ at most $s_v$ before the joint
+payment and parent reveal.
+\end{itemize}
+Since $s_v\ge1/n$, these cover both ends of every query at the
+required rates. Reservations are expanded without choosing a new
+tail. Count all draws, including terminals, discards and failed
+attempts. Each transferred test needs $O_A(n/r)$ additional draws,
+including at most one probe
+batch. The final choice of a feeder from a full basin is not a
+fresh draw in this comparison.
+Lemma~\ref{lem:completion}, the first-hit comparison and
+\eqref{eq:closing} therefore bound the extra factor multiplying
+\eqref{eq:code} by
+\[
+                C_A j(1+n/(rm)) e^{-Aku/2}.
+\]
+Here we used $\log(ej)\le j$ and may increase the initially requested
+exponent by a fixed factor. We have summed failures of sufficient
+constructions, not
+sampled an outside environment conditional on a selected plan.
+Substitution in \eqref{eq:sumlaw} with the two full-tree tests
+handled as above proves \eqref{eq:reconnect}.
+
+\head{Completion of the proof of Theorem~\ref{thm:interior}.}
+
+For $k\ge1$, $m^k(1+n/(rm))$ is nondecreasing, including at $k=1$.
+Replace it by its value at $M_0$. Sum the binomial in
+\eqref{eq:code} over $m\le M_0$ using $M_0^j/j!$. The remaining
+series $\sum_{j\ge1}j(M_0B_*)^j/(j!)^2$ is at most $e^{O(k)}$
+since $M_0B_*=O(k^2)$. The coverage factor $(M_0/n)^k$ cancels
+$h^k$ in \eqref{eq:translate}. Absorbing the translation cost on
+bad spacings by reducing $c$, the original localized error per cap
+is at most
+\begin{equation}\label{eq:uppererr}
+        e^{O(k)}\left[(1+h/r)e^{-Aku/2}+h^2e^{-cn/h}\right].
+\end{equation}
+
+Finally take a geometric grid of ratio $1+\xi$ on the window of
+Theorem~\ref{thm:interior}, extended one step past each endpoint.
+All estimates hold uniformly there: the minimum $u$ and the minimum
+$L/H$ both diverge. The spacing terms summed over $O_\xi(H)$
+points vanish. Since $\log(1+h/r)\le2u$ eventually, choose $A$
+large and sum the first term of \eqref{eq:uppererr} and
+\eqref{eq:lowererr} as geometric tails in $u$ starting at a
+diverging value. This works even for $k=1$; multiplying the worst
+error by the number of grid points need not work. Round down for
+an upper bound on $\Delta$ and up for a lower bound. Across one
+step the ratio of the larger to smaller comparison price is at most
+$(1+\xi)(1+\log(1+\xi)/u_{\min})^2$. Choose the slack and mesh
+small for any desired accuracy and then send the common localization
+error to zero. This proves Theorem~\ref{thm:interior}.

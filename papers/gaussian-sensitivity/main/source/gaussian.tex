@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,enumitem,booktabs}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{RGB}{22,52,85}
+\definecolor{teal}{RGB}{0,102,94}
+\definecolor{clay}{RGB}{159,63,25}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Gaussian sensitivity and critical rearrangements in random assignment},
+ pdfauthor={Jack Kenter},pdfsubject={Probability and combinatorial optimization}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\title[Gaussian sensitivity in random assignment]{Gaussian sensitivity and critical rearrangements\\ in random assignment}
+\author{Jack Kenter}
+\thanks{Independent researcher. Contact: \href{mailto:jackkenter.research@gmail.com}{\texttt{jackkenter.research@gmail.com}}.}
+\date{22 December 2026. Preprint, not peer-reviewed.}
+\subjclass[2020]{Primary 60C05; Secondary 05C80, 60G55, 90C27}
+\keywords{random assignment, sensitivity, disorder chaos, continuum random tree,
+Poisson weighted infinite tree, near-optimal matching}
+\begin{document}
+\raggedbottom
+\input{introduction}
+\input{finite}
+\input{critical}
+\input{switches}
+\input{tree}
+\input{transport}
+\input{window}
+\input{connection}
+\appendix
+\input{front}
+
+\section*{Computation and AI assistance}
+The companion archive \texttt{gaussian-calculation.zip} contains the
+integer calculation in Appendix~\ref{sec:front}. Run
+\texttt{python -B enclose.py} with Python~3; no external packages
+are needed. The six output lines are listed in \texttt{CERTIFICATE.md}.
+No simulation enters a proof.
+
+The author directed this research. Large language models contributed substantially to the
+mathematical exploration, proof proposals, computation, writing and
+adversarial review. The manuscript has not undergone independent
+human peer review.
+
+\input{references}
+\end{document}

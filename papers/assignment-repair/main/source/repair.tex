@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,mathtools,amssymb,amsthm}
+\usepackage{booktabs,array,xcolor}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{muted}{HTML}{526673}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black,
+  bookmarksnumbered=true,bookmarksopen=false,bookmarksdepth=2,
+  pdftitle={Repairing a random assignment after simultaneous failures: cost and disruption},
+  pdfauthor={Jack Kenter},
+  pdfsubject={Random assignment with simultaneous failures of optimal pairs},
+  pdfkeywords={random assignment, recourse, near-optimal matching, sensitivity analysis}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\op}{o_{\Pp}}
+\newcommand{\Op}{O_{\Pp}}
+\newcommand{\pto}{\xrightarrow{\Pp}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\iid}{\mathrm{iid}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\good}{\mathcal U}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\allowdisplaybreaks[2]
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\setlength{\emergencystretch}{1.4em}
+\setcounter{tocdepth}{1}
+\title[Repairing a random assignment]{Repairing a random assignment after simultaneous failures: cost and disruption}
+\author{Jack Kenter}
+\address{Independent Researcher}
+\email{jackkenter.research@gmail.com}
+\date{21 December 2026. Preprint, not peer-reviewed.}
+\subjclass[2020]{Primary 60C05; Secondary 05C80, 90C27}
+\keywords{random assignment, recourse, near-optimal matching, sensitivity analysis}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+In the minimum assignment of an $n\times n$ matrix of independent
+rate-one exponential costs, forbid $k$ uniformly sampled winning
+pairs simultaneously. How many rows change partners in the cheapest
+repair, and how much does it cost to change fewer?
+Write $p=k/n$, $h=p^{-1/2}$ and $H=\log(e/p)$.
+If $k\to\infty$ and $p\to0$, the cheapest repair changes order
+$\sqrt{nk}$ rows with high probability. In this regime, allowing a
+fixed fraction $\varepsilon>0$ more on the cost \emph{increase}
+reduces the minimum count to $(9/(4\pi^2\varepsilon)+o_{\Pp}(1))kH^2$.
+For every $1\le k=o(n)$, including a single failure, the least
+premium over the cheapest repair under a cap of $\lfloor kL\rfloor$
+changes is asymptotic in probability to
+\[
+                      \frac{3p}{2L}\log^2(h/L)
+\]
+uniformly on interior windows $H\ll L\ll h$.
+At the least premium, almost every changed row was untouched by
+the cheapest unconstrained repair. For an allowance of $c$ times
+that premium, with $c>1$ fixed, we determine the exponential
+growth rate of the number of distinct sets of these new rows.
+A fee per change gives asymptotically tight bounds on the minimum
+premium under a row cap and the minimum count under a budget.
+Choosing the cheapest repair reveals information about unused
+entries. We count all sufficiently cheap candidates instead and
+control the law of each outside search up to its stopping time.
+\end{abstract}
+\maketitle
+\tableofcontents
+\input{results}
+\input{translation}
+\input{selection}
+\input{counts}
+\input{construction}
+\input{pricing}
+
+\head{AI-assistance disclosure.}
+Under the author's direction, large language models contributed
+substantially to the research, including original proof proposals,
+computations, drafting, literature searches and adversarial review.
+This preprint has not undergone independent human peer review.
+\appendix
+\input{chart}
+\input{regions}
+\input{discounts}
+\input{poisson}
+\input{dynamic}
+\input{multiplicity}
+\input{exterior}
+\input{computation}
+\input{references}
+\end{document}

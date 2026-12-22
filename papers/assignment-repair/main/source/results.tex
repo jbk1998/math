@@ -1,0 +1,312 @@
+\section{Introduction and main results}\label{sec:intro}
+
+A minimum-cost assignment can be cheap to repair but expensive to
+preserve. If one winning pair fails, a swap may suffice to restore
+feasibility. Minimizing cost instead can replace partners along a
+long cycle. With several failures even the cycles are chosen jointly:
+two repairs that are cheap separately may need the same intermediate
+row. We ask how many changes the least expensive repair makes and
+how the answer changes when one can spend slightly more.
+
+The relevant budget is a fraction of the \emph{increment} over the
+original optimum. For instance, if the original plan cost 100 and
+the cheapest legal replacement costs 101, a five percent allowance
+permits a total of 101.05. Both optima use the same array.
+
+\subsection{Model and results}
+For $n\ge2$ write $[n]=\{1,\ldots,n\}$. Let
+$(Y_{ij})_{i,j\in[n]}$ be independent exponential random variables
+of mean one. Set $C(\tau)=\sum_i Y_{i,\tau(i)}$ for a permutation
+$\tau$, and let $\sigma$ minimize $C$. Given the array, sample a
+uniform $k$-subset $F$ of the rows. Equivalently sample the row set
+independently of the array. Forbid the cells $(i,\sigma(i))$ for
+$i\in F$ simultaneously. A legal repair $\tau$ is a permutation
+avoiding all these cells. Write
+\[
+ D(\tau)=C(\tau)-C(\sigma),\qquad
+ R(\tau)=\#\{i:\tau(i)\ne\sigma(i)\}.
+\]
+A cyclic shift of all winning columns is legal when $n\ge2$. Almost
+surely all permutation costs are distinct. Let $D_0,R_0$ denote
+the two statistics of the cheapest legal repair, called the
+\emph{ordinary repair}. For every legal plan write $E=D-D_0$ and put
+\begin{equation}\label{eq:cap}
+ \Delta(L)=\min_{R\le\lfloor kL\rfloor} E,\qquad
+ r(b)=\min_{E\le b}R,\qquad R_\varepsilon=r(\varepsilon D_0).
+\end{equation}
+The minima in \eqref{eq:cap} are over legal repairs; an empty
+minimum is infinite. The failures count towards $R$. The cap concerns the
+whole plan, not each cycle. A budget $b$ in $r(b)$ is an absolute
+premium, whereas $\varepsilon$ is a fraction of the realized bill.
+
+Throughout, $1\le k=k(n)=o(n)$ is deterministic. Write
+\[
+ p=k/n,\quad h=p^{-1/2},\quad H=\log(e/p),\quad
+ \widehat R=\frac{R_0}{kh},\qquad \widehat D=\frac{D_0}{p}.
+\]
+Probability includes the array and sample. High probability means
+probability tending to one, not confidence arbitrarily close to
+one with constants chosen for that confidence. We write
+$a_n\ll b_n$ for $a_n/b_n\to0$, and $\sim$ for convergence of ratios
+to one, in probability for random quantities unless specified.
+Relative limits require finite positive denominators with high
+probability, simultaneously over the stated range. Set undefined
+ratios to zero on the exceptional event.
+
+\begin{theorem}[The ordinary scale]\label{thm:ordinary}
+$\widehat D,1/\widehat D$ are tight, and $\widehat D\pto\pi^2/6$ if $k\to\infty$.
+For each fixed $A\ge0$ and $\eta>0$ there are $0<c<C<\infty$
+such that, with limiting lower probability at least $1-\eta$,
+\begin{equation}\label{eq:band}
+ c\sqrt{nk}\le R\le C\sqrt{nk}
+ \quad\text{for every repair with }\ E\le A p^{3/2}.
+\end{equation}
+When $k\to\infty$, constants depending only on $A$ suffice with high
+probability. In particular $\widehat R,1/\widehat R$ are tight for all sparse samples.
+\end{theorem}
+
+The assertion covers the optimizer and every repair within the
+specified premium. It does not identify a limiting coefficient,
+nor does it give fixed high-probability multiples for one failure.
+
+\begin{theorem}[Premium for a shorter repair]\label{thm:interior}
+For any deterministic $v,s\to\infty$, on nonempty windows,
+\begin{equation}\label{eq:interior}
+ \sup_{vH\le L\le h/s}
+ \left|\frac{\Delta(L)}{b(L)}-1\right|\pto0,
+ \qquad b(L)=\frac{3p}{2L}\log^2(h/L).
+\end{equation}
+The supremum includes real $L$. In particular the result holds
+for $k=1$ and for arbitrarily slow divergence of the endpoint ratios.
+\end{theorem}
+
+The coefficient $3/2$ applies to the premium, not the whole bill.
+The theorem makes no assertion at fixed multiples of $H$ or $h$.
+For example at $L=tH^2$ the premium has the same order as the
+ordinary bill, while at $L=\sqrt h$ it is much smaller.
+
+\begin{corollary}[Financial allowances and the count threshold]\label{cor:budget}
+For every $1\le k=o(n)$, uniformly for $\varepsilon$ in compact
+subintervals of $(0,\infty)$,
+\begin{equation}\label{eq:budget}
+ \widehat D\,\frac{R_\varepsilon}{kH^2}\pto\frac{3}{8\varepsilon}.
+ \qquad
+ \text{If also } k\to\infty,\quad
+ \frac{R_\varepsilon}{kH^2}\pto\frac{9}{4\pi^2\varepsilon}.
+\end{equation}
+For every sparse sample $R_\varepsilon/R_0\pto0$. Moreover, for a
+deterministic total row cap $M_n\ge0$,
+\begin{equation}\label{eq:captight}
+       \frac{\Delta(M_n/k)}{D_0}\pto0
+       \quad\Longleftrightarrow\quad
+       \frac{M_n}{kH^2}\longrightarrow\infty .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Uniformly on positive compact intervals of $t$,
+$\log(h/(tH^2))=(H-1)/2-2\log H-\log t$, hence
+$\Delta(tH^2)/p=3/(8t)+\op(1)$. Localize $\widehat D$ to a positive
+compact interval at arbitrary fixed confidence. For fixed
+$0<\delta<1$ test $t_\pm=(1\pm\delta)3/(8\varepsilon \widehat D)$.
+The smaller cap fails the budget and the larger passes, with an
+error tending to zero on the localization event, by uniformity.
+There is no independence assumption on $\widehat D$. Use the exact
+equivalence $R_\varepsilon\le\lfloor ktH^2\rfloor$ iff
+$\Delta(tH^2)\le\varepsilon D_0$. Remove localization and let
+$\delta\downarrow0$. The growing-sample constant and comparison
+with $R_0$ follow from Theorem~\ref{thm:ordinary} and $H^2/h\to0$.
+
+For \eqref{eq:captight}, if $M_n/(kH^2)\to\infty$, for each fixed $\varepsilon>0$
+the tightness of $R_\varepsilon/(kH^2)$ gives
+$R_\varepsilon\le M_n$ with high probability. Conversely if
+$M_n\le tkH^2$ on a subsequence for fixed $t>0$, then
+$\Delta(M_n/k)/p\ge\Delta(tH^2)/p\pto3/(8t)>0$ there.
+Tightness of $\widehat D$ rules out a vanishing relative premium.
+\end{proof}
+
+\head{Which rows change?}
+Let $S_0$ be the rows changed by the ordinary repair and
+$X(\tau)=\{i\notin S_0:\tau(i)\ne\sigma(i)\}$ the new rows
+used by a legal repair $\tau$.
+
+\begin{theorem}[New rows and the cost of limiting them]\label{thm:geometry}
+Uniformly on the windows of Theorem~\ref{thm:interior}, for fixed $0<x\le1$,
+\[
+ \min\{E(\tau): R(\tau)\le kL,\ |X(\tau)|\le xkL\}\sim b(L)/x .
+\]
+For fixed $c>1$ let $N_c^{\rm ext}(L)$ count the distinct sets
+$X(\tau)$ with $R(\tau)\le kL$ and $E(\tau)\le c\,b(L)$. Then uniformly
+on the same windows,
+\[
+ \frac{\log(1+N_c^{\rm ext}(L))}{k\log(h/L)}\pto 2(\sqrt c-1).
+\]
+\end{theorem}
+
+Thus almost every row changed by a cheapest capped repair is new.
+Limiting new rows to half the cap doubles the leading premium.
+
+\head{Prices and finite budgets.}
+At $n=16{,}384$, $k=128$, $h/H=1.93\ldots$ gives no scale separation.
+For $\varepsilon=0.05$ the leading count in \eqref{eq:budget}
+exceeds $n$ ($19{,}986$). Finite certificates instead bound the mean
+saving relative to $R_0$ on 32 instances at $29.99$--$30.31\%$
+(rounded outwards; Section~\ref{sec:finite}).
+
+\subsection{Relation to earlier work}
+\head{Prices of a failure.}
+The mean optimal assignment cost is $\sum_{j\le n}j^{-2}$
+\cite{LW,NPS}. Aldous \cite{Aldous} identifies the limiting cost
+and winning-edge law and proves asymptotic essential uniqueness.
+Each single exclusion costs the Vickrey payment less the edge cost.
+For total payment $V$, Chebolu, Frieze, Melsted and Sorkin
+\cite[Theorem~4]{CFMS} give $\E V\sim2\E C(\sigma)$, hence
+$\E[V-C(\sigma)]/n\sim\pi^2/(6n)$ for one uniform failure.
+Janson and Sorkin \cite[Remark~8.4]{JS} distinguish deleting an item
+from losing only its cheapest Poisson copy. Neither summing individual
+prices nor independently deleting entries models a joint reoptimization
+with precisely the chosen bans.
+
+\head{Geometry of near optima.}
+Penalizing old edges to find different low-cost solutions goes back
+to Aldous and Percus \cite{AP} and Pagnani, Parisi and Rati\'eville
+\cite{PPR}. Related numerical studies concern low-energy loops
+\cite{HM} and cutting a random selected edge in spatial dimer
+models \cite{dimer}. Resampling coordinates and counting well-separated
+near optima \cite[\S3.5]{CR} ask different questions from specifying
+the lost winners and controlling a sublinear number of changes.
+
+Paper~I \cite{Kenter} considers freely chosen changes with a
+\emph{lower} quota. Here the failures are prescribed and we
+impose an \emph{upper} quota. Kenter \cite{Kenter} and D'Ambrosio \cite{DA} obtained
+the cubic-order bounds and the same leading coefficient (size
+limit first) simultaneously and independently. Paper~I gives
+a relative equivalent throughout the moving window above the
+square-root scale. The cubic coefficient does not enter our
+results. Even granting $D_0=\Op(p)$, comparison
+with a free lower price of order $(R/n)^3$ would give only
+$R_0=\Op(np^{1/3})$, larger than the scale in
+\eqref{eq:band} by a factor of order $p^{-1/6}$.
+
+For feasibility, in \cite[Lemma~8.1]{Kenter} remove the failed winners and forbid
+the original permutation on newly inserted edges. At deficiency $r$
+the augmenting path inserts $O(\log(en/r))$ edges of cost at most
+$O(\log(en/r)/n)$ each. Summing the linear and squared logarithms
+separately gives $R=O(kH)$ and $D=O(pH^2)$ on one event of high
+probability, even for adversarial failures. The same orders follow
+independently from the proof of \cite[Lemma~6]{DA}. The expansion
+argument has antecedents in \cite[\S3.3]{Wastlund12};
+\cite[Lemma~3.2, (21)]{Shkrob} explicitly gives both orders
+for completion without a prescribed forbidden matching. That
+distinction matters here: unrestricted completion may simply
+restore the failed pairs. These comparisons are not inputs to
+our proofs. In particular $kH^2$ is not a threshold for feasibility.
+It concerns preservation of the \emph{first-order repair cost}.
+
+We adapt the coordinates \cite[\S3]{Kenter}, path contraction
+\cite[\S4.2, pp.~13--14]{Kenter} and disjoint paths
+\cite[\S5.3]{Kenter} of Paper~I. Compare the parallel rooted
+representation, exploration and paths of \cite[\S\S2--3, 5]{DA}.
+We give the proofs here. In particular we need a stopped comparison
+with joint payment and parent observations, not a fresh tree law
+conditional on a repair having won.
+
+\head{Constrained optimization.}
+With $\sigma$ fixed, overlap at least $n-\lfloor kL\rfloor$
+gives an incremental assignment \cite{SAO}, \cite[\S4]{Fischer}. Lagrangian
+bounds are classical \cite{Aggarwal,LV}. Unlike random problems
+with independent side costs or colors \cite{FPST,FT,BFP}, our
+change indicator depends on the optimum of the same matrix.
+Section~\ref{sec:pricing} measures error against the premium or
+count, not the total cost. Simultaneous allowable perturbations
+are studied in \cite{Michael}; we need an increase large enough
+to cancel nearly all the ordinary repair bill.
+
+\clearpage
+\subsection{Proof strategy and the coefficient}
+
+\head{Centering.}
+Raise the failed winning prices without dislodging the optimum.
+Every legal excess falls by the same amount. Section~\ref{sec:shift}
+finds the largest safe increase; only $\Op(p^{3/2})$ of the ordinary
+bill remains.
+
+\head{Counting.}
+A fixed plan moving $m$ rows covers all failures with probability at most
+$(m/n)^k$. Count all plans passing a price test, not just the winner.
+Lemma~\ref{lem:completion} charges every search observation, even a rejected trial.
+
+\head{Why the reciprocal of $2/3$?}
+Alternate free paths and paid jumps. From the biased end of a long
+comparison walk, a uniform destination is eligible with probability
+$\gamma=2/3+o(1)$ by \eqref{eq:elig}. Allocating $m$ positions
+and scaled money $B$ among $j$ jumps suggests weights
+$(\gamma m B)^j/(j!)^2$, hence growth like $\exp(2\sqrt{\gamma m B})$.
+At $m\le kL$ a translation of width $1/L$ costs $(CL)^k$,
+leaving $C^k(L/h)^{2k}$ after coverage. Balancing exponents gives
+\[
+       \sqrt{\gamma kL B}=k\log(h/L),\qquad
+       B/n=\gamma^{-1}(p/L)\log^2(h/L).
+\]
+Section~\ref{sec:count} sums over all lengths, including short climbs.
+For construction, width $1/h$ and $m=O(kh)$ cancel the translation
+cost up to $\exp(O(k))$. Section~\ref{sec:build} reconnects the pieces
+by growing exits, finding entrances and solving a square assignment.
+
+\head{Proof map.}
+Read Sections~\ref{sec:shift}--\ref{sec:build} first with the chart
+and Proposition~\ref{prop:center} as inputs.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Chart and centering &
+ \ref{app:chart} $\to$ \S\ref{sec:selection};
+ \quad \S\ref{sec:selection}, \ref{app:chart}--\ref{app:dynamic} $\to$
+ Proposition~\ref{prop:center} \\
+Ordinary count &
+ \S\S\ref{sec:shift}--\ref{sec:count} $\to$ Theorem~\ref{thm:ordinary}\\
+Shorter repairs &
+ Exclusion (\S\ref{sec:count}) + construction (\S\ref{sec:build})
+ $\to$ Theorem~\ref{thm:interior} $\to$ Corollary~\ref{cor:budget}\\
+New rows &
+ \ref{app:many} (multiplicity) + \ref{app:exterior} (overlap)
+ $\to$ Theorem~\ref{thm:geometry}\\
+Prices and switches &
+ Theorems~\ref{thm:ordinary}--\ref{thm:interior} $\to$ \S\ref{sec:pricing};
+ switching also uses \ref{app:exterior}; computation in \ref{app:computation}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\begin{minipage}{\linewidth}
+\small
+\noindent\textbf{Notation.}\par\smallskip
+\noindent\begin{tabular}{@{}p{.21\linewidth}p{.74\linewidth}@{}}
+\toprule
+$F,\ k,\ p$ & Failed rows, their number, and $k/n$.\\
+$h,\ H,\ u$ & $1/\sqrt p$, $\log(e/p)$ and $\log(h/L)$.\\
+$D,\ R;\ D_0,R_0$ & Extra cost and count; subscript zero denotes the ordinary repair.\\
+$E,\ \Delta(L),\ b(L)$ & Premium $D-D_0$, its minimum at cap $kL$, and its equivalent.\\
+$r(b),R_\varepsilon$ & Least count at premium budget $b$ or $\varepsilon D_0$.\\
+$\widehat R,\widehat D$ & $R_0/(kh)$ and $D_0/p$.\\
+$P_i,\ G_i$ & Winning price and single-ban increment, multiplied by $n$.\\
+$Q_F,\ W$ & Sum of scaled quotes and maximum matched discount.\\
+$U,\ o,\ T$ & Ranked potentials, root rank and tree directed to the root.\\
+$\kappa_i,\ K,\ \pi$ & Eligible prefix size, comparison kernel and stationary law.\\
+$w_i,\ \mu;\ s_i,\ y_i$ & Prefix survival from 1, its mean; $K(i,1)$ and $ns_i$.\\
+$S,\ m,\ j$ & Moved set of a candidate, its size and its number of jumps.\\
+$S_0,\ X(\tau)$ & Ordinary moved set and rows moved by $\tau$ outside $S_0$.\\
+$V(f),E_f,R_f$ & Priced minimum, real premium and count at fee $f$.\\
+\midrule
+$\mathsf Q,\mathsf T,Z$ & Comparison law, weighted chart measure and density bound (\S\ref{sec:selection}).\\
+$r,\ell,b'$ & Walk scale, block length and feeder depth (\S\ref{sec:build}).\\
+$J,g,K_*$ & Batch depth, growth factor and truncation (\S\ref{sec:build}).\\
+$L_A,w,d$ & Reference cap per failure, $\log(h/L_A)$ and shared runs (\ref{app:exterior}).\\
+$\mathsf J,\mathsf P,\mathsf G$ & Jump kernel, step weights and weighted path sum (\ref{app:exterior}).\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\noindent Logarithms are natural. Statements and decisions use raw
+prices; scaled prices in proofs are $n$ times as large.
+Constants $c,C$ may change; subscripts indicate dependence.
+\end{minipage}\par

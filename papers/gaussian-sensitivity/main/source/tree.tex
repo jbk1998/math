@@ -1,0 +1,490 @@
+\section{Fixed noise and the origin of the coefficient}\label{sec:tree}
+
+\begin{theorem}\label{thm:tree}
+For each fixed $0<t\le1$ there is a deterministic $q(t)$ such that
+\[
+ d(\sigma_{t/n},\sigma)\longrightarrow q(t)
+ \quad\text{in probability and in }L^1,\qquad
+ \lim_{t\downarrow0}\frac{q(t)}{t^{2/3}}
+ =\int_0^\infty H(z)(1-H(z))\,dz=c_{\rm G}.
+\]
+\end{theorem}
+
+The limits here are ordered. We first put both matchings on the same
+Poisson weighted infinite tree (PWIT), in the sense of \cite{Aldous}.
+Then we identify the scale and law of the difference of the two tree
+messages. The two messages do \emph{not} have the same law. Symmetry
+of the scaled difference will follow only in the limit.
+
+\subsection{The two recursions}
+Use lengths $w=nY$ and noisy costs $c=w+tg$, where $g$ is the
+corresponding entry of $G$. On the tree, independently at each vertex,
+the child edges carry a rate-one Poisson process of lengths $w_i>0$
+with independent standard normal marks $g_i$. Write $\phi,\Phi$ for
+the normal density and distribution function. Consider the joint update
+\begin{equation}\label{eq:tree-rde}
+ x=\min_i(w_i-x_i),\qquad f=\min_i(w_i+tg_i-f_i),
+\end{equation}
+where the child pairs are independent copies of the output pair,
+independent of the incident process. Write $L(v)=(1+e^{-v})^{-1}$
+and $\mu(dv)=L(v)(1-L(v))\,dv$. The first coordinate will have law
+$\mu$. This law is preserved by the first update, since
+$\E(v+x)_+=\log(1+e^v)$ and the survival is the Poisson void probability.
+For $t>0$ the second update applied to $\mu$ gives survival at zero
+$\exp\{-\E(x-tg)_+\}<1/2$, by strict increase of the expectation
+of the positive part under independent Gaussian smoothing.
+
+\begin{lemma}\label{lem:tree-fields}
+There are solutions of \eqref{eq:tree-rde} with uniformly exponential
+tails for $0\le t\le1$. In their recursive construction each coordinate
+is measurable from its own cost tree. As $t\downarrow0$,
+$U=f-x$ tends to zero in every finite positive moment.
+\end{lemma}
+\begin{proof}
+First clip the second output to $[-D,D]$, $D>0$. Laws with first
+marginal $\mu$ and this second-coordinate bound form a compact convex
+set in the weak topology. The update is continuous: to test minima
+below a fixed level the expected number of relevant points with
+$w>K$ tends uniformly to zero by the logistic and normal tails.
+On the bounded interval the list is finite and one may include
+the test level as a sentinel. Upper truncations can be removed by
+comparison with the candidate at the shortest edge. Thus the
+Schauder--Tychonoff theorem gives a fixed law.
+
+With a fresh normal $g$ put $I(v)=\E(v+f-tg)_+$ and $a=I(0)$.
+For $|v|<D$, $\PP(f>v)=e^{-I(v)}$. For $v>0$,
+$I'(v)\ge\PP(f>0)/2=e^{-a}/2$ almost everywhere. Consequently
+\[
+ \E f_+\le\int_0^\infty \exp(-a-ve^{-a}/2)\,dv=2,
+ \qquad a\le 2+\E|g|.
+\]
+This bounds the upper tail exponentially, uniformly in $D,t$;
+$\PP(f<-v)\le I(-v)$ for $0<v<D$ gives the same lower-tail bound
+by integration of the upper tail and Gaussian decay. Strict tails
+beyond the clip vanish. We can now let $D\to\infty$ along a weakly
+convergent subsequence: the same distant-point truncation works
+uniformly by these bounds, and both unclipped minima are tight
+(the lower tails by the expected candidate counts). This also proves
+passage through the recursion as $t\downarrow0$. A limiting second
+survival then satisfies
+$S(v)=\exp\{-\int_{-v}^\infty S(y)\,dy\}$, whence
+$S'(v)=-S(v)S(-v)$ and $S(v)+S(-v)=1$ by differentiation and
+the boundary limits. Thus $S=1-L$.
+
+We give the shared-innovation uniqueness test for each marginal
+separately; compare the endogeny criterion of \cite{AB} and the
+logistic case of \cite{Bandy}. The integral proof for logistic
+messages appears in both \cite[\S9.1]{PaperI} and \cite[\S12.3]{DA}.
+Here we need it also for signed costs. For the second marginal the cost
+intensity is $\rho_t(c)\,dc$, with $\rho_t(c)=\Phi(c/t)$ for $t>0$;
+use $\rho_0(c)=\mathbf 1_{\{c>0\}}$ for the original marginal.
+Put $\mathcal K_t h(v)=\int_{\R}\rho_t(v+y)h(y)\,dy$.
+For the corresponding survival and density,
+\[
+ S=e^{-\mathcal K_t S},\qquad p=-S'=S\mathcal K_t p.
+\]
+Indeed the void exponent integrates the survival over possible
+costs, and its derivative is the probability that $v+f-tg>0$
+(with the respective scalar input), giving the second identity.
+In particular $0<p\le S$; the support is unbounded above since the
+void exponent is finite at every level.
+
+For two copies of this same marginal satisfying a joint fixed point
+with identical incident costs, let
+$\delta(v)=S(v)-\PP(f_1>v,f_2>v)$. The union of the two forbidden
+candidate sets gives
+\[
+ \delta=S(1-e^{-\mathcal K_t\delta})\le S\mathcal K_t\delta.
+\]
+Multiply by $p/S$ and integrate. By symmetry of the kernel and
+Tonelli the two integrals agree and are at most $\int p=1$.
+Strict inequality wherever $\mathcal K_t\delta>0$ forces
+$\delta=0$ almost everywhere, hence everywhere by continuity.
+Thus the copies agree. This applies in particular to any joint
+limit at zero noise. The moment conclusion follows by the tail bounds.
+
+To construct the upward messages, start with independent fixed-law
+pairs at depth $m$ and recurse toward the root. Consistency as $m$
+increases gives the infinite process. For either scalar coordinate
+the children can be ordered by its own costs: there are finitely many
+below any level, and reordering leaves the descendant processes
+independent and identically distributed, independent of the list.
+Take two conditionally independent replicas given this scalar cost
+tree. Conditional resampling factors over descendant trees, since the
+branches including their upward fields are independent before
+conditioning and independent of the incident list. The replicas
+therefore satisfy the preceding bivariate test. Their equality makes
+the conditional law a point mass. This holds at every descendant;
+in particular the original fields are independent of the normal marks.
+No uniqueness across different candidate noisy marginal laws is needed.
+\end{proof}
+
+\subsection{Optimality on the marked tree}
+Give the root a fair bipartite color. Invariance means that the expected
+sum of a nonnegative test over root incidences is unchanged on reversing
+the distinguished edge and rerooting, with all marks carried along.
+Compute outward messages recursively, omitting the receiving neighbor
+in each minimum. Poisson insertion gives the incidence law:
+$dw\,\phi(g)\,dg$ times two independent half-trees with opposite root
+colors, with all other messages recovered from the two sides and the
+joining edge. This proves invariance. Moreover each directed message
+is almost surely the measurable function of the corresponding side
+from Lemma~\ref{lem:tree-fields}, by this same incidence identity.
+Thus these messages may be added to any invariant marking on the
+observable tree without losing reversal. Root assertions of probability
+one propagate to all vertices by reversal on bounded length cutoffs
+and countable exhaustion.
+
+Fix either scalar cost, denoted here by $c$. Each vertex $i$ chooses
+the smallest incoming score $c_{ij}-m_{j\to i}$, where $m$ is the
+corresponding message. The first two scores $a_i<b_i$ are distinct
+and integrable: at the root the number through level $v$ is Poisson
+with mean $I(v)$ for that marginal, exponentially small on the left
+and growing at least linearly on the right. Selection is mutual since
+the test is $c_{ij}<m_{i\to j}+m_{j\to i}$. Hence we have a perfect
+matching. Use the two-score potential $\alpha_i=(a_i+b_i)/2$
+as in \cite[\S9.3]{PaperI}; compare \cite[\S12.2, (44)]{DA}.
+On selected edges
+$c_{ij}=a_i+b_j=a_j+b_i$; on other edges
+$c_{ij}\ge b_i+a_j,b_j+a_i$. Thus
+\[
+ c_{ij}\ge\alpha_i+\alpha_j,
+\]
+with equality precisely on selected and mutually second edges.
+Reversal gives expected selected cost $2\E\alpha_{\rm root}$ and
+the same lower bound for every invariant perfect matching. Even the
+sum of all incident negative parts is integrable, since
+$\int_0^\infty\E(w+tg)_-\,dw<\infty$.
+
+For uniqueness we adapt the branch insertion of
+\cite[Section~18]{PaperI};
+here the scalar omitted-edge message alone must be preserved.
+The equality graph has degrees one or two. For a one-ended infinite
+path the root probabilities of being at distances $j$ and $j+1$
+from its endpoint agree by reversal between these levels. All are
+therefore zero, excluding such paths everywhere. Suppose the root
+$i$ lies on a doubly infinite path with positive probability, and let
+$j$ be its mutual second neighbor. Insert a new independent branch
+at $i$ with incoming score strictly between $a_i$ and $b_i$.
+The set of such insertions has positive intensity since the incoming
+message has unbounded upper support and the edge cost has positive
+density on positive intervals. By exhaustion some finite $K$ gives
+positive probability of the event with a fresh length uniform on
+$(0,K)$ and independent normal mark and subtree. Before imposing
+the score test this insertion gives a law absolutely continuous
+relative to the original one, with density the number of root lengths
+through $K$ divided by $K$, by Poisson insertion with entire branches
+as marks. Recompute outward messages. The message $i\to j$ is still
+$a_i$, so all choices and second choices on the $j$ side persist,
+but $j$ is no longer second at $i$. This makes $j$ the endpoint of
+a one-ended infinite path, a contradiction. Thus the equality graph
+consists of finite paths. Any invariant optimum must have zero slack
+almost surely, and the perfect matching of each such path is unique.
+
+\subsection{Transfer with signed costs}
+Root the finite graph uniformly over both colors. At bounded original
+length cutoff and depth, neighborhoods converge to the marked PWIT,
+and empirical averages of bounded local tests converge in probability
+to their tree means. Indeed the one- and two-root exploration couplings
+of \cite[Lemma~8.2]{PaperI} allow identical independent normals on
+coupled edges. Incident sums of bounded terms are allowed by the
+uniform second moment of the cutoff degree.
+
+For nonnegative single-edge tests the expected incident sum is bounded
+by integration against $dw\,\phi(g)\,dg$, since $n$ times the length
+density is $e^{-w/n}$. In particular the incident sums of $c_-$
+and $(w/2+tg)_-$ have uniformly bounded second moments (integrate
+both powers and use independence), and their expected tails beyond
+$w>K$ vanish uniformly. The minimum average original cost has bounded second moment by
+Atashbar's radial Gamma bound \cite[\S18, Proposition~18]{Atashbar};
+see also \cite[Proposition~5.2]{PaperI}. Testing the original
+matching on the noisy array adds an independent centered normal of
+variance $t^2/n$ to that average.
+Thus the positive part of the noisy minimum average is uniformly
+integrable. Also $w/2\le c+(w/2+tg)_-$ bounds the expected original
+partner length of the noisy optimum by a constant. For either matching
+the partner escapes cutoff $K$ with probability $O(1/K)$.
+
+We next bound the limsup of the expected minimum average by the tree
+optimum, for either cost. Keep tree matching edges only if $w\le K$
+and $|c|\le K$. The expected deficit and omitted absolute cost tend
+to zero. At fixed $K$, approximate the retained indicator in incidence
+$L^1$ by symmetric binary local tests retaining these cutoffs.
+Indeed the incidence measure on $w\le K$ is finite; increasing bounded
+neighborhoods generate the observable tree, so take conditional
+expectations, symmetrize and threshold at $1/2$. We can use continuity
+sets for the finite-neighborhood law by regularity, symmetrizing
+by intersection with their reversals. Drop every edge touching a
+vertex of load $l\ge2$. There $l\le2(l-1)$ and the excess load is
+bounded by the incident error count. By reversal the expected number
+of deleted incidences at the root is at most four times the expected
+error count. Each error costs at most $K$. We thus have local partial
+matchings of arbitrarily small expected deficit and average cost
+arbitrarily close to the tree value, with the corresponding empirical
+bounds in probability on finite graphs.
+
+Complete a partial matching missing $un$ pairs using only new edges
+with $g\le0$. The simultaneous expansion proof of
+\cite[Lemma~8.1]{PaperI} applies with thresholds doubled:
+at $2000\log(en/j)$ the independent cheap-edge probabilities after
+thinning are at least $500\log(en/j)/n$ for large $n$, the lower
+bound used there. Thus with probability tending to one, uniformly
+over partial matchings, both the fraction of rows touched and the
+sum per row of positive costs of newly inserted edges are at most
+$C\int_0^u\log^2(e/v)\,dv$. There is no conditioning on the partial
+matching. Comparing initial and final edges, loss from deleting
+negative costs is at most $D$ times the touched fraction plus the
+row average of incident sums of $c_-\mathbf 1_{\{c_->D\}}$.
+The latter tends to zero in expectation uniformly as $D\to\infty$.
+Choose $D$ first and then the deficit tolerance. On exceptional events
+use uniform integrability of the positive part of the minimum.
+This proves the asserted limsup.
+
+Along any subsequence take a further joint rooted limit with both
+binary matching marks. This uses tightness at each bounded depth
+and cutoff, finitely many mark patterns at bounded size, and diagonal
+exhaustion; length ties and cutoff boundaries are null. Reversal
+passes by the degree second moment. The partner bounds give perfect
+matchings at the root and hence everywhere. The expected signed cost
+of each limit is at most the corresponding liminf along the extracted
+subsequence: first bound the
+positive cost and original length, pass negative parts using the
+uniform moment and tail bounds, then increase cutoffs. The tree dual
+and the limsup now force equality. Both limit markings are therefore
+the unique optima on the \emph{same} marked tree.
+
+Let $q(t)$ be their root disagreement probability. To see concentration,
+use the local approximations above to predict the two finite partners,
+counting missing predictions as errors. At fixed cutoffs joint local
+convergence gives convergence of expected incident errors against the
+actual marks, using the continuity sets above and degree truncation;
+partners beyond the cutoff contribute $O(1/K)$. Thus the expected
+error fraction can be made arbitrarily small. Empirical disagreement
+of the predictions concentrates by the two-root calculation, and
+Markov's inequality removes the prediction errors. The disagreement
+fraction is identical on the two colors. This proves the first
+assertion of Theorem~\ref{thm:tree}, including $L^1$ by boundedness.
+
+\subsection{The scale of the message difference}
+We adapt the close-second estimate and stationary averaging in
+\cite[\S\S10.1--10.2]{PaperI}. Compare also D'Ambrosio's treatment
+of an edge surcharge \cite[\S13, (53), Lemmas~18--19]{DA}.
+The key change is visible after two updates: instead of a translation
+of the threshold we get Gaussian smoothing. Its leading term is a
+second derivative, not a first derivative.
+
+By insertion with two independent copies of \eqref{eq:tree-rde}
+and a fresh normal $g$,
+\begin{equation}\label{eq:tree-disagreement}
+ q(t)=\E\big[(f_1+f_2-tg-(x_1+x_2)_+)_+\big].
+\end{equation}
+Indeed this integrates the interval of positive lengths selected
+by the new test but not the old. Write $R_t$ for the increase in
+expected original partner length. By the old dual it equals the
+expected old slack of the new edge. By the new dual, since the
+old partner has mean mark zero,
+\begin{equation}\label{eq:tree-slack}
+ 0\le R_t\le -t\E g_{\rm new}
+ =t\int_0^\infty\E\phi((f_1+f_2-w)/t)\,dw\le t^2.
+\end{equation}
+The equality integrates the normal mark below the selection threshold.
+Absolute integrability follows from finiteness of
+$\E[|g|(f_1+f_2-tg)_+]$ and $\E[(f_1+f_2-tg)_+^2]$.
+
+Initially take
+\[
+ b=\max(t^{2/3},\E U_+),\qquad A=U/b,\qquad \gamma=t/b.
+\]
+Both $b$ and $\gamma$ vanish. Call the old minimum $x$ the type.
+Conditional on $x$, the winning child's type has kernel
+\[
+ K(x,dy)=\frac{\mathbf 1_{\{y>-x\}}\mu(dy)}{L(x)}.
+\]
+Independently, competitors of gap $r>0$ and type $y$ have Poisson
+intensity $\mathbf 1_{\{y>-x-r\}}\mu(dy)\,dr$. These statements
+follow by changing variables from lengths to old scores and taking
+the first point. Conditional on their types, the children retain
+their independent conditional increments, and the incident marks
+are fresh normals. The kernel is reversible for
+$\nu(dx)=2L(x)\mu(dx)$. Subscripts on probabilities or expectations
+change only the distribution of the indicated parent type.
+
+\begin{lemma}\label{lem:tree-tail}
+For $128b\le s\le1$ and all sufficiently small $t$,
+\begin{equation}\label{eq:tree-tail}
+ \PP_\nu(U>2s)\le C t^2/s^3.
+\end{equation}
+The variables $A$ are uniformly integrable as $t\downarrow0$ under
+both $\mu$ and $\nu$.
+\end{lemma}
+\begin{proof}
+Insert an edge of length $w=x+y+r>0$, $r>0$, between independent
+environments of types $x,y$. Write $D_x,D_y$ for the gaps between
+their first and second old scores before insertion. The edge is
+old-unselected and its slack after insertion is
+\[
+ r-\tfrac12\{\min(r,D_x)+\min(r,D_y)\}.
+\]
+Use $U_x>2s$, $s/2<r<s$, $g\le0$ and
+$\max(1,1-x)\le y\le\max(1,1-x)+1$. We show that conditional on
+such $y$, the event $D_y\le s/4,\ U_y\ge-s/4$ has probability at
+least $cs$ for an absolute $c>0$.
+
+For a generic child put $B=U_i-tg_i$, so $\E B_+\le2b$.
+The winning child's probability of $B>s/4$ is at most
+$8b/(sL(y))\le16b/s$. Among the competitors of gap $v$ forbid
+$B>v+s/4$, of total intensity at most $\E(B-s/4)_+\le2b$.
+Require a competitor with $0<v<s/4$ and $B\le s/4$, of intensity
+at least $(s/4)(1/2-8b/s)$ since $L(y+v)\ge1/2$. These disjoint
+Poisson tests and the winner test are independent given $y$.
+Together they give a close second and keep every new score above
+or at $y-s/4$, proving the claim.
+
+The inserted edge is now selected since $r<U_x+U_y-tg$ and has
+slack at least $s/8$. The indicated interval of $y$ has $\mu$-mass
+at least $cL(x)$ by the logistic density. Integrating in $r$ and
+over the marks yields
+$c s^3\PP_\nu(U>2s)\le R_t$, proving \eqref{eq:tree-tail} by
+\eqref{eq:tree-slack}.
+
+For any event $E$ split at $L(x)=v$ to get
+$\PP_\mu(E)\le v+\PP_\nu(E)/(2v)$. Since $t^2\le b^3$,
+\[
+ \PP_\mu(A>z)\le C z^{-3/2}\quad(256\le z\le2/b),\qquad
+ \PP_\mu(U>2)=O(b^{3/2}).
+\]
+For $j=1,2$, H\"older's inequality and the uniform moments of $U$
+give $\E_\mu[U_+^j;U>2]=O(b^{(3/2)(1-1/p)})=o(b)$ for $p>3$.
+Integration up to $2/b$ and these bounds beyond it prove uniform
+integrability of $A_+$ and $b\E_\mu A_+^2=o(1)$.
+
+For the lower tail use the old winner and a union bound over competitors:
+\[
+ \PP_\mu(A<-z)\le\PP_{\mu K}(A-\gamma g>z)
+       + b\E_\mu(A-\gamma g-z)_+,\qquad z>0.
+\]
+The density $d(\mu K)/d\mu=-\log(1-L(y))$ is in every finite
+$L^p(\mu)$. Thus the upper tail of $A$ under $\mu K$ is
+$O(z^{-9/8})$ on the same range by H\"older with power four.
+Beyond it, the expectation of $A_+$ is $o(1)$: apply H\"older
+to the density, $U_+$ and $\mathbf 1_{\{U>2\}}$ with exponents
+$16,16,8/7$, then divide by $b$. Hence $(A-\gamma g)_+$ is
+uniformly integrable under $\mu K$. The second term in the last
+display integrates over $z>0$ to at most
+$b(\E_\mu A_+^2+\gamma^2)=o(1)$. This controls the negative part
+as well, and $d\nu/d\mu\le2$ transfers both conclusions.
+\end{proof}
+
+\subsection{Projection onto the stationary type law}
+Take any subsequence along which $(x,A)$ converges weakly and
+$t^2/b^3\to\theta\in[0,1]$; such extractions are possible by
+Lemma~\ref{lem:tree-tail}. Put $h_t(x,z)=\PP(A>z\mid x)$.
+Let $S_\gamma$ convolve in $z$ with a centered normal of standard
+deviation $\gamma$, let $Rh(z)=h(-z)$, and put $P=KS_\gamma R$.
+Relative to $x$ in units of $b$, the winner contributes
+$\gamma g-A_i$ and each competitor contributes $r/b+\gamma g-A_i$.
+Thus the conditional minimum has survival
+\begin{equation}\label{eq:tree-winner}
+ \begin{aligned}
+ h_t&=T_t(1-P h_t),\qquad T_t=e^{-bJ_t},\\
+ J_t(x,z)&=\int_0^\infty
+ \PP_\mu(y>-x-bv,\ A-\gamma g>v-z)\,dv .
+ \end{aligned}
+\end{equation}
+Here $y$ is the type paired with $A$. Gaussian smoothing removes
+threshold ties, and $J_t\le |z|+1+\gamma\E|g|$.
+
+Let $h(x,z)$ denote the conditional survival in the weak limit.
+At each continuity level of the limiting marginal, $h_t(\cdot,z)$
+converges against bounded continuous type tests, hence all $L^1(\mu)$
+tests by density. This also holds along levels converging to that level
+by squeezing. Applying it to the kernel density for each fixed $x$,
+then integrating over the normal, gives $Ph_t(x,z)\to Kh(x,-z)$
+for almost every $z$. Hence \eqref{eq:tree-winner} gives
+$h=1-KRh$ almost everywhere and so $h=K^2h$. In coordinates
+$u=L(x)$ the kernel samples uniformly from $[1-u,1]$. The first
+sample exceeds $1/2$ with probability at least $1/2$, so $K^2$
+dominates half of Lebesgue measure restricted to $[1/2,1]$.
+This contracts essential oscillation by a factor at most $3/4$.
+Thus the limiting increment is independent of type. For the rest of
+this proof write $H$ for its survival function, still to be identified
+with the profile in Section~\ref{sec:intro}. Then $H(-z)=1-H(z)$
+almost everywhere. In particular
+the limiting law is symmetric even if it has atoms.
+
+Set $M(z)=\int_z^\infty H(v)\,dv$ on the whole line. Then
+\[
+ J_t(x,z)\longrightarrow L(x)M(-z).
+\]
+Indeed on a bounded integration interval the type boundary has zero
+mass and only countably many levels can be atoms. Above $V$ the
+discarded integral is bounded by $\E_\mu(A-\gamma g+z-V)_+$,
+uniformly small by Lemma~\ref{lem:tree-tail}.
+
+Put $E_t=(T_t-1)(1-Ph_t)$. Iterating
+$h_t=1-Ph_t+E_t$ once gives
+\begin{equation}\label{eq:tree-iterate}
+ h_t-K^2 S_\gamma^2 h_t=E_t-P E_t .
+\end{equation}
+We have $E_t/b\to-L(x)M(-z)H(z)$ almost everywhere and
+$|E_t|/b\le |z|+C$. Integrate \eqref{eq:tree-iterate} against
+$\nu(dx)\psi(z)\,dz/b$ for smooth compactly supported $\psi$.
+By stationarity the left test becomes
+\[
+ \frac{\psi-S_\gamma^2\psi}{b}\longrightarrow-\theta\psi''
+ \quad\text{in }L^1(dz).
+\]
+Indeed the variance is $2\gamma^2$ and the integrated third-order
+Taylor remainder after division is $O(\gamma^3/b)=o(1)$.
+On the right the test against $E_t/b$ is $\psi-RS_\gamma\psi$,
+converging to $\psi-R\psi$ in $L^1((1+|z|)\,dz)$ by translation
+continuity and Gaussian moments. These bounds justify the limits
+without differentiating the finite-noise tails. Since
+$\int L\,d\nu=2/3$, we obtain in distributions
+\begin{equation}\label{eq:tree-projection}
+ \theta H''=\tfrac23\{H(z)M(-z)-(1-H(z))M(z)\}.
+\end{equation}
+
+If $\theta=0$, eventually $b=\E U_+$ and uniform integrability gives
+$M(0)=1$. But \eqref{eq:tree-tail} at $s=bz/2$ implies bounded
+positive support in the limit: for fixed $z>256$ the bound is
+$O(t^2/(b^3z^3))$, and the limit under $\nu$ is the same by type
+independence. Equation~\eqref{eq:tree-projection} would give
+$H=M/(M+M(-z))\le M$ almost everywhere on $z\ge0$, since
+$M(-z)\ge1$. Thus $M'\ge-M$, contradicting bounded support.
+By subsequence contradiction $b=O(t^{2/3})$.
+
+Repeat the extraction with $b=t^{2/3}$, redefining $A,\gamma$
+accordingly. Uniform integrability persists by the bounded ratio,
+the bound on $J_t$ remains linear with a changed constant, and now
+$\theta=1$. The locally bounded right side of
+\eqref{eq:tree-projection} gives $H$ a locally $C^1$ representative
+by two integrations, then a $C^2$ one by the equation. Right continuity
+identifies the survival everywhere. Thus $H(0)=1/2$ and
+$M(-z)=z+M(z)$ for $z\ge0$. By \eqref{eq:tree-tail} and the bounded
+scale ratio, $H(z)=O(z^{-3})$ for large $z$, so $zM(z)\to0$.
+This last condition matters: integration of
+\eqref{eq:tree-projection} gives
+\[
+ H'=k-\tfrac23 M(z)(z+M(z)).
+\]
+Since $H$ tends to zero and its derivative now tends to $k$, we
+must have $k=0$. Hence $M$ satisfies \eqref{eq:front}, and
+Lemma~\ref{lem:profile} removes the subsequence dependence.
+
+Finally divide \eqref{eq:tree-disagreement} by $b=t^{2/3}$.
+The integrand is bounded by the uniformly integrable
+$(A_1+A_2-\gamma g)_+$. Off $x_1+x_2=0$ its limit is
+$\mathbf 1_{\{x_1+x_2>0\}}(A_1+A_2)_+$, where the increments now
+denote independent limiting copies. This follows first for bounded
+increments and marks away from the type boundary, then by truncation
+and the null boundary probability. Independence from type, symmetry
+of the logistic sum and symmetry of the limiting increments yield
+\[
+ \lim_{t\downarrow0}q(t)/t^{2/3}
+ =\tfrac12\E(A_1+A_2)_+
+ =\tfrac14\E|A_1-A_2|
+ =\int_0^\infty H(z)(1-H(z))\,dz .
+\]
+The last identity integrates the probability that a level separates
+the two copies. This completes the proof of Theorem~\ref{thm:tree}.

@@ -1,0 +1,171 @@
+\section{Counting repairs under cost and size constraints}\label{sec:count}
+
+\subsection{The upper bound on ordinary disruption}
+Work on $\mathcal A_C$ and apply Lemma~\ref{lem:translate} with
+$\delta=1/h$. Every repair with $E\le A p^{3/2}=A p/h$ has image price at
+most $B=C_1 k/h$ by \eqref{eq:imagebill}, where $C_1=C+1+A$.
+On $\good$ every fresh transition and uniform start contains a
+fixed positive fraction of the uniform law on the first
+$\lfloor n/2\rfloor$ labels, by \eqref{eq:walk}. Use independent
+mixture coins. Except with probability $e^{-cm}$ at least $cm$
+positions are such independent uniform draws. Their distinctness
+alone has probability at most $C e^{-c'm^2/n}$ by multiplying
+the successive fractions of unused labels. This test is on the
+unrestricted sequence of draws, not a walk conditioned to be simple.
+
+Take $zkh\le m<2zkh$, $z\ge1$. Apply \eqref{eq:Znorm} with
+$N=0$ and Cauchy--Schwarz to the distinctness test. Sum
+$\binom{m-1}{j-1}$ over this band by bounding the cumulative sum
+by $(2zkh)^j/j!$. Since $m/n\le 2z/h$, the good-spacing part of
+\eqref{eq:translate} is bounded by
+\[
+ C(C_2z)^k e^{-c z^2 k}\sum_{j\ge1}\frac{(C_3 z k^2)^j}{(j!)^2}
+ \le C(C_2 z)^k\exp\{C_4 k\sqrt z-c z^2 k\}.
+\]
+Use $\sum_{j\ge0}x^j/(j!)^2\le e^{2\sqrt x}$ by expanding
+the square of the exponential series. Sum on dyadic bands starting
+at a large constant $z_0$; the bad-spacing exception can be taken
+once for their union. The resulting error vanishes for growing $k$
+with $z_0$ sufficiently large, and is arbitrarily small for general
+$k$ by increasing $z_0$. This proves the upper side of
+\eqref{eq:band}, subject to Proposition~\ref{prop:center}.
+
+\subsection{A weighted count that keeps eligibility}
+A residual alone always gives a price lower bound. To find the
+coefficient we must also charge for the fact that the head of a
+jump might not be eligible. At price parameter $\lambda>0$ the
+residual Laplace factor is $(1+n\lambda)^{-1}\le1/(n\lambda)$.
+Define, for endpoint $i$ wired to start $v$,
+\[
+ f_{iv}(t)=e^{-\lambda[U_i-U_v-t]_+},\qquad
+ a_{iv}=\E[f_{iv}(P_i)\mid U].
+\]
+The density of $P_i$ is at most one. Integrating on either side
+of $U_i-U_v$ yields
+\[
+ \frac{w_{\max(i,v)}}{w_i}\le a_{iv}
+       \le \frac{w_{\max(i,v)}}{w_i}+\lambda^{-1}.
+\]
+Write $\eta_0$ for the tolerance in \eqref{a:good}. On $\good$,
+for a stationary endpoint and an independent uniform destination,
+the mean eligibility is
+\begin{equation}\label{eq:elig}
+ \frac1n\sum_{i,v}\pi_i\,\Pp(\kappa_i\ge v\mid U)
+ =\frac{\sum_{i,v} w_{\max(i,v)}}{n^2\mu}
+ =\frac23+O(\eta_0+1/n).
+\end{equation}
+The numerator divided by $n^2$ approximates
+$\int_0^1 2x(1-x)\,dx=1/3$ and $\mu$ approximates $1/2$.
+Using a uniform \emph{endpoint} as well would miss this bias.
+
+\head{The endpoint tilt.}
+First impose distinctness and the off-tree jump restrictions for
+the residual bound; drop the latter restrictions after extracting
+it. For each fixed distinct code multiply the endpoint payment
+law by $f_{iv}/a_{iv}$, taking $a_{iv}$ outside the integral.
+Only ends are tilted and none supplies a prescribed tree arrow.
+Since $f_{iv}$ is increasing, the tilted prefix is stochastically
+larger, also after conditioning on covering any rank $b$. Thus
+the integrated root weight is at most $ns_i$. With tildes for
+the tilted law at fixed $U$, the new parent kernel satisfies
+\[
+ \widetilde K(i,b)\ge \widetilde{\Pp}(\kappa_i\ge b)/n
+      \ge \Pp(\kappa_i\ge b\mid U)/n \ge w_b/n .
+\]
+Here we use $1/\kappa_i\ge1/n$, not monotonicity of the kernel.
+Its entry at $b$ is at most $s_b$: coverage has probability at
+most one and the
+conditional mean of $1/\kappa_i$ on coverage is at most the
+untilted conditional mean $s_{\max(i,b)}\le s_b$ by
+\eqref{a:kernel}. The completion calculation therefore still gives
+\eqref{eq:Z} with the \emph{original} scores. We can now relax
+distinctness. The comparison walks themselves were not tilted.
+
+\begin{lemma}[Two simultaneous cutoffs]\label{lem:two}
+Fix $a>2/3$. For all sufficiently large $n$, sufficiently small
+fixed spacing tolerance, $\theta>0$ sufficiently small and
+$\lambda=a/\theta$, the good-spacing contribution to the root-weighted existence test
+in the independent image with $m\le M$ and scaled cost at most
+$B$ is bounded by
+\begin{equation}\label{eq:lap}
+                  C_a(M/n)^k e^{\theta M+\lambda B}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $e^{\theta(M-m)+\lambda(B-\mathrm{cost})}$ on the event.
+After extracting coverage at most $(M/n)^k$, sum unrestricted
+positive lengths with weights $e^{-\theta\ell}$. Equivalently
+draw independent geometric lengths with this mass normalized by
+$S_\theta=1/(e^\theta-1)$, paying $S_\theta^j$. First fix $U$
+and all lengths. Write
+\[
+ b_*=\frac1n\sum_{i,v}\pi_i a_{iv},\qquad
+ b_\ell=b_*+(1-\mu)^{\ell-1},\qquad
+ H_3=\frac1n\sum_i y_i^3,\quad y_i=ns_i.
+\]
+For a climb of length $\ell$, conditional on all starts, its mean
+end factor for assigned destination $v$ is at most
+$\sum_i\pi_i a_{iv}+(1-\mu)^{\ell-1}$ by \eqref{eq:walk}, even for
+a jump back to its own start. Averaging the destination gives
+$b_\ell$. Notice $b_\ell\ge\mu$: the eligibility probability
+for destination $v$ from any row is at least $w_v$.
+
+To keep the completion weight \eqref{eq:Z} without losing any
+power of the eligibility product, consider its term for climb $r$.
+Omit the end factor of $r$ and the factor wired to its start
+(possibly the same factor); both are at most one. No remaining
+factor uses climb $r$ or its start. Its score product has mean
+at most $\ell_r H_3$, since at each position the label has mass
+at most $s_v$ at $v$, and $2xy\le x^2+y^2$. Integrate the
+other walks given their starts, then average the starts: each
+remaining destination occurs only once. Restore the omitted
+$b_\ell$'s at cost at most $\mu^{-2}$. Summing
+$\sum_r\ell_r/m=1$ now bounds the weighted mean by
+\[
+                \mu^{-3} H_3\prod_{r=1}^j b_{\ell_r}.
+\]
+This estimate uses the separate climbs in \eqref{eq:Z}, with $N=0$.
+
+On $\good$ the prefactor has bounded expectation by \eqref{a:moments}.
+By \eqref{eq:elig}, averaging a geometric length gives
+$\E_\ell b_\ell\le 2/3+C(\eta_0+n^{-1}+\lambda^{-1}+\theta)$.
+Choose the parameters to put this below a fixed $a'<a$.
+The $n^j$ starts cancel $n^{-j}$ from the residuals, and orders
+cancel wirings. The remaining sum is at most
+\[
+   C\sum_{j\ge1}\left(\frac{a'}{\lambda(e^\theta-1)}\right)^j
+   \le C\sum_{j\ge1}(a'/a)^j .
+\]
+This proves \eqref{eq:lap}.
+\end{proof}
+
+\subsection{The lower bounds}
+Set $u=\log(h/L)$ and take $0<b_0<b_1<3/2$.
+On $\mathcal A_C$ a repair under the cap with
+$E\le b_0 p u^2/L$ has, after translating at width $\delta=1/L$,
+\[
+ m\le M=kL,\qquad nD'\le Ck/h+k/L+b_0ku^2/L
+                         \le B=b_1ku^2/L
+\]
+for sufficiently large $u$, $L\ge1$. Take
+$2/3<a<1/b_1$ and
+$\theta=\sqrt{ab_1}\,u/L$, $\lambda=\sqrt{a/b_1}\,L/u$.
+For $u/L$ sufficiently small, \eqref{eq:translate} and
+\eqref{eq:lap} give, apart from the spacing exception,
+\begin{equation}\label{eq:lowererr}
+ C_a(C')^k\exp\{-2(1-\sqrt{ab_1})ku\}.
+\end{equation}
+Indeed $(C'L)^k(M/n)^k=(C')^k e^{-2ku}$.
+This gives the lower estimate for Theorem~\ref{thm:interior};
+we sum over real caps at the end of Section~\ref{sec:build}.
+
+For the other side of \eqref{eq:band} use just one test,
+$L=h e^{-u}$, with $u$ a sufficiently large \emph{fixed} constant.
+Then $\theta\to0$ and $b_0 u^2 e^u>A$, so even the entire band
+$E\le A p/h$ is excluded below this cap. Choose $u$ after
+localization: \eqref{eq:lowererr} tends to zero for growing $k$
+and can be made arbitrarily small uniformly in $k\ge1$.
+Together with Proposition~\ref{prop:center} and the large-support
+bound this proves Theorem~\ref{thm:ordinary}. This use of a
+one-sided estimate at fixed $u$ does not extend the equivalent
+\eqref{eq:interior} to that regime.

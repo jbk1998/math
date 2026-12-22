@@ -1,0 +1,67 @@
+\section{The moving window about the actual tour}\label{sec:window}
+
+We prove the upper-window and relative-profile assertions of
+Theorem~\ref{thm:window}. Fix $0<\eta<1/10$. In the given window
+use a grid of ratio $1+\eta$ starting at $b_n$ through the first
+point at or above $\min(c_n,n^{-1/3}L^2)$ if this range is nonempty.
+Here $z_{\min}\to\infty$ and $T\le n^{0.34}$ eventually. Higher
+quotas are covered by Proposition~\ref{prop:coarse}. Take a fixed
+error $\epsilon<\kappa\eta^3/2$ in the assignment tests.
+
+At a grid point use the two shorter cutoffs $a,b'$ of
+Section~\ref{sub:band} for lower comparisons and the cutoff $r$
+of Proposition~\ref{prop:complete} for the upper construction.
+The two distinct roles are important: we do not require all
+low-cost tours to use the greedy bans up to $r$. By
+Lemma~\ref{lem:ceiling} and \eqref{eq:bandprice},
+\[
+ A_{b'}\le A_r\le A\le Z\le A_{b'}+o(t_x)
+\]
+simultaneously, since $t/t_x=z^{-3/2}$. Apply the band construction
+to $B=\tau_*$ and $B=Q_r$. Each is feasible for the clauses below
+$b'$ and is within $o(t_x)$ of its own terminal ordinary minimum
+$M_B$, whose cost is at least $A_{b'}$. By
+Proposition~\ref{prop:rate} at quota $\eta x$, both satisfy
+$d(B,M_B)<\eta x$ with high probability on the grid.
+Both centers are within $o(x)$ of $Q_a$ by the diameter
+comparison, so
+\[
+ d(Q_r,\tau_*)\le2\eta x+o(x).
+\]
+
+For \emph{any} tour $B$ at distance at least $x$ from $\tau_*$
+and cost at most $A+20t_x$, its own terminal center is within
+$o(x)$ of $M_{\tau_*}$. Thus $d(B,M_B)\ge(1-2\eta)x$ eventually.
+Applying the lower quota bound in its own problem gives
+\[
+ A_n(x)\ge [\kappa(1-2\eta)^3-\epsilon-o(1)]t_x;
+\]
+higher-cost tours satisfy the bound as well. In particular the
+common subtraction here is $Z-A_{b'}=o(t_x)$, not the gap
+between $Z$ and the unrestricted assignment minimum.
+
+For the upper comparison take an assignment $N$ attaining quota
+$(1+4\eta)x$ about $Q_r$ in its own greedy witness problem.
+Use Proposition~\ref{prop:rate} with \eqref{eq:prefixcharge},
+since $T/L\to\infty$. Simultaneously on the grid its excess is
+at most $[\kappa(1+4\eta)^3+\epsilon]t_x$ and it differs from
+$Q_r$ in $O(D_x)$ rows. This low-cost assignment avoids the
+height-one shifted fillers. The choice uses only the data through
+the cutoff $r$, with fixed tie rules. The comparison with the
+winning tour, which uses additional information, is not part of
+the selection. Proposition~\ref{prop:complete} gives a tour at
+distance at least $x$ from $\tau_*$ for all large $n$ on the
+good events. As $Z\ge A_r$,
+\[
+ A_n(x)\le [\kappa(1+4\eta)^3+\epsilon+o(1)]t_x .
+\]
+By monotonicity, interpolation costs at most a factor $(1+\eta)^3$
+in either direction. Let $\eta$ decrease to zero.
+
+Finally, by Proposition~\ref{prop:coarse} choose deterministic
+$c'_n\ge b_n$ tending to zero so slowly that
+$\|A_n-\mathcal F\|_\infty=o_{\Pr}((c'_n)^3)$.
+Above $c'_n$ divide by $\mathcal F(c'_n)\sim\kappa(c'_n)^3$;
+below $c'_n$ use the cubic window and the same asymptotic for
+$\mathcal F$. This proves the uniform relative conclusion through
+the endpoint.

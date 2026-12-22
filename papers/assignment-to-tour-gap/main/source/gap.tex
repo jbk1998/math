@@ -1,0 +1,417 @@
+% Build: tectonic gap.tex
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={The cost gap between random assignment and the asymmetric traveling salesman problem},pdfauthor={Jack Kenter},pdfsubject={Research preprint in probability and combinatorial optimization}}
+\title[The assignment-to-tour cost gap]{The cost gap between random assignment and the asymmetric traveling salesman problem}
+\author{Jack Kenter}
+\address{Independent Researcher}
+\email{jackkenter.research@gmail.com}
+\urladdr{https://orcid.org/0009-0006-9524-3903}
+\date{22 December 2026. Preprint v1, not peer-reviewed.}
+\subjclass[2020]{Primary 60C05; Secondary 05C80, 90C27}
+\keywords{random assignment, asymmetric traveling salesman problem, cycle covers, deletion prices, Poisson limits, Wasserstein convergence}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\BB}{B_{\ast}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\begin{abstract}
+For independent exponential or uniform costs, the excess of the cheapest directed tour over the cheapest assignment, multiplied by the dimension, has a nondegenerate limit. Each bounded-length cycle of the assignment contributes the smallest of a set of independent deletion prices. The remaining contribution vanishes as the length cutoff grows. We prove joint convergence in every finite Wasserstein order, separating the cost of removing loops from the subsequent cost of making one cycle. The scaled mean gaps from unrestricted and loopless assignment to a tour tend respectively to $2.836171021629$ and $1.191236954781$ to twelve decimal places.
+\end{abstract}
+\maketitle
+
+\section{Model and result}
+For $n\ge2$, let the entries of $Y$ be independent, all rate-one exponential or all uniform on $[0,1]$. Minimize the \emph{total} $\sum_iY_{i,\sigma(i)}$ over all permutations, derangements, and single $n$-cycles, respectively, to obtain $A,A^\circ,Z$. The last two use only the $n(n-1)$ directed nonloop costs. Uniqueness holds almost surely. Permutations act rightmost first.
+
+Let $N_j\sim\Poi(1/j)$ independently, and take iid marks $G_{jki}$ independent of the counts, with common survival
+\[
+ S(x)=\Prb(G>x)=x/(e^x-1)\quad(x>0),\qquad S(0)=1.
+\]
+Write $V_j=\sum_{k=1}^{N_j}\min_{1\le i\le j}G_{jki}$ and $V=\sum_{j\ge1}V_j$.
+
+\begin{thm}\label{main}
+For either input law, jointly in distribution and in Wasserstein distance of every fixed order $1\le p<\infty$,
+\[
+ n(A^\circ-A,\ Z-A^\circ,\ Z-A)\ \longrightarrow\ (V_1,\ V-V_1,\ V).
+\]
+In particular the first two coordinates are asymptotically independent. Both tour gaps are $O_P(1/n)$, but neither is bounded by $C/n$ with probability tending to one for any fixed $C$.
+\end{thm}
+
+Indeed each independent piece has unbounded support, already from lengths one and two. The probability of no singleton contribution is $e^{-1}$, whereas $V-V_1>0$ almost surely by independence and divergence of $\sum_{j\ge2}1/j$. Layer cake and Poisson compounding give
+\begin{align}
+ I:=\E V&=\int_0^\infty-\log(1-S(x))\,\dd x,\qquad \E V_1=\zeta(2), \label{mean}\\
+ -\log\E\exp\Big(-u\sum_{j\ge h}V_j\Big)
+ &=u\int_0^\infty e^{-ux}\sum_{j\ge h} S(x)^j/j\,\dd x\qquad(u>0).
+\end{align}
+The integral in \eqref{mean} is finite since $1-S(x)\sim x/2$ at zero and $S(x)\sim xe^{-x}$ at infinity. In particular the series defining $V$ converges almost surely.
+
+\begin{cor}\label{expansion}
+Let $b=1$ for exponentials and $b=1+2\zeta(3)$ for uniforms. Then
+\[
+ \E(A,A^\circ,Z)=\zeta(2)(1,1,1)+
+ \frac1n\big(-b,\ \zeta(2)-b,\ I-b\big)+o(n^{-1}).
+\]
+In particular $\E(Z-A)\sim I/n$ and $\E(Z-A^\circ)\sim(I-\zeta(2))/n$.
+\end{cor}
+
+\paragraph*{\itshape Context and proof map.}
+Following the patching analysis of Karp \cite{karp} and Karp and Steele \cite{ks}, Dyer and Frieze \cite[p.~362, question (i)]{df} explicitly ask for the magnitude of $\E(Z-A)$ for uniforms. Frieze and Sorkin \cite[Theorem 1 and Remark 12]{fs} give a high-probability $O(\log^2 n/n)$ upper bound and an $\Omega(1/n)$ mean lower bound in the uniform full model. Aldous \cite[Theorem 2]{aldous} identified the one-row selected-cost limit; the mean deletion price is also implicit in the assignment VCG formula \cite[Theorem 4]{vcg}. An individual price does not settle simultaneous reoptimization.
+
+D'Ambrosio's recent preprint \cite{d} is a substantial source of the proof: the missing-row tree, the price method, the two exposures, the construction of long tight paths and the permutation calculation. See also his distinct expected-time preprint \cite[Proposition 26]{de}. We give the short reduction first, including exactly what follows from \cite{d}. We then prove the necessary estimates here. In particular, we close disjoint paths inside their own regions and test products of subsets; we need neither a running-time theorem, a two-round search analysis, nor a conjugation estimate with fixed anchors. No private theorem on simultaneous failures or shrinking assignment windows is required. Section~\ref{moments} gives the extra mean and moment arguments. Section~\ref{fresh} gives a conditional version under random relabelling. No priority claim is intended.
+
+\section{The short-cycle reduction}\label{reduction}
+Start with the exponential law. Put $L=\lceil\log_2 n\rceil$. Hold the matrix in unnamed column order with optimum $M$. Independently name column $M(i)$ by $\pi(i)$ for a uniform permutation $\pi$. This is a uniform renaming conditional on the entire matrix, hence gives the correct input. An assignment $P$ now reads $\pi M^{-1}P$.
+
+A clause on a proper cycle of $\pi$ requires omission of at least one original cell $(i,M(i))$ on it. Write $B_K$ for the cheapest assignment satisfying all such clauses through length $K$ and $B_0=A$. Put $\BB=B_{s-1}$ at a cutoff $s\to\infty$, $s\le\sqrt n$. All clauses used are necessary for a tour. For any prefix the constrained minimum equals the least cost of an ordinary assignment with one forbidden representative per clause, minimized over representatives: the optimizer supplies omitted witnesses, and avoiding these witnesses suffices. In particular it is optimal under its own witnesses alone.
+
+\paragraph*{\itshape Three sufficient facts.}
+A deletion price is the increase of the minimum on prohibiting a cell, not the cost printed in the cell. Scaled means multiplied by $n$.
+\begin{enumerate}
+\item[\textbf{P.}] For a fixed uniform sample of distinct rows independent of the matrix, scaled individual prices for deleting their original matches tend jointly to iid $G$. For each fixed subset the scaled joint increase differs from the sum of scaled prices by $o_P(1)$.
+\item[\textbf{T.}] With probability tending to one, simultaneously under any at most $5L$ cell prohibitions, one further prohibition moves at most $C\sqrt n L^2$ rows. For $1\le j<s$ at least $c n/\sqrt j$ current matches have deletion price at most $1/(n\sqrt j)$.
+\item[\textbf{H.}] $n(Z-\BB)=o_P(1)$.
+\end{enumerate}
+To see sufficiency, note that the mixed falling factorial moments of the cycle counts $C_j$ equal $\prod j^{-a_j}$ when $\sum ja_j\le n$ and vanish otherwise, by counting ordered disjoint cycles. For fixed $K$ this gives independent Poisson limits, for example by expanding the probability generating function at one and using absolute domination. Conditional on lengths, randomize tie order and cyclic origins. The listed vertices are a uniform sample independent of costs. The number through $K$ is tight by its mean $K$. Truncate it at a fixed integer. Apply P to every subset by a finite union, \emph{before} minimizing over representatives. The approximating sum then minimizes separately on each cycle. Removing the truncation gives
+\begin{equation}\label{fixed}
+ n(B_1-A,B_K-A)\ \Rightarrow\ (V_1,\textstyle\sum_{j\le K}V_j).
+\end{equation}
+
+Expose just the fixed-point set $U_1$. The optimizer for $B_1$ is determined by the matrix and this set. On $|U_1|\le L$, T bounds its changes from $M$ by $O(\sqrt n L^3)$ by adding the bans one at a time. On $U_1$ loops are impossible, and unchanged exterior rows cannot acquire a loop. The exterior names form a uniform derangement. Each changed exterior row has loop probability at most $1/(n-|U_1|-1)$, zero if its new column belongs to $M(U_1)$. Thus $\Prb(A^\circ=B_1)\to1$. This is not a finite identity. For instance the rows $(0,1,9),(1,9,0),(9,0,1)$ give original permutation $132$ in one-line notation, but the cheapest break $213$ creates a new loop. Both tours cost 10, versus 3 for that break. Small positive perturbations and a common rescaling preserve the example inside the uniform support.
+
+For the tail, expose lengths first. Restrict to at most $5L$ cycles shorter than $s$, of total size at most $Ls$. The count exception is $O(n^{-4})$ since $\E 2^{\#\mathrm{cycles}}=n+1$ by sequential insertion. The size exception is $O(n^{-a})$ for any fixed $a$, since for fixed $t>0$ the factorial moments give
+\[
+ \E\exp\Big(t\sum_{j<s}jC_j/s\Big)
+ \le\exp\Big(\sum_{j<s}(e^{tj/s}-1)/j\Big)=O_t(1).
+\]
+Fix a matrix satisfying T. Reveal row sets in increasing length with random ties. For the current optimum choose a witness tuple using only past sets and costs. The next $j$-set is uniform on unused rows. If already broken, its increment $\alpha$ is zero. Otherwise its cells are current matches, and deleting any one while retaining the witnesses suffices. At worst $Ls=o(n/\sqrt s)$ eligible rows are gone. Therefore
+\begin{equation}\label{avoid}
+ \Prb(n\alpha>j^{-1/2}\mid\text{matrix, lengths, past sets})\le e^{-c'\sqrt j}.
+\end{equation}
+We have not conditioned on the new clause being unbroken. Averaging over lengths, the union risk beyond $K$ is at most $\sum_{j>K}e^{-c'\sqrt j}/j$ and the expected sum of scaled thresholds there is at most $\sum_{j>K}j^{-3/2}$. Hence by H, for each $\eta>0$,
+\[
+ \lim_{K\to\infty}\limsup_n\Prb\{n(Z-B_K)>\eta\}=0.
+\]
+Apply bounded Lipschitz tests to \eqref{fixed}, then let $K$ increase and subtract. This proves the exponential weak limit given P, T and H.
+
+\paragraph*{\itshape Precisely what the two-round result gives.}
+One can already use this reduction with P and \cite{d}. At \emph{its} cutoff $s=\max(2,\lfloor\sqrt n/L^{12}\rfloor)$, T follows from \cite[\S\S3--4]{d}; our thresholds lie in $[L^5/n^{3/2},1/n]$. Inequality \eqref{avoid} is the argument of its (7). In its full exponential experiment $A_1=\BB$; $A_2$ keeps these clauses and adds ones on cycles of the first optimizer outside the exposed union, with lengths in $[s,\lfloor\sqrt n/L^{1.23}\rfloor)$. Its (6) gives the second increment in the ideal experiment: the first projection couples back with error $o(1)$ and the second set avoids string departures with high probability by \cite[\S5]{d}. Thus, writing $\ell=\lceil\log_2 L\rceil$, with probability tending to one,
+\[
+ Z-A_2\le 10^{81}(L/n)^{3/2}\quad\text{by (1) and \S10 of \cite{d}},\qquad
+ A_2-A_1\le10^3\ell^2 L^{12}/n^{3/2}.
+\]
+This suffices for H. It gives neither $A_1-A$ nor a mean bound on the failures. In what follows we prove P, T and a quantitative H directly, at a different cutoff.
+
+\section{Assignments, sensitivities and the price count}\label{prices}
+For the rest of the proof use
+\begin{equation}\label{scales}
+ d=n^{1/50},\quad s=\lfloor d^{24}\rfloor,\quad
+ R=\lfloor d^6\rfloor,\quad H=\lfloor\epsilon\sqrt{n/R}\rfloor,\quad k=\lfloor d^5\rfloor,
+\end{equation}
+with a sufficiently small fixed $\epsilon>0$. Here $H\asymp d^{22}$ is a path scale; the label \textbf{H} above refers to completion. Letters $c,C$ may change between bounds. We call an event overwhelming if failure is $O_a(n^{-a})$ for every fixed $a>0$.
+
+\subsection{A rooted representation}
+We give the needed details of \cite[\S\S3.2--3.3]{d}; compare the spacing laws in \cite{nps}. Delete one specified row. Subtract the least of the $n$ rectangular minima (one column unused) from each, and rank their columns so the differences are $0=t_1<\cdots<t_n$. In the cheapest rectangular matching, column 1 is unused. If row $i$ holds $v$, put length $Y_{il}-Y_{iv}$ on $v\to l$, $l\ne v$. Every directed cycle has positive length by optimality and uniqueness. A competitor leaving $b$ free decomposes into a path from $b$ to 1 and cycles. Thus $t_b$ is the shortest-path distance to 1; the unique first steps form a tree. Row $i$ labels the edge between $v$ and its successor. For $u_i=Y_{iv}+t_v$ one has $Y_{il}+t_l\ge u_i$, with equality exactly at the two endpoints.
+
+Conversely these inequalities and equalities recover all minima: orient toward any desired free column and assign each edge row to its child endpoint. This attains the dual bound $\sum u_i-\sum t_l+t_b$. The endpoint coordinates have unit absolute Jacobian in the heights and nonzero potentials, by taking parents before children from 1. Write
+\[
+ f(x)=\exp[-\textstyle\sum_l(x-t_l)_+],\quad a(x)=\int_x^\infty f(y)\,\dd y,\quad
+ a_v=a(t_v),\quad w_{vl}=a_{\max(v,l)} .
+\]
+For edge $vl$ the two densities and all remaining survival factors give $f(u_i)$ for $u_i\ge\max(t_v,t_l)$, hence weight $w_{vl}$. Given potentials the tree law is proportional to the product of its weights, and the row labelling is uniform. Heights are conditionally independent with the indicated normalized densities. Integrating $-f'$ gives
+\[
+ b_v:=\sum_l w_{vl}=v a_v+\sum_{l>v}a_l=f(t_v),\qquad b_1=1.
+\]
+By the matrix-tree theorem the tree weight sum is $n^{-1}\prod_{v=2}^n b_v$: the weighted Laplacian has eigenvector $(1,\ldots,1,1-v,0,\ldots,0)$ with exceptional index $v$ and eigenvalue $b_v$. Each gap $\Delta_v=t_{v+1}-t_v$ enters the exponent of that product with coefficient $-v(n-v)$. The gaps thus have independent $\Exp(v(n-v))$ laws.
+
+Restore the deleted row. Its winning column $J$ minimizes $Y_{il}+t_l$ and has probability $a_j$ for $J=j$ (density $f(u)$ at height $u\ge t_j$ for that choice), independently of the tree given the potentials. Orient the tree toward $J$ and give the restored row column $J$. Identify rows by their now assigned columns. The slacks $Y_{il}+t_l-u_i$ sum to excess on any assignment. Conditional on the structural data and heights, all nonendpoint, nonwinning cells have independent slacks
+\begin{equation}\label{slacks}
+ (t_l-u_i)_++\Exp(1),
+\end{equation}
+by separate truncation. The only tight nontrivial arrows are child to parent.
+
+Put $D_v=b_v-a_v$. For a fixed root $j$ take independent successors with probabilities $\Pi_{vl}=w_{vl}/D_v$ for $l\ne v$, zero diagonal, except that we stop at $j$. Conditioning all vertices to reach $j$ gives the tree, at probability
+\[
+ q_j=\frac{\prod_{v=2}^n b_v}{n\prod_{v\ne j}D_v}\ge b_j/n.
+\]
+Let $m=\lfloor n/2\rfloor$. Except with probability $\exp(-\Omega(n^{1/5}))$, $b_m\ge e^{-1}$ and $t_n\le n^{-4/5}$. In fact $-\log b_m=\sum_{v<m}v\Delta_v$ has mean at most $\log2$ and variance $O(1/n)$; its log moment generating function at small $\lambda=cn$ is at most $\lambda\log2+2\lambda^2/n$ by $-\log(1-x)\le x+x^2$ on $[0,1/2]$. Also $\log\E e^{nt_n/4}=O(L)$ by the gap rates. On this event $a_1\le t_n+1/n$ and
+\begin{equation}\label{root}
+ \sum_j a_j/q_j\le en\sum_{j\le m}a_j+n\sum_{j>m}1/j\le 5n.
+\end{equation}
+Thus an error uniform in roots before tree conditioning can be multiplied by $5n$ after averaging, before conditioning on heights.
+
+\subsection{Displacement and a simultaneous cheap repair}\label{repair}
+On these good potentials every transition to another rank at most $m$ is at least $1/(3n)$: use $na_m\ge b_m$ for low sources and $D_v\le na_v$ otherwise. For a succession of $z$ fresh steps there is a fixed positive mixture weight of a uniform draw from the first $m$ ranks excluding the current one. Stop on a repeat or on reaching the root, generating unused mixture coins anyway. Except with probability $e^{-cz}$ there are at least $cz$ uniform draws. After $h$ such distinct targets the next uniform draw repeats with probability at least $(h-1)_+/m$ on survival. Thus the probability of a simple path of $z$ steps from a specified start is $O(e^{-c z^2/n})$ for $z\le n$. Orient toward 1, pay $1/q_1\le n$, and sum over starts. A diameter exceeding $2z$ would supply such a path. With $z=\lceil\sqrt n L^2\rceil$, even over all removed rows, failure is $e^{-\Omega(L^4)}$. Changing a single cell in the removed row simply reroots along one path, hence moves at most $1+2z$ rows.
+
+For either input law, for any fixed $a>0$, with error $O_a(n^{-a})$ the following holds after deleting \emph{any} $5L+2$ cells. In the graph of costs at most $C_a L/n$ every set of $1\le h\le n/4$ vertices on either side has more than $2h$ neighbours, and opposite sets of $\lfloor n/4\rfloor$ vertices have an edge. Indeed the binomial mean going outside a proposed $2h$-set is at least $C_a h L/4$; a half-mean lower tail beats $2n^{3h}$ choices by an arbitrarily large power. The rectangle error is $4^n e^{-\Omega(nL)}$. In the coordinates of any assignment, forward and backward balls therefore double to quarter size and a cross edge joins them. From a specified row take a nonloop cheap step and a shortest return. The resulting cycle costs at most $C'_a L^2/n$. In particular every ordinary optimizer under these bans has only such cheap or cheaper cells, and the same bound pays for an additional deletion when the enlarged set is within range. The original graph at the latter threshold has maximum degree $O_a(L^2)$ with overwhelming probability by a binomial tail.
+
+\paragraph*{\itshape Adaptive prohibitions.}
+Supply independent $1+\Exp(1)$ fillers in the exponential case and replace the cells of any specified set $F$ of size at most $5L+1$ by their fillers. The cheap repair excludes every filler from any optimum, including after one more deletion. For a fixed $F$ the filled density relative to the fresh exponential law is at most $e^{|F|}$. Thus any fresh error $e^{-\Omega(L^3)}$ survives simultaneous transfer over all these sets at cost $\exp(O(L^2))$. This applies to the diameter bound at the parent of each deletion. The polynomial cheap-graph error above is paid separately just once. For any additional fixed row set independent of the array and fillers, condition on that set first; no union over it is needed.
+
+\subsection{Selected costs and joint deletion bills}\label{quotes}
+Here is a derivation of the selected-cost law directly from the same tree. It avoids assuming that a one-row limit is an empirical limit. Write $c_i=Y_{i,M(i)}$. In the independent successor experiment with root $j$, generate each nonroot height independently given its chosen successor, with the density above. For child $v\ne j$, the probability of $n(u_i-t_v)>x$ given just root and potentials, before tree conditioning, is
+\begin{equation}\label{child}
+ \frac{\sum_{l\ne v} a(\max(t_l,t_v+x/n))}{D_v}
+ =\frac{f(t_v+x/n)-a(t_v+x/n)}{b_v-a_v},\qquad x\ge0 .
+\end{equation}
+The identity sums $-f'$ above the threshold and subtracts the self term. Conditional on potentials, the empirical mean of these indicators differs from its independent mean by more than any fixed tolerance with probability $e^{-\Omega(n)}$, uniformly in the root. This transfers by \eqref{root}; the root contributes at most $1/n$ to the empirical survival. The independent mean can likewise omit any one rank at a cost at most $1/n$ when normalized by $n$.
+
+If $v/n\to u$ and $l/n\to z$ in $(0,1)$, summing the gap means gives
+$n(t_l-t_v)\to \log(z/(1-z))-\log(u/(1-u))$ in probability, with variance $O(1/n)$ on compact interiors. Also $-\log b_v\to-\log(1-u)$ by the same calculation. In $-\log(f(t_v+x/n)/b_v)$ the average runs over the terms $(x+n(t_v-t_l))_+-(n(t_v-t_l))_+\in[0,x]$. Integrating its step function in mean gives the limit
+\[
+ \int_0^x\frac{ue^y}{1-u+ue^y}\,\dd y=\log(1-u+ue^x).
+\]
+Since $a_1=o_P(1)$, averaging \eqref{child} over $v$ by bounded convergence in mean gives $\int_0^1(1-u+ue^x)^{-1}\,\dd u=S(x)$. The empirical survival thus converges in probability. Sampling finitely many distinct rows gives iid limits by comparison with replacement.
+
+Write $g_i$ for the deletion price of $i$'s match. On $ng_i>x$ raise that cell by $x/n$. This is bijective onto the image event $nc_i>x$: lower its winner to invert. The original density in image coordinates is multiplied by $e^{x/n}$. Other selected costs do not change. Another sampled price $g_l$ is also unchanged if the \emph{image} optimum banning $l$'s match still uses $i$'s: lowering that cell preserves both optima. Dropping image restrictions bounds the error by $e^{x/n}$ times the probability that banning row $l$'s match moves the uniformly sampled row $i\ne l$, $o(1)$ by Section~\ref{repair}. Exchanging fixed survival tests one at a time gives the same joint limits for the scaled individual prices.
+
+Now sample $h\le5L$ distinct rows in order. Let $F$ ban the original matches of the first $h-1$ and let $i$ be the last. Write $g_i^F$ for the extra price to ban its \emph{original} match, zero if absent. For any fixed $a,C>0$, uniformly for $0\le x\le C L^2$,
+\begin{equation}\label{compare}
+ \Prb\big(\one_{\{ng_i^F>x\}}\ne\one_{\{ng_i>x\}}\big)
+ =O_{a,C}(h L^2/\sqrt n+n^{-a}).
+\end{equation}
+Indeed raise the original cell by $x/n$ without restricting the domain. Each test is retention of that cell by the corresponding image optimizer. The unrestricted image winner either persists or is the single-deletion winner. By sampling the preceding rows outside $i$, the risk it changes any of them is bounded by the right side of \eqref{compare}. Otherwise reconstruct $F$ from those rows and the unrestricted \emph{image} winner. Sum the translation over all possible original columns of row $i$. Only now drop the source restrictions. For each image, disagreement requires the column to belong to exactly one of the two image winners at $i$, giving at most two choices and none unless the row changes under the reconstructed bans. Under the ordinary image law, $i$ is uniform off the preceding rows, and at most $O(h\sqrt n L^2)$ rows move by successive rerooting outside the error event. The factor $2e^{x/n}$ is bounded. This proves \eqref{compare}.
+
+For fixed $h$ a finite mesh of positive thresholds and tightness of $ng_i$ show $n(g_i^F-g_i)=o_P(1)$: include a final threshold above a fixed large quantile. Telescope in any given subset and take a finite union. This proves P.
+
+\subsection{A one-sided price estimate}\label{tilt}
+We need less than the full price lemma of \cite[\S4]{d}. A compactly supported score and a single tilt suffice. First take a fresh array. Set $q=1000/n$. With failure $e^{-\Omega(n)}$ at least $3n/4$ of the $c_i$ are below $q$. Indeed every opposite pair of sets of $\lfloor n/10\rfloor$ vertices has a cell below $q$, by a union bound $4^n e^{-q\lfloor n/10\rfloor^2}$. Among the expensive rows, direct each cheaper-than-$q$ arrow to the row holding its column. A cycle would improve the optimum. The last and first $\lfloor n/10\rfloor$ vertices of a topological order would violate the rectangle condition if there were more than $n/4$ expensive rows.
+
+For $1\le j<s$, put $w=1/(n\sqrt j)$, $B=nw/q$, $h_i=(1-g_i/w)_+$, $T=\sum_i h_i$ and $b'_i=\min(c_i/q,1)$. In each winning cell place the vector field component $v_i=w b'_i(1-h_i^2)$, zero elsewhere. If $S_i$ is the set of rows changed by deletion $i$, then in winning coordinates $\partial g_i/\partial c_l=-\one_{\{l\in S_i\}}$ on smooth pieces. The divergence against exponential density divided by that density, and the derivative along the field, satisfy
+\[
+ D=\frac wq\sum_{c_i<q}(1-h_i^2)-2\sum_i b'_i h_i-\sum_i v_i,\qquad
+ 0\le\partial_v T\le n\max_i |S_i|.
+\]
+For $\lambda=L^3/B$, integration by parts yields
+\begin{equation}\label{ibp}
+ \E e^{-\lambda T}(D-\lambda\partial_v T)=0.
+\end{equation}
+Indeed on varying one cell there are at most two winner intervals, with fixed optima within them. Competitor minima there are continuous piecewise affine. At a winner change the tested component tends to zero from its using side because its deletion price tends to zero; a jump of $T$ therefore gives no boundary term. The component vanishes at zero, and the density kills infinity. Integrate on the finitely many smooth pieces on almost every fibre, then sum. The positive parts cause no difficulty on constant pieces.
+
+Outside error $e^{-\Omega(L^4)}$, $D\ge0.7B-3T$ for large $n$, since $nw=qB$. Moreover $B\ge d^{38}/1000$, so $\lambda\partial_v T/B=O(L^5/d)=o(1)$ by the diameter bound. Thus on this event the parenthesis in \eqref{ibp} is nonnegative up to $B/6$, and at least $0.3B$ up to $B/10$. Beyond $B/6$ the weighted negative part is at most $\operatorname{poly}(n)e^{-L^3/6}$, and everywhere the unweighted expression is polynomially bounded. Consequently
+\[
+ \Prb(T\le B/10)\le e^{-\Omega(L^3)}.
+\]
+Each summand is at most one and zero above price $w$. Union over $j$ and transfer to all bans by Section~\ref{repair}. This proves T, with failure $O_a(n^{-a})$ for every fixed $a$.
+
+\section{Completing the constrained optimum}\label{completion}
+We will show, with the parameters \eqref{scales},
+\begin{equation}\label{finish}
+ \Prb\{n(Z-\BB)>C d^{-11}\}=O(L^3/d).
+\end{equation}
+The powers are convenient slack, not proposed optimal rates. The construction needs order $R$ disjoint even cycles, each with a single small positive slack. No edges between different regions are needed.
+
+\subsection{The permutation still available}
+Restart the exposure with only the cycles of $\pi$ shorter than $s$ revealed. Let their union be $U$, put $D_0=[n]\setminus U$, $N=|D_0|$, and let $P$ attain $\BB$. Impose the short count and size bounds of Section~\ref{reduction}, not conditions on the remaining cycle lengths. By the witness representation and rerooting, $P$ differs from $M$ on $O(\sqrt n L^3)$ rows. Given size, $U$ is uniform and independent of the unnamed matrix. Among $O(nL^2)$ cheap off-matching cells, each has probability at most $(Ls)^2/(n(n-1))$ to join $U$ to $M(U)$. Thus except for probability $O(L^4/d^2)$ no such cell exists, and no cycle of the named $P$ is contained in $U$: it would consist of original edges, violating a clause.
+
+Write $\rho[D]$ for erasure of points outside $D$ from the cyclic notation of $\rho$. For $\gamma$ supported on $D$, $(\rho\gamma)[D]=\rho[D]\gamma|_D$ by following the unchanged strings. Cycles missing $D$ are unchanged. If $\pi_U$ is the exposed part extended by identity, the projection of the named $P$ to $D_0$ equals
+\[
+ \lambda(\pi_U M^{-1}P)[D_0],
+\]
+where, conditional on the short cycles and unnamed data, $\lambda$ is uniform on $D_0$ subject to minimum cycle length at least $s$: only the last step back into $D_0$ applies $\lambda$. The right factor fixes every unchanged exterior row. For any fixed $\sigma$ on $D_0$,
+\[
+ \TV(\mathcal L(\lambda\sigma),\mathcal L(\lambda))
+ \le 2s|\supp\sigma|/(N-1).
+\]
+Indeed the distance for one transposition equals the fraction leaving the permitted set. Only splitting one cycle at two sites within $s-1$ positions in either direction can do this. Use conjugation symmetry and telescope a transposition factorization, translating both laws by the common right suffix each time. Thus we may replace the projection by a fresh permutation $\rho$ of the restricted law at cost $O(L^3/d)$, once for the entire existence event. All switch choices below precede that draw.
+
+\subsection{Closing one path per region}\label{region}
+Work first in a fresh exponential matrix with any fixed set $U$ of at most $\sqrt n$ rows to avoid. We prove that except for error $e^{-\Omega(L^4)}$ there are $J_0\asymp R$ disjoint switches, each an even-length cycle in row coordinates of the optimum, supported off $U$, of length between $H$ and $4H$ and excess at most
+\begin{equation}\label{chord}
+ a_* = C_0 R/(Hn) \qquad (C_0\text{ a sufficiently large constant}).
+\end{equation}
+A switch acts by right multiplication. Excesses add on disjoint supports. We adapt the exploration of \cite[\S\S7.1--7.3]{d}; its stated packing range $R\le L^4$ does not include \eqref{scales}.
+
+\paragraph*{\itshape Exploration.}
+Condition on good potentials and a root as in Section~\ref{prices}, using the independent successors before tree conditioning. Assign the uniform nonroot row labels to the nonroot child ranks in advance, independently; this gives the correct edge labels on a tree. Forbid the root and ranks labelled in $U$. Consider the auxiliary Markov chain with transition matrix $\Pi$, allowing transitions even at the root. Its reversible law $\mu_v\propto D_v$ has maximum $O(1/n)$ and is bounded below by $c/n$ on $v\le m$, since $D_v=b_v-a_v$. Also $\operatorname{tr}\Pi^l\le\operatorname{tr}\Pi^2=O(1)$ for $l\ge2$ by real eigenvalues of modulus at most one. For low pairs the square trace costs $O(\sum_v v a_v^2)=O(1)$ since $v a_v\le1$ and $\sum a_v=1$. For a pair with larger rank $v>m$, both denominators are at least $(v-1)a_v$, so both transitions are $O(1/n)$.
+
+The first $10R$ starts are iid uniform on $Q=\{1,\ldots,\lfloor n/4\rfloor\}$, independent of the map, labels, heights and lists below. Each one-time marginal is bounded by $C\mu$. In $4H$ positions, the probability of hitting a fixed set of size $b$ is $O(Hb/n)$, and the repeat probability is $O(H^2/n)$ by summing $\sum_v C\mu_v(\Pi^l)_{vv}$ over pairs of times (lag one is zero). Forbid all previously visited points, including failures. Given the earlier transcript, unqueried successors still have their product law: stop each walk on first collision and never query a visited point again. Thus each walk agrees with the chain until collision, with $b=O(RH+\sqrt n)$ even allowing $R$ more walks. The resulting risk per test is $O(\epsilon^2)+o(1)$ since $RH^2/n\to\epsilon^2$ and $H/\sqrt n\to0$.
+
+In $10R$ tests retain the first $R$ qualifying disjoint directed paths (spines) with positions $0,\ldots,4H-1$, each having at least $cH$ middle ranks $(\lfloor n/4\rfloor,m]$ in its first $H$ positions and on each parity in $[2H,3H)$. Indeed every step of the auxiliary chain has conditional middle probability bounded below by a constant. Binomial lower comparison on each of the three subsequences gives failure $e^{-\Omega(H)}$ there. Thus each test succeeds with conditional probability at least $1/2$ for small $\epsilon$, and failure to find the spines costs $e^{-\Omega(R)}$. In these comparisons sequential indicators with conditional probability at least $p$ dominate independent Bernoulli$(p)$ trials by using the same fresh uniforms.
+
+\paragraph*{\itshape Choose cheap starts before tracing their paths.}
+Fix $c$ as above, then $\epsilon$ small, then $C_0=24/c$. For $q=\lfloor cH\rfloor$, draw iid unit exponentials on $Q\times[q]$ independently of the structure and spine tests. Row $x$ is a list with minimum $W_x$, to be placed later in column $x$.
+
+Order $Q$ by increasing $W_x$. This is a uniform permutation independent of the successor map. With failure $e^{-\Omega(R)}$ the first $R$ minima are all at most $a_*$: the number below $a_*$ is binomial of mean
+\[
+ |Q|(1-e^{-qa_*})\ge |Q|qa_*/2\ge 2R
+\]
+for large $n$, since $qa_*=o(1)$ and $|Q|qa_*/2\sim 3R$. Use the first $R$ ranks as starts, revealing one at a time without conditioning on the count. Given past starts and walks, including failures, the next start is uniform on $Q$ minus past starts. Since $R=o(n)$, this at most doubles the collision bound.
+
+From each start try at most $H$ steps. Do not inspect future starts. Reject a forbidden or visited start. Stop at the first repeat or hit of the forbidden or previously visited set, retaining all visits for later tests. Count a success only on stepping at that stop into a middle rank at position below $H$ on a previously unused spine; mark that spine used. Until half the spines are used, there are $\Omega(RH)$ such targets. Given the past tests, the chance to reach each proposed step without an earlier stop is at least $1/2$ for small $\epsilon$. Given survival, the current successor is fresh and hits the targets with probability at least $c'RH/n$ by Section~\ref{repair}. Summing disjoint first hits gives success probability at least $c'RH^2/(2n)$, bounded away from zero. Binomial comparison (count artificial successes after half) gives $\Omega(R)$ distinct successes except with probability $e^{-\Omega(R)}$. Their pre-hit paths are disjoint and avoid every spine until the hit.
+
+\paragraph*{\itshape Deferred placement.}
+Condition the map to be a tree, paying at most $5n$ after averaging by \eqref{root}. Draw the heights from their conditional laws independently of the lists. Fix the tree, labels, initial spine tests and heights, \emph{not} the list order or the later walks. For every $x\in Q$ outside the spines whose route first meets their union within $H$ steps at a middle rank at position below $H$, avoiding the root and ranks labelled in $U$, follow that spine to a middle exit $y$ in $[2H,3H)$. Take the first $q$ such exits making the path's vertex count even; one parity works and both have enough exits. The path has between $H$ and $4H$ vertices. The arrow $y\to x$ is nontight since the successor of $y$ lies on the spine. Its slack is unshifted by \eqref{slacks}: for the row $i$ at $y$, $u_i\ge t_y>t_x$.
+
+Place the list for $x$ at these $q$ arrows in order. Discard lists for ineligible starts and fill all remaining residuals independently as in \eqref{slacks}. The locations depend only on the fixed data: use this rule for \emph{all} eligible starts, tested or not. Different starts use different columns, so this gives exactly the required conditional product law. Each successful start now closes at cost $W_x$ by taking its minimizing exit. The resulting switches are disjoint since they use distinct spines. The count and walk errors add; $5n e^{-\Omega(R)}$ is smaller than $e^{-\Omega(L^4)}$ by \eqref{scales}.
+
+Return to $P$. Condition first on the independent exposed $U$, then transfer the existence assertion simultaneously over all witness sets by Section~\ref{repair}. Choose a witness tuple for $P$ and a family in the corresponding filled matrix by fixed finite tie rules. Since the bans lie in rows of $U$, all switches have the same increments in the original matrix. We have used independence of residuals only in a fresh matrix, not after adaptive selection.
+
+\subsection{Products of disjoint switches}\label{join}
+We include the elementary unanchored calculation behind the joining argument; compare \cite[\S8]{d} and \cite{zagier}. On $p$ points let $\alpha,\beta$ be fixed and $g$ uniform. On the zero-sum subspace of $\mathbb R^p$ write $\chi_j$ for the trace on its $j$th exterior power. Then
+\begin{equation}\label{hook}
+ p\,\Prb(\alpha g\beta g^{-1}\text{ is one cycle})
+ =\sum_{j=0}^{p-1}\frac{(-1)^j\chi_j(\alpha)\chi_j(\beta)}{\binom{p-1}j},
+ \quad
+ \sum_j\chi_j(\alpha)z^j=\frac{\prod_{C\text{ cycle of }\alpha}(1-(-z)^{|C|})}{1+z}.
+\end{equation}
+Indeed the polynomial is the determinant of identity plus $z$ times the restricted action, by principal minors. At $-1$ it gives $p$ for one cycle and zero otherwise. Conjugation averaging on each exterior power is scalar: for $1\le j<p$ a commuting operator on $\bigwedge^j\mathbb R^p$ has entries indexed by $j$-sets $A,B$. If $|A\setminus B|\ge2$, transposing two of those points negates only one basis vector so the entry vanishes. Each remaining intersection size determines all entries up to signs by transitivity. The two independent projections onto wedges excluding or including the constant line therefore span the commutant. Restriction gives the scalar, determined by the trace. Degree zero is immediate.
+
+Suppose $p\asymp kH\asymp d^{27}$, $\alpha$ has at most $L^2$ cycles, and $\beta$ consists of at most $k+1$ cycles of lengths at least $H$. The right side of \eqref{hook} is
+\begin{equation}\label{mix}
+ 1+(-1)^{p-1}\sgn(\alpha)\sgn(\beta)+O(d^{-2}).
+\end{equation}
+Complementary degrees have the same absolute traces by orthogonality and the determinant. For $1\le j\le\sqrt p$ the second trace has absolute value one since $\sqrt p<H$; the first is at most $(1+L^2)^j$ by counting subsets of at most $j$ cycles. Use $\binom{p-1}j\ge((p-1)/j)^j$ and sum a geometric series. For $\sqrt p<j\le(p-1)/2$ the numerator is bounded by $2^{L^2+k+1}$ against denominator at least $2^j$. This proves \eqref{mix} uniformly.
+
+\paragraph*{\itshape One test.}
+For $l=k,k+1$ take every $l$-subset $I$ of the $J_0$ switches. Denote its product by $\gamma_I$, its support size by $m_I\asymp kH$, and put
+\[
+ X=\sum_{l=k,k+1}\binom{J_0}l^{-1}\sum_{|I|=l}
+ \frac{m_I}{2}\,\one_{\{\rho\gamma_I\ \text{is one cycle}\}},\qquad
+ p_l=\Prb\{\sgn(\rho)(-1)^l=(-1)^{N-1}\}.
+\]
+The signs alternate since each individual switch has even length; $p_k+p_{k+1}=1$. The probability $u_b$ of no cycle below $s$ on $b$ letters satisfies $u_0=1$, $u_b=0$ for $0<b<s$, and $bu_b=\sum_{i=0}^{b-s}u_i$ for $b\ge s$ by the cycle of a specified letter. Induction gives $1/(2s)\le u_b\le1/s$ for $b\ge s$ (for $b<2s$ use $1/b$). Thus the chance any cycle of $\rho$ misses a fixed test support is at most
+\[
+ 2s\sum_{j=s}^N e^{-jm_I/N}/j,
+\]
+by counting missed cycles before conditioning. This is smaller than any inverse power, since $s m_I/N\asymp d$. Also for any fixed right multiplier $\xi$, the probability that $\rho\xi$ has more than $L^2$ cycles is at most $2s(N+1)2^{-L^2}$ by unconditioned uniformity. These are per-term bounds, valid after polynomial weights.
+
+Conjugate $\gamma_I$ by an independent uniform permutation on its support. This preserves the success probability by conjugation invariance of $\rho$. Only now fix $\rho$. A missed cycle makes success impossible. Otherwise project to the support; parity compatibility is preserved because erasing a point without losing a cycle reverses the sign. Apply \eqref{mix} to the projection and switch product. The expected weighted indicator is $p_l+O(d^{-2})$, hence $\E X=1+O(d^{-2})$.
+
+\paragraph*{\itshape A pair of tests.}
+Different cardinalities cannot both succeed. For two $l$-sets $I,I'$ with $h=|I\cap I'|\le l/2$, absorb their common switch product $\xi$ into $\rho'=\rho\xi$. The two private products have disjoint supports, each of size $\asymp kH$. Conjugate each independently on its own support. The joint testing law is unchanged: the product of the conjugators implements both conjugations and commutes with $\xi$, so conjugating back only conjugates $\rho$. Given $\rho'$ the new tests are independent. A missed cycle contributes zero. Otherwise use \eqref{mix} twice on the private supports, excluding the unconditional cycle-count exception for $\rho'$. Both sign tests impose the \emph{same} condition on $\rho$. The ratio of full to private size is at most $1+C h/l$ since each switch has size in $[H,4H]$. Thus the weighted joint expectation is at most
+\[
+ p_l(1+C' h/l)+O(d^{-2}).
+\]
+For independent uniform $l$-sets the mean $h/l=l/J_0=O(1/d)$, and $\Prb(h>l/2)\le 2^l(l/J_0)^{l/2}$ by specifying common elements. The latter bound absorbs even the trivial weight $n^2$, including identical trials. Averaging rather than union bounding gives $\E X^2\le1+O(1/d)$, so $\Prb(X=0)=O(1/d)$.
+
+The winning product costs at most $(k+1)a_*$, with $n(k+1)a_*=O(d^{-11})$. Restore the one projection comparison, the off-matching error and earlier exceptions. Since every cycle meets $D_0$ and all switches avoid $U$, the tour lifts. This proves \eqref{finish}, hence H and the exponential weak limit.
+
+\section{From weak convergence to moments}\label{moments}
+
+\subsection{A representative bound without clocks}
+For either input law the optimal selected cell $c_i$ at a uniform row has
+\begin{equation}\label{costmoment}
+ \sup_n \E(nc_i)^q<\infty\qquad(1\le q<\infty).
+\end{equation}
+Here are details of the expansion argument of \cite[Lemma 8.1]{kenter}. For $h\le h_0=\lfloor n/4\rfloor+1$, every $h$-set on either side has at least $2h$ neighbours at threshold $C_a\log(en/h)/n$ even after removing one matching, except with probability $O_a(n^{-a})$ simultaneously. Indeed the mean going outside a proposed $2h$-set is at least $c C_a h\log(en/h)$; sum the half-mean bound against $2(en/h)^{3h}$, splitting at $\sqrt n$. With $r$ unmatched pairs, use the threshold at $\min(r,h_0)$. Direct cheap nonmatching edges forward, matched edges backward. From free rows and backwards from free columns double reachable sets until finding an augmenting path or reaching $h_0$ on the respective sides. One more expansion from $h_0$ gives over half the rows from either direction (follow matches back from reached columns on the forward side). Intersection gives an augmenting path with $O(\log(en/r))$ new cells. This uses only thresholds no higher than the starting one.
+
+Drop the $r$ most expensive selected entries and augment down to zero holes. Optimality bounds the sum dropped, in scaled units, by $C_a\sum_{h\le r}\log^2(en/h)\le C'_a r\log^2(en/r)$ by integration. Thus the $r$th largest is at most $C'_a\log^2(en/r)$. Average powers over ranks. On exceptions use $n\max Y_{il}$, whose fixed-order norms are $O_q(n\log n)$ by a union bound, choosing $a$ large for Cauchy--Schwarz. This proves \eqref{costmoment}.
+
+Return to exponentials. Let $D_h$ be the total increase on banning $h$ uniform distinct original matches. For $1\le h\le5L$ and fixed $q\ge1$,
+\begin{equation}\label{rep}
+ \|nD_h\|_q\le C_q h .
+\end{equation}
+Indeed the identity $\Prb(ng_i>x)=e^{x/n}\Prb(nc_i>x)$ and \eqref{compare} bound the survival of each successive scaled increment. Integrate against $qx^{q-1}$ through $C'_a L^2$. The selected term is bounded by \eqref{costmoment}, and the additional cost is $O_{q,a}(L^{2q}(hL^2/\sqrt n+n^{-a}))$. Beyond this threshold use the cheap cycle of Section~\ref{repair}: a larger increment requires the graph exception. There $n^2\max Y_{il}$ suffices, with $a>4q+4$. Sum the norms by Minkowski. This includes the required second moment and uses no information about an adaptive representative.
+
+\subsection{A coarse tour with a polynomial error}\label{fallback}
+For either law and each fixed $a>0$,
+\begin{equation}\label{coarse}
+ \Prb\{n(Z-A)>C_a L^{11}\}=O_a(n^{-a}).
+\end{equation}
+We give the details since a vanishing probability alone is insufficient. Except with the required error there are at most $B_a L$ cycles of $\pi$, by its power-of-two moment. Conditional on sizes choose a largest cycle with uniform ties. Split its \emph{set} uniformly into halves independently of its circular order. Each half has at least $c_a n/L$ vertices and is marginally a uniform subset independent of the matrix.
+
+Use directed arcs in matching coordinates $i\to j$ when $Y_{i,M(j)}\le L^9/n$. Put $b=\lceil n/L^7\rceil$. Overwhelmingly any opposite $b$-sets have an edge, and each $h$-set on either side, $1\le h\le b$, has at least $u=\lfloor hL^7/4\rfloor$ neighbours. Indeed in the original bipartite graph the union bounds are
+\[
+ \binom nb^2 e^{-L^9 b^2/n},\qquad
+ \sum_{h\le b}2\binom nh\binom nu e^{-L^9 h(n-u)/n};
+\]
+both are smaller than every inverse power and the properties survive any column order. Every such set therefore has at least $h L^5$ forward neighbours in the first half and backward neighbours in the second with overwhelming probability. Use hypergeometric lower tails with mean $\Omega_a(hL^6)$ against $2n^h$ choices per size, allowing removal of loops.
+
+Choose one vertex $v$ per other cycle and build $\lceil B'_a L^2\rceil$ trials per vertex before reading the large order. Grow $L$ forward layers from $v$ in the first half and $L+1$ backward layers in the second, trimming each to twice its predecessor or $b$, whichever is smaller. Remove all earlier selected trial interiors, $O_a(L^4)$ vertices; within this trial remove previously used layers in the same half, at most $(L+2)h$ vertices for a current layer of size $h$. Both terminal layers have size $b$. A cross edge and the two parent paths give a simple cycle of even length $l=2L+2$. Retire its interior only, not unused exploration layers. Thus interiors are globally disjoint.
+
+In order, absorb each outside cycle into the growing one by the first successful trial. Record only test outcomes. Given the construction and every previous outcome, circular orders induced in the growing cycle on the next fresh interiors are independent uniform. Indeed conjugate the hidden original large order within each of those interiors, keeping the graph and sets fixed as data. This fixes all earlier supports pointwise, hence commutes with each earlier patch and preserves failures and first-success choices. Every fresh interior still belongs to the growing cycle. The product action on the tuple of orders is transitive.
+
+On projection to one trial the old permutation fixes $v$ and is a uniform $(l-1)$-cycle on the other marks. Write the trial as $(v\,u_2)(u_2\,\cdots\,u_l)$. Testing in reverse product order, which preserves cycle type, the transposition inserts $v$ into a cycle. For $p=l-1$, \eqref{hook} on two full cycles gives the success probability
+\[
+ \frac1p\sum_{j=0}^{p-1}\frac{(-1)^j}{\binom{p-1}j}
+ =\int_0^1 ((1-x)^p-(-x)^p)\,\dd x=\frac2l ,
+\]
+by the beta integral. The total failure bound $B_a L\exp(-2B'_a L^2/l)$ suffices on enlarging $B'_a$. Only the applied trials cost anything. They have disjoint supports and insert $O_a(L^2)$ cheap cells, proving \eqref{coarse}.
+
+\subsection{Integrating the cycle tail}
+Fix an integer $r\ge2$. On any event of probability $o(L^{-11r})$, the scaled tour gap has vanishing $r$th moment contribution: use \eqref{coarse} with $a>4r+4$ and on its own failure Cauchy--Schwarz with a fixed tour's scaled $L^{2r}$ norm $O_r(n^2)$. In particular \eqref{finish} yields $\|n(Z-\BB)\|_r=o(1)$. The short count, size and T exceptions are paid in the same way. No fallback outcome is conditioned on in the completion proof.
+
+Let $\mathcal G$ be the short count, size and T event. Given only lengths, for the $h$th clause, of length $j$, take one independent uniform representative per clause through this one. Their rows are marginally a uniform ordered sample. Their bill dominates the entire prefix excess, hence $\alpha$. By \eqref{avoid}, \eqref{rep} with $2r$ and H\"older, the conditional $L^r$ norm of $n\alpha\one_{\mathcal G}$ is at most
+\[
+ j^{-1/2}+C_r h e^{-c'\sqrt j/(2r)}.
+\]
+Here the large-increment event is inside H\"older; we do not assert \eqref{rep} after conditioning on that event. Sum norms given lengths first. The first terms sum to a variable with bounded exponential moment since
+\[
+ \E e^{\sum_{j<s}C_j/\sqrt j}\le
+ \exp\Big(\sum_{j\ge1}(e^{1/\sqrt j}-1)/j\Big)<\infty.
+\]
+For the others, $\|C_j\sum_{i\le j}C_i\|_r\le C_r(1+\log j)^2$ by comparison of factorial moments with independent Poissons. This is summable against the exponential in $\sqrt j$. Thus $\sup_n\|n(Z-A)\|_r<\infty$ for every such $r$. Each coordinate is dominated by this gap. For $r>p$, uniform integrability of the $p$th powers and the weak limit prove $W_p$ convergence by the Wasserstein moment criterion. In particular the singleton replacement is valid in mean as well.
+
+\section{Uniform transfer and finite-size terms}\label{uniform}
+At $\tau=L^{14}/n$ replace larger entries by one symbol on all $n^2$ cells. As in \cite[\S11]{d}, the squared distance of square roots of the one-cell densities, including the atom, is
+\[
+ \int_0^\tau (1-e^{-x/2})^2\,\dd x+
+ \big(\sqrt{1-\tau}-e^{-\tau/2}\big)^2=O(\tau^3).
+\]
+Affinities multiply, so the product total variation by Cauchy--Schwarz is $O(n\tau^{3/2})=O(L^{21}/\sqrt n)$. For either input, on the cheap graph event of Section~\ref{repair} any assignment with a hidden cell admits an unrestricted improvement by more than $\tau/2$. By \eqref{coarse}, $Z<A+\tau/2$ there except for probability $O_a(n^{-a})$. Thus all three optima are visible. The improvement need not preserve a tour.
+
+Compute the scaled triple on the visible entries only, returning zero if infeasible, and clip coordinates to $[0,C_a L^{11}]$. For fixed $r\ge2$ this costs $o(1)$ in $L^r$ by the same fixed-tour estimate with $a>4r+4$. Coupling the censored arrays gives $r$th power error $O_{r,a}(L^{11r+21}/\sqrt n)=o(1)$ between the clipped vectors. This proves Theorem~\ref{main} for uniforms and includes the loopless model by marginalization.
+
+\paragraph*{\itshape Tour costs.}
+The exact assignment identity \cite{lw,nps} gives $\E A_{\rm E}=\sum_{i\le n}i^{-2}=\zeta(2)-1/n+O(n^{-2})$ for exponentials. For clarity we derive also the uniform correction familiar from the assignment literature \cite{pr,cdms}. By Section~\ref{quotes} the scaled cost in a uniform row of the exponential optimum converges to $G$. The same holds for the uniform optimum by the visible-array comparison just proved, including an independent row draw. By \eqref{costmoment}, both second moments converge to
+\[
+ \E G^2=2\int_0^\infty x^2/(e^x-1)\,\dd x=4\zeta(3).
+\]
+Now use a different coupling $U=1-e^{-Y}$ entrywise for exponential $Y$. Write $\Delta(M)=\sum_i(Y-U)_{i,M(i)}$. The two minimizing assignments give
+\[
+ \Delta(M_{\rm E})\le A_{\rm E}-A_{\rm U}\le\Delta(M_{\rm U}).
+\]
+On either optimizer the selected entries of its own array are at most $C_a L^2/n$ except with probability $O_a(n^{-a})$. There $Y-U$ is half the square of the selected cost in its own units plus $O(\text{cost}^3)$ by Taylor expansion. The summed remainder times $n$ is $O_a(L^6/n)$. On the exception use $n^2\max Y_{il}$ for $n\Delta$, and \eqref{costmoment} for squared costs. Both bounding expectations times $n$ therefore tend to $2\zeta(3)$. This proves Corollary~\ref{expansion}. In particular the uniform tour correction is $I-1-2\zeta(3)$, not $I-1$.
+
+\section{Fluctuations under fresh city names}\label{fresh}
+There is also a conditional consequence. Hold an iid array $Y$ fixed in its original column order and give the columns uniform independent-of-$Y$ city names by a single random bijection. Denote the conditional law of the scaled triple by $\nu_Y$, and the limit in Theorem~\ref{main} by $\nu$. For every fixed $1\le p<\infty$,
+\[
+                  \E W_p(\nu_Y,\nu)^p\longrightarrow0.
+\]
+In particular bounded continuous tests of the gap vector asymptotically decorrelate from every uniformly bounded statistic of the array before naming, including functions of the assignment cost. This does not condition on the final named instance.
+
+\begin{proof}Draw two independent namings on the same array. For exponentials the two triples converge jointly to independent copies of the limit. Indeed for fixed $K$ and truncated row counts in Section~\ref{reduction}, the two bounded samples intersect with probability $O(1/n)$. Conditional on counts and disjointness their concatenation is uniform without replacement. Apply P once to that concatenation; the two count vectors are independent before the negligible exclusion. All errors in the remaining reduction can be added for the two marginals, with no independence assumption. For uniforms, couple the censored arrays in Section~\ref{uniform} and use the same pair of random column bijections in the two models. The visibility errors are again marginal.
+
+For each bounded continuous test, this joint limit gives convergence of its $\nu_Y$ integral to its $\nu$ integral in mean square by expanding the square. A countable convergence-determining family then gives weak convergence in probability (extract an almost sure subsubsequence). For the $p$th norm moment, truncate the integrand and use the unconditional higher-moment bound to control the expected conditional tail. This gives $W_p$ convergence in probability by the same subsequence argument. Finally $W_p^p$ is bounded by a constant times the two $p$th moments, uniformly integrable by Jensen and the higher moments. \end{proof}
+
+\paragraph*{\itshape Numerical verification.}
+In \texttt{check.py} we use rational bounds. On $[0,1]$ the integrand in \eqref{mean} is
+\[
+ -\log(x/2)+\log\frac{e^x-1}{x}-\log\frac{2(e^x-1-x)}{x^2}.
+\]
+Both normalized series differ from 1 by less than $0.95$ on $|x|\le6/5$, by absolute summation. Each analytic logarithm has modulus below 3 there. Cauchy's estimate bounds the combined integrated Taylor tail after degree 300 by $30(5/6)^{300}$. For $x\ge1$ integrate the positive terms $((1+x)^j-1)e^{-jx}/j$ through $j=160$. Each integral is at most $2(2/e)^j/j^2$ by expanding around 1 and integrating the monomials. The remainder is at most $8(3/4)^{161}/161^2$. Thus $2.836171021628893863<I<2.836171021628893864$. The finite tests check identities, not convergence.
+
+\section*{Research disclosure}
+AI systems contributed substantially to proof development, adversarial checking, computation and writing, including the deferred placement of slacks in Section~\ref{region}. This preprint has not undergone human peer review. We do not verify the exact-search algorithms of \cite{d,de}.
+
+\begin{thebibliography}{99}
+
+\bibitem{aldous} D. J. Aldous. The $\zeta(2)$ limit in the random assignment problem. \emph{Random Structures Algorithms} 18 (2001), 381--418. \href{https://arxiv.org/abs/math/0010063}{arXiv:math/0010063}.
+\bibitem{cdms} S. Caracciolo, M. P. D'Achille, E. M. Malatesta and G. Sicuro. Finite-size corrections in the random assignment problem. \emph{Phys. Rev. E} 95 (2017), 052129. \href{https://arxiv.org/abs/1702.05991}{arXiv:1702.05991}.
+\bibitem{vcg} P. Chebolu, A. Frieze, P. Melsted and G. B. Sorkin. Average-case analyses of Vickrey costs. \href{https://doi.org/10.1007/978-3-642-03685-9_33}{APPROX/RANDOM 2009}; Theorem 4 in the \href{https://www.math.cmu.edu/~pmelsted/papers/Vickrey.pdf}{full manuscript}.
+\bibitem{d} I. D'Ambrosio. Exact asymmetric TSP in polynomial time with high probability. Preprint, 19 December 2026. \href{https://hexagonmath.org/pdf/2612.04605v1}{Hexagon 2612.04605v1}.
+\bibitem{de} I. D'Ambrosio. Exact asymmetric TSP in polynomial expected time. Preprint, December 2026. \href{https://hexagonmath.org/pdf/2612.04575v1}{Hexagon 2612.04575v1}, \href{https://arxiv.org/abs/2612.33861}{arXiv:2612.33861}.
+\bibitem{df} M. E. Dyer and A. M. Frieze. On patching algorithms for random asymmetric travelling salesman problems. \emph{Math. Programming} 46 (1990), 361--378.
+\bibitem{fs} A. Frieze and G. B. Sorkin. The probabilistic relationship between the assignment and asymmetric traveling salesman problems. \emph{SIAM J. Comput.} 36 (2007), 1435--1452. \href{https://www.math.cmu.edu/~af1p/Texfiles/atsp.pdf}{Author manuscript}.
+\bibitem{karp} R. M. Karp. A patching algorithm for the nonsymmetric traveling-salesman problem. \emph{SIAM J. Comput.} 8 (1979), 561--573.
+\bibitem{ks} R. M. Karp and J. M. Steele. Probabilistic analysis of heuristics. In \emph{The Traveling Salesman Problem: A Guided Tour of Combinatorial Optimization}, Wiley (1985), Ch.~6.
+\bibitem{kenter} J. Kenter. Cubic scaling and the square-root transition in random assignment. Extended edition, December 2026. \href{https://doi.org/10.5281/zenodo.25464436}{Zenodo 25464436}.
+\bibitem{lw} S. Linusson and J. W\"astlund. A proof of Parisi's conjecture on the random assignment problem. \emph{Probab. Theory Related Fields} 128 (2004), 419--440. \href{https://arxiv.org/abs/math/0303214}{arXiv:math/0303214}.
+\bibitem{nps} C. Nair, B. Prabhakar and M. Sharma. Proofs of the Parisi and Coppersmith--Sorkin random assignment conjectures. \emph{Random Structures Algorithms} 27 (2005), 413--444. \href{https://doi.org/10.1002/rsa.20084}{DOI}.
+\bibitem{pr} G. Parisi and M. Rati\'eville. On the finite size corrections to some random matching problems. \href{https://arxiv.org/abs/cond-mat/0204595}{arXiv:cond-mat/0204595} (2002), equations (4)--(6).
+\bibitem{zagier} D. Zagier. On the distribution of the number of cycles of elements in symmetric groups. \emph{Nieuw Arch. Wisk.} (4) 13 (1995), 489--495, Application 3.
+\end{thebibliography}
+\end{document}

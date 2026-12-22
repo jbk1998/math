@@ -1,0 +1,182 @@
+\begin{abstract}
+How much more must a directed tour cost if at least a fraction $x$
+of the outgoing arcs of the cheapest tour must change? For independent
+rate-one exponential costs we prove that the entire minimum excess
+curve converges uniformly in probability to the random assignment
+profile, including at complete disagreement. The excess is
+asymptotic to $\kappa x^3$, with the assignment coefficient
+$0.532831235<\kappa<0.532831236$, uniformly on shrinking windows
+above $\sqrt{\log n/n}$. The logarithmic factor is necessary.
+With high probability the same second-cheapest tour meets every
+positive quota up to a constant times $\sqrt{n\log n}$ changed arcs.
+Its excess has order $\sqrt{\log n}/n^{3/2}$ in probability.
+The minimum excess per changed arc, multiplied by $n^2$, has
+asymptotically exponential survival of rate $1/2$, with relative
+error tending to zero uniformly up to any fixed multiple of $\log n$.
+The proof separates short-cycle costs common to competing tours
+from the cost of meeting the distance constraint.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{How much does it cost to change a tour?}\label{sec:intro}
+
+A tour is an assignment of one successor to each city, with the
+additional requirement that the successors form a single cycle.
+Dropping this requirement barely changes the minimum total cost
+in the random model. It does change how many arcs one can ask to
+replace before the cheapest alternative depends on the quota.
+For assignment the boundary of uniform cubic scaling is of order
+$\sqrt n$ changes. For tours we find an extra factor $\sqrt{\log n}$.
+
+Let $Y=(Y_{ij})_{i,j\le n}$ have independent rate-one exponential
+entries and let $n\ge3$. Use total cost and two versions of distance:
+\[
+ E(P)=\sum_i Y_{i,P(i)},\qquad
+ \Delta(P,Q)=|\{i:P(i)\ne Q(i)\}|,\qquad d(P,Q)=\Delta(P,Q)/n .
+\]
+Write $\sigma$ for the cheapest permutation and $\tau_*$ for the
+cheapest member of $\mathcal T_n$, the set of single $n$-cycles.
+They are unique almost surely. The independent diagonal belongs
+only to the assignment problem. The hard curves, imposing the
+quota separately on every realization, are
+\begin{align*}
+ F_n(x)&=\min_{P\in S_n:\, d(P,\sigma)\ge x}\{E(P)-E(\sigma)\},\\
+ A_n(x)&=\min_{P\in\mathcal T_n:\,d(P,\tau_*)\ge x} r(P),
+ & r(P)&=E(P)-E(\tau_*).
+\end{align*}
+Both are nondecreasing, vanish at zero and are finite through one:
+the reverse tour changes every outgoing arc. A real quota $x$
+requires at least $\lceil nx\rceil$ changes. In particular the
+reference for the second curve is itself a tour.
+
+Use $\mathcal F$ and $\kappa$ from \cite[Theorems 1.1--1.3]{K}.
+For assignment $F_n$ converges uniformly in probability on $[0,1]$
+to the continuous increasing profile $\mathcal F$, with
+$\mathcal F(x)\sim\kappa x^3$ at zero. The assignment relative
+cubic asymptotic holds uniformly for
+$n^{-1/2}\ll b_n\le x\le c_n\to0$. Here $\ll$ denotes little-oh.
+Set
+\[
+ L=\lceil\log_2 n\rceil,\quad w=\log L,\quad D=\sqrt{nL},
+ \qquad d_0=D/n,\quad t=d_0^3,\quad v=t/L=D/n^2 .
+\]
+All other logs are natural. The notation $\Theta_{\Pr}$ means
+tightness and tightness away from zero after dividing by the
+indicated scale. All windows below are deterministic.
+
+\begin{theorem}[Profile and window]\label{thm:window}
+For $d_0\ll b_n\le c_n\to0$,
+\[
+ \sup_{b_n\le x\le c_n}\left|A_n(x)/x^3-\kappa\right|
+       \xrightarrow{\Pr}0,\qquad
+       0.532831235<\kappa<0.532831236.
+\]
+Moreover,
+\[
+ \sup_{0\le x\le1}|A_n(x)-\mathcal F(x)|\xrightarrow{\Pr}0,
+ \qquad
+ \sup_{b_n\le x\le1}|A_n(x)/\mathcal F(x)-1|\xrightarrow{\Pr}0 .
+\]
+Conversely, if $0<b_n\le c_n\le1$, $b_n/d_0\to0$ and
+$c_n/b_n\to\infty$, then for every fixed $0<c<C$,
+\[
+ \Pr\{c x^3\le A_n(x)\le C x^3
+          \text{ for all }b_n\le x\le c_n\}\longrightarrow0 .
+\]
+\end{theorem}
+
+\begin{theorem}[The first alternative]\label{thm:first}
+Write $B_n$ for the excess of the second-cheapest tour. There is
+an absolute $a>0$ such that
+\[
+ \Pr\{A_n(x)=B_n\text{ for all }0<x\le a d_0\}\to1,
+ \qquad B_n=\Theta_{\Pr}(v).
+\]
+The minimum price per changed arc satisfies, for each fixed $C>0$,
+\[
+ Z_n=n^2\min_{P\in\mathcal T_n\setminus\{\tau_*\}}
+               \frac{r(P)}{\Delta(P,\tau_*)},\qquad
+ \sup_{0\le z\le CL}|e^{z/2}\Pr(Z_n>z)-1|\longrightarrow0 .
+\]
+Both the second-cheapest tour and the minimizing tour in the ratio
+differ from $\tau_*$ on $\Theta_{\Pr}(D)$ rows.
+\end{theorem}
+
+Thus for $0<y\le a$ the scaled cost $A_n(yd_0)/t$ converges to
+zero uniformly in probability, although the assignment limit in
+these units is $\kappa y^3$. This locates a boundary in order for
+expanding windows. It neither asserts failure at every smaller
+individual quota nor identifies the limiting curve for general
+fixed $y$. Theorem~\ref{thm:marked} below also keeps track of
+the competitors after subtracting the first supporting line.
+
+\subsection{Related results and the distinction between scales}
+Aldous and Percus \cite{AP} proposed studying the relation between
+disagreement and cost in random optimization problems. Their
+random-link traveling salesman model has one length per unordered
+pair. We use independent prices on ordered arcs. The assignment
+input comes from \cite{K}. Kenter \cite{K} and D'Ambrosio
+\cite[Theorems A and B]{DM} obtained the limiting curve and its
+cubic coefficient (size limit first) simultaneously and independently
+for bipartite assignment and nonbipartite matching. Both also give
+moving cubic-order bounds for \emph{square assignment}; see in
+particular \cite[Theorem~1]{DM}. The tour constant comes from assignment.
+
+Karp \cite{Karp}, Dyer and Frieze \cite{DF} and Frieze and Sorkin
+\cite{FS} studied the cost of patching or the gap between the two
+unconstrained optima. For example \cite[Theorem 1]{FS} bounds the
+gap by $O(\log^2 n/n)$ with high probability for uniform costs.
+The separation of matching from city labels has an important
+precedent in \cite[\S3.2]{FS}. Fresh cheap arcs and changes of
+successors also occur in the perturbed-digraph setting of
+Frieze and Michaeli \cite{FM}. A bound for the two minima alone
+does not supply a tour far from the winning tour. Even an error
+of order $1/n$ would be larger than the cubic budget $t$ at our
+transition.
+
+We use substantial parts of D'Ambrosio's analysis of exact
+asymmetric TSP \cite{D}, specifically the full exponential
+experiment inside that paper. Its one-round search obstruction
+concerns a short-cycle cutoff $\sqrt n/L^{3/2}$, not a Hamming
+quota. Its polynomial running-time theorem and the distinct
+expected-time theorem \cite{DE} are not inputs. We use the
+rectangular tree law, erasure, path construction, conjugation and
+the final joining argument from \cite{D}. We specify below when we
+extend the ranges of those arguments. In particular the completion
+of one low-cost center uses \cite[\S\S7--10]{D} at its original
+scale; completing a chosen distance competitor requires the
+different estimates of Section~\ref{sec:switches}.
+
+\subsection{Proof map}
+There are two distinct obstructions. The tour must break the small
+cycles of the assignment. Even after these costs are paid, each
+competitor must still pass the single-cycle test.
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item Section~\ref{sec:profile} proves the entire absolute profile
+and the easier relative range. A five-edge exchange keeps a tour
+connected while removing its last agreements with the winner.
+This argument needs only the stated assignment results and
+elementary permutation and graph estimates.
+\item Sections~\ref{sec:structure}--\ref{sec:selection} isolate the
+common short-cycle cost. The key distributional step is that an
+ordinary assignment array can be used again after a cheapest deletion
+from a uniform set, provided the selected positions are forgotten.
+For estimates that retain these positions we integrate prices in
+reverse. This distinction makes it possible to compare different
+ways of breaking the same cycles.
+\item Sections~\ref{sec:switches}--\ref{sec:window} reserve switches
+away from a chosen competitor and complete it at negligible relative
+cost. Appendix~\ref{sec:rate} gives the quantitative version of the
+assignment estimate used after selection. It uses estimates inside
+\cite[\S11]{K}, not merely convergence of the assignment curve.
+\item Sections~\ref{sec:local}--\ref{sec:first} bound how many new
+cells close alternatives can use. An injective price change excludes
+close competitors at excess $o(t)$. A different price change gives
+the law of the first slope. Together they give the plateau and the
+converse window bound.
+\end{enumerate}
+All products of permutations act rightmost first. We fix measurable
+tie rules throughout, using independent randomness for ties in
+cycle lengths. Statements with high probability refer to the limit
+$n\to\infty$. Constants in estimates may change between displays.

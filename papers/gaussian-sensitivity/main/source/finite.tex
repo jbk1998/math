@@ -1,0 +1,186 @@
+\section{Two finite estimates}\label{sec:finite}
+
+We need the mean saving even when a change is very unlikely.
+The first estimate uses a single row of the original matrix. The
+second counts all competitors in coordinates centered on the optimum.
+It is important to do the conditioning in that order: entries in the
+original row are independent, entries in an aligned row are not.
+
+\subsection{The cheapest entry of a row}
+
+Let $J$ minimize $Y_{1j}$ over $j$. For $s>0$ let $p_s,F_s$ be the
+density and distribution function of a single entry of $Y+sG$.
+Write $\phi,\Phi$ for the standard normal density and distribution
+function. In this subsection $\sigma_s$ uses noise amplitude $s$,
+not $s/n$.
+
+\begin{proposition}\label{prop:energy}
+Let $f(s)=\E C(Y+sG)$. Then
+\begin{equation}\label{eq:rowhit}
+ -\frac{f'(s)}{n^2s}=a_n(s):=\PP\{\sigma_s(1)=J\}-\frac1n,\qquad
+ a_n(0+)=\frac{n-1}{2n}.
+\end{equation}
+For $t=n\eta>0$ and $K=34^{2/3}$,
+\begin{equation}\label{eq:quarter}
+ \left|\frac{\E M_\eta}{t^2}-\frac{n-1}{4n}\right|
+ \le \frac{3K}8 t^{2/3},\qquad
+ \left|\frac{\E R_{\sigma_\eta}}{t^2}-\frac{n-1}{4n}\right|
+ \le \frac{11K}8 t^{2/3}.
+\end{equation}
+In particular both normalized means tend to $1/4$ whenever $n\to\infty$
+and $t\to0$, with no lower bound on $t$.
+\end{proposition}
+
+\begin{proof}
+Delete row one and column $j$ to get the minor optimum $B_j$ of
+$Y+sG$. The first cell is used precisely when its entry is below
+\[
+ T_s=\min_{j\ne1}\{Y_{1j}+sG_{1j}+B_j-B_1\},
+\]
+apart from null ties. This threshold is independent of $(Y_{11},G_{11})$.
+Given the other rows, each of the $n-1$ shifted entries has density
+at most one. Thus, also for $s=0$ and for the analogous threshold at
+any cell,
+\begin{equation}\label{eq:strip}
+ \PP\{T_s\in I\}\le(n-1)|I|\qquad\text{for every interval }I.
+\end{equation}
+
+At fixed $s$ the optimizer is almost surely unique and the integrable
+Lipschitz constant $\max_\pi|\langle G,\pi\rangle|$ permits
+differentiation under the expectation. Integrating $g\phi(g)$ up to
+$(T_s-Y_{11})/s$ gives $-\phi((T_s-Y_{11})/s)$. Averaging and summing
+over entries yields
+\[
+ f'(s)=\E\langle G,\sigma_s\rangle=-n^2s\,\E p_s(T_s).
+\]
+This is the single-jump Gaussian boundary term; compare
+\cite[Lemma~5]{Tibshirani}. The exponential law now removes the need
+for a limiting threshold distribution. Indeed
+$p_s(u)+F_s(u)=\Phi(u/s)$, by conditioning on the Gaussian shift.
+Moreover $\E F_s(T_s)=1/n$ by symmetry in the original array.
+
+To compute the chance of using the original row minimum, condition
+by column symmetry on $J=1$. Subtract $Y_{11}$ from \emph{every}
+entry of the noisy first row. Selection is unchanged, the first
+entry becomes $sG_{11}$, and memorylessness restores the original
+law of all the variables forming $T_s$, independently of $G_{11}$.
+Thus the hit probability is $\E\Phi(T_s/s)$, proving the first
+identity. The noiseless reduction to a single zero is classical
+\cite[\S4.1]{LW00}; the noiseless hit probability
+is $(n+1)/(2n)$ by \cite[p.~17]{LW03}. Almost sure uniqueness at
+zero gives the second identity.
+
+Finally, independence of $G$ and $\sigma$ gives
+\begin{equation}\label{eq:meanidentities}
+ \E M_\eta=f(0)-f(\eta)=n^2\!\int_0^\eta s a_n(s)\,ds,\qquad
+ \E R_{\sigma_\eta}=t^2 a_n(\eta)-\E M_\eta .
+\end{equation}
+Both quantities are nonnegative, and $0\le a_n\le1$.
+The expected-disagreement bound of \cite[Theorem~4.1]{PaperI},
+which allows randomized rules, gives
+\[
+ |a_n(s)-a_n(0+)|\le\PP\{\sigma_s(1)\ne\sigma(1)\}
+   =\E d_{\sigma_s}
+ \le K(\E R_{\sigma_s})^{1/3}\le K(ns)^{2/3}.
+\]
+Integrating this bound in \eqref{eq:meanidentities} and using it
+once more at the endpoint proves \eqref{eq:quarter}.
+\end{proof}
+
+For just the two limits in Proposition~\ref{prop:energy}, the
+classical essential uniqueness theorem suffices. Indeed
+$\E R_{\sigma_s}\le t^2$ for all $0<s\le\eta$. The farthest
+assignment within excess $t$ of the minimum, with deterministic
+tie-breaking, has expected cost tending to the limiting optimum.
+Its expected distance tends to zero by \cite[Theorems~1 and~4]{Aldous}
+(on a violating subsequence extend the rule at the other sizes by
+cyclically shifting the optimal columns). The probability that
+$R_{\sigma_s}>t$ is at most $t$, uniformly in $s$. Thus
+$\sup_{0<s\le\eta}\E d_{\sigma_s}\to0$. Theorem~3 of \cite{Aldous}
+also gives the limiting noiseless hit probability directly.
+
+\subsection{Counting assignments before sampling the noise}
+
+We specify the part of the exponential representation used below.
+Permute the columns so that $\sigma$ is the identity, and choose
+an independent uniform root $o$. Arc $ij$, $i\ne j$, has weight
+$Y_{ij}-Y_{ii}$; a directed cycle has positive total weight by
+uniqueness of $\sigma$. Let $T$ be the almost surely unique tree
+of shortest paths to $o$, directed towards the root. Put
+$q_i=-\operatorname{dist}(i,o)$, $D_i=nY_{ii}$ and
+$U_i=n(q_i-\bar q)$, where $\bar q$ is the average. Rank rows and
+aligned columns together in decreasing order of $U_i$. The resulting
+coordinates will be called the \emph{chart}. Relabel $G$ in the
+same way: it is still an independent Gaussian array given the chart
+and costs. See Mordant \cite[Lemma~2.1]{Mordant} for the rooted
+change of variables with uniform costs, Atashbar \cite[\S18]{Atashbar}
+for exponential costs with a fixed root, and
+\cite[Theorem~2.4]{NPS} for the related column-deletion spacings.
+We use the joint formulation and normalization of Paper~I.
+
+Write $a_{ij}=(D_i+U_j-U_i)/n$. The reduced cost $Y_{ij}-a_{ij}$
+is zero on the diagonal and on parent arcs. Elsewhere it is
+\begin{equation}\label{eq:chart}
+ (-a_{ij})_++\xi_{ij},\qquad
+ \xi_{ij}\ \text{independent rate-one exponentials given }(o,T,U,D),
+\end{equation}
+by \cite[Proposition~3.5]{PaperI}. An arc with $a_{ij}>0$ is
+\emph{eligible}; the eligible columns, including the diagonal,
+form a prefix of each row. The potentials telescope on a permutation,
+so its reduced costs sum to $R_\pi$. Call a moved arc other than a
+parent arc a \emph{jump}; let $k_\pi$ count these. Cutting a cycle
+at the heads of its jumps leaves disjoint \emph{climbs}, each a
+nonempty sequence of vertices following parents, possibly just one
+vertex. Their total number of vertices is $m_\pi$.
+
+\begin{lemma}\label{lem:laplace}
+For $n\ge70$, $\lambda,v>0$, $a=n/(1+\lambda)$ and $2\le m\le n$,
+\begin{align}
+ \E\sum_{\pi:m_\pi=m} v^{k_\pi}e^{-\lambda R_\pi}
+ &\le 500va(1+va)^{m-1}e^{-2m^2/(9n)},\label{eq:laplace}\\
+ \E\sum_\pi v^{k_\pi} e^{-\lambda R_\pi}
+ &\le 1+2500va\sqrt n\,\exp(9nv^2a^2/8).\label{eq:lapsum}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a prescribed ordered composition of $m$ into $k$ climb lengths,
+the expected number of ordered starts with existing disjoint climbs
+is at most $500n^k e^{-2m^2/(9n)}$ by the sampling bound of
+\cite[Lemma~4.2 and (4.3)--(4.5)]{PaperI}; for $m=2$ use the
+trivial bound $n^k$. There are at most $k!$ wirings of the tops
+to the starts. Across all ordered compositions each valid permutation
+occurs in exactly $k!$ orders, even with repeated lengths. For each valid wiring determined
+before the residuals are read, \eqref{eq:chart} gives the Laplace
+factor at most $(1+\lambda)^{-k}$. Sum
+$\binom{m-1}{k-1}(va)^k$ over $k$ for \eqref{eq:laplace}.
+Use $(1+va)^{m-1}\le e^{vam}$ and complete the square about
+$9nva/4$. The shifted Gaussian lattice sum is at most
+$1+3\sqrt{\pi n/2}\le5\sqrt n$. The identity contributes one.
+\end{proof}
+
+\subsection{Why the exponent is two thirds}
+Here is a short proof at the level of expectations, independent of
+the two limiting trees. Set $b=t^{2/3}$, $\lambda=n/b$, and choose
+$r>0$ by $\lambda r=2a+\lambda^2\eta^2$, with $a$ as in the lemma.
+The noise reward $N_\pi=\eta\langle G,\sigma-\pi\rangle$ has
+conditional variance $2\eta^2m_\pi$. For this calculation use just
+the bound $n^k$ on ordered starts in the proof of
+Lemma~\ref{lem:laplace}, valid at every size. The contribution at
+$m\ge2$ before the noise and penalty is then at most
+$a(1+a)^{m-1}\le a e^{am}$. Hence
+\[
+ Q=\sum_\pi e^{\lambda(N_\pi-R_\pi-rm_\pi)},\qquad
+ \E Q\le1+a\sum_{m\ge1}e^{-am}\le2 .
+\]
+Keeping the actual winner in this sum gives
+$M_\eta\le rn d_{\sigma_\eta}+\lambda^{-1}\log Q$.
+Since $rn\le3b^2$ and $\lambda t^2=nb^2$, Jensen's inequality gives
+\[
+ \frac{\E d_{\sigma_\eta}}b
+ \ge\frac13\left(\frac{\E M_\eta}{t^2}-\frac{\log2}{nb^2}\right).
+\]
+Together with the upper bound in the proof of
+Proposition~\ref{prop:energy}, this puts the limiting lower and upper
+ratios between $1/12$ and $34^{2/3}$ when $t\to0$ and $nb^2\to\infty$.
+The comparison of full assignments below will identify the common
+limit and control the realized displacement, not just its mean.

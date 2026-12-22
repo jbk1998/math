@@ -1,0 +1,305 @@
+\section{How many repairs meet both constraints?}\label{app:many}
+
+At four times the least \emph{premium} under the cap, the log count
+is asymptotic to $2k\log(h/L)$ whether we count permutations or
+record only which previously untouched rows they recruit. With
+one failure and $L=\sqrt h$ this gives $n^{1/2+o_{\Pp}(1)}$
+choices, a statement about the exponent only.
+
+\begin{theorem}[Number of repairs]\label{thm:many}
+For fixed $c>1$ recall $N_c^{\rm ext}(L)$ from Theorem~\ref{thm:geometry}.
+Let $N_c(L)$ count the same repairs as permutations rather than by
+their distinct exterior sets $X(\tau)$ outside $S_0$.
+For every sparse sequence, uniformly on the windows of
+Theorem~\ref{thm:interior}, with $u=\log(h/L)$,
+\begin{equation}\label{eq:many}
+ \frac{\log(1+N)}{ku}\ \pto\ 2(\sqrt c-1)
+ \qquad (N=N_c^{\rm ext}(L)\ \text{or}\ N_c(L)).
+\end{equation}
+The count of distinct full moved sets lies between them and has
+the same rate. All three rates persist at allowance $c\,\Delta(L)$
+instead of $c\,b(L)$.
+\end{theorem}
+
+For the lower bound, independently delete possible helpers.
+Each large exterior set rarely survives, yet we can still build
+routes long enough to nearly fill the cap without exceeding it.
+This forces many choices, even well-separated ones
+(Section~\ref{sec:packing}).
+
+\subsection{Upper bound}
+
+Localize as in Sections~\ref{sec:count}--\ref{sec:build} and translate
+with width $1/L$. For $b_1>3c/2$ each counted plan eventually has
+scaled image cost at most $b_1ku^2/L$. Fix an integer $d_0\ge1$.
+If at least $d_0$ legal plans meet this bound and the cap, average
+\eqref{eq:root} over the first $d_0$ in physical order, chosen
+before rooting. The average
+has conditional mean one and is at most $h^2$, so we pay the spacing
+error only once. On $\good$ bound the average by the total weight of all
+qualifying plans divided by $d_0$, using the first moment in the
+proof of Lemma~\ref{lem:two}.
+
+With $a>2/3$ and $\theta=\sqrt{ab_1}\,u/L$ in \eqref{eq:lap},
+the probability of $\mathcal A_C\cap\{N_c(L)\ge d_0\}$ in the
+original array is at most
+\[
+ d_0^{-1}\exp\{(2\sqrt{ab_1}-2)ku+O(k)\}
+       + h^2 e^{-\Omega(n/h)}.
+\]
+The spacing exponent absorbs the translation factor. For fixed
+$\xi>0$ and $d_0\ge\exp\{[2(\sqrt c-1)+\xi]ku\}$, taking $a,b_1$
+near their lower endpoints makes the first term $e^{-\Omega(ku)}$.
+
+\subsection{From survival to a lower bound}
+
+Fix $0<\omega<2(\sqrt c-1)$ and $0<\delta<1$. Given the physical
+array and $F$, draw independent live marks of probability
+$\exp(-\omega/r)$, $r=\lfloor L/u\rfloor$, on \emph{all} rows.
+Exemption of $S_0$ means only that its marks do not affect survival.
+Let $s_0$ be the conditional probability of \emph{survival}: some
+repair $\tau$ counted by $N_c(L)$ has $|X(\tau)|\ge(1-\delta)kL$ and all
+of $X(\tau)$ live. These sets are fixed before marking, and plans
+with the same set survive together. Thus a union bound over sets
+gives, on $N_c^{\rm ext}(L)\le e^{zku}$ with $z<\omega(1-\delta)$,
+\begin{equation}\label{eq:survive}
+ s_0
+ \le e^{zku-\omega(1-\delta)kL/r}
+ \le e^{-(\omega(1-\delta)-z)ku}.
+\end{equation}
+Since $u\to\infty$, it suffices to bound the localized probability of
+\begin{equation}\label{eq:survivesmall}
+                         s_0<\tfrac12 e^{-3\omega k}
+\end{equation}
+by \eqref{eq:uppererr}. We need neither independent plans nor
+high-probability survival.
+
+For a candidate $\tau$ with moved set $S$, let $s(\tau)$ be the
+survival probability for competing legal repairs under the cap.
+Use fresh marks, exempt $S$ in place of $S_0$, and require at least
+$(1-\delta)kL$ changes outside $S$, all live. The scaled price
+ceiling is the candidate's \emph{actual} scaled price plus
+$(3c/2)ku^2/L$. As in Section~\ref{sec:build},
+localize to $\mathcal A_C$ and $c_*kh\le R_0\le C_0kh$ (so
+$R_0>kL$ eventually) and translate at width $1/h$. The ordinary
+repair and all legal price differences are unchanged. Thus
+\eqref{eq:survivesmall} implies the existence in the image of a
+candidate satisfying \eqref{eq:candidate}, every moved cycle
+meeting $F$, with $s(\tau)<\tfrac12 e^{-3\omega k}$. This test
+uses the probability, not a realization of the marks.
+
+\subsection{Growth with missing helpers}
+
+In the construction of Proposition~\ref{prop:reconnect} choose
+small $\zeta>0$ and $\alpha<1$ close to one with
+\[
+ (1-2\zeta)(1-\zeta)(\alpha-\zeta)>1-\delta .
+\]
+Take an integer $q_0>1+2/\zeta$ in Section~\ref{sec:lists}, then
+$\tau$ small so that $\alpha+2q_0\tau<1$. Choose $\beta<3c/2$
+near $3c/2$ and $\rho,\eta$ small enough that, for
+$\gamma=(1-\rho)(2/3-2\eta)$,
+\begin{equation}\label{eq:growthmargin}
+                    2\sqrt{\gamma\alpha\beta}-\omega\alpha>2 .
+\end{equation}
+The strict bound on $\omega$ allows both tests with $\alpha$ near
+one. Keep the rank cutoff and spacing tolerance as before. Source
+and terminal block tests involve only the exempt code.
+
+\head{Batch mean.}
+Keep the batch budgets $\alpha Jr,\beta J/r$ but require at least
+$(\alpha-\zeta)Jr$ edges and use $D_J=\lfloor J\sqrt{\gamma\alpha\beta}\rfloor$
+jumps instead of $J$. Mark each new occurrence independently in the
+unfolded experiment. Departure at $t$ needs $t-1$ live free heads
+and one live jump head, so \eqref{eq:onejump} becomes
+$e^{-\omega t/r}M_t$. A dead head kills only routes using it;
+shared prefixes do not affect this expectation.
+
+In \eqref{eq:batchmean} count compositions into $D_J$ parts with
+total in the stated interval and integrate prices on their simplex.
+Using $e^{-\omega\alpha J}$ for survival, the mean lower bound
+as $r\to\infty$ at fixed $J$ tends to
+\[
+ e^{-\omega\alpha J}\frac{(\gamma\alpha\beta J^2)^{D_J}}{(D_J!)^2}
+          \left[1-\left(1-\frac{\zeta}{\alpha}\right)^{D_J}\right].
+\]
+The length count is the difference of two cumulative binomials
+with the same burn-in per jump, rounding the lower cutoff down
+strictly. The log of the display divided by $J$ tends to the left side of
+\eqref{eq:growthmargin}. Before taking the matrix limit fix $J$
+so the display exceeds $4g$, where $g=\lceil e^{2J}\rceil$.
+
+As in Lemma~\ref{lem:batch}, truncate total proposals at large fixed
+$K_*$; the unrestricted finite-depth experiment still bounds the
+second moment. Generate the unmarked batch, freezing all draws and
+aborting on collision. Only then test marks on new heads, once per
+label, discarding routes with a dead head. Do not test the initial
+seed. Coupling to independent occurrence marks fails only on
+collision, costing at most $K_*$ times its probability in mean.
+Thus the conditional mean still exceeds $2g$.
+
+\head{Deferred marks.}
+Launches, exit walks, basins and closing ignore marks. Success means
+passing the sufficient price and size tests of Section~\ref{sec:build}
+with the new budgets, including at least $(1-\delta)kL$ exterior
+rows from growth. For a valid candidate fix the structure, clocks
+(including dummy offers), order and all randomness except marks.
+On success all retained growth heads are live.
+The only other exterior rows are at most one launch head, $r-1$
+further exit-walk vertices and $b'$ feeder vertices per open list.
+None of these marks has been read: launches and exit walks use
+fresh rows, all growth draws stay frozen, and feeders avoid the
+entire frozen set before landing. A seed reached by growth is
+already counted as a growth head. Fixing a successful transcript
+specifies the tested marks and the list of remaining rows needed,
+but imposes no condition on their marks. The latter retain their
+product law. Since $b'\le r$, this gives
+\[
+             s(\tau)\ \ge\ e^{-3\omega k}
+                    \Pp_{\rm marks}(\text{success}).
+\]
+Indeed the fixed clocks determine the true prices, and any successful
+output with the remaining marks live witnesses the physical event.
+
+Thus for each order a bad candidate forces failure with probability
+at least $1/2$ over the marks. Before extracting the internal clocks,
+bound its indicator by twice this failure probability times the
+indicators of structural validity and the internal residual cutoff
+in Section~\ref{sec:build}. The sufficient tests read no internal
+clocks. Now integrate, using the original conditional laws with
+marks as auxiliary randomness in Lemma~\ref{lem:completion}. We
+have not conditioned the search on the candidate being bad.
+
+\head{Why late restarts matter.}
+Flag a source if a frontier shortage occurs in a transition from
+$t\ge t_0'=\lceil\zeta b_*\rceil$ or its final walks fall short.
+A flag costs at least $\min(e^{2Jt_0'},d)$ units in the restart
+accounting of Section~\ref{sec:build}. Since $Jb_*/u\to1$, this
+divided by $u$ diverges. Thus on finishing within budget there
+are $o(k)$ flagged sources, eventually none for bounded $k$.
+
+By \eqref{eq:openlists} more than $(1-\zeta)k$ lists open.
+On success, every exit used from an unflagged source descends
+through at least $b_*-t_0'$ full batches since its last direct
+launch. Each traversed edge in those batches contributes its head
+as a distinct live exterior vertex; only one branch per source is
+used. The total number of such vertices is at least
+\[
+ (1-2\zeta)k(b_*-t_0')(\alpha-\zeta)Jr
+        \ \ge\ (1-\delta)kL
+\]
+eventually, since $Jb_*/u\to1$ and $ru/L\to1$. This argument is
+independent of which exits the closing assignment selects.
+
+The row upper bound is unchanged. The growth bill is at most
+$(\beta+o(1))ku^2/L$; split the fixed slack $3c/2-\beta$ between
+rounding, launches and closing. The last tail bound still holds
+because the square has size greater than $k/2$. All discovery
+bounds and probe comparisons are unchanged. The stopped comparison
+and summation in Section~\ref{sec:sum}, with the extra factor two,
+give \eqref{eq:uppererr} for the localized event
+\eqref{eq:survivesmall}.
+
+\subsection{Uniformity}
+For any $z<2(\sqrt c-1)$ choose $\omega,\delta$ with
+$z<\omega(1-\delta)$ and use \eqref{eq:survive}. This proves the
+lower estimate at one cap. To pass to real caps, fix nearby
+$1<c_-<c<c_+$. For neighboring geometric grid points
+$L_-\le L\le L_+$,
+\[
+ N^{\rm ext}_{c_-}(L_-)\le N^{\rm ext}_c(L)\le N_c(L)
+       \le N_{c_+}(L_+)
+\]
+when the mesh is sufficiently fine: the ratio $b(L_-)/b(L_+)$ is
+eventually less than $\min(c/c_-,c_+/c)$ by the last estimate of
+Section~\ref{sec:sum}. The set $S_0$ is the same at all caps.
+This handles the opposite movements of the two constraints
+without assuming that either count is monotone in $L$.
+The values of $u$ differ by a bounded amount. Sum the exponential
+errors as geometric tails in $u$, localizing only once. Take $c_\pm$
+arbitrarily close to $c$ and remove the localization error.
+Finally, with high probability
+$c_- b(L)\le c\,\Delta(L)\le c_+ b(L)$ simultaneously throughout
+the window by Theorem~\ref{thm:interior}. At a fixed cap both
+counts are nondecreasing in the premium allowance, giving the
+assertion for the realized minimum by the same squeeze.
+This proves Theorem~\ref{thm:many}.
+
+\subsection{Repairs with different helpers}\label{sec:packing}
+
+The survival test rules out what the count alone would allow:
+every pair of exterior sets differing on $o(kL)$ rows.
+
+\begin{corollary}[Avoiding lists and separating repairs]\label{cor:packing}
+Fix $c>1$, $0<\theta<1$ and put
+\[
+ M=kL,\qquad \Lambda_L=k\log(h/L),\qquad \nu=2(\sqrt c-1),\qquad
+ 0<z<\nu(1-\theta+\theta\log\theta).
+\]
+For each fixed $\varepsilon>0$, with high probability uniformly
+on the same windows the following holds. Given \emph{any} list of
+at most $e^{z\Lambda_L}$ sets of at most $M$ rows each, there are at least
+$e^{(\nu-\varepsilon)\Lambda_L}$ distinct exterior sets $A$ of qualifying
+repairs with
+\[
+       |A|\ge(1-\varepsilon)M,\qquad
+       |A\setminus B|\ge\theta M\quad\text{for every listed }B.
+\]
+In particular one can choose at least $e^{z\Lambda_L}$ repairs such that
+for each pair of exterior sets $A,B$ both $|A\setminus B|$ and
+$|B\setminus A|$ are at least $\theta M$. Both assertions hold
+at allowance $c\,b(L)$ or $c\,\Delta(L)$.
+\end{corollary}
+
+\begin{proof}
+At a single cap suppose the list assertion fails. Before marking
+choose a witnessing list measurably and pad its sets to
+$\lfloor M\rfloor$ rows. Padding can only reduce the number of
+sets escaping the list. For $0<\delta<\varepsilon$ consider
+only exterior sets with $|A|\ge(1-\delta)M$. Assign each one
+not escaping to one obstructing $B$. Then
+$|B\setminus A|\le(\theta+\delta)M$.
+
+Write $I(t,a)=a-t+t\log(t/a)$ and take $\theta+\delta<t<1$.
+Count dead marks even on exempt rows of a listed set.
+On $aM+O(1)$ fixed labels the number dead is binomial of mean
+$(\omega a+o(1))\Lambda_L$ since $M/r\sim \Lambda_L$. Its tail at $\omega t \Lambda_L$
+in the direction away from the mean is bounded by
+$\exp\{[-\omega I(t,a)+o(1)]\Lambda_L\}$ by the exponential moment
+at $\log(t/a)$.
+
+If $A$ survives, it escapes the list, or its assigned $B$ has
+at most $\omega t\Lambda_L$ dead labels, or $A$ is live and $B\setminus A$
+has more than $\omega t\Lambda_L$ dead labels. The last two conditions
+in the third case use disjoint labels. Thus if also
+$N_c(L)\le e^{(\nu+\xi)\Lambda_L}$, a union bound gives
+\begin{align*}
+ \Pp(\text{survival}\mid\text{array},F)
+ &\le e^{[\nu-\varepsilon-\omega(1-\delta)]\Lambda_L}
+       +e^{[z-\omega I(t,1)+o(1)]\Lambda_L}\\
+ &\quad+e^{[\nu+\xi-\omega(1-\delta)-\omega I(t,\theta+\delta)+o(1)]\Lambda_L}.
+\end{align*}
+The three unions are over escaping sets, listed sets and assigned
+sets, respectively. There is no union over possible lists.
+
+Choose $t>\theta$ so close to $\theta$ that $\nu I(t,1)>z$.
+Since $I(t,\theta)>0$, all three exponents are negative for
+$\omega<\nu$ close enough to $\nu$ and then $\delta,\xi>0$
+small enough. Hence the displayed probability is below
+$\tfrac12 e^{-3\omega k}$ eventually. The upper count estimate and
+\eqref{eq:survivesmall} give the same summable errors.
+
+At a lower grid point use a slightly smaller $c$ and $\varepsilon$
+and a slightly larger $\theta$, preserving the strict rate margins.
+Truncating each listed set to the lower cap loses at most
+$k(L_+-L_-)+1$ rows in the escape guarantee when restoring it.
+A sufficiently fine fixed mesh absorbs this loss and the change
+in required size. The lower point has larger $\Lambda_L$, and the price
+comparison and passage to $c\,\Delta(L)$ are as before.
+
+Finally use the sets already chosen as the next list. With the
+escape fraction increased slightly and the size tolerance smaller
+than this increase, the reverse difference also exceeds $\theta M$
+since all sizes are within the tolerance of $M$. Iterate until
+$\lceil e^{z\Lambda_L}\rceil$ sets have been chosen.
+\end{proof}

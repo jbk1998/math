@@ -1,0 +1,415 @@
+\section{Local sparsity and exclusion near the winner}\label{sec:local}
+
+\begin{proposition}\label{prop:local}
+There is a fixed $a>0$ such that for every deterministic positive
+$u=o(t)$, with probability tending to one there is no tour $P$ with
+\[
+  0<\Delta(P,\tau_*)\le aD,\qquad r(P)\le u .
+\]
+\end{proposition}
+
+We first bound the cost of raising \emph{all} cells available to close
+competitors. A cell used at distance $k$ needs a price increase of order
+$u/k$; if several competitors use it we pay only the largest increase.
+Two distinct sparsity estimates will control this sum. At very short
+distances we bound the number of assignments, even before testing for
+tours. At larger distances we bound how often a new tour can introduce
+many new rows.
+
+\subsection{Counting in a fresh matrix}
+
+Call an assignment cheap if its excess over the assignment minimum is
+at most $t_0=C_0t$ as in Proposition~\ref{prop:expose}. Put
+$m=\lceil n^{0.45}\rceil$. All constants below may depend on $C_0$.
+
+\begin{lemma}\label{loc:count}
+There are constants $C_1,C_2,C_3,C_4$ such that for each fixed positive
+integer $q$ one can choose $a>0$ and an event $G$ for a fresh matrix,
+with $\Pr(G^c)=o(n^{-302})$, as follows.
+On $G$, every cheap assignment has at most $C_1L$ nontight cells,
+moves at most $C_1D$ rows from the minimum, and its moved vertices
+together with their ancestors number at most $C_2D$.
+It has at most $C_3$ cheap assignments within distance $m$.
+If $F_q$ counts ordered cheap tuples $N_0,\ldots,N_q$, repetitions
+allowed, with $\Delta(N_i,N_0)\le aD$ for all $i$, then
+\[
+                 \mathbb E[\mathbf 1_G F_q]\le e^{(C_4+1)L}.
+\]
+In particular $C_4$ does not depend on $q$.
+\end{lemma}
+
+\begin{proof}
+Use the rectangular tree with a fixed row set aside, identifying rows
+with their matched columns at the minimum. The tight cells are identities
+and parent steps. In bipartite coordinates they subdivide the column
+tree by a row on each edge and attach the set-aside row at the root.
+Call each other cell a \emph{jump}. An assignment is determined by its
+jump set $J(N)$: two completions would have an alternating cycle of
+tight edges. Its nontrivial cycles consist of disjoint upward paths
+(climbs) separated by jumps. A climb starts at a jump head, ends at a
+jump tail and can have just one vertex.
+
+We detail the order of integration. Impose the good potential estimates
+of \cite[\S\S3,7.1]{D}, including maximum ordered potential at most
+$100L^2/n$; the exception is smaller than every inverse power of $n$.
+On an actual tree, conditional on the tree and heights, $j$ distinct
+jumps of a single cheap assignment cost at most $t_0^j/j!$ in probability:
+their nonnegative slacks sum to at most $t_0$ and have independent
+densities bounded by one. In a tuple use this bound for the jumps
+\emph{first appearing} at each step. These lists are disjoint.
+Only after this integration do we bound the structural count in the
+independent successor experiment, charging the root factor at most $5n$
+once for the whole tuple. All enumerations below sum over proposed
+records, not over choices conditioned on earlier assignments being cheap.
+
+Here are two useful bounds before tree conditioning. Write $\Pi$ for
+the successor kernel, extended also to the root for walk estimates.
+Each entry is at most $CL^2/n$: in the lower half of the ranks the
+denominator in the formula of \cite[\S3.3]{D} is bounded below and the
+numerator is at most the maximum potential plus $1/n$; in the upper
+half the bound in row $i$ is $1/(i-1)$. From a \emph{uniform} start,
+at any deterministic time the mass at any vertex is at most $C/n$.
+Indeed the stationary masses are $O(1/n)$ everywhere and
+$\Omega(1/n)$ in the lower half by \cite[\S7.1]{D}. The initial
+lower-half submeasure is dominated by a constant times stationarity.
+From the upper half the chance of entering the lower half is bounded
+below by a constant $c>0$. The mass first entering at time $h\ge1$
+is thus dominated by $C(1-c)^{h-1}$ times stationarity, and the mass
+still outside at time $h$ is at most $C(1-c)^{h-1}/n$ per vertex.
+Sum over entrance times. Consequently a run from a uniform start
+required to hit a given exposed set $S$ for the first time at a
+specified step costs at most $C|S|/n$ if we reject other collisions:
+until a collision or hit it uses fresh successors.
+
+\paragraph{The first assignment.}
+For $j\ge1$ jumps and $k$ moved vertices, choose ordered starting
+points and positive climb lengths. The $j!$ orders cancel the upper
+bound $j!$ for wiring tails to heads. Using the disjoint-path estimate
+of \cite[\S3.3]{D} in the count of \cite[\S3.4, (2)]{D}, we obtain
+before the common root factor
+\begin{equation}\label{loc:first}
+ 2e^{-c(k-j)^2/n}\binom{k-1}{j-1}\frac{(nt_0)^j}{j!}.
+\end{equation}
+Include the identity separately. Reserve half the Gaussian exponent
+and bound the rest by $e^{Cj-\lambda(k-j)}$, $\lambda=\sqrt{j/n}$,
+by completing the square. Summing over the $j$ lengths gives
+$(1-e^{-\lambda})^{-j}\le(C\sqrt{n/j})^j$. Hence the sum for a given
+$j$ is at most $2(CL^{3/2}/j^{3/2})^j$. Its sum over $j$ is $e^{O(L)}$
+(the logarithm of the summand is $O(L)$ up to a large multiple of $L$,
+then the tail is geometric). Fix $C_4$ to bound this first count,
+including the identity and root factor, by $e^{C_4L}$. A sufficiently
+large jump cutoff proportional to $L$ makes its tail $o(n^{-304})$;
+then the reserved Gaussian gives the same bound for the tail beyond
+a sufficiently large multiple of $D$. Take $C_1$ to cover both.
+
+For related ancestor and displacement bounds see also
+\cite[Lemma~10 and Proposition~12]{DE}. Extend the exposed climbs
+to the root, launching from their ends and
+stopping on hitting the root or any already exposed vertex, rejecting
+cycles. The root is included from the outset. There are at most $j$
+launches. If $b=\lceil A D\rceil$ fresh queries are made, at most $j$
+of them have hit the exposed set. In the first half at least $c'b$
+draws are in the lower half of the ranks except with probability
+$e^{-\Omega(b)}$, by the uniform lower-half minorization of
+\cite[\S3.3]{D} and binomial comparison (pad with dummy trials after
+stopping). All but at most $j$ of these draws give distinct new
+vertices. Thus in the second half each fresh query has probability
+at least $c''b/n$ of hitting those ranks already seen, by the same
+minorization. Pad with hits after stopping. For $A$ large enough the
+binomial mean exceeds $2C_1L$, and the chance of reaching $b$ queries
+with at most $j$ hits is bounded by
+$e^{-\Omega(b)}+e^{-\Omega(b^2/n)}$. This is uniform in the climb
+record: only its tight steps need be inspected, dropping tests on the
+jump tails after slack integration. Increasing $A$ pays for the first
+count and leaves $o(n^{-304})$. Take $C_2>C_1+A+2$.
+
+\paragraph{Extending a record.}
+Expose the ancestor closure $S$ of the moved vertices so far, including
+the root. With at most $q$ previous assignments we can restrict to
+$|S|\le K_qD$ for fixed $K_q$. Only vertices in $S$ have had their
+successors inspected. Fix which old jumps the next assignment keeps.
+If it is within $M$ rows of $N_0$, it moves at most $M$ vertices
+outside $S$, since $N_0$ fixes those vertices.
+
+Order the $j$ new jump heads. Sum over them as independent uniform
+starts with multiplier $n^j$, rejecting invalid choices. Suppose $b$
+are in $S$. Each of the $j-b$ others starts a run outside $S$ ending
+at a jump tail or just before a tight step into $S$. Their positive
+outside lengths have sum at most $M$, hence at most
+$\binom{M}{j-b}$ choices for integer $M$. Let $f$ runs enter $S$.
+There is no tight exit from $S$ and old jumps have both ends there.
+Thus the $j-b-f$ nonentering runs prescribe all outside tails, leaving
+a single \emph{unordered} subset of $b+f$ new tails in $S$.
+
+For fixed types and lengths expose starts only when needed, rejecting
+intersections outside $S$. The in-set starts and prescribed hits cost
+at most $(C|S|/n)^{b+f}$ by the walk bound. Multiply by
+$\binom{|S|}{b+f}$ for the tails. Wiring costs at most $j!$, canceled
+by the ordering of distinct heads. The slack factorial remains.
+Absorbing the at most $3^j$ type choices, the extension factor before
+choosing retained jumps is at most
+\begin{equation}\label{loc:extension}
+ \frac{(Cnt_0)^j}{j!}
+ \sum_{\substack{b,f\ge0\\ b+f\le j}}
+ \binom{M}{j-b}\frac{(CK_q^2L)^{b+f}}{(b+f)!}.
+\end{equation}
+For iteration, continue unqueried ends to the old closure or already
+explored paths, rejecting cycles and oversize closures. This adds mass
+at most one. The new record contains every moved vertex: outside the
+old closure all movement was in the enumerated runs. The prescribed
+jumps and tight edges there and in the closure suffice to check a
+completion, using the identity elsewhere. This explains why no
+condition on the remaining successor map is required.
+
+\paragraph{A fixed small fraction of $D$.}
+Set $M=\lfloor aD\rfloor$, $0<a\le1$. For $p=j-b$, the prefactor
+times the binomial in \eqref{loc:extension} is bounded by
+\[
+  \frac{(Cnt_0 M)^p}{(p!)^2}\frac{(Cnt_0)^b}{b!},
+  \qquad nt_0M\le C_0aL^2,\qquad nt_0=n^{-1/2+o(1)}.
+\]
+These two series sum in product to at most
+$\exp(C\sqrt a L+o(1))$, using $\sum x^p/(p!)^2\le e^{2\sqrt x}$.
+First count pairs. For fixed small $\theta>0$, the tail $j\ge\theta L$
+has either $b\ge\theta L/2$, giving a superpolynomial saving, or
+$p\ge\theta L/2$, where the first factor is at most
+$(C'a/\theta^2)^p$. Choosing $a$ small enough pays for the full
+inside sum $e^{CK_1^2L}$, the $2^{C_1L}$ old subsets and the first
+count, leaving $o(n^{-304})$. Interchange the pair to bound losses
+too.
+
+Now count tuples subject to these pair bounds relative to $N_0$.
+At most $\theta L$ base jumps are omitted and at most $\theta L$
+previously seen nonbase jumps are kept. The logarithm of the number
+of choices from $O_q(L)$ jumps is at most
+$O_q(\theta\log(e/\theta))L+o(L)$ by the binomial bound.
+Also $b+f\le j\le\theta L$, so the same logarithmic bound holds for
+the truncated inside sum by $i!\ge(i/e)^i$. Choose $q$ first, then
+$\theta$ small, then $a$ small enough for both the pair test and
+the length series, so the total extra log count for $q$ extensions
+is at most $L$. This proves the expectation bound with the indicated
+restrictions imposed on records, hence also with the good matrix
+indicator.
+
+\paragraph{The ball of radius $m$: gains.}
+For $M=m$, \eqref{loc:extension} is at most $n^{-0.04j}$ for
+$1\le j\le C_1L$ and any fixed number of preceding records. Indeed
+$\binom{m}{j-b}\le m^j$, the remaining sum apart from this binomial
+is at most $(C_qL)^j$, and $nt_0m=n^{-0.05+o(1)}$. For pairs, even
+after paying for all old subsets and the first count, a sufficiently
+large fixed $b_0$ bounds gains and losses by $b_0$ in both orientations
+outside probability $o(n^{-304})$.
+
+Fix a base $N$. If more than $b_0h$ distinct jumps outside $J(N)$
+occur among its cheap neighbors, one can choose $h$ neighbors in
+succession each adding a previously unseen jump. For fixed $h$ the
+retained subsets at each step cost only $L^{O_{h,b_0}(1)}$, since
+at most $b_0$ base jumps are omitted and at most $b_0$ nonbase jumps
+retained. Summing the geometric bound over $j\ge1$, the expected
+number of such records, including all bases, is at most
+$e^{C_4L+o(L)}n^{-0.04h}$. Fix $h$ sufficiently large to make this
+$o(n^{-304})$.
+
+\paragraph{The ball of radius $m$: losses.}
+The pair bound alone does not bound the union of lost jumps.
+We show that, simultaneously for every cheap $N$, only boundedly many
+of its climbs are of either of these kinds:
+\begin{enumerate}
+\item climbs with at most $10m$ vertices;
+\item longer climbs whose first $3m$ vertices can be reached in at
+most $2m$ parent steps from some jump tail of $N$.
+\end{enumerate}
+For the first test mark $b$ short climbs among $j$ in the first
+count. The length choices are at most
+$\binom jb(10m)^b(C_1D)^{j-b}/(j-b)!$ by the total length bound.
+Dropping the collision test and summing gives at most
+\[
+ 5n\,\frac{(10mnt_0)^b}{b!}
+       \sum_{\ell\ge0}\frac{(C_1Dnt_0)^\ell}{(\ell!)^2}
+   \le n^{-0.05b+O(1)+o(1)}
+\]
+for fixed $b$, since $Dnt_0=C_0L^2$.
+
+For the second test, after the slack bound do \emph{not} test
+nontightness of the proposed jumps: this could reveal tail successors.
+Expose just the disjoint tight steps of the specified climbs. Follow
+each tail up to $2m$ steps, using known successors when available and
+stopping at the root. No tail starts in a long prefix, and no originally
+exposed step enters a prefix from outside it. Thus the first visit
+to each distinct prefix requires a different fresh landing, even when
+explorations coalesce. There are at most $O(Lm)$ fresh queries, each
+with conditional probability at most $CL^3m/n$ of landing in the
+union of prefixes by the single-entry bound. A union bound over
+$b$ query positions costs at most $(CL^4m^2/n)^b=n^{-0.10b+o(1)}$.
+Multiply by the first count, including the root factor once. In both
+tests a sufficiently large fixed $b$ leaves failure $o(n^{-304})$.
+
+Consider now a jump lost from $N$ to a neighbor $N'$. In their
+bipartite alternating circuit start at its head column and proceed
+away from this jump until the next jump, possibly returning to the
+original one. All intervening edges are tight. By alternation the
+endpoint is the row of a lost jump or the head column of a gained
+jump. Identify a row with its column at the assignment minimum.
+The two endpoints are then within tree distance $2m$, since the
+circuit has at most $2m$ edges and each tight edge projects to a
+single step or an identity. If the starting climb is long, the common
+ancestor nearest the endpoints lies in its first $3m$ vertices and
+is reached from the other endpoint in at most $2m$ steps. A lost tail
+therefore gives the second test above. A gained head can account for
+at most one long prefix: once its upward path enters one, it stays
+on that climb for more than $2m$ further steps, and the climbs are
+disjoint. This includes an immediate encounter at a common head.
+The two tests and the bound on the union of gains thus bound the
+union of losses by a fixed constant. Only boundedly many subsets of
+the variable jumps are possible, giving $C_3$ by uniqueness of
+completion. Removing all stated exceptions defines $G$ and proves
+the lemma.
+\end{proof}
+
+\subsection{New rows and the residual order}
+
+Fix a deterministic positive $s=o(t)$ and consider all tours with
+$r(P)\le s$. Apply Proposition~\ref{prop:expose} at this allowance.
+We use its common endpoint and agreement on $U$ only on the successful
+event. To test estimates, however, we sum over \emph{all} eligible
+endpoints before selecting one. In particular the probability of a
+bad fresh-matrix event at any such endpoint on the good restrictions
+is at most $n^{300}\Pr(G^c)=o(1)$.
+
+Choose a fixed integer $q$ with
+\[
+             0.02q>302+(C_4+1)/\log 2
+\]
+and take $a$ from Lemma~\ref{loc:count}. With high probability every
+cheap base at the common endpoint has at most $n^{0.02}$ cheap
+assignments within $aD$: otherwise $F_q\ge n^{0.02q}$, and the
+expected sum with good indicators is at most
+$n^{300}e^{(C_4+1)L}$.
+
+We claim also that for no base tour $T$ in the allowance are there
+$q$ tours $P_1,\ldots,P_q$ in the allowance within $aD$ of $T$,
+each adding at least $\lceil n^{0.41}\rceil$ changed rows relative
+to $T$ outside all earlier changes. To see this, fix the data before
+the residual order and a tuple counted by $F_q$ agreeing on $U$.
+Write $g_i=N_0^{-1}N_i$ in row coordinates, restricted to $D_2$
+since it fixes $U$. Let $S_i$ be its support and put
+$B_i=S_i\setminus\bigcup_{j<i}S_j$. We test tuples with
+$|B_i|\ge\lceil n^{0.41}\rceil$. By Proposition~\ref{prop:expose}
+a necessary condition is that the projected base $Q$ and all $Qg_i$
+be single cycles. Temporarily drop the minimum cycle length restriction
+on the residual order. This costs at most $|D_2|$, since a single
+cycle meets the restriction. Now $Q$ is uniform, being the uniform
+order times a fixed permutation.
+
+Each $B_i$ is a union of $O_q(L)$ intervals and whole cycles of
+$g_i$. Indeed discard isolated common edges in the simple bipartite
+union of the matchings. The remaining vertices have degree at least
+two, and deleting at most $(q+1)C_1L$ jumps leaves a forest. Thus
+the sum of degrees in excess of two is $O_q(L)$. Each nontrivial
+cycle of $g_i$ uses a jump by acyclicity of the tight graph. For an
+exit $x\in B_i$, $y=g_i(x)\notin B_i$, some earlier assignment
+differs from $N_0$ at $y$ but agrees at $x$. It gives the column
+$N_i(x)=N_0(y)$ to neither of these rows, so that column has degree
+at least three. Distinct exits give distinct columns.
+
+Adjoin to each maximal proper interval its predecessor as a marker
+and close this string into a cycle. Together with the whole private
+cycles these form a permutation $\beta_i$ on the set $H_i$ of private
+vertices and markers, extended by the identity elsewhere. Markers
+are distinct and map to unmarked vertices. Write $g_i=\xi_i\beta_i$;
+$\xi_i$ fixes $B_i$ pointwise because preimages of its points under
+$g_i$ and $\beta_i$ coincide. This is the interval factorization of
+\cite[\S9.4]{D}.
+
+Let $E_i$ be success of the base and the first $i$ projected tests.
+In computing $\Pr(E_i)$ replace $g_i$ by
+$\xi_i h\beta_i h^{-1}$ with $h$ independently uniform on $B_i$,
+fixing its complement. This preserves the probability by simultaneous
+conjugation: $h$ commutes with $\xi_i$ and all earlier $g_j$, and
+$h^{-1}Qh$ is uniform. Given $Q$ the earlier tests are fixed. A cycle
+of $Q\xi_i$ missing $H_i$ makes success impossible; otherwise erase
+the complement of $H_i$ from $Q\xi_i$, which preserves its cycle
+count and commutes with right multiplication supported on $H_i$.
+Unconditionally $Q\xi_i$ has more than $L^2$ cycles with probability
+at most $(|D_2|+1)2^{-L^2}$, since inserting each successive point
+in a uniform permutation starts a new cycle with probability the
+reciprocal of its index. On the complement the anchored conjugation
+bound of \cite[\S8]{D} applies: there are at least $n^{0.41}$ unmarked
+points, $O_q(L)$ markers and cycles of $\beta_i$, and no marker maps
+to a marker. The last test has conditional probability at most
+$3/|H_i|$. Hence
+\[
+ \Pr(E_i)\le 3n^{-0.41}\Pr(E_{i-1})+(|D_2|+1)2^{-L^2}.
+\]
+Iterate from $\Pr(E_0)=1/|D_2|$ and restore the length restriction.
+The resulting per-tuple bound is $O_q(n^{-0.41q})$. Multiplying by
+$n^{300}e^{(C_4+1)L}$ proves the claim. Neither the cycle-count
+exception nor the base was conditioned on selection of the winning
+path.
+
+\subsection{Charging cells and changing prices}
+
+For a tour $T$ and a cell $e\notin T$ put
+\[
+ b_e(T;s)=\max\left\{\frac1{\Delta(P,T)}:
+ e\in P,\quad 0<\Delta(P,T)\le aD,\quad r(P)\le s\right\},
+\]
+with empty maximum zero, taking only tours. For a constant $K$
+independent of $s$ we have proved enough to conclude that
+\begin{equation}\label{loc:charge}
+ \Pr\left\{\max_{T:\,r(T)\le s}\sum_{e\notin T}b_e(T;s)\le K\right\}
+ \longrightarrow1 .
+\end{equation}
+Indeed the tours within $m$ contribute at most $C_3$, since a tour
+at distance $k$ uses $k$ cells outside $T$. Order the others by
+nondecreasing distance $k$ and charge each changed row $1/k$ at
+its first occurrence in this list. Fewer than $q$ steps introduce
+at least $\lceil n^{0.41}\rceil$ new rows, since keeping only those
+steps can only enlarge their new sets. Each costs at most one.
+The rest together cost at most
+$n^{0.02}\lceil n^{0.41}\rceil/m=o(1)$. A row has at most two
+tight cells on the common tree, and later occurrences carry no
+larger weight. Jump cells contribute at most
+$C_1L n^{0.02}/m=o(1)$. This proves \eqref{loc:charge} simultaneously
+for all bases. The event in that display concerns only the original
+labelled costs, not the auxiliary experiment.
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Take $s=\sqrt{ut}$, so $u/s\to0$ and $s=o(t)$. At a price matrix
+$Y$ with unique winner $T=\tau_*$ leave its winning prices fixed and
+increase every other price by
+\[
+ f_e(Y)=2u\max_{\substack{P\ \mathrm{tour},\ e\in P\\
+                      0<\Delta(P,T)\le aD}}
+ \frac{(1-(E(P)-E(T))/s)_+}{\Delta(P,T)} .
+\]
+Again use zero for an empty maximum. This preserves the winner.
+A competitor in the ball with excess $z\le s$ has new excess at
+least $z+2u(1-z/s)\ge2u$ eventually; higher excesses cannot decrease.
+
+The map $Y\mapsto Y+f(Y)$ is injective. Coincident images must have
+the same winner and winning prices. Fixing those, each component of
+$f$ is Lipschitz in the remaining prices in maximum norm with constant
+$2u/s<1$, since a competitor uses exactly its distance in those
+coordinates. This rules out distinct preimages.
+
+Order the winning coordinates first on each affine piece. Only the
+nonwinning diagonal block $I-B$ contributes to the Jacobian determinant.
+A nonzero row $e$ of $B$ equals $2u/(s\Delta(P,T))$ on the nonwinning
+cells of a maximizing tour $P$, including $e$, and vanishes elsewhere.
+On the event of \eqref{loc:charge}, $b=\sum_e B_{ee}\le 2uK/s=o(1)$.
+Since $0\le B_{ef}\le B_{ee}$, expanding cyclic products gives
+$\operatorname{tr}(B^j)\le b^j$ for every $j\ge1$. The row sums
+are at most $2u/s<1$, so
+\[
+ \det(I-B)=\exp\left\{-\sum_{j\ge1}\operatorname{tr}(B^j)/j\right\}
+ \ge 1-b .
+\]
+The product exponential density ratio at image versus source is
+$\exp(-\sum_e f_e)\ge e^{-2uK}$. There are finitely many affine pieces
+for each $n$; ignore null boundaries and integrate over their disjoint
+images. The image of the good sources has probability at least
+$(1-2uK/s)e^{-2uK}(1-o(1))=1-o(1)$ and contains no competitor as in
+the proposition. Raising rather than lowering prices avoids any loss
+at the boundary of the positive orthant.
+\end{proof}

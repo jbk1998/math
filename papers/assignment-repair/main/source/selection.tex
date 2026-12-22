@@ -1,0 +1,324 @@
+\section{A weighted comparison for adaptive explorations}\label{sec:selection}
+
+Knowing which repair won also tells us something about unused
+cells: no legal swap using them could have lowered the bill. Resampling
+those prices as if we had not looked at the winner can therefore
+bias a proposed improvement. We take a first moment over \emph{all} plans
+that pass a coarse test, including plans which are not optimal.
+For one fixed plan we charge its internal jumps and test the outside
+routes. The outside test still involves a dependent random tree.
+We give the comparison for its entire stopped history.
+
+\subsection{The rooted tree and the independent comparison walk}
+Work on the right of \eqref{eq:translate}. Appendix~\ref{app:chart}
+derives the following law. Choose a fresh independent uniform
+physical root and rank rows and aligned columns together by
+decreasing $U$. The root \emph{rank} $o$ need not be uniform.
+Given $U$, draw independent scaled payments $P_i$ by
+\eqref{a:payments}. Row $i$ has eligible prefix
+$[\kappa_i]=\{v:U_v>U_i-P_i\}$, with $\kappa_i\ge i$.
+In the actual chart the joint mass of a tree $T$ directed to $o$
+and its root, given these data, is
+\begin{equation}\label{eq:joint}
+             \frac{n}{\kappa_o}
+             \prod_{i\ne o}\frac{\1_{\{T(i)\le\kappa_i\}}}{\kappa_i}.
+\end{equation}
+The tree edges are free. Every other off-diagonal arc has reduced
+cost $\xi_{iv}+[U_i-U_v-P_i]_+$, with independent exponentials
+$\xi_{iv}$ of mean $n$ given the structure. We may sample these
+residuals on \emph{all} ordered pairs independently of the structure,
+ignoring dummy values on the tree and diagonal.
+
+In the comparison experiment a row packet consists of a payment
+and a uniform parent in the resulting prefix. Packets are independent
+given $U$. A fresh walk uses a new packet even on a revisit. Write
+\[
+ w_v=\Pp(\kappa_1\ge v\mid U),\qquad
+ K(i,v)=\E[\1_{\{v\le\kappa_i\}}/\kappa_i\mid U],\qquad
+ s_i=K(i,1),\qquad \mu=n^{-1}\sum_v w_v .
+\]
+By \eqref{a:kernel},
+\begin{equation}\label{eq:walk}
+ \frac{w_v}{n}\le K(i,v)\le\min(s_i,s_v),\quad
+ s_i\ge1/n,\quad
+ \pi_i=\frac{w_i}{n\mu},\quad \pi_i K(i,v)=\pi_v K(v,i).
+\end{equation}
+The common part $\mu\pi$ of the rows contracts total variation
+by $1-\mu$ per step. Write $\good$ for the spacing event in
+\eqref{a:good}, with a small fixed tolerance to be specified. In
+particular $\mu\ge1/3$ there for large $n$.
+
+\subsection{From physical permutations to paths}
+An existence test will ask for a legal permutation with specified
+size and cost properties. It can also require that \emph{no}
+competitor of a specified cost and size exists. These properties
+are physical: they do not refer to the new root. On the event
+choose one witness measurably, for instance the lexicographically
+first, \emph{before} choosing the new root. If $S$ is its moved set
+and $m=|S|$, insert the weight
+\begin{equation}\label{eq:root}
+                 \frac nm\1_{\{o\in S\}} .
+\end{equation}
+Its conditional mean over the physical root is one. On $\good^c$
+bound it by $n/k=h^2$ and drop the event. This costs at most
+$Ch^2 e^{-cn/h}$ \emph{once per test}, by \eqref{a:good}.
+For both widths below, $1/\delta\le h$, this remains negligible
+after \eqref{eq:translate}, even for $O(H)$ tests:
+$k\log(C'h)=o(n/h)$. On $\good$ replace the weighted indicator
+of this witness by the sum over all qualifying permutations. From
+now on we impose no selection rule and in particular no minimality
+condition on the permutation being explored.
+
+Each moved cycle must contain an off-tree jump. Removing the $j\ge1$
+jump edges leaves $j$ vertex-disjoint directed tree paths, called
+climbs, of positive vertex lengths totaling $m$. A bijection wires the
+$j$ ends to the $j$ starts by jumps. A physical permutation on a given tree
+has exactly $j!$ orders of its climbs. We sum over all orders with
+weight $1/j!$; this cancels the number of wirings in a uniform
+bound. If the test requires absence of a competitor, a construction
+must fail for \emph{every} order and every choice of its auxiliary
+randomness. Thus we can still average over orders, even if our
+algorithm treats them differently. For example, suppose the moved
+set forms a single cycle with the two jumps shown here:
+\[
+ \underbrace{4\to1}_{\text{first climb}}
+ \xrightarrow{\text{jump}}
+ \underbrace{5\to3\to2}_{\text{second climb}}
+ \xrightarrow{\text{jump}}4 .
+\]
+Only $1$ and $2$ can have positive root weight:
+each other moved row already has a prescribed parent.
+
+Fix the lengths, wiring and $k$ marked positions for the failures.
+Generate the starts uniformly and independently, with a factor
+$n^j$ for summing their labels, and take comparison steps within
+climbs. First require distinct labels and genuine off-tree,
+off-diagonal jumps. Given structure their distinct residuals have
+joint density at most $n^{-j}$, so a scaled cost cap $B$ costs at
+most $(B/n)^j/j!$ by simplex volume. This extraction is valid
+\emph{before} relaxing jump restrictions and only when the further
+test needs no residuals of these internal cells. One may now drop
+the restrictions for an upper bound. A different, weighted
+extraction will be used in Section~\ref{sec:count}.
+
+The sample remains uniform conditional on the chart. Its weight
+summed over positional choices is
+$\binom mk/\binom nk\le(m/n)^k$. A condition such as one mark in
+each cycle can be imposed on positions alone. Thus the elementary
+factor at $(m,j)$, before tree completion and any further test, is
+\begin{equation}\label{eq:code}
+          (m/n)^k\binom{m-1}{j-1}\frac{B^j}{j!}.
+\end{equation}
+The binomial counts positive compositions. We use uniform bounds
+on additional expectations for each choice in this average, or
+sum those expectations explicitly over lengths.
+
+\subsection{The cost of completing an adaptive history}
+\head{Admissible observations.}
+Fix a positional code. Let $\mathcal O_0$ be generated by $U$,
+the starts, the marked positions and the packets seen while
+following the climbs. On a distinct code freeze the resulting
+set $S$ of labels. No packet is read at a climb end.
+For $t\ge0$ the decision to stop, or the next operation and its
+arguments, must be $\mathcal O_t$-measurable. Append the result to
+obtain $\mathcal O_{t+1}$. The allowed operations are:
+\begin{itemize}
+\item reveal a fresh auxiliary random variable, or inspect outside
+clock data on cells not in $S\times S$, without testing whether a
+clock is a dummy;
+\item at a previously unqueried $i\notin S$, reveal the pair
+$(P_i,\text{parent of }i)$ as one packet.
+\end{itemize}
+Here outside clocks include independent dummy clocks, so their
+underlying random tape is independent of the chart. Keep all
+observations, including failed searches, rejected proposals and
+unexpanded reservations. Stop at a bounded stopping time (the bound
+may depend on $n$). A reservation may be expanded later, once.
+The rule sees neither the root nor unqueried tree arrows, future
+payments or any optimality test. In the weighted chart the root
+lies in $S$, so every outside query has a parent.
+
+\begin{lemma}[Stopped completion]\label{lem:completion}
+Fix positive lengths, wiring and marked positions. Let $\mathsf Q$
+be the law of uniform starts, fresh comparison packets, outside
+clocks and auxiliary randomness, given $U$. Write $\mathsf T$ for the finite
+measure obtained from the true chart as follows: average uniformly
+over the same starting labels, follow tree arrows within climbs,
+retain only codes with all $m$ labels distinct and every prescribed
+arrow present, and weight by \eqref{eq:root}. Apply the same query
+rule under both measures. Integrate out the actual root and all
+unobserved data.
+The mark probability and the cost of the internal clocks are
+accounted for separately.
+
+Let $V$ be the union of the code labels and all discoveries, including
+rejected draws, reservations and \emph{both} ends of queried arrows.
+Let $\mathcal E$ be the set of climb ends and $\mathcal P_a$ the
+climb ending at $a$. Write $y_i=ns_i$ and $y_*=\max_{a\in\mathcal E}y_a$.
+On the stopped history $\mathsf T$ is absolutely continuous with
+respect to $\mathsf Q$, with
+\begin{equation}\label{eq:Z}
+ \frac{d\mathsf T}{d\mathsf Q}\le
+ Z:=\frac1{m\mu}\left[
+   \sum_{a\in\mathcal E}y_a\sum_{v\in\mathcal P_a}y_v
+       +y_*\sum_{v\in V\setminus S}y_v\right].
+\end{equation}
+Use positions for the climb sums on a repeated code. The comparison
+does not normalize $\mathsf T$ by the chance of successful completion.
+
+For the moment bound suppose, in addition, that the code and at
+most $N$ further label draws cover $V$, with $N$ deterministic.
+Under $\mathsf Q$ each such draw must have probability at most
+$C s_v$ of taking value $v$ given $U$ and the past, before any
+filtering. In particular a previously unseen query tail needs such
+a draw; expanding an already discovered label does not. Then,
+averaging over spacings as well, for each fixed $q>1$,
+\begin{equation}\label{eq:Znorm}
+ \|\1_{\good}Z\|_q\le C_q(1+(N/m)\log(ej)).
+\end{equation}
+In particular a history test of probability at most $e^{-x}$ on
+good spacings costs at most $C(1+(N/m)\log(ej))e^{-x/2}$ in addition
+to \eqref{eq:code}.
+\end{lemma}
+
+\begin{proof}
+Condition on $U$. Fix the auxiliary tape, so queries and stopping
+are deterministic functions of the revealed history. For each
+discrete branch $g$ fix the starts, the ordered packet rows $I_g$
+and their observed parents $v_i$. Let $D_g$ be the set of payment
+values leading to precisely this branch, including the decision
+to stop. Write $\nu_i$ for the conditional payment law and
+$\kappa_i(t)$ for the prefix size at payment $t$. On a distinct
+code the comparison mass on this branch is
+\[
+ d\mathsf Q_g=n^{-j}\1_{D_g}
+      \prod_{i\in I_g}\left[\nu_i(dt_i)
+      \frac{\1_{\{v_i\le\kappa_i(t_i)\}}}{\kappa_i(t_i)}\right] .
+\]
+By
+\eqref{eq:joint} the very same product occurs in the chart:
+at each decision the same history gives the same action, so
+$\1_{D_g}$ tests no unobserved variable. Repeated codes and
+exposed directed cycles have true mass zero. Otherwise these
+arrows form a forest directed to terminals, including singleton
+terminals. Only a climb end can be the moved root.
+
+Contract this forest. For terminals $i,b$ let $C_b$ be the
+component terminating at $b$ and set
+$\bar K(i,b)=\sum_{v\in C_b}K(i,v)$. Choosing an outgoing arrow at
+a nonroot terminal now selects a component; arrows within its
+own component cannot be in a completing tree. For putative root
+$a\in\mathcal E$, integration of its factor gives $ns_a$.
+Draw independent successors with matrix $\bar K$ on the terminals.
+Write $\tau_a$ for the probability that all other terminals reach
+$a$, ignoring its own arrow. This is the remaining completion weight.
+We claim
+\begin{equation}\label{eq:regeneration}
+ \mu\sum_b\tau_b\le1,\qquad
+ \tau_a=\sum_b\tau_b\bar K(b,a)\le\mu^{-1}\sum_{v\in C_a}s_v .
+\end{equation}
+For the equality, $\tau_a$ is the probability that the full map has
+just one cycle and it contains $a$. Partition by the predecessor $b$
+of $a$ on that cycle, allowing $b=a$.
+
+For the first bound every row dominates the common mass
+$d_b=\sum_{v\in C_b}w_v/n$, of total $\mu$. Independently at each
+terminal use $d/\mu$ with probability $\mu$, otherwise the residual
+law. Let $\mathcal R$ be the set using the common law. As $a$'s own arrow is
+irrelevant to reaching it, $\mu\sum_a\tau_a$ is the expected number
+of $a\in\mathcal R$ reached by all others. Condition on $\mathcal R$ and all arrows
+outside it. If $\mathcal R$ is empty or there is a cycle outside $\mathcal R$, the
+number is zero. Otherwise follow each arrow from $\mathcal R$ until it next
+hits $\mathcal R$. The resulting successors on $\mathcal R$ are independent with the
+same distribution $\pi^*$. The expected number of possible roots is
+then one: in the map-to-marked-tree bijection of
+Appendix~\ref{app:chart}, with all arrows permitted, the targets
+of the map are the targets of the tree plus the mark, as multisets.
+Thus the map weight is the tree weight times the mark's $\pi^*$-mass.
+Summing over marks and trees gives total tree weight one, also for
+a singleton. This proves the first bound; use \eqref{eq:walk} for
+the last one.
+
+Each $C_a$ for $a\in\mathcal E$ contains exactly its own climb
+among code vertices. All other vertices in these disjoint components
+are in $V\setminus S$ since their outgoing arrows were queried.
+Thus for every such branch the joint-mass identity and bound are
+\[
+ d\mathsf T_g=d\mathsf Q_g\,\frac nm
+          \sum_{a\in\mathcal E}ns_a\,\tau_a \ \le\ Z\,d\mathsf Q_g .
+\]
+Sum over branches and integrate the common auxiliary tape.
+Restricting to the stopped observations preserves the bound since
+$Z$ is observable there. We integrated all completions, without
+dividing by their probability. In particular an actual tree arrow
+need not have conditional law $K$ given the preceding queries.
+
+For the norm, restore the randomness of the auxiliary variables.
+Here the past means the information actually revealed, not the
+entire sequence of future clocks and proposals. Count labels with
+multiplicity and pad unused draws by independent uniform ones.
+After dropping distinctness, keep
+the score expression with positions in place of sets. Each start
+or fresh transition has the stated envelope by \eqref{eq:walk}.
+For any such label $v_*$, before opening its packet or filtering
+its proposal, the averaged $2q$-moment of $ns_{v_*}$ on $\good$
+is bounded by
+\[
+ C\,\E\left[n^{-1}\sum_v (ns_v)^{2q+1}\right]=O_q(1)
+\]
+by \eqref{a:moments}. The first sum in \eqref{eq:Z} contains just
+$m$ products, each bounded in $L^q$ by H\"older. For the second,
+the exponential domination in Appendix~\ref{app:chart} gives
+$\E e^{y_{v_*}/2}\le C\,\E[n^{-1}\sum_v y_v e^{y_v/2}]\le C'$.
+The union bound over $j$ ends gives
+$\Pp(y_*>t)\le\min(1,C'j e^{-t/2})$, hence
+$\|y_*\|_{2q}\le C_q\log(ej)$. Apply H\"older to this maximum
+and the sum over at most $N$ extra draws. This gives
+\eqref{eq:Znorm}; the last assertion is Cauchy--Schwarz.
+\end{proof}
+
+In particular, the bound $K(i,v)\le s_v$ is used \emph{before}
+seeing the payment at $i$. A parent given a small payment can have
+much larger mass than this. Likewise the bound on a proposal is
+used at generation, not conditional on retaining the proposal.
+These distinctions will matter when finding routes outside a plan.
+
+\begin{remark}[Why query tails count]
+Suppose we could name an unseen row for free. Take $m=j=2$ with
+two uniform starts wired as a swap. On distinct starts, query rank
+one if it is not already present. Only the random parent would be
+charged, and it satisfies the envelope. But $1\in V$ and
+$Z\ge ns_1/2$ on this event, since every score $y_v\ge1$.
+By the uniform order statistics in
+Appendix~\ref{app:chart}, $\Pp(\kappa_1\ge v)=\E w_v=(n+1-v)/n$.
+Hence $\E[ns_1]=\sum_{v=1}^n1/v$. Excluding bad spacings costs at
+most $n\Pp(\good^c)=o(1)$, and distinctness of the two starts is
+independent of $U$. Even the first moment of $\1_{\good}Z$ would
+therefore be unbounded with just one charged draw.
+\end{remark}
+
+\head{The resulting first-moment bound.}
+For clarity, suppose absence of a competitor forces a history test
+$\mathcal J$ to fail for each valid code. Set the failure indicator
+to zero on a repeated \emph{code}: such a code contributes nothing
+to the original count. In contrast a rejected draw during a search
+from a valid code remains part of its history. For the physical
+existence event $\mathcal I$, insert \eqref{eq:root} \emph{before}
+splitting on $\good$: the spacings depend on the chosen root. The
+root-weighted contribution on $\good$ is bounded by
+\begin{equation}\label{eq:sumlaw}
+ \sum_{m,j}\left(\frac mn\right)^k
+ \binom{m-1}{j-1}\frac{B^j}{j!}
+ \sup_{\rm codes}\E_{\mathsf Q,U}
+   [\1_{\good}Z\,\1_{\{\mathcal J\ {\rm fails}\}}] .
+\end{equation}
+The supremum is over the positional specifications at $(m,j)$,
+not over realized labels. One may retain the average rather than
+the supremum. Indeed on a genuine candidate the implication to
+failure holds pointwise; integrate its internal residuals with
+the simplex bound, drop the jump restrictions, then use
+\eqref{eq:Z}. For several sufficient tests use the sum of their
+failure bounds. A test requiring the full tree, rather than a
+stopped history, must first be reduced to such a bound or be
+estimated conditional on completed structure. We do both in
+Section~\ref{sec:build}.

@@ -1,0 +1,452 @@
+\section{Discounts between failed labels}\label{app:discount}
+
+All costs here are scaled by $n$. Use the independent uniform physical
+root of Proposition~\ref{prop:chart}. Write
+\[
+ H_g(v)=G_g-d(v,g),\qquad
+ \ell_g(v)=\text{number of edges of the shortest path from $v$ to $g$}.
+\]
+Use the empty path for $v=g$. Shortest simple paths are unique almost
+surely: for fixed alignment the difference of two distinct path costs
+with the same endpoints is a nonzero linear form in continuous entries.
+Write $\operatorname{dep}(g)$ for the tree distance from $g$ to the root.
+
+\begin{lemma}[Directional saving]\label{lem:direction}
+For independent uniform labels $v,g$, independent also of the rooted
+array, and $x>0$, for all sufficiently large $n$,
+\begin{equation}\label{b:direction}
+ \Pp\{H_g(v)>x\}\le
+ \min\left\{1,\frac{C e^{-cx}}{n x\min(x,1)}\right\}.
+\end{equation}
+For $0<x\le1$, $a=1/x$ and $A\ge1$,
+\begin{equation}\label{b:long}
+ \Pp\{H_g(v)>x,\ \ell_g(v)>Aa,\ \operatorname{dep}(g)>Aa\}
+ \le \frac{a^2}{n}\{\epsilon(A)+O(n^{-1/2})\},
+ \qquad \epsilon(A)\longrightarrow0 .
+\end{equation}
+Both bounds apply with adjusted constants to a uniform distinct pair.
+\end{lemma}
+
+The idea is to raise one payment until the large discount becomes
+visible on a tree path. A vertex deep inside that path is unlikely
+to have a large quote: it can leave for free in one direction and
+return cheaply through a branch on the other side. We prove the
+path estimates first. The scale $a=1/\min(x,1)$ below is local to
+this appendix.
+
+\subsection{A uniform path and its branches}
+
+Let $\mathcal P$ be the path from an independent uniform tip to the
+root, in that order, and $Y_i=P_i e^{P_i/n}$. A position is specified
+by its edge distance from either designated end. Missing positions
+and the root contribute zero to all positioned payment tests.
+Use the good potential event $\mathcal D$ of Lemma~\ref{lem:regions};
+on it we use
+\[
+ \sum_i s_i\le C,\qquad \sum_i s_i^2\le C/n,\qquad
+ \mu\ge c,\qquad \sum_{i\in J} w_i\ge cn
+\]
+for each of the first and middle thirds $J$ of the ranks. Its
+exception has probability $O(n^{-3})$.
+
+\begin{lemma}[Positioned payments]\label{b:position}
+At any specified position $g$, $\E Y_g^q\le C_q$ for each fixed
+$q\ge1$ and sufficiently large $n$. Test the position $d$ edges from
+a designated end only if its distance from the other end is at least
+$d$; denote this presence event, excluding the root, by $E_d$. Then
+\begin{align}
+ \Pp(\mathcal D,E_d,G_g\ge x/4)
+   &\le C e^{-c\sqrt{d/a}},\label{b:interior}\\
+ \E\big[\mathbf1_{\mathcal D\cap E_d}
+   Y_g(Z+2P_g)\mathbf1_{\{P_g\ge x/2,\ G_g\ge x/4\}}\big]
+   &\le C e^{-cx-c\sqrt{d/a}},\label{b:positionweight}
+\end{align}
+where $Z\ge0$ may be dependent and $\E Z^4\le C_0$, with constants
+allowed to depend on $C_0$. In particular, without restricting potentials,
+\begin{equation}\label{b:weighted}
+ \E\sum_{g\in\mathcal P\setminus\{o\}}
+ Y_g(Z+2P_g)\mathbf1_{\{P_g\ge x/2,\ G_g\ge x/4\}}
+ \le C a e^{-cx}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Path measure.}
+Given $U$, sum over paths of $m$ vertices by drawing a fresh $K$ walk
+of that size from a uniform start. At each nonfinal position draw
+the payment and parent jointly, resampling even on a repeat. Retain
+only distinct paths, multiply by $n s_{\rm end}$, and require the
+independent outside rows to form a forest leading into the path.
+Indeed the factor at the root is $n/\kappa_o$ integrated against its
+payment law; at other vertices the packet already includes the parent
+probability. This computes the path marginal; if the root payment
+is needed it has the corresponding tilted law.
+
+Write $X_{\mathcal P}=\sum_{i\in\mathcal P}s_i$. Completion costs
+at most $C X_{\mathcal P}$ in probability on $\mathcal D$. More
+precisely, after exposing outside arrows, add to $X_{\mathcal P}$
+only the scores of the exposed rows already leading into $\mathcal P$,
+obtaining $X_*$. Then completion has probability at most $C X_*$.
+Indeed discard exposed cycles and contract the forest, taking
+the path end as the specified root. Its component consists precisely
+of the path and the rows already attached to it. The probability
+that the other terminals lead to that component is $\tau_a$ for
+the specified root $a$, at most $X_*/\mu$ by \eqref{eq:regeneration}
+in Lemma~\ref{lem:completion}. Here the root is fixed as the path end,
+so neither the factor $n/m$ nor a sum over possible roots is used.
+The root payment was integrated separately above.
+
+By \eqref{r:walk}, on $\mathcal D$ fresh walk marginals are
+bounded by $C/n$, and distinctness has probability at most
+$C e^{-cm^2/n}$. Thus $n s_{\rm end}$ and $(n/m)X_{\mathcal P}$
+(summing with multiplicity on unrestricted walks) have bounded
+fixed moments after averaging over good $U$, by Jensen and
+\eqref{a:moments}. A specified nonfinal payment has an exponential
+tail under this same subprobability measure: the rank is chosen
+before drawing its packet, so use the uniform rank average of
+Lemma~\ref{lem:quote}. Consequently the mass at size $m$ on good potentials is at most
+\begin{equation}\label{b:pathmass}
+ C(m/n)e^{-cm^2/n}.
+\end{equation}
+By H\"older the same estimate with changed constants holds with
+any fixed power of a positioned $Y_g$ for sufficiently large $n$;
+a further walk test of probability $Ce^{-u}$ supplies another
+factor $C e^{-c u}$. These bounds are summable in $m$; in particular
+$\Pp(|\mathcal P|\le l,\mathcal D)\le C l^2/n$. On bad potentials
+bound a positioned power by the sum over all $n$ labels and apply
+Cauchy--Schwarz to each uniform-label average with the payment tail.
+This adds $O_q(n^{-1/2})$ and proves the moment assertion.
+
+\emph{A branch entering before the tested vertex.}
+Put $z=d/a$. We may take $z$ larger than an absolute constant and
+$m^2/n\le\delta\sqrt z$ for a small fixed $\delta>0$: other sizes
+contribute at most $C e^{-c\delta\sqrt z}$ by \eqref{b:pathmass}.
+Let $I$ be the $d$ vertices just before $g$. Their total $w$ is at
+least $cd$, and among the $d$ vertices just after $g$ there are
+at least $cd$ nonroot exits with $\kappa_i\ge\lceil n/3\rceil$,
+except for walk error $C e^{-cd}$. Use conditional Chernoff for
+each segment, testing middle-third ranks for exits and omitting
+the root. Set
+\[
+ b_0=\lfloor d/\sqrt z\rfloor,\qquad
+ N_0=\lfloor\delta n/b_0^2\rfloor .
+\]
+Then $mb_0/n\le\delta$, $b_0^2/n\le\delta/\sqrt z$.
+We claim that at least $c d b_0$ first-third labels outside the path
+first hit it in $I$, except at total cost $C e^{-c\sqrt z}$ in
+probability.
+
+Fix the path and use independent outside rows, not yet conditioned
+to complete. Launch $N_0$ probes from independent uniform first-third
+starts. Try up to $b_0$ fresh transitions, stopping on the path,
+any earlier visited label, or a repeat. Freeze even unqueried
+terminals of truncated misses. Count a success only on a direct
+first hit into $I$ from outside the path. Before each launch the
+excluded set has size at most $m+N_0(b_0+1)$. By \eqref{r:collision},
+given the pre-launch history, the chance of stopping before any
+specified step is at most $C[b_0(m+N_0(b_0+1))+b_0^2]/n<1/2$
+for small $\delta$. Given the history just before a fresh step,
+it hits $I$ with probability at least $cd/n$. Summing disjoint
+first hits gives conditional success probability at least
+$c b_0 d/n$ per launch. Thus fewer than $c N_0 b_0 d/n$ successes, reducing $c$,
+costs $C e^{-cd/b_0}$ by the adapted binomial lower tail. Conversely,
+given the entire map, successes are bounded by the number of independent
+starts in its actual first-hit basin. For basin size below $c'd b_0$
+with $c'$ small, the opposite tail to the same threshold costs
+$C e^{-cd/b_0}$ by binomial Chernoff.
+
+For the latter tail we may simply multiply by the original completion
+bound $C X_{\mathcal P}$. For the former we need to retain this small
+factor through the probes. Track $X_*$ as above, initially
+$X_{\mathcal P}$. An increment can occur only by hitting the path
+or an attached row; previously unattached chains end in frozen
+terminals or cycles and cannot newly attach. Given the pre-probe
+history $\mathcal H$, let $\Sigma_t$ be the score sum on the fresh
+prefix through the tail of step $t$, zero if the probe stopped
+earlier. It is known before the packet at that tail is opened.
+At that point the conditional chance of attachment is at most
+$X_*$. For $q=1,2$ the unrestricted walk bounds give
+$\E[\Sigma_t^q\mid\mathcal H]\le C(t/n)^q$ by the marginal and score
+bounds. Only a first attachment can contribute, so
+\[
+ \E[(\Delta X_*)^q\mid\mathcal H]
+ \le X_*\sum_{t=1}^{b_0}\E[\Sigma_t^q\mid\mathcal H]
+ \le C X_* b_0^{q+1}/n^q .
+\]
+Here and below an exposed cycle may simply be retained as a dead
+component with zero completion probability. Since $X_*\ge m/n\ge b_0/n$,
+the conditional second moment grows by a factor at most
+$1+C b_0^2/n$ per probe. Thus the final second moment is at most
+$C X_{\mathcal P}^2$. Cauchy--Schwarz and the refined completion
+bound charge $C X_{\mathcal P}e^{-cd/b_0}$ for the low count.
+Summing the path weights proves the claim.
+
+\emph{Reaching many exits and returning.}
+Start with $cd$ high-prefix exits ($\kappa_i\ge\lceil n/3\rceil$)
+reachable by nonempty tree paths from $g$. Choose a multiple of 16,
+$s_*\in[D_*a,2D_*a]$, with $D_*$ a large absolute constant. Let
+$s_0$ be its largest dyadic multiple below $\sqrt{n/\sqrt z}$;
+this exists for large $z$ since $n\ge d^2/(\delta\sqrt z)$.
+At successive halvings from $s_0$ to $s_*$ use Lemma~\ref{lem:regions}:
+at least $c_0n/s^2$ disjoint regions at scale $s$, each with
+$c_0s^2$ first-third entrances leading by tree steps to each of
+$c_0s$ high-prefix exits. The structural errors on $\mathcal D$
+sum to at most $\sum_s Ce^{-cn/s^2}\le Ce^{-c\sqrt z}$,
+since $n/s_0^2\ge\sqrt z$ and the exponent quadruples each step.
+The list depends only on $n,d,a$; charge this exception without
+conditioning on a selected path or its branches.
+
+Given structure, split eligible residuals into minima of independent
+exponentials with rates equal to fractions of $1/n$, including an
+unused remainder. Coincidences and tree arrows are free. Reserve
+fraction $\eta$ and price $\eta/a$ each for the initial and final
+links. At each subsequent scale $s$ use fresh fraction
+$\eta(a/s)^{1/4}$ and price $\eta a^{-1}(a/s)^{1/2}$.
+Take $\eta$ small so the geometric sums including both reserved
+links fit within one in fraction and $1/(8a)$ in price.
+
+There are at least $cds_0^2$ eligible cells from the initial exits
+to any one region at scale $s_0$. Its miss probability is at most
+$\exp(-cds_0^2/(na))\le e^{-c\sqrt z}$. Markov's inequality on the
+missed fraction gives half the regions except at cost
+$2e^{-c\sqrt z}$, hence at least
+$c_1n/s_0$ distinct reachable exits. At the next scale $s$ there
+are at least $c_1n/(2s)$ exits to start from. The miss probability
+per region is now at most $\exp(-c(s/a)^{1/4})$, below $1/8$
+for large $D_*$. Given earlier pools, different regions use disjoint
+cells. Failure to reach half costs $Ce^{-cn/s^2}$ by Chernoff,
+summable to $Ce^{-c\sqrt z}$. Iteration gives $cn/a$ reachable
+exits before the final pool. Linking these to the $cdb_0$ basin
+labels misses all with probability at most $\exp(-cdb_0/a^2)$.
+A hit gives a walk leaving $g$ along the tree and returning via $I$
+for at most $1/(8a)<x/4$. Stop at first return and erase interior
+loops to obtain a nontrivial cycle. No disjointness between scales
+or from the original path is needed. This proves \eqref{b:interior}.
+
+The path-mass argument also gives an exponential tail on $\mathcal D$
+for a positioned payment by the further walk test $P_g\ge x/2$.
+H\"older with the moments and \eqref{b:interior} gives
+\eqref{b:positionweight}. At most two positions have smaller endpoint
+distance $d$ and $\sum_{d\ge0}e^{-c\sqrt{d/a}}\le Ca$.
+On bad potentials bound the sum by all labels. For a uniform
+label $i$ apply H\"older with exponents $2,4,8,8$ to
+$\mathbf1_{\mathcal D^c},Z+2P_i,Y_i,\mathbf1_{\{P_i\ge x/2\}}$.
+The probability of bad potentials is $O(n^{-3})$, so multiplication
+by $n$ gives $O(n^{-1/2}e^{-cx})$ for sufficiently large $n$.
+This proves \eqref{b:weighted}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:direction}]
+Coincidences $g=v$ or $g=o$ contribute $O(e^{-cx}/n)$ by
+Lemma~\ref{lem:quote}, since the physical root is independent of the
+quotes. Otherwise, on $H_g(v)>x$, raise the winning payment at $g$
+by any $t\in[G_g-x/2,G_g-x/4]$. The optimum persists and the new
+quote is $G_g-t\ge x/4$. In the old reduced coordinates the outgoing
+off-diagonal costs at $g$ fall by $t$. The shortest $v$-to-$g$ path
+followed by the free $g$-to-root path now costs $d(v,g)-t<0$;
+paths avoiding $g$ cost at least zero. The concatenation is simple:
+an overlap would have given an old nontrivial return at $g$ of cost
+at most $d(v,g)<G_g$. It remains shortest among simple paths through
+$g$, since all receive the same decrease. Recentring does not change
+shortest routes. Thus in the image $g$ is on the new path with
+endpoint distances exactly $\ell_g(v)$ and $\operatorname{dep}(g)$.
+
+Keep physical labels fixed and rerank only after translating. Integrate
+over $t$; for each fixed $t$ the map has unit Jacobian and is injective
+because the image winner identifies the changed cell. The inverse
+density factor is $e^{t/n}$, and in the image $x/2\le t\le P_g$.
+Dropping inverse constraints and averaging the independent label $g$
+therefore bounds the noncoincidence contribution by
+\[
+ \frac4{nx}\E\sum_{g\in\mathcal P\setminus\{o\}}
+ Y_g\mathbf1_{\{P_g\ge x/2,\ G_g\ge x/4\}} .
+\]
+Use \eqref{b:weighted} with $Z=1$. For \eqref{b:long} there are
+no coincidences, and only smaller endpoint distances $d>Aa$ occur.
+The sum of \eqref{b:positionweight} there is at most $a\epsilon(A)$;
+the bad-potential term is $O(n^{-1/2})$ before the prefactor.
+Conditioning on distinctness costs at most a factor two.
+\end{proof}
+
+\subsection{Several tips in the same tree}
+
+For the high-probability bound take $k\to\infty$, $x=b/h$, $a=1/x$
+with $b\ge1$ fixed. Thus $a\to\infty$ and $a=o(\sqrt n)$. Fix
+$r\ge1$ and $A\ge1$. Constants in the leading bounds below are
+absolute, independent of $r,A,b$; errors may depend on these parameters.
+
+\begin{lemma}\label{b:product}
+For $r$ independent uniform tips $v_i$, write $g_i$ for the vertex
+$d_i$ edges from $v_i$ on its path to the common root. Uniformly for
+integers $0\le d_i\le Aa$, with the same zero convention as before,
+\begin{equation}\label{b:producteq}
+ \E\prod_{i=1}^r
+ \left(Y_{g_i}\mathbf1_{\{G_{g_i}\ge1/(4a)\}}\right)
+ \le C^r\exp\left(-c\sum_i d_i/a\right)+o_{r,A,b}(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $m=\lfloor\sqrt{a\sqrt n}\rfloor$. Conditional on $U$ generate
+the independent row map, drawing payments and parents jointly.
+Couple it to the tree as in Proposition~\ref{prop:chart}, changing
+arrows only at cyclic vertices. Generate residuals after conversion.
+Draw the tips as uniform ranks independently of the entire chart.
+With probability tending to one the first $m$ vertices from each tip
+are disjoint, distinct and noncyclic. Indeed fresh independent walks
+couple up to repeats, which cost $O_r(m^2/n)$ on $\mathcal D$ by
+the marginal and lag estimates above. For a single tip the probability
+of no repeat by $B\sqrt n$ steps is at most $Ce^{-cB^2}$ for fixed
+$B$; a first repeat into its first $m$ vertices by then costs
+$O(Bm/\sqrt n)$ by summing the lag bounds. Take $n$ first and then
+$B\to\infty$. Thus the prefixes persist in the tree. Any event of
+probability $o(1)$ costs $o(1)$ in \eqref{b:producteq} by H\"older
+with the single-position $2r$-th moments.
+
+For the leading term, on typical $U$ independent unrestricted prefixes
+satisfy $\E[\prod_i Y_{g_i}\mid U]\le C^r$, where here payments
+are from fresh packets. Indeed each rank marginal is at most $C/n$.
+At rank $j$ the payment is dominated given $U$ by $L_j^*+\Exp(1)$
+with $L_j^*=n^{-1}\sum_{t>j}(U_j-U_t)$ by Lemma~\ref{lem:quote}.
+The $L_j^*$ are ordered unit exponentials with a zero appended, so
+$\max L_j^*\le\log^2 n$ and $\sum L_j^*\le2n$ with probability
+tending to one. On these events averaging $P_j e^{P_j/n}$ over
+the packet and uniform ranks gives an absolute bound. Here $Aa<m/2$
+eventually, so all tested packets are drawn within the prefixes.
+We first intersect with successful coupling and then drop that
+restriction, not condition on it.
+
+Ignore indices with $d_i<a$ for the exponential factor, at cost
+at most $e^{cr}$. For the others let $I_i$ be the $d_i$ vertices
+preceding $g_i$ and $I$ their union. Put $D=\sum_{i:d_i\ge a}d_i$.
+If $D=0$ the product bound suffices. Otherwise $\sum_{j\in I}w_j\ge cD$
+except with probability $o(1)$ by conditional Chernoff. Each relevant
+prefix also has at least $cm$ high-prefix exits in its second half
+with the same qualification.
+
+Expose disjoint prefixes without testing cyclic membership.
+Repeat the independent-map probes from the proof of
+Lemma~\ref{b:position}, targeting $I$ on the combined prefixes.
+Use $\lfloor\delta n/a^2\rfloor$ launches of at most $\lfloor a\rfloor$
+steps. With at most $rm$ path vertices the early-stop bound is
+$C(\delta+arm/n+a^2/n)<1/2$ for small $\delta$ and large $n$.
+The fresh hazard is at least $cD/n$. The same two binomial tails
+(first for direct hits, then for starts given the map) give at least
+$cDa$ first-third labels with first hit in $I$, except at conditional
+cost $Ce^{-cD/a}$. No tree completion factor is needed. On successful
+coupling these routes persist: a cyclic vertex cannot lead to a
+noncyclic one. For the small-basin error drop the noncyclic
+requirement \emph{before} using the conditional map bound, then
+integrate against the independent prefix weights.
+
+From each relevant $g_i$ walk for free to its second-half exits.
+Apply the forward construction above with initial size parameter
+$m$ in place of $d$ and $z=m/a\to\infty$; its size condition
+$m^2/n\le\delta\sqrt z$ holds eventually. Supply and reach errors
+are $o(1)$, uniformly over the positions. These $r$ searches may
+reuse pools: take a union bound, not a product of their success
+probabilities. Reserve the same fresh final pool for all of them.
+Each has at least $cn/a$ reachable exits. For each basin label
+entering $I_i$ test links to it from the exits reached from
+\emph{that} $g_i$. Distinct target labels use disjoint cells.
+A hit gives a return at $g_i$ of cost at most $1/(8a)$; hence all
+tests must miss. Given structure and all previous pools this costs
+at most $\exp(-cDa/a^2)$. Extract this bound before dropping the
+coupling and other restrictions and integrating the prefix weights.
+Together with the small-basin bound this proves \eqref{b:producteq}.
+All vanishing errors are uniform: tested segments have length at
+least $a$ and the forward scale list does not depend on the positions.
+\end{proof}
+
+\subsection{Simultaneous translation and matching}
+
+Call an ordered list $(v_i,g_i)_{i=1}^r$ separated if its $2r$
+labels are distinct, no $g_i=o$, and
+\[
+ H_{g_i}(v_i)>x,\qquad \ell_{g_i}(v_i)\le Aa,\qquad
+ H_{g_i}(w)\le x/8\quad(w=v_j,g_j,\ j\ne i).
+\]
+For independent uniform labels, or uniform distinct labels,
+\begin{equation}\label{b:separated}
+ \Pp\{\text{separated}\}
+ \le (a^2/n)^r\{C^r+o_{r,A,b}(1)\}.
+\end{equation}
+To prove this raise each winning payment at $g_i$ simultaneously
+by $t_i\in[G_{g_i}-x/2,G_{g_i}-x/4]$. In old reduced coordinates
+each selected outgoing off-diagonal arc loses its tail's raise.
+A simple cycle visiting one target costs at least $x/4$ afterwards.
+For several targets each segment from one target to the next costs
+at least the \emph{next} target's raise plus $x/8$ before translation;
+summing gives at least $x/4$ afterwards. Hence the optimum persists
+and all new selected quotes are at least $x/4$.
+
+The shortest $v_i$-to-$g_i$ path cannot visit another target:
+its suffix would violate the cross test at $g_i$. The free suffix
+from $g_i$ to the root cannot visit another target either, by the
+cross test at that other target. As in the single translation, the
+concatenation is simple and now costs less than $-x/2$. To compare
+routes assign each raise to the segment \emph{entering} its target,
+which preserves the total for routes to the root. Any first target
+other than $g_i$ costs at least $x/8$ net; each further target
+also costs at least $x/8$ net. With $g_i$ first the best initial
+segment is the old shortest one, followed optimally by the old free
+suffix. Thus the image path contains $g_i$ at position $\ell_{g_i}(v_i)$.
+
+Integrate over the box of volume $(x/4)^r$. For fixed raises the
+translation is injective as before, with inverse density ratio
+$\exp(\sum_i t_i/n)$ and $0\le t_i\le P_{g_i}$ in the image.
+Summing over uniform target labels and dropping distinctness gives
+an upper bound of $(4/(nx))^r$ times the sum of \eqref{b:producteq}
+over positions through $Aa$. The leading sum is bounded by $(Ca)^r$
+by geometric summation; the error is $o_{r,A,b}(a^r)$. Conditioning
+original labels to be distinct costs $1+o_r(1)$. This proves
+\eqref{b:separated} without requiring independent quotes.
+
+\begin{proposition}\label{prop:discount}
+Let $W$ be the maximum total weight of a partial matching on two
+copies of $F$ with weights $(H_g(v))_+$ for $v\ne g$, zero otherwise.
+For $1\le k=o(n)$, $W=\Op(k/h)$. If $k\to\infty$, then for an
+absolute $C$, $\Pp(W\le Ck/h)\to1$.
+\end{proposition}
+
+\begin{proof}
+For the first assertion bound each sampled tail's largest weight
+by integrating the union bound $\min(1,Ck/(nx^2))$ from
+\eqref{b:direction}, giving mean $O(1/h)$.
+
+For growing $k$ and fixed $b\ge1$ we claim that with probability
+tending to one every matching contains at most $Ck/b^2$ edges of
+weight above $x=b/h$. Discard heads of depth at most $Aa$.
+These are $\op(k)$ among failures by \eqref{b:pathmass} and
+$a^2/n=1/(kb^2)$. By \eqref{b:long} the expected number of
+remaining ordered failed pairs failing the length test while above
+threshold is at most $(k/b^2)(\epsilon(A)+o(1))$, adjusting constants.
+
+Among distinct failed labels there are $\Op(k)$ ordered pairs with
+$H_g(w)>x/8$ by \eqref{b:direction}. In any remaining matching of
+size $M$, all but $\op(k^r)$ ordered tuples of $r$ distinct edges
+are separated, uniformly over matchings. Indeed shared physical
+labels spoil at most $O_r(k^{r-1})$ tuples by the two injectivities.
+Each bad cross pair spoils at most $O_r(k^{r-2})$ tuples for $r\ge2$,
+as it specifies the edge ending at $g$ and at most two possibilities
+for the other edge incident to $w$. For $r=1$ there is no cross test.
+
+The expected total number of separated tuples in the sample is
+at most $k^{2r}(a^2/n)^r(C^r+o(1))$ by \eqref{b:separated}.
+If $M>C_1 k/b^2$, the matching supplies at least
+$(C_1 k/b^2)^r-\op(k^r)$ such tuples by the falling factorial count.
+For $C_1>C$ Markov therefore gives limiting upper probability at
+most $(C/C_1)^r$ (first allow arbitrarily small fixed relative
+slack). Send $r$ to infinity after $n$ at fixed $A,b$, then let $A$
+grow to make the probability of discarding more than $C_1 k/b^2$
+edges tend to zero. This proves the claim with an absolute constant.
+
+Charge $k/h$ below $1/h$. Up to $B/h$ for fixed dyadic $B$, apply
+the claim for finitely many dyadic lower endpoints $b/h$ and charge
+$2b/h$ per edge. The total is at most $C'k/h$ with high probability,
+with $C'$ independent of $B$. Above $B/h$ sum over all distinct
+ordered failed pairs: \eqref{b:direction}, integrated from $B/h$
+and including the threshold times its exceedance probability, gives
+expected total at most $Ck/(Bh)$. Apply Markov at $k/h$, then let
+$B\to\infty$ after the matrix limit.
+\end{proof}

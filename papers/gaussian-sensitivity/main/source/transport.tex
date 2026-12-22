@@ -1,0 +1,412 @@
+\section{Transport of full assignments and their Gaussian gains}\label{sec:transport}
+For $t=n\eta>0$ set
+\[
+ b=t^{2/3},\qquad h=1/b,\qquad H=n/h,\qquad L=n/h^2=H/h.
+\]
+The moving window is $h,L\to\infty$. In this and the next section
+$H$ counts rows at the displacement scale, $L$ sets the scale for
+collision counts and $\rho$ denotes an error tolerance.
+Rescale cost and slope together, writing $k_\pi$ for the number
+of jumps after alignment:
+\[
+ C_\pi^*=nhR_\pi,\qquad B_\pi^*=h^{-1/2}\langle G,\sigma-\pi\rangle,
+ \qquad S_\pi(v)=(vB_\pi^*-C_\pi^*)/L .
+\]
+The set $\mathcal B_D=\{\pi:m_\pi\le DH,\ C_\pi^*\le DL\}$
+bounds both distance and cost.
+Since $nh\eta=h^{-1/2}$ and $nh t^2=L$, we have
+$\max_\pi S_\pi(v)=M_{v\eta}/t^2$ and $m_\pi/H=d_\pi/b$.
+Importantly, $\mathcal B_D$ has no jump cutoff.
+
+\begin{lemma}\label{lem:bounded}
+For $n\ge70$, $h,L\ge1$ and $x\ge200$, except with probability
+$Ce^{-cxL}$, every permutation scoring nonnegatively anywhere on
+$[1/2,2]$ belongs to $\mathcal B_x$ and satisfies
+$0\le B_\pi^*\le xL$, $k_\pi\le xL$.
+\end{lemma}
+\begin{proof}
+Such a permutation has $2B_\pi^*\ge C_\pi^*\ge0$.
+Given the costs and chart, $B_\pi^*$ has variance $2m_\pi/h$.
+By Lemma~\ref{lem:laplace}, the expected sum of
+$\exp(2B_\pi^*-C_\pi^*)$ at $m_\pi=m\ge2$ is at most
+$(500/h)\exp(5m/h-2m^2/(9n))$. Summing above $xH$ using the
+tangent to the exponent at $xH$ gives $O(e^{-cxL})$.
+Likewise, completing the square gives
+\begin{align*}
+ \E\sum_\pi e^{2B_\pi^*-C_\pi^*/2}
+ &\le 1+5000\sqrt L\,e^{81L/2},\\
+ \E\sum_\pi e^{2B_\pi^*-C_\pi^*+k_\pi}
+ &\le 1+2500\mathrm e\sqrt L\,e^{9(4+\mathrm e)^2L/8}.
+\end{align*}
+On these candidates the first exponent dominates both
+$C_\pi^*/2$ and $B_\pi^*$, the second dominates $k_\pi$. Apply Markov's
+inequality.
+\end{proof}
+
+We compare two sizes with the same \emph{real} $L$, using the sampled
+graphs of \cite[\S\S11.3--11.4]{PaperI}. Comparing optimal values on
+those graphs would not suffice: we need to transport the moved sets
+of full assignments, before seeing the noise.
+
+\subsection{The ideal record}
+In the chart of
+\cite[\S11.1]{PaperI}, a full assignment is a packing of nondiagonal
+cycles. Write $c^*_{ij}$ for the edge costs summing to $C_\pi^*$.
+Tree steps are free; a jump pays the first point of an independent
+rate $1/(nh)$ Poisson process plus a nonnegative shift vanishing on
+eligible pairs. Include dummy processes. We use the map representation of
+\cite[Propositions~3.9--3.10]{PaperI}: conditional on $U$,
+independently in each row generate the diagonal, its eligible prefix
+and an image $f(i)$ uniform in that prefix given the diagonal.
+These three variables form a row packet. The tree and $f$ agree off
+the cyclic points of $f$, and neither has an edge out of that set.
+Indeed the prefix-preserving R\'enyi--Joyal correspondence
+concatenates the cycles into a path from an auxiliary mark to the
+root, leaving the hanging trees untouched; compare
+\cite[\S2.2]{Heilman}. No independence of tree rows is assumed.
+
+Follow $f$ until a label repeats, then restart at a fresh label.
+A bin represents $\lfloor\tau h\rfloor$ successive rows in this
+exploration. A cut records a repeat and the restart it forces; a link
+records a cheap jump. If two explorations have nearly the same record,
+we can match the occupied pieces and give them the same Gaussian
+increments even when the numbers of rows differ.
+
+Fix a large $K$ and then a small $\tau>0$. Use three waves indexed by
+$i=0,1,2$, with
+\[
+ (\alpha_0,\alpha_1,\alpha_2)=(K^6,100K,10^4/K^4),\qquad
+ \lfloor\alpha_i L/\tau\rfloor\text{ bins in wave }i.
+\]
+Number bins globally in order. Give each bin three consecutive sites,
+with free chronological arrows within each wave. Independently in each
+bin $a$, choose a cut to bin $j<a$ with probability
+$4\tau^2/(3L)$ for each such $j$, or no cut with the remaining
+probability. A cut replaces the middle outgoing arrow by one to the
+middle of $j$; the third site becomes a restart. Wave starts are also
+restarts.
+
+For $i=0,1$ independently given the cuts, take the first
+$R_i^\circ=\lfloor2K\alpha_i L\rfloor$ restarts in wave $i+1$,
+padding with nulls. Select a uniform subset of
+$\lfloor K\alpha_i L\rfloor$ slots. At each selected real slot draw
+independently a uniform sending bin in wave $i$, a uniform cost in
+$[0,K]$ and permission of probability $2/3$. If permitted, add a
+link from the sending middle site to that restart at the drawn cost.
+
+The purpose of the three sites is to distinguish the pieces before
+and after one exceptional position in a bin. Most bins will need
+no such distinction. We retain the actual lengths of the pieces
+when moving between matrices.
+
+The record $\mathcal I$ lists cuts $(a,j)$ and kept links
+(sending bin, receiving restart, exact cost). Name a restart by its
+generating \emph{bin} or wave start, not its rank. Distance is the
+cardinality of the symmetric difference of these typed records:
+deleting a cut never renumbers later links. With discrete combinatorial
+data and the usual topology on costs the space is a finite disjoint
+union of compact cubes; distance is lower semicontinuous since equality
+of two given costs is closed.
+
+\subsection{Comparing two sizes}
+\begin{lemma}\label{lem:transport}
+Fix $D\ge1$ and $0<\rho<1$. For suitable $K,\tau$ and $\omega>0$,
+and all sufficiently large $h,L$, one can couple the costs and chart
+to the above record, without Gaussian noise. On this joint space
+of costs, chart and record there is an event
+$\mathcal A=\mathcal A(D,\rho,K,\tau)\subseteq\mathcal U_n$ with
+\begin{equation}\label{eq:transportbad}
+ \PP(\mathcal A^c\cap\mathcal U_n)
+ \le C_{D,\rho}(L^{-1/2}+h^{-1/2}),
+\end{equation}
+where $\mathcal U_n$ is the common event on the chart variable $U$
+of \cite[\S\S11.1--11.2]{PaperI}, including the exponential moment
+bound in the proof of its Lemma~11.2. Its probability is $1-o(1)$
+for all scales together.
+
+For \emph{any two} good structures at the same $L$ with records at
+distance at most $\omega L$, one can couple fresh Gaussian arrays,
+each with its full product law given the pair of structures. With
+conditional probability at least $1-Ce^{-cL}$, simultaneously in both
+directions, every $\pi\in\mathcal B_D$ has a counterpart
+$\pi'\in\mathcal B'_{D+1}$ with
+\begin{equation}\label{eq:transport}
+ \left|\frac{m_\pi}{H}-\frac{m'_{\pi'}}{H'}\right|\le\rho,
+ \qquad (C^*)'_{\pi'}\le C_\pi^*+\rho L,
+ \qquad S'_{\pi'}(1)\ge S_\pi(1)-\rho .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The proof has four steps. First, a dual bound converts a few open
+paths back to cycles while nearly preserving their occupied rows.
+Second, we match two sampled graphs by their common record. Third,
+we move path families through that graph, losing little occupied
+length. Only in the last step do we draw Gaussian noise. The order
+is essential: we have a count bound for full assignments, not for
+the intermediate paths.
+
+Call exceptions satisfying the bound in \eqref{eq:transportbad} small;
+some estimates are unconditional, not uniform given $U$. We impose all
+the good conditions below jointly.
+
+\smallskip\noindent\emph{Full candidates and open families.}
+Outside an exponentially small exception, all permutations of cost
+at most $(D+1)L$ have at most $JL$ jumps and number at most
+$e^{C_D L}$, for fixed $J\ge D+1$ and $C_D$. Indeed
+Lemma~\ref{lem:laplace} gives
+\[
+ \E\sum_\pi e^{k_\pi-C_\pi^*}
+ \le 1+2500\mathrm e\sqrt L\,e^{9\mathrm e^2 L/8}.
+\]
+Fix $0<\delta<1/10$ to be chosen in terms of these constants and $\rho$.
+
+An open family consists of vertex-disjoint cycles and simple paths of
+true nondiagonal edges; paths may be singletons. We first show that,
+outside a small exception, every such family with occupied set $P$,
+cost $C$, at most $JH$
+sites, at most $JL$ jumps, $C\le JL$ and at most $\xi L$ paths has
+a full replacement with moved set $M_\pi$ satisfying
+\begin{equation}\label{eq:replace-support}
+ |M_\pi\triangle P|\le\delta H,\qquad C_\pi^*\le C+\delta L
+\end{equation}
+for some fixed $0<\xi\le1$.
+
+Choose $T>(J+1)/\delta$ and put $r_i=T$ on $P$, $-T$ elsewhere.
+Maximize moved reward $\sum_{i\in M_\pi}r_i/h$ minus cost over
+full assignments. Assignment duality with zero diagonal weights gives
+$y_i\ge0$ summing to this optimum, at most $TJL$, and potentials
+satisfying
+\[
+ y_i\ge r_i/h-c^*_{ij}+u_j-u_i\quad(i\ne j).
+\]
+A second optimal dual, for constant reward $(T+2)/h$, has mass
+$O_T(L)$ outside an exponentially small exception: sum
+$(500/h)\exp((T+3)m/h-2m^2/(9n))$ from a sufficiently large
+multiple of $H$, by Lemma~\ref{lem:laplace}, to exclude larger
+nonnegative candidates.
+
+The second dual and the average of the two satisfy the unit-reward
+inequalities of \cite[Lemma~11.2]{PaperI}. Removing jumps and cyclic
+vertices leaves at most $(J+1)L$ noncyclic map stretches, since cyclic
+vertices form suffixes of tree stretches. Apply that simultaneous
+endpoint band lemma to both duals, with a budget covering both masses
+and the stretch count. Subtracting the second potential from twice
+the average puts $u$ in an interval of fixed width $W$ on all but
+$3sH$ occupied sites, allowing $sH$ for each band and $sH$ cyclic
+sites by \cite[\S11.1]{PaperI}. This works even for the reward
+chosen from $P$. Trim each path to its first and last band sites,
+dropping paths with none; keep cycles intact. Summing the inequalities
+loses at most $W+T/h$ per remaining path by telescoping and the
+missing last reward. Omitted costs are nonnegative. At a full maximizer,
+comparison with this lower bound gives
+\[
+ C_\pi^*+(T/h)|M_\pi\triangle P|
+ \le C+3sTL+\xi L(W+T/h).
+\]
+Take $s$ small and then $\xi$ small to prove \eqref{eq:replace-support}.
+
+\smallskip\noindent\emph{The structural coupling.}
+We need counts of edits, not the conclusion about optimal values.
+We collect the inputs from
+\cite[\S11.3, pp.~50--51, and proof of Lemma~11.5, pp.~53--56]{PaperI}.
+Starting uniformly, in each actual bin query $\lfloor\tau h\rfloor$
+distinct rows, following $f$ and restarting at repeats and wave
+boundaries. Each restart draws uniform labels until one is unused.
+Every draw consumes an attempt slot, even a failed draw of an already
+used label. Keep nonloop map arrows except at wave ends. Outgoing
+processes stay hidden until the sending wave is complete.
+For $i=0,1$ uniformly inject wave $i$'s raw proposals through $K$ into the first
+$R_i^\circ$ restart \emph{attempts} of the next wave, using a uniform
+subset of proposals if necessary. A proposal is a paid link only if
+its own attempt was used and successful and the destination lies in
+the source prefix. No slots slide on rejection. Equivalently run the
+waves first with independent uniform attempt streams, then draw the
+Poisson counts, allocations and attributes, reading destinations from
+the assigned slots. Indeed the stream filled with proposal destinations
+and fresh labels is i.i.d.\ uniform for every allocation; the count
+mean is $K/h$ times the deterministic sending size. Complete unused
+draws independently as in \cite[\S11.3]{PaperI}.
+
+\smallskip\noindent\emph{Imported bounds.}
+Fix $z>0$. The following bounds hold jointly outside a small
+exception in the sense of \eqref{eq:transportbad}, with fixed
+auxiliary parameters. The probability includes the histories.
+First, at most $zL$ allocations
+through $K$ are missed in the sending waves (including skips), at most $zL$ affordable ineligible jumps
+originate in the sample, and at most $zL$ raw proposals through $K$
+originate on cyclic rows of the whole map. Here affordable means true
+cost at most $K$. The last wave has at most $2K\alpha_2L$ proposals
+through $K$, and there are at most $zH$ cyclic rows. These are the
+bounds of \cite[\S11.1 and \S11.3, Counts of links and exceptional
+edits]{PaperI}; in particular the ineligible estimate counts all raw
+points in threshold strips, not just jumps selected by a witness.
+
+Second, let $a_i$ and $b_i$ be the actual and ideal first repeat
+laws at bin entry, given both pasts through the first label but
+not its packet. Along the exploration,
+$\sum_i\|a_i-b_i\|_{\rm TV}\le C_K\tau L+zL$.
+Third, with the allocation below, the numbers of unmatched links
+and of occurrences in multiply hit bins are each
+$O_K(\tau+z)L+O(1)$. These are the contact, allocation and
+location bounds in the proof of \cite[Lemma~11.5]{PaperI}.
+They do not condition the draws on successful coupling.
+
+\smallskip\noindent\emph{Conversion to edits.}
+Here is how the two conditional estimates of
+\cite[\S11.4, proof of Lemma~11.5]{PaperI} apply.
+\begin{enumerate}[leftmargin=*]
+\item At bin entry, given both pasts including the first label but
+not its packet, maximally couple the first repeat category (earlier
+bin, internal, none) to the ideal cut. Draw the actual path through
+that image conditionally on its category, then share a fresh uniform
+mark at a matched restart, using the unused-label quantile for the
+actual success. Retain failures separately, with the geometric count
+and uniform used labels. Give unmatched ideal restarts fresh marks.
+The ideal cut and mark law is constant given the past. For the
+actual within-bin estimates one must first sum the conditional path
+kernel over the paired outcomes: this restores the actual category
+weights and hence the fresh-row exploration, not a trajectory
+conditioned on agreement. The first conditional estimate and its
+conversion to edits, equation~$(*)$ on p.~54, bound mismatches including
+extra repeats by $O_K(\tau+z)L+O(1)$ outside a small exception.
+\item Given both histories and counts, pair the slot prefixes first
+by matched restart names, completing arbitrarily including skips and
+nulls. Each list deletion affects at most two prefix memberships.
+Only now draw independent continuous priorities per pair, shared
+within pairs, and take the two required prefixes in priority order.
+Both allocation laws are uniform for every history. The count
+discrepancy costs at most $zL$ per wave outside a small exception.
+At matched selected successes share the source bin and exact cost.
+Couple a uniform actual source position there to a fresh prefix
+fraction of density $2x$ on $[0,1]$ by matching prefix classes,
+independently per proposal even in repeated bins. The second
+conditional estimate bounds all link discrepancies including
+eligibility by $O_K(\tau+z)L+O(1)$ outside a small exception.
+Indeed the actual rank fraction differs from the restart mark by
+$O_K(1/h+1/n)$; the near-threshold bound uses the continuous density
+\emph{before} conditioning on class agreement.
+
+Given both histories, ideal priorities and source attributes have
+their prescribed product law. Integrate out the actual history first:
+the ideal marks are then independent uniforms given the unmarked cuts
+and fresh ideal draws. At a fixed mark $v$ permission has probability
+$1-v^2$, not $2/3$. Integrating the distinct marks, one per tested
+slot, gives joint permission probability $(2/3)^r$ on any $r$ such
+slots. This proves the required marginal law.
+\end{enumerate}
+
+By the locations estimate in the same proof, discard multiply incident
+and boundary contacts and links to forced wave starts within the same
+order of edits. Count cut sources, cut targets and proposal sources;
+a restart just after a cut belongs to that cut. Delete a cut by
+restoring the chronological arrow when present in the sequence (also
+for an omitted self-loop), dropping the possible link to its restart.
+No link deletion requires another cut deletion. Thus for two good
+structures take the intersection of the surviving ideal occurrences,
+also discarding links whose generating cuts do not survive in common.
+At record distance at most $\omega L$ this costs on each actual graph
+at most
+\begin{equation}\label{eq:graph-edits}
+ C_K(\tau+z+\omega)L+O(1)
+\end{equation}
+edge insertions and deletions in total. The resulting graphs have
+identical bin incidences, with at most one interior special position
+per touched bin. There are $O_K(L)$ touched bins by the repeat bound
+of \cite[\S11.1]{PaperI} and the proposal counts. No joint law of
+the two actual histories is needed.
+
+\smallskip\noindent\emph{Moving a witness.}
+Use one common interval $[0,\tau)$ per bin, disjoint across bins.
+Place consecutive actual rows in successive subintervals of length
+$1/h$, leaving the remainder empty; similarly use $1/h'$ on the
+other side. Give nonsampled rows private disjoint intervals, distinct
+also across sizes. Write $A_\pi$ for the union for moved rows, of
+length $m_\pi/h$, and represent occupied sites similarly.
+
+Take $\pi\in\mathcal B_D$. Cutting at its jumps and removing cyclic
+suffixes gives at most $JL$ disjoint noncyclic map paths.
+By \cite[Lemma~11.1]{PaperI}, choosing coverage tolerances $a,e$
+with $aJ+e<\delta/2$ and the first wave large enough, these paths have at
+most $\delta H/2$ sites outside the sample. In the original cycles
+cut jumps above $K$, affordable jumps from cyclic rows, exceptional
+affordable jumps from the sample (including last-wave ones) and up to
+three interrupted noncyclic tree steps. For retained sampled jumps
+use the first proposal. Restrict to sampled noncyclic sites, losing
+at most $\delta H$ sites including cyclic ones for $z<\delta/2$.
+This restriction cannot split a path or break a cycle meeting those
+sites: from them a retained edge stays there or enters the cyclic
+set, which has no remaining exit. Thus we have at most
+\[
+ (D/K+3z+2K\alpha_2)L+3
+\]
+paths, at most $JL$ paid links and bill at most $C_\pi^*$.
+
+Cut used edges removed by \eqref{eq:graph-edits}, retaining all sites.
+Each cut adds at most one path. Split each touched bin into the
+nonempty pieces before, at and after its special position; leave
+untouched bins whole. Inside a piece each adjacency is free and is
+the only outgoing edge of its tail and only incoming edge of its head.
+Hence fill each partly occupied piece and use all internal adjacencies
+of occupied pieces: this extends or joins paths, possibly closing a
+cycle, without adding paths or paid links. Every partly occupied piece
+contained a path endpoint, so the added length is at most $2p\tau$
+for $p$ paths before filling.
+
+Contract occupied pieces and expand on the other side with the same
+external choices, including identical link costs. The symmetric
+difference in length is at most $O_K(\tau L)$ on touched bins and
+$O_{K,\tau}(L)(1/h+1/h')$ elsewhere by rounding. Undo the target
+edits by cutting used restored arrows missing in the actual graph,
+again charging \eqref{eq:graph-edits}. Cut paid departures from cyclic
+rows (at most $zL$) and discard cyclic sites (length at most $zL$).
+No remaining edge leaves them. All remaining edges are true, of cost
+at most billed since a later proposal or a tree link can overpay.
+
+After fixing $\xi$, choose $K$ large for coverage and
+$D/K+2K\alpha_2<\xi/4$. Then take $\tau,z,\omega$ small so all path
+losses total below $\xi L$ eventually, $z<\delta/2$, and filling and
+expansion together cost less than $2\delta L$ in length. Thus the
+target family has at most $(D+1)H'$ sites, at most $JL$ jumps and
+cost at most $DL$. Applying \eqref{eq:replace-support} there gives
+\begin{equation}\label{eq:support-transport}
+ |A_\pi\triangle A'_{\pi'}|\le5\delta L,\qquad
+ (C^*)'_{\pi'}\le C_\pi^*+\delta L.
+\end{equation}
+The construction works in reverse on the same events. The finitely
+many structural exclusions above give \eqref{eq:transportbad}.
+
+\smallskip\noindent\emph{Fresh Gaussians.}
+On the common refinement of the intervals take independent centered
+normals of variance equal to length, writing $N(A)$ for their sum on
+$A$. For row interval $I_i$ put $Z_i=\sqrt h\,N(I_i)$ and use private
+independent standard normals $V_i$. In aligned coordinates set
+\[
+ G_{ii}=(V_i+Z_i)/\sqrt2,\qquad
+ G_{i,\mathrm{parent}(i)}=(V_i-Z_i)/\sqrt2 .
+\]
+Use a dummy second coordinate at the root and fill all other entries
+independently. Share only $N$ across sizes. Each array has independent
+standard normal entries even given both structures, also after undoing
+alignment.
+
+For fixed $\pi$, $B_\pi^*-\sqrt2 N(A_\pi)$ is the sum over jump rows
+of the parent comparator minus the chosen off-diagonal normal, divided
+by $\sqrt h$, of variance $2k_\pi/h$. Thus for every pair satisfying
+the support bound in \eqref{eq:support-transport} and both jump bounds,
+the three-term square inequality gives
+\[
+ \Var(B_\pi^*-(B^*)'_{\pi'})\le6L(5\delta+J/h+J/h').
+\]
+Union bound over the Cartesian product of the two full cost-bounded
+sets, not over open families. The chance that any such pair differs
+in gain by more than $\rho L/2$ is at most
+\[
+ 2\exp\left\{\left(2C_D-
+ \frac{\rho^2}{48(5\delta+J/h+J/h')}\right)L\right\}\le2e^{-cL}
+\]
+for $\delta$ sufficiently small, then $h,h'$ sufficiently large.
+With $5\delta<\rho/2$, \eqref{eq:support-transport} now implies
+\eqref{eq:transport}, even for witnesses selected after observing
+the noise.
+\end{proof}

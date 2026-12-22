@@ -1,0 +1,435 @@
+\section{The critical process}\label{sec:critical}
+
+Keep the same noise for all amplitudes, positive and negative. Put
+$h=n^{-7/4}$ and give each assignment three marks:
+\[
+ X_\pi=m_\pi/\sqrt n,\qquad Z_\pi=n^{3/2}R_\pi,\qquad
+ B_\pi=n^{-1/4}\langle G,\sigma-\pi\rangle .
+\]
+Thus $F_n(y)=n^{3/2}M_{yh}=\max_\pi(yB_\pi-Z_\pi)$.
+Write $\pi_n(y)$ for the winner, taking the larger slope at a tie,
+and $(X_n,Z_n,B_n)(y)$ for its marks. We use the same convention
+in the limit. The main issue in passing to that limit is not the
+variance $2X_\pi$ of a single slope. Two near-optimal assignments
+can follow a common path for much of their length. They must see
+the same noise there.
+
+\subsection{The limiting experiment}
+We recall the rescaled Brownian continuum random tree (CRT) and
+proposals of \cite[\S12]{PaperI}, using the reduced-tree convention
+of Aldous \cite{CRT}. Set $q=4/3$, $\rho=2/3$.
+Let $0=S_0<S_1<\cdots$ be the origin followed by the points of a
+Poisson process of intensity $qt\,dt$. Grow a segment of length
+$S_1$ from the root. Attach each subsequent segment of length
+$S_j-S_{j-1}$ independently given the lengths and preceding tree,
+uniformly in preceding arc length. Label the new tips. The reduced
+trees (unions of paths to the root) have consistent, exchangeable
+laws, so we may use countably many prescribed tip labels.
+
+Use one sequence of tips to grow the \emph{base}. On each new base
+segment place an independent Poisson process of proposals of intensity
+$\rho\,d\ell\,dz$, where $\ell$ is length and $z>0$ is cost. Each
+proposal jumps from its position, the source, to a fresh tip, its
+destination. Precisely, reserve a separate disjoint sequence of tip
+labels for each segment, assigning them in order of increasing cost.
+Generate the Poisson processes by restricting independent measures
+on the positive quadrant to the respective segment lengths. Read all
+paths in the joint reduced trees. Revealing a destination does not
+generate more sources: only discovery by the base sequence does.
+
+A configuration $\gamma$ uses a finite set of proposals. Join them
+in directed cycles by climbing from each destination towards the root
+to the next source. All climbs must exist and be vertex-disjoint,
+including between cycles. Thus the wiring, if valid, is unique:
+each climb must stop at the first selected source encountered.
+Let $k_\gamma$ be the number of proposals, $Z_\gamma$ their total
+cost and $A_\gamma$ the union of the climbs. Include the empty
+configuration with zero marks.
+
+Given this landscape (tree and proposals), take one centered Gaussian
+random measure $W$ with control measure $\ell$ on the skeleton.
+Only countably many sets are needed: subdivide any finite reduced
+tree at the relevant sources and add independent normal increments
+of variance equal to piece length. These prescriptions are consistent.
+Set
+\begin{equation}\label{eq:crtdef}
+ X_\gamma=\ell(A_\gamma),\qquad B_\gamma=\sqrt2\,W(A_\gamma),
+ \qquad F(y)=\max_\gamma(yB_\gamma-Z_\gamma).
+\end{equation}
+The conditional covariance and the limiting distance are
+\begin{equation}\label{eq:crtmetric}
+ K_{\gamma\delta}=2\ell(A_\gamma\cap A_\delta),\qquad
+ D_{\gamma\delta}=\ell(A_\gamma\triangle A_\delta)
+ =X_\gamma+X_\delta-K_{\gamma\delta}.
+\end{equation}
+Write $I(y)$ for the winning label, $(X,Z,B)(y)$ for its marks
+and $D(u,v)=D_{I(u),I(v)}$.
+
+\begin{theorem}\label{thm:critical}
+Almost surely only finitely many labels can win on each compact
+interval. On every deterministic compact interval the following
+convergences hold jointly in distribution.
+\begin{enumerate}[label=(\roman*)]
+\item $F_n\to F$ uniformly, and
+\[
+ (X_n,Z_n,B_n,\mathbf1_{\{\pi_n\ne\sigma\}})
+ \longrightarrow (X,Z,B,\mathbf1_{\{I\ne\varnothing\}})
+\]
+in the Skorokhod $J_1$ topology, with one time change for all coordinates.
+\item The ordered switch times, successive winning marks and matrix
+of pairwise distances $\sqrt n\,d(\pi,\tau)$ between those winners
+converge to the corresponding list with distances \eqref{eq:crtmetric}.
+List length has the discrete topology. Evaluations at finitely many
+deterministic amplitudes converge also along convergent sequences
+of amplitudes.
+\item The conditional laws of these outputs given $Y$ converge
+in distribution as random probability measures, with the weak
+topology, to the conditional laws given the landscape. This includes
+joint convergence for any fixed number of independent noise replicas
+on the same matrix.
+\item Polynomial moments of the marks and saving at fixed amplitudes
+and of their compact suprema converge, as do mean switch counts.
+In particular,
+\begin{equation}\label{eq:crtmoment}
+ \E F(y)=\E Z(y)=y^2/4,\qquad \E B(y)=y/2 .
+\end{equation}
+\end{enumerate}
+There are infinitely many switches in each direction. Every fixed
+number of successive positive switch times and marks converges jointly.
+The first positive switch enters a single cycle.
+Its time $T_*=\min_{\gamma:B_\gamma>0}Z_\gamma/B_\gamma$
+has an absolutely continuous law even
+conditionally on the landscape, almost surely. For $y>0$,
+\begin{equation}\label{eq:crtp}
+ p(y)=\PP\{X(y)=0\}=\PP\{T_*>y\}
+ =\E\,\PP_W\{B_\gamma<Z_\gamma/y\text{ for all }\gamma\ne\varnothing\}.
+\end{equation}
+The inner probability lies strictly between zero and one almost surely
+and is not constant.
+\end{theorem}
+
+More generally, to obtain the winner law at $y$, integrate the
+centered Gaussian law with covariance $K$ over the regions
+$y(b_\gamma-b_\delta)>Z_\gamma-Z_\delta$ for all $\delta\ne\gamma$,
+recording the corresponding marks, then average over the landscape.
+Neither independent slopes nor a covariance averaged over trees
+implements this rule.
+
+\subsection{Proof of the process limit}
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+\emph{Convergence with a cost cap.} Let $M(\pi)$ denote the moved rows. Conditional on $Y$,
+\begin{align}
+ \Cov(B_\pi,B_\tau\mid Y)
+ &=\frac{|M(\pi)\cap M(\tau)|
+ +|\{i\in M(\pi)\cap M(\tau):\pi(i)=\tau(i)\}|}{\sqrt n}
+ \notag\\
+ &=X_\pi+X_\tau-\sqrt n\,d(\pi,\tau).
+ \label{eq:crtfinite}
+\end{align}
+This is the centered Gaussian assignment covariance
+\cite[(1)--(2)]{MS}: a common moved row shares the old entry and possibly the new
+one. In a common aligned chart, every moved row except a jump source
+uses its parent edge. Hence each numerator count differs from the
+number of common parent edges by at most $k_\pi+k_\tau$. Alignment
+uses no noise.
+
+Fix $Z\le T$ and first restrict jump sources to the subtree spanned
+by the root and $a$ independent uniform base tips. We use the
+\emph{proof} of \cite[Theorem 12.1, \S\S12.1--12.2]{PaperI}, not
+just convergence of the optima there. We spell out which data survive.
+Realize each $\xi_{ij}$ in \eqref{eq:chart} as the first point of
+an independent rate-one Poisson process, adding independent dummy
+processes for diagonal and parent pairs. Raw points are \emph{all}
+arrivals, before the eligibility shifts. From the base vertex set $S$
+the raw count through scaled cost $T$ is conditionally Poisson
+of mean $T|S|/\sqrt n$, tight for
+fixed $a,T$. Their sources and destinations are uniform on $S$ and
+on all labels, respectively. Repeats, diagonal or tree pairs, and
+ineligible points of bounded true cost have probability tending to
+zero on this restriction. For the eligibility test first reveal
+the extra \emph{unconditional} destination tips, bounding their number
+before passing to the limit. On the base subdivided by these tips the
+empirical prefix fractions converge in position and mark to length
+times $2u\,du$ on $[0,1]$. The destination ranks converge to
+independent uniforms independent of the tree. Sampling sources from
+these empirical measures therefore thins at rate
+$\int_0^1 u\,2u\,du=\rho$. Sampling eligible tips before revealing
+their paths would not justify this step.
+
+Subdivide further at the sources. Almost surely the limiting pieces
+have positive lengths and distinct sources avoid tips and branch
+points. On a fixed shape with this ordering, existence, disjointness
+and the pieces shared by any two families of climbs are combinatorial
+tests. All intersection lengths are sums of piece lengths. Counting
+vertices instead of edges costs at most $k_\pi/\sqrt n$ in $X_\pi$.
+Thus \eqref{eq:crtfinite} gives convergence of the whole list
+$(X,Z,k)$ with its Gram matrix, ordered by cost. Distinct subsets
+have distinct costs and none hits a fixed positive cap, by the joint
+density of proposal costs on ordered simplices. These null assertions
+extend by countable exhaustion.
+
+We need convergence of \emph{expected counts} as well. Here are the
+details strengthening the exhaustion in \cite[\S12.2]{PaperI}.
+For fixed $T$, the expected number with $X>M$ or $k>k_0$ tends
+uniformly to zero as both cuts increase: multiply the Laplace
+weight at $\beta=n^{3/2}$ by $e^T$ and use Lemma~\ref{lem:laplace}
+with $v=2$, summing its Gaussian bound in $m/\sqrt n$.
+For fixed remaining $k$, let $d_a(v)$ count vertices before first
+hitting $S$ on the climb from $v$. A missed configuration has a
+climb ending outside $S$, with at most $d_a(v)$ choices of length.
+Order the starts, mark such a climb, allow all wirings, and bound
+the cost probability for each valid code by $(Tn^{-3/2})^k$.
+The expected number missed is at most
+\[
+ k\,k!\,n^k(M\sqrt n)^{k-1}(Tn^{-3/2})^k\,\E d_a(U)
+\]
+for an independent uniform tip $U$. By the reduced-tree limit and
+the one-climb Gaussian height bound \cite[(4.5)]{PaperI},
+$\E d_a(U)/\sqrt n\to\E(S_{a+1}-S_a)$, which tends to zero since
+the squared lengths $S_j^2$ have independent exponential increments
+and $S_a\to\infty$.
+
+For fixed $a,T$, the restricted count including the optimum is
+bounded by $2^N$, with $N$ the raw Poisson count, including dummy
+pairs and repeats: use the first point of each selected arc, and
+recall uniqueness of the wiring. Its dominating second moment is
+$\E\exp(3T|S|/\sqrt n)$, uniformly bounded by the same height bound
+and H\"older's inequality applied to the $a$ tip heights.
+Approximation in mean therefore gives uniform integrability of the
+full capped counts. On the CRT the restricted lists increase to
+the full list, with uniformly bounded expectations by truncation
+and convergence. Thus the capped list is almost surely finite,
+and we may remove $a$ on both sides.
+
+On each finite list the positive semidefinite square root of the
+Gram matrix applied to a fresh standard normal vector realizes
+all slopes continuously, even at rank loss. This proves marked
+list convergence, also for independent replicas. For conditioning,
+discard the jump counts: by \eqref{eq:crtfinite} the full capped
+list of costs, lengths and covariances is a function of $Y$ alone.
+
+\emph{Removing the cap.}
+For $\lambda>0$, $v\ge1$, $l,s\ge0$ we have, uniformly in $n$,
+\begin{equation}\label{eq:crttail}
+ \E\sum_{\pi\ne\sigma} v^{k_\pi}
+ e^{lX_\pi+s|B_\pi|-\lambda Z_\pi}\le C_{\lambda,v,l,s}.
+\end{equation}
+Indeed the absolute normal tilt costs at most $2e^{s^2 X_\pi}$.
+Lemma~\ref{lem:laplace} at $\beta=\lambda n^{3/2}$ bounds the
+left side for $n\ge70$ by
+\begin{equation}\label{eq:crtbound}
+ \frac{1000v}{\lambda\sqrt n}\sum_{m=2}^n
+ \exp\!\left\{(v/\lambda+l+s^2)m/\sqrt n-2m^2/(9n)\right\}.
+\end{equation}
+Smaller sizes are harmless. Truncating the sum on capped lists,
+then increasing truncation and cap, gives \eqref{eq:crttail} on
+the CRT as well.
+
+Any label within $H\ge0$ of the best score somewhere on $[-A,A]$
+has $Z\le A|B|+H$, since the empty line scores zero. On this event
+$e^{H+A|B|-Z}\ge1$. Thus \eqref{eq:crttail} gives exponentially
+decaying expected counts in each of $X,Z,|B|,k$, even with fixed
+polynomial weights. In particular the expected number of such labels
+with $Z>T$ is at most $C_A e^{H-T/2}$.
+This proves local finiteness simultaneously on all compacts and
+uniform integrability of every power of the winning suprema in
+absolute value ($0\le F\le A|B|$ there). Each line wins on at most
+one interval. The switch count is therefore bounded by the capped
+count plus the number of discarded contestants, uniformly integrable
+by the preceding mean approximation.
+
+\emph{Continuity of the envelope.}
+In any finite family, each proposal has a private interval of positive
+length next to its destination tip in the enlarged reduced tree,
+stopping before any source or branching. A configuration uses this
+interval exactly when it uses the proposal. Consequently the path
+indicators are distinct binary vectors on the subdivision. Any three
+are affinely independent: the line through two binary vectors contains
+no third. Slope differences thus have positive variance, and the two
+differences for a triple have nonsingular covariance. Almost surely
+there are no equal slopes, no triple crossings and no ties at any
+specified deterministic time (at zero use distinct costs). Take a
+countable union; the finite analogue uses incidence matrices.
+
+On a finite list isolate each winning crossing in a small interval
+where all other lines have a strict gap. On the remaining compact
+pieces the winner has a uniform gap. Perturbing the list therefore
+preserves the sequence and moves the switch times continuously;
+matching the times piecewise linearly gives the asserted $J_1$
+convergence. The envelope itself varies uniformly. The same coupling
+by a common normal vector proves weak continuity of the conditional
+output laws at almost every limiting unmarked list, by bounded
+convergence. Under the same-noise coupling the expected bounded
+Lipschitz distance between capped and full conditional laws is at
+most twice the unconditional omission probability. The cap can thus
+be removed for these random measures too. Uniform integrability now
+gives the moment claims. Proposition~\ref{prop:energy} at $|y|h$,
+sign symmetry and $yB=F+Z$ give \eqref{eq:crtmoment}; at zero
+all marks vanish.
+
+\emph{The first switch and survival.}
+Local finiteness gives a strictly positive initial holding time.
+To see that the winning slopes are unbounded, it suffices to use
+the first base segment and its destinations in proposal cost order.
+By exchangeability, omitting the other labels gives the line-breaking
+law again. Given the growth times in this sequence, attachment
+locations are independent uniform length draws (in order of segment
+creation), independent of the uniform sources on the first segment.
+
+Choose disjoint open intervals there of lengths $cS_1/j^2$,
+$j\ge1$, with $c>0$ small. In each, some proposal has its source
+in the rootward quarter and its destination attached directly in
+the tipward quarter. Indeed for each interval the independent trial
+probabilities conditional on the growth times are a positive constant
+divided by the preceding total length, asymptotic in the denominator
+to $\sqrt{2i/q}$ at step $i$ by the strong law. Use divergence and
+a countable intersection. Choose one such loop per interval without
+looking at $W$. Their paths are disjoint, and their slopes divided
+by $\sqrt{2X}$ are independent standard normals. Retaining those
+with standardized slope at least one gives divergent total slope:
+each contributes at least $\sqrt{cS_1}/j$, and the centered thinned
+harmonic series has summable variances. Every finite subcollection is
+feasible at finite cost. A line of arbitrarily large slope eventually
+beats all lines of any bounded smaller slope, since costs are
+nonnegative. This proves infinitely many switches, also to the left
+by symmetry. Exhausting $[0,A]$ gives the fixed-order convergence
+(assign absent finite-system switches time infinity and a cemetery
+mark).
+
+The first crossing is therefore attained. The entering label has
+just one cycle, since its cycles are individually feasible and their
+scores add: otherwise several would tie zero. Conditional absolute
+continuity follows by taking the countable union of the candidate
+ratio laws on positive slopes. A line once strictly above zero
+remains so at larger positive times, proving \eqref{eq:crtp}.
+
+Given the landscape, the marginal probabilities of beating zero
+at $y>0$ are almost surely summable by \eqref{eq:crttail}. For a
+finite family the events of not beating zero are decreasing in
+independent increments on the subdivision. Their intersection
+probability is at least the product of their probabilities, by
+conditioning successively on coordinates and using nonnegative
+covariance of two decreasing functions of one variable. The infinite
+product is positive by summability, and one loop already gives a
+strict upper bound below one. For each $j$, with positive probability
+$1\le S_1\le2$, the first $j$ proposals on the first base segment
+realize the quarter restrictions on $j$ separate intervals and their costs
+are small enough that $Z/(y\sqrt{2X})\le1$ for each loop.
+On this event conditional survival is at most $\Phi(1)^j$ by
+independence, where $\Phi$ is the standard normal distribution
+function. Hence survival is not deterministic.
+\end{proof}
+
+\subsection{Changing the origin of the noise}
+The intrinsic list consists of all labels ordered by cost, with
+their marks and mutual distances, forgetting the proposal identities,
+jump counts and underlying tree. The next symmetry is stronger than
+stationarity of switch times.
+
+\begin{theorem}\label{thm:stationary}
+For every deterministic $a$, replace the marks by
+\begin{equation}\label{eq:crtshift}
+ Z'_\gamma=F(a)+Z_\gamma-aB_\gamma,\qquad
+ B'_\gamma=B_\gamma-B(a),\qquad X'_\gamma=D_{I(a),\gamma}.
+\end{equation}
+Keep all distances, sort by new cost and discard the old indices.
+The resulting intrinsic list has the original law. In particular, given the new costs and
+distances, the new slopes are centered Gaussian with covariance
+$X'_\gamma+X'_\delta-D_{\gamma\delta}$.
+
+As a process in $s$, the following has the law of
+$(F(s),B(s),X(s),Z(s))$, including the pairwise distances with
+both arguments shifted:
+\begin{equation}\label{eq:crtprocessshift}
+ \begin{aligned}
+ \big(&F(a+s)-F(a)-sB(a),\ B(a+s)-B(a),\\
+      &D(a,a+s),\ F(a)-F(a+s)+sB(a+s)\big).
+ \end{aligned}
+\end{equation}
+The switch process with positive marks
+$J_s=D(s-,s)$ and $L_s=B(s)-B(s-)$ is stationary and invariant
+under time reflection. Here $s-$ denotes the preceding winner.
+Moreover
+\begin{equation}\label{eq:crtexchange}
+ (X(y),Z(y),F(y),B(y))\ \stackrel{d}{=}\
+ (X(y),F(y),Z(y),B(y)).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Translation by Gaussian noise does not preserve exponential costs,
+especially near zero. Instead move each entry with initial position
+$x=Y_{ij}$, velocity $v=G_{ij}$ and acceleration $-1$, reflecting
+elastically at zero. More precisely, keep $e=x+v^2/2$ fixed, move
+$v$ at speed $-1$ modulo $[-\sqrt{2e},\sqrt{2e})$, and set
+$x=e-v^2/2$. In coordinates $(e,v)$ the density is proportional
+to $\exp(-e)$ on this region, with unit Jacobian. Thus the position
+and velocity arrays $(P,V)$ at time $ah$ have exactly the joint
+law of $(Y,G)$, for either sign of $a$.
+
+Compare $P$ with $Y+ahG$. Their difference, apart from the common
+entry $-a^2h^2/2$, is a matrix $E$ supported on cells reflecting
+between times zero and $ah$. On these cells
+\[
+ Y_{ij}\le |a|h|G_{ij}|+a^2h^2/2,\qquad
+ |E_{ij}|\le C_a h(|G_{ij}|+h).
+\]
+The first bound is necessary to reach zero. It implies
+$\sqrt{2e}\le |G_{ij}|+|a|h$, bounding the speed even for repeated
+reflections. By independence and the unit density bound,
+\[
+ \E\sum_{ij}|E_{ij}|\le C_a n^2h^2=C_a n^{-3/2}.
+\]
+This error is only tight on the critical scale. We show it cancels
+on the relevant assignments.
+
+Fix a new cost cap $H>0$. Consider the union of the assignments
+within $Hn^{-3/2}$ of the respective minima in the two arrays.
+Their scaled deficits in $Y+ahG$ are at most
+$H+n^{3/2}\sum_{ij}|E_{ij}|$, since differences of incidence
+matrices have entries of magnitude at most one. Thus their original
+$Z_\pi$ are uniformly tight by the near-winner estimate following
+\eqref{eq:crtbound}: first bound the random deficit by a large
+constant with high probability, then increase the original cap $T$.
+
+Work in the original, unaligned array. For each cell let $T_{ij}$
+be the value of that entry at which the best assignments using and
+avoiding it tie. This threshold is independent of $(Y_{ij},G_{ij})$
+and has density at most $n-1$ by \eqref{eq:strip}.
+If any $\pi$ with $Z_\pi\le T$ differs from $\sigma$ on use of
+this cell, then $|Y_{ij}-T_{ij}|\le Tn^{-3/2}$. The probability
+of this on any reflecting cell is at most
+\[
+ 2n^2(n-1)Tn^{-3/2}
+ \E\big[|a|h|G_{11}|+a^2h^2/2\big]
+ =O_a(Tn^{-1/4}).
+\]
+First let $n\to\infty$ for fixed $T$, then $T\to\infty$.
+With probability tending to one, every member of the union uses
+the same reflecting cells as $\sigma$.
+
+On that event all cost differences on the union agree, so the
+minimizers coincide and the two capped lists contain exactly the
+same assignments. Slope differences agree too: off reflecting cells
+$V-G$ is the constant $-ah$, and on them all incidence differences
+vanish. Distances are unchanged. The list based on $(P,V)$ has the
+original finite law; the other is exactly the finite transformation
+\eqref{eq:crtshift} through new cap $H$.
+
+To pass this transformation to the limit first use a large original
+cap and the marked list convergence above. No two new costs tie
+and none equals $H$: for $a\ne0$ use the nondegenerate Gaussian
+differences for each pair of labels, and for $a=0$ use the cost
+densities. The near-winner estimate bounds any omission through
+new cap $H$ on both the finite and limiting sides. Increasing the
+original cap proves the identity jointly for any finite set of new
+caps, hence for the entire list by exhaustion.
+
+Taking the envelope of the transformed lines gives
+\eqref{eq:crtprocessshift}, with the larger-slope convention preserved
+even at a crossing. Distinct path indicators and strict slope
+increase give positive marks. Negating the noise reverses time,
+exchanging the incident labels but preserving both jump marks.
+Finally take $a=y$, $s=-y$ in \eqref{eq:crtprocessshift} and use
+sign symmetry to obtain \eqref{eq:crtexchange}.
+\end{proof}

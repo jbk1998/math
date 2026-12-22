@@ -1,0 +1,301 @@
+\section{The finite exponential chart}\label{app:chart}
+
+We derive the finite joint law used in the path arguments. The rooted
+coordinates follow Mordant \cite[Lemma~2.1]{Mordant} and their
+exponential version in Atashbar \cite[\S18]{Atashbar}. For the
+random-root representation we follow \cite{Kenter}; see also
+\cite{Tharunekam} for overlapping Ferrers and endpoint laws.
+
+\subsection{Coordinates and volume}
+Write $Y$ for the independent rate-one square and $\sigma$ for its
+minimizer. Ties lie on finitely many proper hyperplanes.
+On each chamber of fixed $\sigma$, alignment $X_{ij}=Y_{i,\sigma(j)}$
+is a column permutation onto the positive matrices with unique
+optimum the identity. The density is invariant under column
+permutations. Thus $\sigma$ is uniform and independent of $X$,
+whose density on that set is $n!\exp(-\sum_{ij}X_{ij})$.
+Choose an independent uniform physical row as root, called $o$
+before and after relabelling.
+
+In raw units let $d_i=X_{ii}$ and give arc $i\to j$, $i\ne j$,
+length $X_{ij}-d_i$. Every directed simple cycle has strictly
+positive length by comparison with the permutation rotating that
+cycle. Thus shortest paths to $o$ exist and are simple; ties between
+different simple paths with the same endpoints are null by their
+distinct sets of off-diagonal coordinates. Every suffix is shortest,
+so their first arcs form a tree $T$ directed into $o$, with parent
+$T(i)$ at $i\ne o$. Put $q_i$ equal to minus the distance to $o$,
+with $q_o=0$, and set
+\[
+ a_{ij}=d_i+q_j-q_i,\qquad b_{ij}=X_{ij}-a_{ij}.
+\]
+Then $b_{ii}=0$, and off the diagonal $b_{ij}\ge0$ by the
+shortest-path inequality, with equality exactly on $T$: equality
+gives a shortest walk via $j$, which cannot contain a cycle.
+The sum of the $b$'s of a permutation is its raw excess by
+cancellation of potentials.
+
+For a fixed rooted tree the inverse map is
+\[
+ X_{ii}=d_i,\qquad X_{i,T(i)}=a_{i,T(i)},\qquad
+ X_{ij}=a_{ij}+b_{ij}\quad(i\ne j,\ (i,j)\notin T).
+\]
+Its domain is exactly $d_i>0$, $a_{i,T(i)}>0$ on the tree and
+$b_{ij}>(-a_{ij})_+$ on every other off-diagonal arc. Indeed
+these conditions ensure positivity, every cycle pays a positive
+$b$ somewhere, and the sole path from $i$ to $o$ of length $-q_i$
+is the tree path. Order outputs as displayed and inputs as
+$(d,q_{-o},b_{\rm off})$, where the last block excludes the diagonal
+and the tree. The derivative is block lower triangular with identity
+outer blocks. The middle block represents $q_{T(i)}-q_i$; in
+increasing depth order it is triangular with diagonal $-1$.
+Thus the absolute Jacobian is one. Translating $b_{ij}$ to
+$e_{ij}=b_{ij}-(-a_{ij})_+$ at fixed $(d,q)$ also preserves
+volume. With counting measure on $(o,T)$ and Lebesgue measure
+in the remaining coordinates the density is
+\begin{equation}\label{a:density}
+ \frac{n!}{n}e^{-\Lambda(d,q)}
+ \prod_i\ind_{\{d_i>0\}}
+ \prod_{(i,j)\in T}\ind_{\{a_{ij}>0\}}
+ \prod_{(i,j)\,\mathrm{off}}e^{-e_{ij}}\ind_{\{e_{ij}>0\}},
+ \qquad \Lambda(d,q)=\sum_{ij}(a_{ij})_+ .
+\end{equation}
+
+Pass to $P_i=nd_i$ and $U_i=n(q_i-\bar q)$ with
+$\bar q=n^{-1}\sum_iq_i$. On $\sum_i U_i=0$ use Lebesgue measure
+in all but one coordinate; the transition between choices of
+omitted coordinate has absolute determinant one. The derivative
+from $q_{-o}$ to $U_{-o}$ is $nI-\mathbf1\mathbf1^\top$ in
+dimension $n-1$, of determinant $n^{n-2}$. Including $P$, the
+inverse volume factor is $n^{-(2n-2)}$, independent of $o$.
+By absolute continuity we can rank by $U_1>\cdots>U_n$, moving
+rows and aligned columns together. The $n!$ chambers contribute
+equally since relabelling permutes roots, trees and residual
+coordinates as well. The columns with $a_{ij}>0$ in row $i$ form
+the prefix $[\kappa_i]$, where
+$\kappa_i=\#\{j:U_j>U_i-P_i\}\ge i$.
+
+\subsection{The tree factor and the joint law}
+Fix the prefixes. A permitted map $f:[n]\to[n]$ has
+$f(i)\le\kappa_i$ everywhere, with loops allowed. A permitted
+rooted tree obeys the same restriction at every nonroot.
+On any nonempty set $S$ the number of permitted permutations
+of $S$ equals the number of orderings of $S$ in which all
+consecutive arrows are permitted. Indeed write each cycle starting
+with its minimum, order cycles by decreasing minima, and concatenate.
+Every new join goes to a smaller label, hence is permitted.
+Cut before successive record minima to invert: closing each block
+to its minimum is permitted since $\kappa_i\ge i$.
+This is the zero-drop Ferrers identity \cite[\S2]{BuhlerGraham}
+and the cycle-to-path construction of R\'enyi and Joyal;
+see \cite[\S2.2, Lemma~9]{Heilman}.
+
+Apply this operation to the cyclic vertices $S$ of $f$, retaining
+all arrows outside $S$. The path runs from a mark to a root
+(the last vertex has no outgoing arrow), and all other vertices
+lead into this path. Conversely the path from the mark to the root
+of any permitted tree determines $S$ and the inverse operation
+recovers $f$. This includes a one-vertex path. Consequently
+\begin{equation}\label{a:ferrers}
+ \#\{(o,T)\text{ permitted}\}=\frac1n\prod_i\kappa_i .
+\end{equation}
+Independent uniform choices in the prefixes yield a uniform
+permitted tree-root pair and an independent uniform mark. Only
+arrows at cyclic vertices can have changed.
+
+\begin{proposition}[Finite chart law]\label{prop:chart}
+For $n\ge2$ the following draws give the ranked chart, with
+exponential laws parametrized by rate.
+\begin{enumerate}
+\item Draw independent gaps $S_r=U_r-U_{r+1}$ of laws
+$\Exp(r(n-r)/n)$, $1\le r<n$, and center $U$.
+\item Given $U$, draw the $P_i$ independently with survival,
+for $t\ge0$,
+\begin{equation}\label{a:payments}
+ \Pp(P_i>t\mid U)=e^{-\rho_i(t)},\qquad
+ \rho_i(t)=\frac1n\sum_j\big[(t+U_j-U_i)_+-(U_j-U_i)_+\big].
+\end{equation}
+Each conditional density is at most one. For $i\le v<n$,
+$\Pp(\kappa_i>v\mid U)=\exp(-\sum_{r=i}^v rS_r/n)$.
+\item Given $(U,P)$ draw a uniform permitted $(o,T)$, with mass
+\eqref{eq:joint}.
+\item Given $(o,T,U,P)$ draw independent $\xi_{ij}\sim\Exp(1/n)$
+off the tree and diagonal. The scaled reduced costs
+$n(X_{ij}-X_{ii})+U_i-U_j$ are zero on the diagonal and tree, and
+$\xi_{ij}+[U_i-U_j-P_i]_+$ elsewhere.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The residual statement follows from \eqref{a:density} with
+$\xi_{ij}=ne_{ij}$. All permitted pairs have the same density,
+so \eqref{a:ferrers} gives \eqref{eq:joint}. Adding and subtracting
+the row contributions at payment zero yields
+\[
+ \Lambda=\frac1n\sum_{i<j}|U_i-U_j|+\sum_i\rho_i(P_i).
+\]
+After integrating the residuals and summing over trees and roots,
+the density on the ranked chamber is therefore
+\[
+ n!\,\frac{(n-1)!}{n^{n-1}}
+ \exp\!\left(-\frac1n\sum_{i<j}|U_i-U_j|\right)
+ \prod_i \frac{\kappa_i}{n} e^{-\rho_i(P_i)}
+ \qquad(P_i>0).
+\]
+The derivative of $\rho_i(t)$ off the breakpoints is the fraction
+of columns with $U_j>U_i-t$. Thus each payment factor integrates
+to one, since $\rho_i(0)=0$ and $\rho_i(\infty)=\infty$.
+This proves \eqref{a:payments} and the density bound. Evaluating
+at $t=U_i-U_{v+1}$ gives the prefix formula by integrating the
+slope $r/n$ over each intervening gap.
+
+Finally $U_i=\sum_{r\ge i}S_r-n^{-1}\sum_{r<n}rS_r$. The map
+to $U_1,\ldots,U_{n-1}$ has determinant $1/n$: the upper triangular
+matrix of ones on and above the diagonal has determinant one and
+inverse sending $\mathbf1$ to the last basis vector, so the rank-one
+subtraction multiplies its determinant by $1-(n-1)/n$.
+Each gap occurs in $r(n-r)$ pair differences. The resulting density
+is the asserted product, since $\prod_{r<n}r(n-r)=((n-1)!)^2$.
+\end{proof}
+
+The gap law is also the classical column-deletion spacing theorem
+\cite[Theorem~2.4]{NPS}, \cite[Theorem~2]{Wastlund06}.
+Indeed, after deleting physical row $o$, let $C_i$ be the optimum
+omitting aligned column $i$. Relative to the identity with row $o$
+removed, a matching omitting $i\ne o$ decomposes into a path
+$i\to o$ and disjoint cycles, with fixed points allowed. Cycles
+cannot improve it, so $C_i-C_o=-q_i$. Alignment merely permutes
+the deletion costs of the independent rectangular array.
+The root was chosen uniformly in physical coordinates,
+not in rank coordinates: for example, if $n=2$ and $\kappa_1=1$,
+the root must have rank one. A separate independent uniform sample
+of physical rows remains uniform conditional on the chart.
+
+\subsection{The comparison walk}
+
+Use the fresh walk of Section~\ref{sec:selection}, with kernel $K$,
+scores $s_i$ and weights $w_i$. Each step draws a new payment
+and then a parent in its prefix, even on revisits.
+The prefix survival formula gives
+$\Pp(\kappa_i\ge j\mid U)=w_{\max(i,j)}/w_i$.
+For $i\le j$, given $\kappa_i\ge j$ its conditional law is that
+of $\kappa_j$, by division of the tails. The prefix lengths are
+stochastically increasing in rank, so the scores decrease. Hence
+\begin{equation}\label{a:kernel}
+ K(i,j)=\frac{w_{\max(i,j)}}{w_i}s_{\max(i,j)},\qquad
+ \frac{w_j}{n}\le K(i,j)\le\min(s_i,s_j),\qquad s_j\ge1/n .
+\end{equation}
+Thus $w_i K(i,j)=w_j K(j,i)$ and $\pi_i=w_i/(n\mu)$ is stationary.
+Subtract the common mass $\mu\pi$ from each row. For $\mu<1$
+the remainder divided by $1-\mu$ is stochastic, giving the
+total variation contraction in Section~\ref{sec:selection}.
+For $\mu=1$ all rows equal $\pi$.
+
+Put $z_r=r(n-r)S_r/n$, independent unit exponentials. Then
+$w_j=\exp(-\sum_{r<j}z_r/(n-r))$, so $w_2,\ldots,w_n$ are
+distributed as decreasing order statistics of $n-1$ independent
+uniforms. Indeed successive gaps of the increasing order statistics
+of independent unit exponentials have rates equal to the remaining
+sample sizes, by memorylessness; exponentiating their negatives
+gives the assertion. Likewise
+$L_i^*=\sum_{r=i}^{n-1}z_r/r$ are decreasing order statistics of
+$n-1$ unit exponentials with a zero appended. Summation by parts
+and $1-e^{-x}\le x$ give
+\begin{align*}
+ s_i&=\frac1n+\sum_{v=i}^{n-1}
+       \frac{\Pp(\kappa_i\le v\mid U)}{v(v+1)}
+ \le\frac1n+\sum_{r=i}^{n-1}\frac{z_r}{n-r}
+                     \left(\frac1r-\frac1n\right)
+ =\frac{1+L_i^*}{n}.
+\end{align*}
+In particular for all fixed $a,b\ge1$,
+\begin{equation}\label{a:moments}
+ \sup_{n\ge2}\E\left[\left(\frac1n\sum_i(ns_i)^a\right)^b
+                  +\mu^{-b}\right]<\infty .
+\end{equation}
+For the scores use Jensen and the order statistics. For $n>b$,
+the geometric mean gives $\mu^{-b}\le\exp((b/n)\sum_{r<n}z_r)$,
+of expectation $(1-b/n)^{-(n-1)}$; for bounded $n$ use $\mu\ge1/n$.
+
+For use after a change of measure we record a stronger tail estimate.
+For fixed $\eta>0$, $h\to\infty$, $h\le\sqrt n$, and
+$T_*=10\log(eh)$, outside probability $C_\eta e^{-c_\eta n/h}$
+one has
+\begin{equation}\label{a:good}
+ \max_i|w_i-(1-i/n)|\le\eta,\qquad
+ \sum_{ns_i>T_*}s_i\le h^{-1},\qquad
+ \sum_{ns_i\le T_*}s_i^2\le C/n .
+\end{equation}
+For the first bound apply the binomial Hoeffding inequality at
+the two proposed cutoffs for each uniform order statistic and
+sum over ranks, at cost $O(n e^{-c_\eta n})$. For the other two,
+the sorted domination above bounds the corresponding sums after
+rescaling by sums of the increasing functions
+$Z\ind_{\{Z>T_*\}}$ and $\min(Z,T_*)^2$ of $n$ independent copies
+of $Z=1+\Exp(1)$ (replace the appended one by an extra sample).
+Since $\E\exp(Z\ind_{\{Z>T_*\}}/2)\le1+C e^{-T_*/2}$,
+the first sum exceeds $n/h$ with probability at most
+$\exp(-n/(2h)+Cn e^{-T_*/2})$. For the second use Hoeffding
+at a fixed margin above $\E Z^2$, giving $e^{-c n/T_*^4}$.
+Both bounds suffice. For small fixed $\eta$, \eqref{a:good}
+implies $\mu\ge1/3$ for large $n$.
+
+\subsection{Single-pair quotes and a fresh assignment}
+
+\begin{lemma}[Translation and tails]\label{lem:quote}
+For an independent uniform physical row let $P$ be its scaled
+winning payment and $G$ its scaled single-ban quote. For $x\ge0$,
+\begin{align*}
+ \Pp(G>x)&=e^{x/n}\Pp(P>x), &\Pp(G\le x)&\le x,\\
+ \Pp(P>x)&\le 2e^{-x/2}, &\Pp(G>x)&\le 2e^{-x/4}\quad(n\ge4).
+\end{align*}
+If $\mathsf C_n$ denotes the raw minimum, then
+$\E G=\E\mathsf C_n+O(1/n)=\sum_{j=1}^n j^{-2}+O(1/n)$.
+\end{lemma}
+\begin{proof}
+Fix the physical row and work on each chamber of the original
+optimizer. Raising its winning cell by $x/n$ preserves the winner
+on $\{G>x\}$: competitors using the cell pay the same increase,
+and all others were more than $x/n$ behind. The image is precisely
+$\{P>x\}$ up to null ties, since lowering that cell back only
+helps the winner. Translation multiplies the density by $e^{-x/n}$
+and has unit Jacobian. The row minimum scaled by $n$ has law
+$\Exp(1)$ and is at most $P$, giving the lower-tail bound for $G$.
+
+For the other tail,
+\[
+ \rho_i(x)\ge x-\frac1n\sum_{j>i}(U_i-U_j)=x-L_i^* .
+\]
+Averaging over the uniform rank, the event $L_i^*>x/2$ has
+probability at most $e^{-x/2}$ by the order statistics. Else
+\eqref{a:payments} gives the same upper bound on the conditional
+payment tail. Translation gives the quote bound. Finally
+$\E P=\E\mathsf C_n$ by averaging payments; integration using
+$e^{x/n}-1\le (x/n)e^{x/n}$ gives the stated error. The exact
+mean is the exponential assignment formula \cite{NPS}.
+\end{proof}
+
+\begin{lemma}[Radial Gamma domination, Atashbar
+{\cite[\S18, Proposition~18]{Atashbar}}]\label{lem:radial}
+For a fresh $m\times m$ independent rate-one square,
+$m\mathsf C_m$ is stochastically dominated by
+$\mathrm{Gamma}(2m-1,1)$ (shape, rate). In particular
+$\Pp(\mathsf C_m>3)\le e^{-0.18m}$.
+\end{lemma}
+\begin{proof}
+For $m=1$ the domination is equality. Otherwise fix a physical
+root and integrate out the residuals in \eqref{a:density} with
+$n=m$. The density in $x=(d,q_{-o})$, $d>0$, is proportional to
+$N(x)e^{-\Lambda(x)}$, where $N$ counts permitted trees at that
+root. Positive scaling preserves $N$, and $\Lambda$ is homogeneous
+of degree one with $\Lambda(x)\ge\sum_{ij}a_{ij}=m\sum_i d_i$.
+Write $r=\sum_i d_i=\mathsf C_m$ and $\hat x=x/r$.
+In coordinates $r,\hat d_1,\ldots,\hat d_{m-1},\hat q_{-o}$,
+the absolute Jacobian is $r^{2m-2}$: factor $r$ from each shape
+column and add the first $m-1$ payment rows to the last, leaving
+there only a one in the radial column. Thus given the shape,
+$r$ has Gamma law with shape $2m-1$ and rate
+$\Lambda(\hat x)\ge m$. Mixing preserves the domination.
+The exponential moment at $1/3$ gives the tail bound
+$e^{-m}(3/2)^{2m-1}\le e^{-0.18m}$.
+\end{proof}

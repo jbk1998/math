@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{xcolor,lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{pdftitle={Thermal geometry and counts in random assignment},pdfauthor={Jack Kenter}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\whp}{with high probability}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Thermal geometry and counts in random assignment}
+\author{Jack Kenter}
+\address{Independent Researcher}
+\email{jackkenter.research@gmail.com}
+\date{22 December 2026. Preprint, version 1. Not peer-reviewed.}
+\subjclass[2020]{Primary 60C05; Secondary 05C80, 90C27}
+\keywords{random assignment, Gibbs measure, low-temperature pressure, near-optimal permutations, continuum random tree}
+\begin{document}
+\begin{abstract}
+How many permutations lie within a shrinking cost budget of the cheapest assignment?
+For independent rate-one exponential entries and excess budget $u^3$, the logarithm of this count is asymptotic in probability to $(3\zeta(3)/4)^{1/3}nu^2$ when $u\to0$ and $nu^2\to\infty$. We expand Shkrob's fixed-temperature pressure, then transfer the coefficient to moving temperatures using the sampled graphs of Kenter's cubic scaling theorem. A uniform multiplicity bound allows one signed optimization per approximate record instead of counting open paths. We also obtain the critical Gibbs law and almost sure growth of its continuum count.
+\end{abstract}
+\maketitle
+
+\section{Pressure and counts}
+Write $E(\pi)=\sum_{i=1}^n Y_{i,\pi(i)}$ for $\pi\in S_n$, with independent
+$Y_{ij}\sim{\rm Exp}(1)$. Let $\sigma$ be the almost surely unique minimizer,
+$M_n=E(\sigma)$, $R=E(\pi)-M_n$ and $m=nd$ the number of rows differing from $\sigma$.
+Set
+\[
+ Z_n(\beta)=\sum_\pi e^{-\beta R},\quad
+ \mu_{n,\beta}(\pi)=e^{-\beta R}/Z_n(\beta),\quad
+ \beta=nh,\quad H=n/h,\quad L=n/h^2.
+\]
+Logs are natural. Probability statements concern the matrix; Gibbs probabilities condition on it. Put $c=\zeta(3)/9$.
+
+\begin{theorem}[Moving pressure]\label{pressure}
+For deterministic $1\ll h_-\le h_+\ll\sqrt n$,
+\[
+ \sup_{h_-\le h\le h_+}|L^{-1}\log Z_n(nh)-c|\to0
+\]
+in probability and in every fixed finite $L^p$, $p\ge1$.
+\end{theorem}
+
+\begin{theorem}[Count on a fresh array]\label{count}
+Let $N_n(u)=\#\{\pi:R\le u^3\}$. For deterministic
+$0<u_-\le u_+\to0$, $nu_-^2\to\infty$,
+\[
+ \sup_{u_-\le u\le u_+}
+ \left|\frac{\log N_n(u)}{nu^2}-3(c/4)^{1/3}\right|
+ \xrightarrow{\Pr}0 .
+\]
+In particular at excess budget $b(\log n/n)^{3/2}$ for fixed $b>0$,
+\[N_n(b^{1/3}\sqrt{\log n/n})=n^{3(c/4)^{1/3}b^{2/3}+o_{\Pr}(1)}.\]
+\end{theorem}
+
+The count includes the optimum, with no separation or cycle restriction. No polynomial failure rate is asserted. If outside information reveals a size $N$ and leaves the array conditionally iid exponential, the normalization is $Nu^2$, even for budgets indexed by $n$. For deterministic $u_+\to0$ and $Nu_-^2\to\infty$ in probability, condition on that information: along any subsequence pass to a further one with almost sure divergence, apply Theorem~\ref{count} at the resulting sizes and integrate the bounded failure probabilities. Replacing $N$ by $n$ in the normalization requires $N/n\to1$ in probability. Selection by costs need not preserve freshness.
+
+\begin{theorem}[Thermal geometry]\label{energy}
+Throughout the interval of Theorem~\ref{pressure}, simultaneously \whp, for each fixed $\delta>0$ and some $a_\delta>0$,
+\[
+ \mu_{n,nh}\{|h^3R-2c|>\delta\ \text{or}\ hd\notin[c/4,6]\}
+ \le e^{-a_\delta L}.
+\]
+The Gibbs mean of $h^3R$ and Shannon entropy divided by $L$ converge uniformly in probability to $2c$ and $3c$, respectively.
+\end{theorem}
+
+Nieuwenhuizen's replica calculation \cite[\S IV.B.1, (71)]{N} predicts
+the entropy coefficient $3c$. In the balanced perfect assignment case
+of his (6) and (15), take $\alpha=1/2$ and $r_a=r_b=-1/2$.
+Then $2\ell$ has rate one and $\widehat T=1/h$, so his prediction
+for entropy per row is $\zeta(3)/(3h^2)$. This corresponds to
+$c/h^2$ for the centered pressure per row: entropy applies
+$1-h\partial_h$ to that pressure. We derive the expansion rigorously
+and transfer it to a moving temperature and the realized minimum.
+
+Shkrob \cite[Theorem 1.1, Corollaries 1.3--1.4]{S} treats fixed $h$ and fixed slack at the limiting ground state. An $o(1)$ error in $M_n$ need not be $o(h^{-3})$. We center before taking limits. For order alone, Theorem P.1 of \cite{K} gives at least $\exp(br^2L)$ assignments of excess at most $(r/h)^3$ \whp\ for fixed $r>0$ and some absolute $b>0$. Thus $\log Z_n\ge(br^2-r^3)L$ for $0<r<b$; the upper order follows below. For related upper bounds on counts compare D'Ambrosio
+\cite[\S3.4, (2)]{D}, \cite[Proposition~11]{DE} and the chord
+count in \cite[Lemma~4 and (11)]{DM}. Neither order bounds nor
+comparison of scalar optima identifies the constant. We use \cite{K} in its extended edition, denoted I; section numbers above 7 and associated lemma numbers refer to that edition.
+
+Theorems~\ref{pressure}--\ref{energy} use Shkrob's Theorem 1.1 for the fixed-temperature input and I, Sections~11.1--11.4 for transfer. We need the simultaneous coverage and band estimates of Lemmas 11.1 and 11.2 with their exception bounds, and the record couplings inside the proof of Lemma 11.5. Its scalar comparison alone would not control multiplicity.
+
+\section{A Laplace bound}
+
+For $n\ge70$, $2\le m\le n$, $\beta>0$, $a=n/(1+\beta)$ and any $v>0$,
+\[
+ \mathbb E\sum_{\pi:\,nd=m} v^{k(\pi)}e^{-\beta R}
+ \le 500 va(1+va)^{m-1}e^{-2m^2/(9n)}
+ \le 500 va\exp\{vam-2m^2/(9n)\}.                 \tag{1}
+\]
+
+Here $k$ counts off-tree jumps after alignment with a uniform auxiliary root. In particular
+\[
+ \mathbb E Z_n(\beta)\le1+2500a\sqrt n\,e^{9na^2/8}.                 \tag{2}
+\]
+
+
+\begin{proof} Follow I, Section~3: align columns with the optimum, then rank rows and aligned columns together. Use Proposition 3.5 for the residual law. In the full chart excess telescopes to a sum over jumps of independent rate-one residuals plus nonnegative known shifts. This holds for \textbf{fixed} arcs given the structure. For each valid wiring read from the structure the Laplace factor is at most $(1+\beta)^{-k}$. No selection on residuals or independence across competitors is used.
+
+By I, Section~4, Lemma 4.2 and the proof of (4.3), every nontrivial cycle has a jump. Cutting at their heads gives $k$ disjoint upward climbs of positive vertex lengths with sum $m$. For each of $\binom{m-1}{k-1}$ ordered compositions, the expected number of ordered starts giving disjoint existing paths is at most $n^k v_{m,k}$, where $v_{m,k}$ bounds the disjoint-path probability uniformly over these lists (sampling with replacement). At most $k!$ wirings connect tops to starts. Each valid permutation has exactly $k!$ names: order its distinct starts, carrying their lengths and connections with them even if lengths repeat. Count only valid codes before applying the Laplace factor. Equation (4.5) gives $v_{m,k}\le500e^{-2m^2/(9n)}$ for $m\ge3$; the right side exceeds 1 for $m=2$. Sum over $k=1,\ldots,m$ to get (1). One move is impossible and the optimum contributes one. Complete the square about $9an/4$ and bound the shifted Gaussian lattice sum by $1+3\sqrt{\pi n/2}\le5\sqrt n$ (integrate on either side of the mode). This proves (2). The finitely many smaller sizes have $Z_n\le n!$.
+
+\end{proof}
+\section{The fixed-temperature expansion}
+We prove $h^2[p(h)+h\zeta(2)]=c+O(h^{-1})$ as $h\to\infty$.
+Since $1-e^{-x}\sim x$ at zero, the scaling in \cite[(1)]{S} is $n$ and the intensity is Lebesgue measure. One may take all squares from a single infinite iid array.
+
+Shkrob \cite{S},
+Theorem 1.1, equations (2)--(3), at $d=\kappa=1$, gives the almost sure
+limit $p(\lambda)$ of the \textbf{uncentered} log partition sum per row at
+$\beta=n\lambda$. We recover $M_n\to\zeta(2)$ in probability below.
+Write $t=1/\lambda$, $X=t\log H_\lambda$ for Shkrob's field $H_\lambda$, and $P$ for
+its law. With a rate-one Poisson process on the positive half-line and
+independent marks of law $P$,
+\[
+X\overset d=-t\log\sum_i e^{(X_i-\xi_i)/t},\qquad
+-tp(1/t)=2\mathbb EX+D(P,P),
+\]
+
+where for independent $U\sim Q,W\sim R$,
+\[
+D(Q,R)=\mathbb E\int_0^\infty t\log(1+e^{(U+W-u)/t})\,du.
+\]
+
+Thus the quantity to expand is $(\zeta(2)+tp(1/t))/t^3$.
+We use the fixed-point existence and pressure formula, not a
+temperature-uniform approximation from the finite graph.
+
+\subsection*{Two smoothings and uniform bounds}
+
+Let $G$ have CDF $\exp(-e^{-x})$, $Z=G-\mathbb EG$, and use independent
+noise throughout. Its exponential moments exist near zero, and
+$v=\mathbb EZ^2=\zeta(2)$, $m_3=\mathbb EZ^3=2\zeta(3)$:
+indeed $e^{-G}$ is rate-one exponential, so the Gamma product gives
+$\log\mathbb E e^{sZ}=\sum_{k\ge2}\zeta(k)s^k/k$ for $|s|<1$.
+The difference of two independent copies is standard logistic
+(by the ratio of exponentials). Write $F(x)=(1+e^x)^{-1}$ for logistic
+survival and $\Lambda$ for this law.
+
+For $U\sim Q$ put
+\[
+V_Q(x)=\Pr(U+tZ>x),\quad
+B_Q(x)=\mathbb E(x+U+tZ)_+=\int_{-x}^\infty V_Q(s)\,ds,
+\quad Y_Q(x)=e^{-B_Q(x)}.
+\]
+
+Write $V=V_P$, $y=Y_P$, $f(x)=\Pr(X>x)$. Exactly,
+\[
+y(x)=\Pr(X-tZ>x),\qquad y'(x)=-y(x)V(-x).
+\]
+
+Indeed conditioning on the Poisson sum in the recursion turns the
+left-tail Gumbel probability into the Laplace functional of that sum:
+the exponent with minus sign removed is
+$\int_0^\infty\mathbb E[1-\exp(-e^{(x+X-u)/t-\mathbb EG})]du=B_P(x)$.
+The functional follows first on bounded intervals by conditioning on the
+Poisson count, then by monotone limits. Positivity of the survival
+ensures finiteness of $B_P$; continuity of $V$ gives the derivative.
+
+Separating the first Poisson point shows $X\overset d=A+E$, with
+$E=\xi_1$ rate-one exponential independent of $A$ (all remaining
+locations relative to the first point and all marks are independent
+of $E$). Hence $f$ is 1-Lipschitz, and the density $g$ of $X$ satisfies
+$dg=\mathcal L(A)-\mathcal L(X)$ distributionally, by differentiating
+the exponential density. In particular $|dg|(\mathbb R)\le2$.
+
+Here is the smoothing estimate we use. For $w=1$ or $w(x)=1+|x|$,
+\[
+\int w(x)|f(x-h)-f(x)-h g(x)|\,dx
+\le \tfrac12 h^2(1+|h|)\int w\,d|dg|.
+\]
+
+Integrate the difference $g(x-u)-g(x)$ along the segment from zero
+to $h$, then bound each difference by the variation measure on the
+translated segment and use Fubini. Averaging at $h=\pm tZ$ eliminates
+the linear term. First using $w=1$ gives
+$\|V-f\|_1+\|y-f\|_1=O(t^2)$ without moment assumptions on $X$.
+
+The derivative of $y(x)+y(-x)$ is
+$-y(x)V(-x)+y(-x)V(x)$; replacing $V$ by $y$ makes it zero. Integrating
+from infinity gives
+\[
+\sup_x |y(x)+y(-x)-1|\le2\|V-y\|_1=O(t^2).
+\]
+
+Thus $y(0)=1/2+O(t^2)$ and $V(0)=1/2+O(t)$ by Lipschitz continuity of
+$f$ and the first absolute moment of the noise. For small $t$,
+$y(x)\le e^{-x/3}$ on $x\ge0$ by the differential equation.
+Independence gives $f(x)\Pr(Z\le0)\le y(x)$, so $V(x)\le f(x/2)+
+\Pr(tZ>x/2)\le C e^{-cx}$ there with absolute $c,C>0$.
+Now $1-y(-x)\le B_P(-x)\le C'e^{-cx}$ and
+$(1-f(-x))\Pr(Z\ge0)\le1-y(-x)$. These prove uniform two-sided
+exponential tails for $X$. Since $A=X-E$ in the above coupling,
+$\int(1+|x|)d|dg|$ is uniformly bounded. The smoothing estimate
+therefore also holds with error $O(t^2)$ in the weighted norm
+$\|h\|_w=\int(1+|x|)|h(x)|dx$. The same smoothing bound holds for
+$F$ directly from its exponentially decaying second derivative.
+
+\subsection*{Stability without differentiating a family of solutions}
+
+We need an unweighted bound on the line and a weighted bound only on the positive half-line. On the positive half-line $d=y-F$
+satisfies
+\[
+d'=-(1-y-F)d+r,\qquad
+|r(x)|\le y(x)\big(Ct^2+|V(-x)-y(-x)|\big).
+\]
+
+This follows from $F'=-F(1-F)$ and approximate reflection above.
+Here $d(0)=O(t^2)$, and $r$ has weighted integral $O(t^2)$ by the
+positive tail bound. The coefficient $1-y-F$ is bounded everywhere
+and bounded below by a positive constant for $x\ge1$ by monotonicity
+and the estimate at zero. Thus the integrating factor from $s$ to
+$x\ge s\ge0$ is at most $C e^{-c(x-s)}$; integration against
+$1+x$ gives $\int_0^\infty(1+x)|d(x)|dx=O(t^2)$.
+This also holds for $V-F$ there. For $x\ge0$,
+\[
+|y(-x)-F(-x)|\le\int_x^\infty |V(s)-F(s)|ds,
+\]
+
+since $F(u)=\exp[-\int_{-u}^\infty F(s)ds]$.
+Fubini and the positive-half-line estimate therefore give
+$\|y-F\|_1=O(t^2)$ and hence $\|f-F\|_1=O(t^2)$. In particular,
+by the logistic smoothing estimate,
+\[
+\|V_\Lambda-V_P\|_1+\int_0^\infty x|V_\Lambda(x)-V_P(x)|dx=O(t^2).
+\]
+
+
+\subsection*{Stationarity as an exact cancellation}
+
+Let $a(Q)=\int_{\mathbb R}(Y_Q(x)-\mathbf1_{x<0})dx$ for $Q=P,\Lambda$,
+so $a(P)=\mathbb EX$. All integrals converge by the tails above or
+their logistic counterparts. Put $b=B_\Lambda-B_P$.
+Then $\|b\|_\infty=O(t^2)$ and
+$\int_{-\infty}^0 |b|=O(t^2)$ by the weighted estimate and Fubini.
+Consequently $\int y|b|=O(t^2)$, and Taylor's inequality gives
+\[
+a(\Lambda)-a(P)=-\int y b+O(t^4).
+\]
+
+For independent logistic noise $J=Z_1-Z_2$,
+$t\log(1+e^{s/t})=\mathbb E(s+tJ)_+$ by integrating its survival.
+Hence $D(Q,R)=\tfrac12\mathbb E(U+W+tJ)_+^2$ and
+\[
+\int y(x)B_Q(x)dx=D(P,Q).
+\]
+
+Indeed integrate $(x+U+tZ_1)_+$ up to the independent endpoint
+$X-tZ_2$. Thus $\int y b=D(P,\Lambda)-D(P,P)$ exactly.
+The second difference $D(\Lambda,\Lambda)-2D(P,\Lambda)+D(P,P)$ has absolute value
+at most $\|f-F\|_1^2$: couple logistic and actual variables by common
+quantiles (expected absolute gap equals this integral by layer cake),
+use two independent such pairs and the same $J$, and bound the mixed
+rectangle difference by the product of the two gaps because
+$s\mapsto s_+^2/2$ has 1-Lipschitz derivative. It follows that
+\[
+-tp(1/t)=2a(\Lambda)+D(\Lambda,\Lambda)+O(t^4).
+\]
+
+No differentiability of $P$ in $t$ was used.
+
+\subsection*{Evaluation}
+
+Write $B(x)=\log(1+e^x)$, so $B_\Lambda(x)=\mathbb E B(x+tZ)$ and
+$F=e^{-B}$. For $2\le k\le4$, $|B^{(k)}(x)|\le C e^{-|x|}$,
+by differentiating $B'=1-F$. Taylor expansion under the expectation
+therefore gives
+\[
+B_\Lambda-B=\tfrac12 vt^2 B''+\tfrac16 m_3 t^3 B'''+O(t^4e^{-|x|})
+\]
+
+uniformly, since $\mathbb E |Z|^4 e^{t|Z|}$ stays bounded for small
+$t$. Expanding the exponential costs another integrable
+$O(t^4e^{-2|x|})$ remainder. Since the logistic mean is zero and
+$\int FB''=1/2$, $\int FB'''=1/6$ by $u=F(x)$,
+\[
+a(\Lambda)=-vt^2/4-m_3t^3/36+O(t^4).
+\]
+
+The sum of two independent logistics and $tJ$ is symmetric with
+variance $(2+t^2)2v$, so $D(\Lambda,\Lambda)=v+vt^2/2$ exactly. At zero this is half the variance of \textbf{one} logistic, in agreement with Remark 1.5 of Shkrob v1. The quadratic
+terms cancel, leaving
+\[
+-tp(1/t)=\zeta(2)-\zeta(3)t^3/9+O(t^4),
+\]
+
+as asserted. To check centering without an additional input, write $p_n(h)$ for the uncentered pressure. Then $0\le M_n+p_n(h)/h=\log Z_n(nh)/(nh)\le 2/h^3$ with probability tending to one for each fixed $h>0$, by (2) and Markov. First take $n$ large, then $h$ large in this sandwich. The expansion gives $M_n\to\zeta(2)$ in probability, hence $n^{-1}\log Z_n(nh)\to p(h)+h\zeta(2)$ for each fixed $h$.
+
+\section{From assignments to records}
+We now prove Theorem~\ref{pressure}. Throughout, $h,L\to\infty$.
+Our auxiliary randomness is that of I, Sections~3 and 11.1. Given the spacing data $U$, independent row packets supply diagonal costs, eligible destination prefixes (zero shift), and map images. Expose successive new labels by following $f$ and restarting at repeats with uniform draws until unused. Keep the outgoing Poisson arrays independent of this initial exploration. For fixed tolerances the estimates of I, Section~11 allow a common exceptional set in $U$ of probability $o(1)$ and, off it, conditional errors $O(L^{-1/2}+h^{-1/2})$.
+
+Here is the issue with replacing maxima by partition sums. Free path endpoints can have microscopic multiplicity; charging for a cut does not by itself bound their entropy. Instead record a fixed finite-density set of jumps, count how many genuine assignments give the same record, and sum \textbf{one softened maximum per binary record}. No open path is counted as a thermodynamic state. The records are individual arcs, not occupied vertices.
+
+For clarity, the order of choices in Sections~4--5 is
+\[
+ \varepsilon,\ D,\ q,\ \delta,\ (B_0,s),\ A,\ P_0,\ T,\ \xi,\ \lambda,\ (e,J),\ W,\ K,\ \tau,\ \eta .
+\]
+In particular the source band width $W$ is fixed before the path charge $K$ and the bin width parameter $\tau$.
+
+\subsection*{Scales and a small-fiber lemma}
+
+Set $H=n/h=hL$ and use the aligned chart of I, Proposition 3.5. Here $R_{ij}$ denotes the nonnegative reduced cost, zero on tree steps; in the scaled potential coordinates of I the extra shift in $nhR_{ij}$ is $h(U_i-D_i-U_j)_+$, where $D_i$ is the scaled diagonal. A moved arc has cost $c_{ij}=nhR_{ij}$, so a full assignment costs $C_\pi=nhR_\pi$ and has weight $e^{-C_\pi}$. Tree steps are free; every jump pays at least its independent first Poisson point of rate $1/(nh)$, with equality if eligible. Include dummy processes for other pairs. Use the independent-packet map $f$ and cycle concatenation of Section~11: the tree agrees with $f$ outside the cyclic set and tree steps from the cyclic set cannot leave it. We always use the original joint law, with the map and initial uniform sampling independent of the Poisson arrays given structural variables.
+
+Fix a sufficiently large absolute $D$. Call a permutation bounded if its cost and jump count are each at most $DL$ and it moves at most $DH$ rows. With high probability their total Gibbs weight is at least $Z_n/2$. Indeed the large-cost and large-distance estimates follow directly from (1)--(2): above $m=5H$ the exponent $m/h-2m^2/(9n)$ starts at $-5L/9$ with slope $-11/(9h)$, so geometric summation costs only a constant including the prefactor. Above $nhR=DL$ use (2) at $\beta/2$ with factor $e^{-DL/2}$. These give exponentially small expected discarded mass, and the expectation of the partition sum with factor $e^k$ is at most $1+2500 e\sqrt L\exp(9e^2 L/8)$ by (1). Take for example $D=100$. These bounds concern the actual weights, not just one optimal assignment.
+
+\textbf{Counting lemma.} For each $\varepsilon>0$ there is $\delta>0$ such that, with high probability, \textbf{every} set $B$ of jumps has fewer than $e^{\varepsilon L}$ bounded permutations whose jump sets contain $B$ and have at most $\delta L$ further members. The set $B$ may depend on all costs.
+
+To prove this, conditional on the structural chart, count ordered $q$-tuples, repetitions allowed, with one common such $B$ (count $B$ as part of the tuple). Here $q$ is a large fixed integer. The expected number of first permutations costs at most
+\[
+ \sum_{k\ge0} (D L)^{2k}/(k!)^2\le e^{2DL}.
+\]
+
+Indeed for $k$ climbs use ordered starts, at most $\binom{\lfloor DH\rfloor}{k}$ length lists, cancellation of names and wirings, and the simplex probability $(DL/(nh))^k/k!$. There are at most $2^{DL}$ ways to specify $B$ in this first set. No test of how $B$ was selected is imposed.
+
+For each next permutation, at most $q\delta L$ previously named arcs lie outside $B$. Choose an arbitrary subset of them, at cost $\le2^{q\delta L}$, to be exactly its additional old jumps. Call all retained old jumps anchors; their number $l$ is at most $DL$ for a valid choice. The remaining $r\le\delta L$ jumps use entirely fresh coordinates. For each anchor, in fixed order, record how many consecutive fresh jumps follow it around its cycle until an anchor is encountered. Also allow a remainder of fresh jumps in cycles having no anchor. The counts including the remainder cost $\binom{l+r}{r}$ choices. Split the remainder into ordered cycles in at most $2^r$ ways (any ordering and starting conventions suffice).
+
+For the fresh jumps in this traversal record the $r$ heads and the positive lengths of the climbs \textbf{ending at} these jumps. The preceding head is known, either an anchor head, another recorded head, or the last head of a fresh-only cycle. Thus each tail is determined by following tree steps, and all new arcs are specified. A climb length counts vertices, so length one leaves the preceding head itself as tail. There is no extra factorial for pairing to the next anchor: the full set of jumps determines at most one permutation. A head already has an incoming jump and cannot stay fixed. It must follow parents until the first selected tail, including possibly itself. No all-tree cycle exists, so nothing else moves. This is the first-tail rule of Section~12.2. We may ignore inconsistent codes. The $r$ heads and lengths and fresh cost test contribute at most
+\[
+ n^r\binom{\lfloor DH\rfloor}{r}\frac{(DL/(nh))^r}{r!}
+ \ \le\ \frac{(DL)^{2r}}{(r!)^2}.
+\]
+
+This product estimate is for a fixed tuple prefix and fixed valid extension, which involves distinct new coordinates. Equivalently expand the sum over deterministic structural codes and expose only the named first points in sequence. Never reveal absence of unnamed points or choose an anchor by an optimality test. Dropping cost already paid on anchors is an upper bound.
+
+For fixed $q,D$ each extension therefore costs at most
+\[
+ 2^{q\delta L}\sum_{0\le r\le\delta L}
+ \binom{\lfloor DL\rfloor+r}{r}2^r\frac{(DL)^{2r}}{(r!)^2}
+ \le \exp\{[O_{q,D}(\delta\log(e/\delta))+o(1)]L\}
+\]
+
+by $r!\ge(r/e)^r$. A fiber of size at least $e^{\varepsilon L}$ supplies at least $e^{q\varepsilon L}$ tuples. Take $q$ so $q\varepsilon>2D+D\log2+2$, then $\delta$ so the total extension exponent is below 1. Markov proves the lemma. This order of choices removes any entropy cost depending on the eventual size of a sampled graph.
+
+\subsection*{A record that sees almost all jumps}
+
+For constants $A,B_0$ chosen below, query the initial chronological $f$-sample as in Section~11 (fresh uniform starts, restart at repeats). Use its first $m_A\sim AH$ rows, a deterministic length to be rounded to whole bins later. The \textbf{record alphabet} $\mathcal P$ consists of all eligible off-tree, nondiagonal jumps from these rows with first cost at most $B_0$. Its size is at most $P_0 L$ with high probability, for $P_0=2AB_0+1$, by the raw Poisson count. Writing $J(\pi)$ for the jump set, put $P_\pi=J(\pi)\cap\mathcal P$.
+
+For the preceding $\delta$, choose $A,B_0$ so, with high probability, \emph{every} bounded assignment has $|J(\pi)\setminus\mathcal P|\le\delta L$:
+
+\par\noindent$\bullet$ Cost above $B_0$ accounts for at most $DL/B_0$ jumps. Take $B_0>5D/\delta$.
+\par\noindent$\bullet$ For fixed $s>0$ small, fewer than $\delta L/5$ climbs of any bounded witness have at most $sh$ vertices, with high probability. Indeed mark $r=\lceil\delta L/5\rceil$ such climbs among $k\le DL$. Conditional on structure the first moment bound summed over $k\ge r$ is at most
+\[
+ \sum_{r\le k\le DL}\binom{k}{r}s^r
+        \frac{(DL)^{k-r}}{(k-r)!}\frac{(DL)^k}{k!}.
+\]
+
+Use at most $(sh)^r$ marked lengths and $\binom{\lfloor DH\rfloor}{k-r}$ unmarked ones, retaining the $k!$ naming cancellation. This is at most $s^r 2^{DL}e^{2DL}$, tending to zero for $s$ sufficiently small.
+\par\noindent$\bullet$ On the cyclic set the number of all outgoing raw points through $B_0$ is $o_{\Pr}(L)$ since the expected cyclic size is $O(\sqrt n)$ on typical $U$ by Section~11 and the arrays are independent of the map. A climb ending at a noncyclic vertex is entirely noncyclic. By Lemma 11.1, for $A$ sufficiently large, outside the initial $m_A$ rows the total number of vertices of any $DL$ disjoint such climbs is at most $s\delta H/5$ with high probability (take coverage tolerances $a=s\delta/(10D)$, $e=s\delta/10$ and $A$ at least twice the resulting sample constant). At most one climb can enter the sample then leave it by a tree step: all $f$-arrows except possibly the last queried one stay in the sample. Thus long climbs with noncyclic top outside number at most $\delta L/5+1$.
+\par\noindent$\bullet$ From the initial sample there are $o_{\Pr}(L)$ ineligible jumps of true cost at most $B_0$. Given the sample and row packets their possible destinations lie in strips of potential width $B_0/h$ adjacent to the prefix boundary. By the common Section~11 rank estimate these have uniformly $o(1)$ mass. Count all raw points in them before optimizing, as in Section~11.3.
+
+These bounds prove the assertion with slack. In particular the counting lemma gives a uniform bound on the multiplicity \textbf{even though} the alphabet depends on residuals.
+
+\subsection*{One maximization per record}
+
+For any menu of solutions $X$ with cost $C_X\ge0$ and record $P_X\subset\mathcal P$ define
+\[
+ F=\log\sum_{S\subset\mathcal P}\exp V(S),\qquad
+ V(S)=\max_X\{-C_X-T |P_X\triangle S|\} .                         \tag{R}
+\]
+
+Use a fixed $T>0$. For the full permutation menu,
+\[
+ \log Z_n-\varepsilon L-\log2\ \le F\le
+ \log Z_n+P_0 L\log(1+e^{-T}) .                                   \tag{3}
+\]
+
+For the first inequality group bounded solutions by their exact record, taking only the best weight per group. For the second replace the maximum of weights by their sum, then sum over $S$. Choose $T$ after $P_0$ to make the second error below $\varepsilon L$. Crucially, all $2^{|\mathcal P|}$ objectives can use the \textbf{same} graph and probability event. Removing one alphabet bit, leaving the underlying feasible menu intact, changes $F$ by at most $T+\log2$: for each shorter query both extensions have values between the shorter value minus $T$ and that value. A simultaneous uniform error $e$ in all values changes $F$ by at most $e$.
+
+For fixed $S$, remove the constant $-T|S|$ from its objective. We now maximize total edge rewards minus cost, with reward $r_{ij}=+T$ on members of $S$, $-T$ on $\mathcal P\setminus S$, and zero elsewhere. We need a version of the endpoint band at \textbf{these particular sources}, not just an average over the $n$ rows.
+
+\subsection*{The source band}
+The unit inequalities of I, Lemma 11.2 are the inequalities below with $r_{ij}=1/h$. That lemma covers simultaneously every feasible dual of mass at most $D'L$ and every family of at most $D'L$ disjoint simple map paths, missing at most $eH$ vertices in a band of fixed width depending on $D',e$.
+
+For every fixed $\xi>0$, outside an event of probability tending to zero, for each query the full assignment has a dual
+\[
+ y_i\ge0,\qquad y_i\ge r_{ij}-c_{ij}+u_j-u_i\quad(i\ne j)
+\]
+
+with sum equal to the full maximum without the constant, and an interval of fixed width $W$ containing $u_i$ at the sources of all but $\xi L$ alphabet arcs. The interval may depend on the query; $W$ does not. This holds \textbf{before} the choice of the larger sampled graph below.
+
+Indeed assignment duality including the zero diagonal gives these inequalities with $\sum y_i\le TP_0 L$. Take a second optimum dual $(y^+,u^+)$ for rewards $2/h+T\mathbf1_{\mathcal P}$ on every nondiagonal edge. Its mass is at most $TP_0 L$ plus the optimum for constant reward $2/h$, which is $O(L)$ with high probability. For instance for any permutation with nonnegative score for that constant reward, $nhR_\pi\le2m_\pi/h$; (1) at $nh$ after multiplying by $e^{2m/h}$ bounds the probability of any such $m>D'H$ by a Gaussian tail for large fixed $D'$. The second dual and the half-sum of the two duals both satisfy the \textbf{unit} reward inequalities of Lemma 11.2, since $(r_{ij}+T\mathbf1_{\mathcal P}+2/h)/2\ge1/h$. Use its simultaneous conclusion on each with sufficiently large fixed path and mass budget. On the intersection, $u=2u^{\rm avg}-u^+$ lies in one interval of fixed width.
+
+In detail, the initial sample splits into $O_A(L)$ disjoint simple $f$-runs by the chronological repeat bound in Section~11.1. Removing cyclic suffixes loses $o_{\Pr}(H)$ vertices and does not increase the run count. These are tree runs. Lemma 11.2 thus misses at most $2eH$ of their vertices for the two bands together, for any fixed $e>0$. In each run split into consecutive blocks of $\lfloor\lambda h\rfloor$ vertices with a last remainder, for a small fixed $\lambda>0$. Disregard cyclic rows, remainders, and the first and last full blocks of each run. Their total size is bounded by $O_A(\lambda H)+o_{\Pr}(H)$. Also disregard blocks containing more than one raw point through $B_0$. Conditional on the map and initial exploration, counts in the disjoint blocks are independent Poisson of means at most $B_0\lambda$. The sum of counts in multiple blocks has mean $O_{A,B_0}(\lambda L)$ and variance $O_{A,B_0,\lambda}(L)$ by their second moments; the boundary counts obey the same order of mean up to $o_{\Pr}(L)$ and concentrate. Thus by taking $\lambda$ sufficiently small these exclusions cost less than $\xi L/2$ arcs with high probability. This estimate uses no conditioning on the optimizing dual.
+
+For each remaining block with a source, use also its neighboring blocks, even if excluded from source selection. If either neighbor has no vertex in the joint band it charges a full block of missed vertices, each charge used at most twice. At most $4eH/\lfloor\lambda h\rfloor$ sources are lost this way. Discard also sources whose three-block neighborhood has total $y$ above $J$, losing at most $3TP_0L/J$. Choose $e$ small after $\lambda$ and $J$ large. Along each tree run $u_{\rm next}\le u_i+y_i$ since tree steps have no reward or cost for the first dual. Band witnesses before and after the source therefore put its potential within $J$ of the joint interval. This proves the source band. In particular its width and exceptions do not depend on a future microscopic bin width.
+
+\section{Transfer through open graphs}
+
+Use the \textbf{actual three-wave construction} of Section~11.3 at a sufficiently large fixed $K>\max(B_0,W)$, with $K^6>2A$. As there, the wave lengths are $\lfloor\alpha_i L/\tau\rfloor$ bins of $\lfloor\tau h\rfloor$ rows, with $\alpha=(K^6,100K,10^4/K^4)$. For the record take the first $\lfloor A L/\tau\rfloor$ bins of wave zero, giving the promised $m_A\sim AH$. All estimates above apply to this deterministic rounding: for fixed $\tau$ the sample is between the initial $AH/2$ and $2AH$ rows eventually, and the Poisson mean divided by $L$ tends to $AB_0$. All fixed upper bounds and choices in the source band may be made using these two envelopes.
+
+At each sending wave its rows have not had their outgoing processes inspected. Conditional on its size the raw count is Poisson with mean $K$ times the row count divided by $h$; sources are uniform positions, costs uniform on $[0,K]$, and destinations uniform labels, independently. Allocate in random order without replacement into the first $\lfloor2K\alpha_i L\rfloor$ restart attempts of the next wave, leaving overflow unused and filling blanks with fresh uniform labels. This stream is iid uniform even given the allocation and sending attributes. Equivalently generate the streams first and read destinations from the allocated slots afterwards. Failed attempts consume slots.
+
+Use disjoint directed cycles and simple open paths, including singletons and the empty solution. Free arrows are $f$-steps except wave ends; omit self-loops. A link is a retained raw proposal from wave 0 or 1 to a \textbf{used successful} restart attempt of the following wave passing the source prefix test, with its actual point cost. The cost of a solution is the sum of its link costs plus $K$ per path. Its record consists of used links from the record bins with cost at most $B_0$. Call (R) for this menu $F_{\rm open}$.
+
+Here are the precise exceptions used in comparing the full and open menus. In the natural construction Poisson arrays are independent of the entire map. With probability tending to one there is no dummy diagonal or tree point through $K$ anywhere, nor a repeated ordered pair through $K$ (expected counts $O(K/h+K^2/h^2)$). The number of points through $K$ incident to the cyclic set is $o_{\Pr}(L)$, by the same conditional estimate as in the alphabet construction on either end. By the estimates ``Counts of links and exceptional edits'' in Section~11.3, skipped, unused or unallocated proposals in the first two waves cost $o_{\Pr}(L)$ records, as do affordable ineligible jumps from sampled sources. More precisely at any fixed tolerance the probability of exceeding that fraction of $L$ tends to zero. There are at most $2K\alpha_2 L$ raw proposals through $K$ from the last wave with high probability. The original full and open alphabets consequently agree up to $o_{\Pr}(L)$ missing bits from the first wave. Delete the missing bits for this comparison at cost $o_{\Pr}(L)$ by (R). The band proof holds for any subalphabet since the same bounds on mass, number of sources and raw points apply. We always compare the same query on the common bits.
+
+\textbf{Entry.} Take any full assignment. Cut jumps of cost greater than $K$, paying one possible path charge from each removed cost. Cut affordable jumps from cyclic sources, affordable exceptional jumps from sampled sources (including the last wave), and the at most three interrupted map steps. Each such cut costs at most $K+T$ including lost reward. Now restrict to the sampled noncyclic vertices. From one of these every remaining edge leads to another such vertex or into the cyclic set, from which no retained edge can exit. Hence restriction cannot split any remaining path or open a cycle meeting the retained vertices. No bound on incoming jumps from the unexplored complement is needed. A positive reward discarded in this restriction must be on a recorded link incident to the cyclic set, already bounded. Costs discarded are nonnegative. Thus without the fixed query constant the sampled maximum is at least the full one minus
+\[
+ 2(K+T)K\alpha_2 L+o_{\Pr}(L).
+\]
+
+No reward is paid for mere occupancy.
+
+\textbf{Exit.} Take any sampled family with $p_0$ open paths. Cut links from cyclic vertices, discard cyclic vertices by the same one-way argument and retain the rest as true paths and cycles. This adds at most $o_{\Pr}(L)$ paths and loses at most $o_{\Pr}(L)$ reward for fixed $K,T$; all remaining edges have the indicated true costs and rewards. For each path trim to its first and last vertices with first-dual potential in the source band, dropping paths with none. Lost positive rewards have source outside that band, except possibly the outgoing edge of the last retained vertex on each path. Thus with $p\le p_0+o_{\Pr}(L)$ paths after the cyclic cuts their total is at most $T\xi L+Tp$. No cycles are trimmed. Sum the full dual inequalities on remaining edges: the net reward is at most the full optimum plus $Wp$, since $y\ge0$, paths are disjoint and cycles telescope. Therefore taking $K>W+T$ gives $(W+T)p-Kp_0\le o_{\Pr}(L)$, and the open maximum is at most the full one plus $T\xi L+o_{\Pr}(L)$. It is immaterial how long a trimmed portion was. Nor has a prescribed collection of endpoints been patched independently.
+
+Choose $\xi$ so $T\xi<\varepsilon$, then $K$ so the entry error coefficient is below $\varepsilon$ and the exit condition holds. Given fixed sufficiently small $\tau$, with high probability $|F-F_{\rm open}|\le 2\varepsilon L$. All the estimates were simultaneous in the signed rewards; there is no union bound over queries.
+
+\subsection*{Erasing the size and identifying the limit}
+
+Use the ideal graph at the start of Section~11.4, with the same open menu, record rule and (R), writing its value as $F_*(L)$. To specify its law: take the same \textbf{numbers} of bins, three ordered sites per bin, chronological arrows within each wave, and independent cut records at global bin $i$ pointing from its middle to any particular earlier middle with probability $(4/3)\tau^2/L$ each, otherwise no cut. A cut replaces the middle outgoing step and starts a new run on the third site. From the first $R_i=\lfloor2K\alpha_iL\rfloor$ restart slots of wave $i+1$ (include the wave start and pad by nulls), choose $\lfloor K\alpha_iL\rfloor$ uniformly without replacement. Give each chosen real slot a link from an independent uniform middle in wave $i$ with uniform cost in $[0,K]$ and independent permission of probability $2/3$, for $i=0,1$. Keep permitted links. Record exactly the permitted links transmitted from the first $\lfloor A L/\tau\rfloor$ bins of wave zero costing at most $B_0$. This law has no $h$ parameter.
+
+The following are the specific inputs from the \textbf{proof of Lemma 11.5}, not consequences of its value statement.
+
+\par\noindent$\bullet$ Its first conditional estimate and its displayed contact error bound couple the chronological cuts by target bin and matched restart name with at most $C_K\tau L+\eta L$ edits at any fixed tolerance $\eta>0$, with high probability. The bin entrance includes the first label but not its packet. If the coupling matrix is $p_{ab}$ (real outcome first), and $Q_a$ is the real path law given that outcome and the entrance history, the path marginal is $\sum_{a,b}p_{ab}Q_a=\sum_a p_{a\cdot}Q_a$. Only in this mixture can one use the unstopped transition estimates. The ideal outcome law is constant given the entrance history; the new restart uniform is drawn after the hit.
+\par\noindent$\bullet$ Its second conditional estimate couples all but $O_K(\tau L+\eta L)+O(1)$ proposals by restart name, source bin, cost and eligibility. Raw rejected attempts are kept as slots. Pair common names before sampling shared priorities. The independent ideal permission law is obtained \textbf{after} integrating out actual histories and then distinct ideal restart marks; it is not a conditional probability $2/3$ given a real trajectory. Indeed a uniform mark $v$ tested against an independent prefix of density $2z$ succeeds with probability $1-v^2$, not $2/3$ given $v$. Uniform allocation conditional on marks and cuts, and independent prefix draws of this same law conditional on the histories, leave distinct ideal marks iid after marginalization. The record rule only tests the shared sending bin and cost. It does not bias this generation.
+\par\noindent$\bullet$ Its ``Locations inside a bin'' estimates permit deleting conflicts, boundary occurrences and unmatched contacts, restoring chronological edges at deleted cuts and removing the at most one incoming proposal to each deleted restart. On both sides the total number of edits is $O_K(\tau L+\eta L)+o_{\Pr}(L)$, and every remaining bin has at most one special position apart from the associated restart. These statements are about the records before optimization; no reward hypothesis is used for them.
+
+To see why they suffice, erasing a recorded bit costs at most $T+\log 2$ by (R). After dropping any affected bit, deleting one edge costs at most $K$ in each objective, since cutting it creates at most one additional open path and deletes only nonnegative cost. This works also in reverse for edge additions. In corresponding remaining bins use before, middle and after pieces exactly as in Section~11.4. Contract an unbranched piece to one vertex: along each internal free edge the only outgoing option at its tail and only incoming option at its head are that edge. If both endpoints are used and the edge is absent, join the pieces or close the path; if just one is used extend for free. This keeps all link decisions and never increases the path charge. Expansion gives the converse; chains with neither endpoint used require no decision unless used internally, which can be treated by the same extensions. There is no length reward to redistribute. Thus after the edits the maxima for corresponding queries coincide, regardless of how many open families realize them. Choose $\tau$ and then $\eta$ sufficiently small, after $K,T$, to obtain
+\[
+ |F_{\rm open}-F_*(L)|\le\varepsilon L
+\]
+
+with probability tending to one. No variance estimate for the ideal problem is necessary.
+
+Combining (3) and these comparisons: for each fixed accuracy the normalized full pressure can be coupled within $5\varepsilon$ of $F_*(L)/L$ with high probability along \textbf{every} sequence $h,L\to\infty$. In particular the coupled approximation law is the same for two systems with the same real $L$, irrespective of their respective $h$'s. All choices were fixed before taking either size limit.
+
+Here is a reference sequence preserving $L$ exactly. Write $p_m^0(h)=m^{-1}\log Z_m(mh)$ and $p^0(h)=p(h)+h\zeta(2)$ for the centered fixed-$h$ limit. On each compact $[j,j+1]\subset(0,\infty)$ the convergence in probability is uniform by a finite grid, monotonicity of $p_m^0$ and continuity of $p^0$ (finite convex limit). Thus choose increasing integers $N_j\to\infty$ so that for every $m\ge N_j$,
+\[
+ \Pr\left\{\sup_{j\le v\le j+1}v^2|p_m^0(v)-p^0(v)|>1/j\right\}<1/j.
+\]
+
+Take the largest $j$ with $N_j\le L$ and $m=\lceil L j^2\rceil$, $h'=\sqrt{m/L}\in[j,j+1]$. Then $m/(h')^2=L$ exactly and $h'\to\infty$. On this reference sequence $(h')^2p_m^0(h')\to c$ in probability by Section 3. Its comparison implies that the law of $F_*(L)/L$ puts probability tending to one within $6\varepsilon$ of $c$. Use the same law in the original comparison, then let $\varepsilon\downarrow0$. This proves pointwise pressure convergence in probability without interchanging unquantified limits. The annealed (2) of Section 2 bounds the upper tail at $x$ of the normalized log sum by $(1+2500\sqrt L e^{9L/8})e^{-xL}$, giving the claimed moment convergence.
+
+\section{Energy, counts and uniformity}
+
+For every $\delta>0$ there is $a_\delta>0$ such that with high probability
+\[
+ \mu_{n,\beta}(|h^3 R-2c|>\delta)\le e^{-a_\delta L}.                 \tag{4}
+\]
+
+In fact the normalized log moment generating function at speed $L$ of $h^3 R$ equals $L^{-1}[\log Z_n((1-v)\beta)-\log Z_n(\beta)]$ at argument $v<1$. For fixed $v$ its limit in probability is $c((1-v)^{-2}-1)$, with derivative $2c$ at zero. Use two sufficiently small fixed arguments of opposite signs and Chernoff. Convex secants at the same arguments show the quenched mean of $h^3R$ tends in probability to $2c$; the Shannon entropy divided by $L$ therefore tends to $3c$.
+
+For deterministic $u\downarrow0$, $nu^2\to\infty$, put $N(u)=\#\{\pi:R_\pi\le u^3\}$. Then
+\[
+ \frac{\log N(u)}{nu^2}\longrightarrow
+ \inf_{v>0}\{v+c/v^2\}=3(c/4)^{1/3}
+ \quad\text{in probability}.
+\]
+
+Indeed at $h=v/u$ the trivial tilt gives the upper bound. For $v^3>2c$ and $0<\delta<v^3-2c$, (4) places Gibbs mass tending to one on $2c-\delta\le h^3 R\le 2c+\delta$, inside the budget. Each weight there is at most $\exp[-(2c-\delta)L]$, so the lower limit in probability is at least $(3c-\delta)/v^2$. Let $\delta\downarrow0$, then $v\downarrow(2c)^{1/3}$. The centering is by the realized optimum, not by its limit.
+
+\subsection*{Uniformity on a whole moving interval}
+
+We strengthen the pointwise result. For deterministic $1\ll h_-\le h_+\ll\sqrt n$,
+\[
+ \sup_{h_-\le h\le h_+}
+   \left|\frac{h^2}n\log Z_n(nh)-c\right|\ \longrightarrow\ 0
+ \quad\text{in probability and every fixed finite }L^p,\ p\ge1.     \tag{5}
+\]
+
+In particular the temperature can be chosen after seeing the array within such an interval. Pointwise convergence along every deterministic sequence would not by itself prove this.
+
+\textbf{Probability bookkeeping.} Use the common event $\mathcal U_n$ of Paper I, Section~11.1 on the chart variable $U$. For each fixed accuracy in the record construction through the reference comparison and all sufficiently large $h,L$, the comparison with $F_*(L)/L$ to within $5\varepsilon$ fails \textbf{on} $\mathcal U_n$ with probability at most
+\[
+ C_\varepsilon(L^{-1/2}+h^{-1/2}).                                 \tag{6}
+\]
+
+Here we bound the probability of the intersection with $\mathcal U_n$, not a uniform conditional bound for the annealed terms. The following accounts for the rates.
+
+\par\noindent$\bullet$ Bounded-menu weight, the first-moment test for the positive dual mass, the tuple and short-climb tests and the alphabet size all fail with probability exponentially small in $L$. For the dual test use the tangent sum of $3m/h-2m^2/(9n)$ beyond $D'H$ with its prefactor $500/h$. No denominator lower bound stronger than one is used.
+\par\noindent$\bullet$ Coverage, the chronological run count, the two simultaneous endpoint bands, the proposal exceptions and both record couplings have precisely the small-exception convention of Section~11. This includes the within-bin deletion estimates. The dummy diagonal, tree-pair and repeated-pair exceptions of the open comparison cost $O_K(h^{-1}+h^{-2})$. For the extra cyclic exclusions, the expected number of vertices is $O(\sqrt n)$ on the common event, and the number of incident points through a fixed cost has expectation $O(\sqrt L)$ there. Markov at fixed fractions of $H,L$ respectively gives $O(L^{-1/2})$ exceptions. The strip mass tends uniformly to zero on the common event, so the raw Poisson upper bound at any fixed tolerance is exponential in $L$ once $h,n$ are large.
+\par\noindent$\bullet$ In the source-band argument take the cyclic vertex tolerance sufficiently small \textbf{and fixed} before bounding the boundary counts. Given the map and initial uniform sampling, the boundary mean can then be made smaller than any prescribed fraction of $L$ by taking $\lambda$ small as well. The other multiple-point block means are bounded as in the source-band proof. Both variances are $O(L)$ with all choices fixed, giving $O(1/L)$ errors. Every deterministic rounding error there and in the record transfer is within the allotted tolerance once $h,L$ are large. This proves (6).
+
+\textbf{Concentration of the ideal law.} For fixed parameters $\operatorname{Var}F_*(L)=O(L)$. Use the last paragraph of Section~11.4 with an edge-edit cost now bounded by $K+T+\log2$: first erase a bit if present, then delete the edge. Given cuts, changing one independent slot priority swaps at most two links, and changing one independent slot attribute changes at most one link. The bounded-difference variance inequality gives conditional variance $O(L)$. Changing a single cut changes a bounded number of chronological edges and a bounded number of members of each restart prefix, by naming restarts by generating cut. Couple the two uniform allocations by a bijection fixing common names and use common attributes there, including permission. Their alphabet test uses the same fixed sending bins. This bounds the change of conditional means by a constant. There are $O(L)$ independent cut records, proving the variance bound by total variance. Together with the exact-$L$ reference argument this gives
+$|\mathbb E F_*(L)/L-c|\le7\varepsilon$ eventually: in the reference coupling the ideal variable $F_*(L)/L$ is within $6\varepsilon$ of $c$ with high probability by the reference comparison, and within $\varepsilon$ of its own mean with high probability by Chebyshev.
+
+\textbf{Grid.} By (6) and Chebyshev the probability on $\mathcal U_n$ of a pressure error greater than $13\varepsilon$ at a single $h$ has the bound (6), with changed constant. This statement now concerns only the true array and $U$, which have the same joint law in each comparison. Use a geometric grid of ratio $1+\lambda>1$ from $h_-$ to the first point at or above $h_+$. Sum $h^{-1/2}$ from the left and $L^{-1/2}=h/\sqrt n$ from the right. The total failure probability is at most
+\[
+ \Pr(\mathcal U_n^c)+C_{\varepsilon,\lambda}
+ (h_-^{-1/2}+h_+/\sqrt n)=o(1).
+\]
+
+Monotonicity of the unnormalized log sum bounds an intermediate normalized value between the two grid bounds with factors $(1+\lambda)^{\pm2}$. Let $\varepsilon,\lambda$ be arbitrarily small. For uniform integrability use a ratio-two grid and the last tail estimate of the reference comparison. For large $x$ the upper tail of the supremum of normalized pressures is bounded by a constant times $\sum_{j\ge0}\exp(-c' x4^j)$, since the smallest grid $L$ is eventually at least one and earlier values grow by fours. This proves (5).
+
+The energy deviations (4), mean and entropy statements are therefore simultaneous on the interval: apply (5) on a fixed enlargement in the two secant comparisons. The log-count conclusion is likewise uniform on $0<u_-\le u\le u_+\to0$ with $nu_-^2\to\infty$, using the same fixed $v,\delta$ throughout each estimate.
+
+For completeness the displacement order is also simultaneous. On the same grid, at its points $g$ exclude $d\le c/(4g)$ and $d>5/g$ in the \textbf{unnormalized} sum. The small-displacement estimate of Section 2 (sum (1) to $cH/4$ to get at most $1+125cL e^{cL/4}$) and Markov bound the first contribution by $e^{c L_g/2}$ with exponentially small failure, and the large-displacement estimate bounds the second by one with exponentially small failure, where $L_g=n/g^2$. These failure probabilities sum to $o(1)$ on the grid. For $g\le h\le (1+\lambda)g$ the weights only decrease, while by (5) the denominator is at least $\exp((3c/4)L_g/(1+\lambda)^2)$ with high probability simultaneously. Taking $1+\lambda<6/5$ gives positive exponential separation. Thus the mass outside $c/(4h)\le d\le 6/h$ is exponentially small in $L$ throughout the interval with high probability.
+
+\section{The critical Gibbs law}
+
+Put $X=m/\sqrt n$, $z=n^{3/2}R$. Here the symbol $X$ is a displacement, unrelated to the field of Section 3. Let $\mathcal L$ consist of the nonempty configurations of I, Section~12: start with a segment from the root to the first arrival, attaching each successive interarrival segment at a new uniform point of the existing tree. The arrival process has intensity $(4/3)t\,dt$ and independent Poisson proposals on its base segments have intensity $(2/3)\,d\ell\,dz$ and fresh destination tips. More precisely, use the exchangeable sampled tips of I, Section~12, reserving separate labels for the base sequence and for destinations in cost order on each base segment. Read paths in their joint reduced tree; revealing a destination does not itself add proposal sources. Tree paths point toward the root. Valid configurations join finitely many proposals by disjoint upward paths in cycles. Their $X$ is path length and their $z$ summed cost. Write
+\[
+ B(y)=\delta_{(0,0)}+\sum_{\gamma\in\mathcal L}
+                   e^{-y z_\gamma}\delta_{(X_\gamma,z_\gamma)},\quad
+ Z(y)=B(y)(1),\qquad \mu_y=B(y)/Z(y).
+\]
+
+
+\begin{theorem}\label{critical} For every $y>0$, $1\le Z(y)<\infty$ a.s. Locally uniformly on $(0,\infty)$, the finite analogues of $(B,Z,\mu)$ at $\beta=yn^{3/2}$ converge in law to $(B,Z,\mu)$ (weak topology on measures, metrized by bounded Lipschitz tests). The displacement law is the random first marginal of $\mu_y$, with mass $1/Z(y)$ at zero; the annealed law is its expectation, not a ratio of expectations.
+
+Partition-function means converge locally uniformly. The laws of the partition curves on each compact interval converge in Wasserstein distance of order one for the supremum norm. Equivalently they admit couplings with expected supremum error tending to zero; no identification on the original spaces is asserted. The analogous convergence in law and of means holds for integrals of continuous functions of polynomial growth in $(X,z)$, normalized or unnormalized, jointly for finitely many tests.
+
+\end{theorem}\begin{proof} The \emph{proof}, not just the statement, of I, Theorem 12.1 gives joint convergence of all unordered configuration lists under each fixed cost cap $T$, with multiplicity. On finitely many base branches it samples destination tips before testing eligibility, then uses marked reduced-tree convergence. Validity is locally constant off a null set; there is no atom at a positive fixed cap. The exhaustion at the end of Section~12.2 counts witnesses whether or not exposed by a supporting line.
+
+Here is the extra uniform integrability argument. At fixed $T$, the count with $k$ jumps and $m$ moves has expectation at most
+\[
+ 500 e^{-2X^2/9}\frac{k}{m}\frac{(TX)^k}{(k!)^2}
+\]
+
+by I (4.3)--(4.5) and the cost simplex volume. Summing in $k$ gives the bound \[500T n^{-1/2}\exp(-2X^2/9+2\sqrt{TX}).\] Thus $X>M$, then $k>k_0$ on $X\le M$, cost arbitrarily little \textbf{expected count}, by Gaussian summation and uniform series convergence. For a base subtree $S$ spanned by $j$ extra uniform tips and the root let $D_j(v)$ count vertices before the path from $v$ hits it. Among the remaining configurations mark a climb whose top lies outside $S$. For fixed $k$ the expected number missed is at most
+\[
+ k\,k!\,n^k(M\sqrt n)^{k-1}(T n^{-3/2})^k\,\mathbb E D_j(V),
+\]
+
+with $V$ uniform independent. That climb has at most $D_j(v)$ length choices, each other one at most $M\sqrt n$, and we sum cost probabilities over valid codes, dropping factorial savings. This is the Section~12.2 union count \textbf{before} passing to an existence event. The normalized depth expectation $\mathbb E D_j(V)/\sqrt n$ tends to $\mathbb E(S_{j+1}-S_j)\to0$, with $S_i$ the line-breaking times, by the reduced-tree law and one-climb Gaussian depth bound (4.5). The squared-time increments are independent exponentials of mean $3/2$; dominate by their square roots.
+
+For fixed $j,T$, dominate the restricted count including the optimum by $2^N$ where $N$ counts \textbf{all} raw Poisson points through $T$ from $S$, including dummy pairs and repeats. Every used off-tree arc has its first point there; choose these points only. Given their set there is at most one valid permutation: from a head the first selected tail encountered must be used; all remaining vertices are fixed. Conditional on the structure and sample, $N$ is Poisson of mean $T|S|/\sqrt n$. Thus the second moment of this bound is $\mathbb E\exp(3T|S|/\sqrt n)$, uniformly finite since $|S|$ is bounded by one plus the sum of $j$ tip depths, by (4.5) and H\"older without independence. The full capped counts are uniformly integrable by approximation in mean (take a limsup in $n$, then absorb finitely many sizes).
+
+On $[u,v]\subset(0,\infty)$ the discarded mass has expected supremum at most
+\[e^{-uT/2}\mathbb E Z_n((u/2)n^{3/2}),\] uniformly negligible by (2). The bound transfers to the limiting list by finite caps and monotone convergence, proving simultaneous finiteness by countable exhaustion. For polynomial tests, (1) at any $a_0 n^{3/2}$, $a_0>0$, bounds the expected sum of $(1+X)^r e^{-a_0 z}$ off the optimum by summing $C_{a_0}(1+X)^r e^{X/a_0-2X^2/9}/\sqrt n$, with uniformly vanishing $X$ tail. Absorb powers of $z$ by reducing $a_0$ within the positive half-line. Together with capped-count control these estimates give uniform integrability of the suprema.
+
+On finite lists the continuous mapping assertion is uniform in $y$ on the compact interval. Truncation proves joint process convergence; normalization is continuous because of the unit atom. A Skorokhod representation on continuous path spaces and uniform integrability give the asserted coupled mean convergence for scalar curves. The zero atom assertion uses strict positivity of the lengths of nonempty configurations in Section~12.
+
+\end{proof}\subsection*{Almost sure growth of the continuum count}
+
+On the \emph{one} random configuration list in Theorem~\ref{critical}, almost surely
+\[
+ y^2\log Z(y)\ \longrightarrow\ c\quad(y\downarrow0),\qquad
+ z^{-2/3}\log\#\{\gamma:z_\gamma\le z\}\ \longrightarrow\
+ 3(c/4)^{1/3}\quad(z\to\infty),
+\]
+
+including the empty state in the count. For every fixed $\delta>0$ the continuum Gibbs mass of $|y^3 z_\gamma-2c|>\delta$ is at most $e^{-a_\delta/y^2}$ for all sufficiently small $y$, almost surely.
+
+Indeed, if the first assertion failed, for some $\epsilon,p>0$ there would be deterministic compact intervals $[a_j,b_j]\subset(0,\infty)$ with $b_j\downarrow0$ and probability at least $p$ of a supremum error greater than $\epsilon$ on each. This follows by exhausting $(0,b_j]$ by compact intervals. The event is open for the uniform topology. By Theorem~\ref{critical} and Portmanteau, choose increasing $n_j$ so large that $a_j\sqrt{n_j}\ge j$ and the corresponding finite-array probability is at least $p/2$. But $h=y\sqrt{n_j}$ gives exactly $h^2/n_j=y^2$, contradicting (5) on this subsequence. Apply the same two exponential tilts as in the count proof pathwise to get the continuum energy bound. For a budget $z$ take $y=v z^{-1/3}$ in the upper count tilt and in the lower typical-energy band of the count proof, replacing $L$ by $y^{-2}$ and $h^3R$ by $y^3 z_\gamma$. This gives the claimed count. No new continuum convergence input is used.
+\section*{Disclosure}
+OpenAI Codex assisted substantially with mathematical development, proof checking, writing and preparation of the manuscript. AI checks are not independent human verification or peer review.
+\begin{thebibliography}{9}
+\bibitem{DM} I.~D'Ambrosio, \emph{Cubic scaling and the exact leading coefficient for near-optimal random matchings}, \href{https://hexagonmath.org/2612.04577v1}{Hexagon 2612.04577v1} (2026).
+\bibitem{D} I.~D'Ambrosio, \emph{Exact asymmetric TSP in polynomial time with high probability}, \href{https://hexagonmath.org/2612.04605v1}{Hexagon 2612.04605v1} (2026).
+\bibitem{DE} I.~D'Ambrosio, \emph{Exact asymmetric TSP in polynomial expected time}, \href{https://arxiv.org/abs/2612.33861v1}{arXiv:2612.33861v1} (2026).
+\bibitem{K} J. Kenter, \emph{Cubic scaling and the square-root transition in random assignment}, extended edition, v1, \href{https://doi.org/10.5281/zenodo.25464436}{doi:10.5281/zenodo.25464436}.
+\bibitem{N} Th.~M. Nieuwenhuizen, \emph{The marriage problem and the fate of bachelors}, \href{https://arxiv.org/abs/cond-mat/9710077v1}{arXiv:cond-mat/9710077v1} (1997).
+\bibitem{S} J. Shkrob, \emph{Free energy of the bipartite random assignment problem}, \href{https://arxiv.org/abs/2611.30801v1}{arXiv:2611.30801v1} (2026).
+\end{thebibliography}
+\end{document}

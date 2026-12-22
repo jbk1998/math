@@ -1,0 +1,522 @@
+\section{Rare changes and the law of a switch}\label{sec:switches}
+
+A switch sampled by count need not look like the next switch seen
+from the origin. We compute the former law by shrinking the observation
+interval, then rule out exponential waiting times by a second-order
+calculation. Throughout, $\phi$ is the standard normal density and
+$\phi_{2x}$ the centered normal density of variance $2x$.
+
+\subsection{Counting competitors}
+We first compute the mean number of competitors in each region of
+mark space. This does not assert that the competitors form a Poisson
+process. In fact, two of them can use the very same proposal.
+
+\begin{lemma}\label{lem:swcount}
+The mean counting measure of CRT configurations with $k\ge1$ proposals,
+in coordinates $(X,Z,B)$, is
+\begin{equation}\label{eq:swcount}
+ d\nu_k=\rho^k e^{-qx^2/2}
+ \frac{x^{k-1}z^{k-1}}{((k-1)!)^2}\,\phi_{2x}(b)\,dx\,dz\,db,
+ \qquad x,z>0.
+\end{equation}
+For configurations consisting of a single cycle it is $d\nu_k/k$.
+\end{lemma}
+
+\begin{proof}
+The geometric fact we need is that climbs of prescribed lengths
+$x_1,\ldots,x_k>0$ from sampled tips exist and are disjoint with
+probability
+\begin{equation}\label{eq:swclimbs}
+ \exp\{-q(x_1+\cdots+x_k)^2/2\}.
+\end{equation}
+To see this, use a uniform labeled tree on $N$ vertices oriented to
+a fixed root, with edge length $(qN)^{-1/2}$. A prescribed forest of
+$m$ arcs directed toward component roots, with the fixed root among
+them, occurs with probability $sN^{-m}$ if the root component has size
+$s$. Indeed, contract the components. Each outgoing edge starts at
+the component root and may end anywhere in the receiving component.
+Thus a component tree with sizes $s_i$ and degrees $d_i$ has weight
+$s\prod_i s_i^{d_i-1}$. Summing by the Pr\"ufer word gives
+$sN^{N-m-2}$ extensions out of $N^{N-2}$ trees; the connected case
+holds directly.
+
+For $k$ fixed nonroot labels, a given binary nonplane reduced shape
+(root of degree one) with specified integer edge lengths totaling $m$
+therefore has probability
+\[
+ (N-k-1)_{m-k}(m+1)N^{-m},
+\]
+where the falling factorial assigns all other vertices of the span.
+Dividing by the $(2k-1)$-dimensional mesh volume and expanding the
+product gives $q^k x e^{-qx^2/2}$ at total scaled length $x$, uniformly
+on compact positive boxes. These are exactly the line-breaking densities
+of \cite[\S12.1]{PaperI}, of total mass one over all shapes, proving
+reduced-tree convergence. Now take $m_i=\lfloor x_i\sqrt{qN}\rfloor$
+and $m=\sum_i m_i$. For disjoint climbs avoiding the root, all $m$
+successors must be distinct and avoid the starts and root. The forest
+formula gives $(N-k-1)_m N^{-m}$, tending to \eqref{eq:swclimbs}.
+Endpoints at a fork or the root have probability zero in the limit,
+so the event is a continuity set.
+
+For an ordered tuple of proposals integrate the sources against
+$\rho$ times length, the costs against Lebesgue measure, and use
+$k$ fresh destination tips. This factorial integration rule follows
+on a finite base and bounded cost range by conditioning on the Poisson
+count: exchangeability supplies the same fresh tips regardless of
+the indices selected in cost order. Increase the base and cost range.
+The length missing from any one ancestral line has mean
+$\E(S_{a+1}-S_a)\to0$ after $a$ base tips, by line breaking; thus the
+increasing bases cover these lines up to null length. This argument
+also applies to several configurations on a specified tuple.
+
+For each wiring integrate the source assigned to each tip by distance
+up its ancestral line. Equation~\eqref{eq:swclimbs} leaves only a
+function of total length, and the conditional slope density is
+$\phi_{2x}$. The length and cost simplices give the two factorials
+in \eqref{eq:swcount}. The $k!$ wirings cancel the ordering divisor
+$k!$; just $(k-1)!$ wirings are cycles.
+\end{proof}
+
+\smallskip\noindent\emph{From counts to densities.}
+For $y>0$ the law of $(X(y),Z(y),B(y))$ off the unchanged atom
+has a density positive almost everywhere on $x,z>0,\ b>z/y$.
+The law of $(X(T_*),T_*,B(T_*))$ has a density positive almost
+everywhere on $x,t,b>0$. Indeed the former measure is dominated by
+$\sum_k\nu_k$ on the indicated domain; for the latter use
+$\sum_k\nu_k/k$ with $z=tb$ and Jacobian $b$, since the first
+entrant is a cycle.
+
+For positivity, double the proposal rate and retain proposals by
+independent fair coins. Keeping their tips and the same Gaussian
+field gives the original law, by exchangeability on each finite
+restriction. Only finitely many configurations in the doubled process
+beat zero at a fixed $A>0$ almost surely: their mean count is bounded
+by \eqref{eq:crttail} with $v=2$ since doubling multiplies the
+$k$th intensity by $2^k$. Any successful singleton can therefore
+be isolated with positive conditional probability: retain it and
+delete all other proposals appearing in successes. Deletion cannot
+create a successful configuration. Every set of positive Lebesgue
+measure in the stated domains receives positive expected singleton
+count by \eqref{eq:swcount}, taking $A=y$ in the first case and
+restricting to $t<A$ for some sufficiently large $A$ in the second.
+An isolated success at $A$ is also the first entrant by $A$.
+
+\smallskip\noindent\emph{Finite approximation of the path law.}
+On $[-A,A]$ use $a$ base tips and draw a conditionally Poisson count
+$N$ of mean $\rho T S_a$, with uniform base positions and independent
+uniform costs on $[0,T]$. If $N>N_0$ return the empty line. Otherwise
+extend by $N$ fresh tips, subdivide at the sources and draw independent
+Gaussian increments of variance twice each piece length. Take the
+envelope including the empty line and all valid subsets with
+$k\le K_0,\ X\le M,\ Z\le T$. The total variation error for the entire
+winning path with marks is at most
+\begin{align*}
+ &\sum_{k\ge1}
+ \int_{\{z\le A|b|\}\cap\{k>K_0\ \mathrm{or}\ x>M\ \mathrm{or}\ z>T\}}
+ d\nu_k + \PP(N>N_0)\\
+ &\qquad +\E(S_{a+1}-S_a)
+ \sum_{k=1}^{K_0}\frac{\rho^k T^k}{k!}
+                    \frac{k M^{k-1}}{(k-1)!}.
+\end{align*}
+Indeed couple by restriction. The integral counts possible winners
+outside the cuts. For a missed subset inside them mark one of its $k$
+climbs whose source lies before first hitting the base. In the factorial
+integral this gives at most the missing terminal length; dropping
+disjointness leaves the other $k-1$ lengths in a simplex of total
+at most $M$. This yields the last term, using the first $a$ tips as
+reference while exhausting the tree. By \eqref{eq:crttail} the bound
+can be made arbitrarily small by increasing first $K_0,M,T$, then
+$a$, then $N_0$. This approximates the CRT, not the matrix-size error.
+
+\subsection{A change in a short interval}
+
+\begin{theorem}\label{thm:rare}
+Put
+\begin{equation}\label{eq:swalpha}
+ \alpha=\frac{\rho}{\sqrt\pi}\int_0^\infty \sqrt{x}\,e^{-2x^2/3}\,dx
+ =\frac{\Gamma(3/4)(3/2)^{3/4}}{3\sqrt\pi}.
+\end{equation}
+The probability of change from zero to $y$ is $\alpha y+O(y^2)$
+as $y\downarrow0$ on the CRT, and $\alpha y_n+o(y_n)$ on finite
+arrays for \emph{every} sequence $y_n>0$ tending to zero as
+$n\to\infty$. In either case, suppressing finite subscripts, write
+$X=X(y)$, $U=Z(y)/y$, $V=F(y)/y$. Conditional on change,
+\begin{equation}\label{eq:swrare}
+ \left(\frac23 X^2,\frac{U+V}{\sqrt{2X}},\frac{U}{U+V}\right)
+ \ \Longrightarrow\
+ \mathrm{Gamma}(3/4,1)\otimes\mathrm{Rayleigh}(1)
+                     \otimes\mathrm{Unif}(0,1).
+\end{equation}
+The gamma rate is one and the Rayleigh density is $g e^{-g^2/2}$
+on $g>0$. All polynomial moments of $(X,U,V,B(y))$ converge under
+this conditioning. With conditional probability tending to one
+there is exactly one switch in $(0,y]$, at time $yU/(U+V)$.
+\end{theorem}
+
+\begin{proof}
+Call a nonempty label successful if $Z<yB$. The winner changes
+precisely when some label succeeds, up to null endpoint ties.
+Every label strictly above zero earlier is still successful at $y$.
+For a singleton, \eqref{eq:swcount} gives the expected success
+measure divided by $y$, in coordinates $x,u=z/y,g=b/\sqrt{2x}$:
+\begin{equation}\label{eq:swsingle}
+ \rho e^{-2x^2/3}\,dx\,\phi(g)\,dg\,
+ \one_{\{0<u<\sqrt{2x}g\}}\,du .
+\end{equation}
+Its mass is $\alpha$. Integrating out $u$ weights the length by
+$\sqrt{x}$ and the positive normal by $g$; given them the fraction
+$u/(\sqrt{2x}g)$ is uniform. This gives \eqref{eq:swrare} since
+$U+V=B(y)$.
+
+\smallskip\noindent\emph{Controlling competing successes.}
+Uniformly for $0<y\le1$, both on the CRT and for $n\ge70$, the
+expected success count weighted by $e^{lX+s|B|}$ is $O_{l,s}(y)$
+for fixed $l,s\ge0$, and $O_{l,s}(y^2)$ restricted to $k\ge2$.
+Indeed on successes one may multiply by $e^{|B|-Z/y}\ge1$.
+In \eqref{eq:crtbound} take $\lambda=1/y$ and increase $s$ by one.
+With $v=1$ the bound is $O(y)$; with $v=1/y$ it is $O(1)$ and
+removing $v^k$ on $k\ge2$ gains $y^2$. The same estimates transfer
+by capped truncation to the CRT. They give moment control after
+division by $y$, since $U,V\le B(y)$ on change.
+
+The expected number of ordered pairs of distinct successful
+singletons is $O(y^2)$. On the CRT integrate along both ancestral
+lines, allowing overlap. The two cost integrals give
+$y^2(B_1)_+(B_2)_+$, of conditional mean at most
+$2y^2\sqrt{x_1x_2}$ by Cauchy--Schwarz. Tip heights have all moments.
+On finite arrays list all possible one-jump returns $e$ from the
+structural chart alone. By \cite[\S3]{PaperI},
+\[
+ X_e=x_e,\qquad Z_e=h_e+n^{3/2}\xi_e,
+\]
+where the shifts $h_e\ge0$ are known, zero exactly for eligible
+returns, and the $\xi_e$ are independent rate-one exponentials
+independent of the aligned noise. Conditional also on the noise,
+the pair probability is at most $y^2 n^{-3}(B_e)_+(B_f)_+$.
+Thus the expected pair count is bounded by
+\[
+ 2y^2\,\E\left(n^{-3/2}\sum_e\sqrt{x_e}\right)^2
+ \le 2y^2\,\E\left(n^{-1}\sum_i H_i^{3/2}\right)^2=O(y^2),
+\]
+where $H_i$ is one plus the depth of destination $i$, all divided
+by $\sqrt n$. There is at most one return per length from each
+destination. Use Jensen and the uniform random-start path bound
+of \cite[\S4]{PaperI}.
+
+Consequently the changed-winner measure differs from the expected
+singleton success measure by $O(y^2)$ in total variation. Indeed
+with two or more successful singletons their count is bounded by
+the ordered pair count; with at most one, discrepancies require a
+multiple-jump success. Outside these exceptional events a change
+is a single crossing of zero. This proves the CRT assertions.
+
+\smallskip\noindent\emph{Finite arrays at arbitrarily small amplitudes.}
+Fixed-amplitude weak convergence alone cannot be divided by $y_n$.
+Instead we use two facts about the shifts, with $\delta_x$ denoting
+unit mass:
+\begin{align}
+ n^{-3/2}\E\sum_{h_e=0}\delta_{x_e}
+ &\ \Longrightarrow\ \rho e^{-2x^2/3}\,dx,\quad x>0,
+ \label{eq:swshifts}\\
+ n^{-3/2}\E\#\{e:0<h_e\le L\}&\ \longrightarrow\ 0
+ \qquad (L<\infty).\notag
+\end{align}
+Indeed the capped-list argument in Theorem~\ref{thm:critical}
+excludes ineligible returns of bounded true cost with probability
+tending to one, first on a finite base and then by exhaustion
+\cite[\S12.2]{PaperI}. Uniform integrability of capped counts
+gives disappearance in mean. Each positive shift at most $L$ has
+conditional probability at least $1-e^{-n^{-3/2}}$ of appearing
+below $L+1$, proving the second assertion. Each zero shift appears
+below one with exactly that probability. Apply capped convergence
+with jump counts and uniform integrability at cap one, then
+\eqref{eq:swcount}, to obtain the first assertion.
+
+For zero shifts the conditional density in $u$ divided by $y$ is
+$n^{-3/2}e^{-yu n^{-3/2}}$ on $u>0$. Integrating the independent
+standard normal $g$ and restricting to $0<u<\sqrt{2x}g$ now gives
+\eqref{eq:swsingle} in the limit on bounded ranges, by
+\eqref{eq:swshifts}. For $u\le L$ positive shifts contribute at
+most $L n^{-3/2}\E\#\{0<h_e\le L\}$ in these units. The exponential
+bounds control large $x,u,|b|$; for $g>R$ the residual density bound
+gives at most
+\[
+ n^{-3/2}\E\sum_e\sqrt{2x_e}\int_R^\infty g\phi(g)\,dg,
+\]
+uniformly small by the height estimate above. The limit charges
+neither $x=0$ nor $u=0$. Normalizing and using the pair estimate
+completes the proof.
+\end{proof}
+
+\begin{proposition}[Fixing the landscape first]\label{prop:swfixed}
+Order the nonempty labels by increasing standardized cost
+$r_\gamma=Z_\gamma/\sqrt{2X_\gamma}$. Write $D_1,D_2$ for the two
+smallest values and $\gamma_1$ for the minimizing label. Almost surely
+in the CRT landscape, as $y\downarrow0$,
+\[
+ \PP_W(I(y)\ne\varnothing)\sim\overline\Phi(D_1/y),\qquad
+ \PP_W(I(y)=\gamma_1\mid I(y)\ne\varnothing)\longrightarrow1,
+\]
+where $\overline\Phi$ is the standard normal upper tail. With finite
+labels and margins ($n\ge3$), conditioning on the costs, the same ratio and
+conditional probability tend to one in probability over the costs
+for every $y_n>0$ tending to zero.
+\end{proposition}
+
+\begin{proof}
+Completing the square gives
+$S=\sum_\gamma e^{-r_\gamma^2/2}\le\sum_\gamma e^{X_\gamma-Z_\gamma}$
+over nonempty labels. Its expectation is uniformly bounded by
+\eqref{eq:crttail}. Thus bounded margin intervals contain finitely
+many labels; the expected number with $r_\gamma\le R$ and
+$Z_\gamma>T$ is at most $C e^{R^2/2-T/2}$ by the same estimate.
+Ties are null: conditional on the geometry, distinct subsets give
+different linear forms in the continuous proposal costs, even after
+standardization (work on finite restrictions). On finite arrays
+fix the identity of the optimum and use the nonproportional incidence
+differences. There are infinitely many CRT loops, so
+$0<D_1<D_2<\infty$ almost surely. Capped convergence and the escape
+bound give $(D_{1,n},D_{2,n})\Rightarrow(D_1,D_2)$: first take $R$
+large enough to contain two limiting margins with high probability,
+then take $T$ large.
+
+The first label succeeds with probability $\overline\Phi(D_1/y)$.
+The probability any other succeeds is at most
+$S\exp\{-(y^{-2}-1)D_2^2/2\}$ for $y\le1$. Dividing by the first
+probability gives a vanishing bound, since
+$\overline\Phi(t)\ge c(1+t)^{-1}e^{-t^2/2}$ for $t\ge0$ by integrating
+over length $1/(1+t)$ above $t$. This is uniform with $S,D_2$ bounded
+above and $D_2^2-D_1^2$ bounded away from zero, restrictions of
+arbitrarily high probability for large finite arrays.
+\end{proof}
+
+\subsection{Switches sampled by count}
+
+\begin{theorem}\label{thm:switches}
+The mean counting measure of switches at $s$, marked by
+$x=J_s$ and $g=L_s/\sqrt{2J_s}$, is
+\begin{equation}\label{eq:swmarks}
+ ds\,\rho e^{-2x^2/3}\,dx\,\sqrt{2x}\,g\phi(g)\,dg,
+ \qquad x,g>0.
+\end{equation}
+The rate is $\alpha$ and the normalized mark law gives the first
+two independent coordinates of \eqref{eq:swrare} after transforming
+$x$ to $2x^2/3$. Finite expected switch counts converge to $\alpha$
+times interval length on each fixed bounded interval.
+\end{theorem}
+
+\begin{proof}
+Partition an interval into equal pieces of length $y$. Whenever the
+endpoint labels of a piece differ, record their distance and slope
+increment, standardized as above. Almost surely no division point is
+a switch and eventually each piece contains at most one switch.
+Thus sums of bounded continuous mark tests converge to the marked
+sum and are dominated by the test bound times the integrable switch
+count. Theorem~\ref{thm:stationary} identifies each piece's contribution
+in law with that from zero. Apply Theorem~\ref{thm:rare} and dominated
+convergence to get \eqref{eq:swmarks}; the finite assertion follows
+from Theorem~\ref{thm:critical}.
+\end{proof}
+
+In raw slope units $b=\sqrt{2x}g$ the last factor is
+$b\phi_{2x}(b)\,db$ for $b>0$. This is the positive jump weighting
+proposed for spin-glass avalanches in \cite[eqs.~(69)--(72)]{LDMW},
+here with the assignment density at zero excess. Integrating the
+slope increment against \eqref{eq:swmarks} gives
+$\rho\int_0^\infty x e^{-2x^2/3}\,dx=1/2$ per unit amplitude.
+Summing increments from zero, integrating the slope and using
+$Z=yB-F$ recovers \eqref{eq:crtmoment} independently of
+Proposition~\ref{prop:energy}.
+
+\subsection{Two neighboring intervals}
+
+\begin{theorem}\label{thm:persistence}
+The persistence probability $p$ is strictly decreasing and convex
+from $p(0)=1$ to $p(\infty)=0$. As $y\downarrow0$,
+\begin{equation}\label{eq:swcurvature}
+ p(y)=1-\alpha y+\tfrac12\beta_2 y^2+O(y^3),
+ \qquad \beta_2=\frac{11}{48}\sqrt{\frac{\pi}{24}}<\alpha^2.
+\end{equation}
+Thus the forward waiting time is not exponential and the switch
+times are not Poisson. Two adjacent sufficiently short intervals of
+equal length are less likely both to contain a switch than under
+independence.
+\end{theorem}
+
+\begin{proof}
+By stationarity $p(y)-p(y+h)$ is the probability of no switch on
+$(-y,0]$ and at least one on $(0,h]$. This decreases weakly with
+$y$, proving convexity by continuity. Positivity at all finite times
+and decay to zero then give strict decrease. In particular the first
+switch has a nonincreasing density version bounded by $\alpha$.
+
+\smallskip\noindent\emph{Which witnesses contribute?}
+A switch between zero and an endpoint of either sign occurs exactly
+when some single cycle beats zero at that endpoint, ignoring null
+ties: the score adds over cycles. For endpoints of magnitude at most
+$y\le1$, cycles with at least three proposals contribute $O(y^3)$
+in probability, since scaling the costs in \eqref{eq:swcount} gives
+a factor $y^k$ and the sum at one is finite.
+
+More generally a fixed pattern of successful one- or two-proposal
+cycles on $j$ distinct proposals has expected count $O(y^j)$.
+In the factorial integral every source lies on the union of the
+$j$ ancestral lines, and every cost is bounded by $y$ times the
+sum of the absolute slopes in the pattern. If $H$ is the sum of
+the tip heights, the source volume is at most $H^j$ and the
+conditional $j$th moment of that slope sum is $O(H^{j/2})$ by
+Gaussian scaling. All moments of $H$ are finite.
+
+To expand $1-p(y)$, count successful singletons, subtract unordered
+pairs of successful singletons, and add successful two-proposal
+cycles neither of whose proposals succeeds alone. The error in
+expectation is $O(y^3)$: by inclusion-exclusion it is bounded by
+triples of singletons, a counted cycle with an outside singleton,
+pairs of distinct counted cycles, and the longer cycles already
+discarded. The three retained expectations scale exactly as $y$,
+$y^2$, $y^2$. This proves existence of the expansion with some
+coefficient $\beta_2$.
+
+To evaluate it, use unequal intervals. For $0<\eps\le1$ the
+probability of switches on both $[-y,0]$ and $[0,\eps y]$ is
+\[
+ 1-p(y)-p(\eps y)+p((1+\eps)y)
+       =\beta_2\eps y^2+O(y^3).
+\]
+Divide by $\eps y^2$, let $y\downarrow0$ and then $\eps\downarrow0$.
+Patterns on three or more proposals disappear in the first limit;
+a two-proposal witness on the right costs $O(\eps^2 y^2)$ and
+disappears in the second. A singleton cannot win against zero on
+both sides. We are left with a right singleton and either a distinct
+left singleton or a left two-proposal cycle \emph{using the right
+proposal}. Both cases matter.
+
+Name the right proposal first. There is no ordering divisor: on
+two given proposals there is at most one such pattern. Indeed if
+both singletons are feasible a cross-wiring would require both
+sources on the common stem, forcing the two climbs to intersect.
+For singleton pairs the slope signs fix the order. Counting distinct
+two-point sets more than once costs $O(y^3)$ by the pattern bound.
+
+Write $P,Q$ for right and left witness slopes. For two singletons
+the cost volume is $\eps y^2 P_+(-Q)_+$. For a left two-proposal
+cycle it is the area
+\[
+ 0<z_1<\eps y P_+,\qquad
+ 0<z_2<\big(y(-Q)_+-z_1\big)_+ .
+\]
+Divided by $\eps y^2$ this tends to $P_+(-Q)_+$ and is bounded by
+it, so the height estimate allows passage under the integral.
+Write $\psi(a,b,c)=\E[P_+(-Q)_+]$ when the two lengths are $a,b$
+and their overlap is $c$. By \eqref{eq:crtmetric} the centered
+Gaussian pair has variances $2a,2b$ and covariance $2c$. Thus
+$\psi$ is homogeneous of degree one and $\psi(a,b,0)=\sqrt{ab}/\pi$.
+
+\smallskip\noindent\emph{Three ways to share length.}
+Put $R_0=\rho^2\int_0^\infty L^2e^{-qL^2/2}\,dL=\sqrt{\pi/24}$.
+Disjoint singletons contribute, by \eqref{eq:swclimbs},
+\[
+ \rho^2\int_{a,b>0} e^{-q(a+b)^2/2}
+          \frac{\sqrt{ab}}{\pi}\,da\,db=R_0/8,
+\]
+since $\int_0^1\sqrt{r(1-r)}\,dr=\pi/8$. For the other cases let
+$U,V$ be pendant lengths and $W$ the stem length in the two-tip
+tree. Their density is $q^2 S e^{-qS^2/2}$ for $S=U+V+W$.
+Measure stem positions from the fork toward the root. Change to
+exclusive lengths $u,v$ and shared length $c$, so
+$a=u+c,\ b=v+c,\ L=u+v+c$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.91cm,font=\footnotesize]
+\foreach \dx in {0,6.5}{
+ \begin{scope}[shift={(\dx,0)}]
+ \draw[gray!65,line width=1pt] (-1.6,3.3)--(0,1.7)--(1.6,3.3)
+                              (0,1.7)--(0,0);
+ \node[above] at (-1.6,3.3) {tip 1};
+ \node[above] at (1.6,3.3) {tip 2};
+ \node[below] at (0,0) {root};
+ \draw[teal,very thick] (-1.65,3.3)--(-.05,1.7)--(-.05,.94);
+ \fill[ink] (0,.94) circle (1.9pt);
+ \node[left] at (-.09,.94) {source 1};
+ \end{scope}
+}
+\draw[clay,very thick,densely dashed] (1.65,3.3)--(.05,1.7)--(.05,.36);
+\fill[ink] (0,.36) circle (1.9pt);
+\node[right] at (.09,.36) {source 2};
+\draw[clay,very thick,densely dashed] (8.15,3.3)--(6.55,1.7)--(6.55,.94)
+ (4.95,3.3)--(5.80,2.45);
+\fill[ink] (5.75,2.45) circle (1.9pt);
+\node[left] at (5.63,2.4) {source 2};
+\node at (0,-.87) {(a) Two singletons};
+\node at (6.5,-.87) {(b) Singleton and two-proposal cycle};
+\end{tikzpicture}
+\caption{The two overlapping cases in the curvature calculation.
+Read the climbs downwards. A proposal jumps from source $i$ to tip
+$i$ (jumps not drawn). The solid path is the right singleton. The
+dashed paths are the left witness: in (b) they go from tip 1 to
+source 2 and from tip 2 to source 1. The two witnesses compete;
+only climbs \emph{within} a witness have to be disjoint.}
+\label{fig:fork}
+\end{figure}
+
+For overlapping singletons (Figure~\ref{fig:fork}a) both sources lie on the stem, at
+$w_1,w_2$. If $w_1<w_2$, take $c=w_1$, $u=U$,
+$v=V+w_2-w_1$. Integration over $W\ge w_2$ gives
+$q e^{-qL^2/2}$, and the free difference $w_2-w_1$ ranges
+from zero to $v$. The reverse order gives free length $u$.
+
+For a right singleton and a left cross-wired cycle
+(Figure~\ref{fig:fork}b), source one
+must be reachable from both tips, hence lies on the stem at $w$.
+The climb from tip one to source two must stop before the fork,
+at distance $r$ from tip one. Now $a=U+w$, $b=r+V+w$ and
+$c=r+w$. Take $u=U-r$, $v=V$. Integrating $W\ge w$ again gives
+$q e^{-qL^2/2}$, and $r$ ranges from zero to $c$.
+
+All these linear substitutions have unit absolute Jacobian.
+The free lengths sum to $u+v+c=L$. Rescale by $L$ to the unit
+simplex, gaining $L^2$ from volume and $L$ from $\psi$. Since
+$q\int_0^\infty L^4 e^{-qL^2/2}\,dL=3R_0/\rho^2$, we obtain
+\[
+ \beta_2=R_0(1/8+3\mathcal I),\qquad
+ \mathcal I=\int_{\substack{u,v>0\\u+v<1}}
+ \psi(c+u,c+v,c)\,du\,dv,\quad c=1-u-v .
+\]
+
+\smallskip\noindent\emph{Evaluating the simplex integral.}
+Take $u,v,c$ independent unit exponentials. The same radial
+substitution gives $\E\psi(c+u,c+v,c)=6\mathcal I$ since
+$\int_0^\infty L^3e^{-L}\,dL=6$. Represent $P=D+H$, $Q=E+H$
+using conditionally independent centered normal increments of
+variances $2u,2v,2c$, respectively for $D,E,H$. After mixing they
+are independent with density $e^{-|z|}/2$, by the characteristic
+function $\int_0^\infty e^{-(1+t^2)u}\,du=(1+t^2)^{-1}$.
+Given $H=z\ge0$, the two positive-part means are
+$z+e^{-z}/2$ and $e^{-z}/2$; their product is even by symmetry.
+Hence
+\[
+ 6\mathcal I=\int_0^\infty(z+e^{-z}/2)(e^{-z}/2)e^{-z}\,dz
+ =1/8+1/12=5/24 .
+\]
+This gives $\beta_2/R_0=11/48$. To separate the two overlaps,
+weight by $c$ for Figure~\ref{fig:fork}b. The radial factor becomes
+$4!=24$ and the density of $H$ becomes $(1+|z|)e^{-|z|}/4$
+(the characteristic function is $(1+t^2)^{-2}$). Thus inserting
+$(1+z)/2$ in the last integral gives $\E[c\psi]=13/72$.
+In units of $R_0/576$ the cycle contributes
+$576\cdot3(13/72)/24=13$, the disjoint pair contributes $72$,
+and the overlapping singletons give the remaining $47$.
+
+In contrast, squaring
+\eqref{eq:swalpha} and passing to polar coordinates gives
+\[
+ \frac{\alpha^2}{R_0}
+ =\frac1{\pi\sqrt2}\int_0^{\pi/2}\sqrt{\sin 2\theta}\,d\theta
+ \ge\frac{1+(1-\pi/4)/2}{\pi\sqrt2}>\frac{11}{48},
+\]
+using $\sqrt s\ge s[1+(1-s)/2]$ on $[0,1]$ by convexity of
+$s^{-1/2}$, then $\pi<22/7$ and $\sqrt2<10/7$. For equal adjacent
+intervals the joint probability is therefore $\beta_2 y^2+O(y^3)$,
+strictly below the product $\alpha^2y^2+O(y^3)$ for small $y$.
+\end{proof}
